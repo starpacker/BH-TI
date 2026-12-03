@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Global Bondi Balance and Kerr Endpoint Relations (Gate P1.3)}
+
+\subsection*{1. Energy Balance and Absorbed Energy $\mathcal{A}$}
+In geometric units ($G=c=1$), the Bondi mass-loss formula gives the total incoming energy at $\mathscr{I}^-$ and outgoing energy at $\mathscr{I}^+$:
+\begin{equation}
+E_{\text{in}} = \langle N_{\text{in}}, N_{\text{in}} \rangle_{\text{rad}} = \frac{1}{32\pi} \int du\,d\Omega\, N^{\text{in}}_{AB} N_{\text{in}}^{AB}, \qquad
+E_{\text{out}} = \langle N_{\text{out}}, N_{\text{out}} \rangle_{\text{rad}}.
+\end{equation}
+With $N_{\text{in}} = \epsilon J$ and $N_{\text{out}}[\epsilon J] = \epsilon R J + \epsilon^2 B(J,J) + \epsilon^3 C_3(J,J,J) + O(\epsilon^4)$, the absorbed energy $\mathcal{A}[\epsilon J] = E_{\text{in}} - E_{\text{out}}$ expands as $\mathcal{A} = \sum_{n=2}^\infty \epsilon^n \mathcal{A}_n[J]$ (since $E_{\text{in}} = \epsilon^2 \|J\|^2$ and $N_{\text{out}} = O(\epsilon)$, there is no $O(\epsilon)$ term):
+\begin{align}
+\mathcal{A}_2[J] &= \|J\|^2 - \|RJ\|^2, \\
+\mathcal{A}_3[J] &= -2\langle RJ, B(J,J) \rangle_{\text{rad}}, \\
+\mathcal{A}_4[J] &= -\|B(J,J)\|^2 - 2\langle RJ, C_3(J,J,J) \rangle_{\text{rad}}.
+\end{align}
+Note that $\mathcal{A}_4$ explicitly depends on the third-order outgoing news $C_3(J,J,J)$, not on $B(J,J)$ alone.
+
+\subsection*{2. Kerr Endpoint Entropy $\mathscr{S}_2, \mathscr{S}_3, \mathscr{S}_4$}
+For a stationary Kerr remnant of rest mass $M_{\text{rem}}$ and intrinsic spin $\mathbf{j} = M_{\text{rem}} \mathbf{a}$ ($|\mathbf{j}| \le M_{\text{rem}}^2$), the Bekenstein-Hawking entropy is
+\begin{equation}
+S_f = \frac{A_f}{4} = 2\pi M_{\text{rem}}^2 \left(1 + \sqrt{1 - \chi^2}\right), \qquad \chi \equiv \frac{|\mathbf{j}|}{M_{\text{rem}}^2}.
+\end{equation}
+In the initial Schwarzschild rest frame, global 4-momentum conservation gives $E_f = M + \mathcal{A}$ and remnant 3-momentum $\mathbf{P}_f = \mathbf{P}_{\text{in}} - \mathbf{P}_{\text{out}} = \epsilon^2 \mathbf{P}_2 + O(\epsilon^3)$ (since $N_{\text{in}}, N_{\text{out}} = O(\epsilon)$, momentum flux is $O(\epsilon^2)$). Thus:
+\begin{equation}
+M_{\text{rem}} = \sqrt{E_f^2 - |\mathbf{P}_f|^2} = M + \mathcal{A} - \frac{|\mathbf{P}_f|^2}{2M} + O(\epsilon^5).
+\end{equation}
+Similarly, intrinsic spin $\mathbf{j} = \epsilon^2 \mathbf{j}_2 + O(\epsilon^3)$ (distinct from orbital angular momentum about an arbitrary origin; in the initial Schwarzschild rest frame with $J_i = 0$, $\mathbf{j}_2$ is the $O(\epsilon^2)$ intrinsic spin absorbed by the black hole). Expanding $S_f$ around $S_i = 4\pi M^2$:
+\begin{equation}
+\mathscr{S} \equiv \frac{A_f - A_i}{4} = 4\pi \left(M_{\text{rem}}^2 - M^2\right) - \pi \frac{|\mathbf{j}|^2}{M_{\text{rem}}^2} + O(\epsilon^6).
+\end{equation}
+Substituting $M_{\text{rem}} - M = \epsilon^2 \mathcal{A}_2 + \epsilon^3 \mathcal{A}_3 + \epsilon^4 \left(\mathcal{A}_4 - \frac{|\mathbf{P}_2|^2}{2M}\right) + O(\epsilon^5)$:
+\begin{align}
+\mathscr{S}_2 &= 8\pi M \mathcal{A}_2, \\
+\mathscr{S}_3 &= 8\pi M \mathcal{A}_3, \\
+\mathscr{S}_4 &= 8\pi M \mathcal{A}_4 + 4\pi \mathcal{A}_2^2 - \frac{\pi |\mathbf{j}_2|^2}{M^2} - 4\pi |\mathbf{P}_2|^2.
+\end{align}
+Through cubic order ($O(\epsilon^3)$), $\mathscr{S}$ is strictly proportional to $\mathcal{A}$; quartic order ($O(\epsilon^4)$) is the first order at which $\mathcal{A}_2^2$, intrinsic spin $\mathbf{j}_2$, and recoil $\mathbf{P}_2$ enter.
+
+\subsection*{3. Polarization Formula for $\Gamma_3$}
+Define the symmetric trilinear form $\Gamma_3[X,Y,Z] \equiv D^3\mathcal{A}[0](X,Y,Z)$. Since $\mathcal{A}_3[J] = -2\langle RJ, B(J,J) \rangle_{\text{rad}}$ is homogeneous of degree 3 and $B$ is symmetric bilinear:
+\begin{equation}
+\Gamma_3[X,Y,Z] = \left.\frac{\partial^3}{\partial t_1 \partial t_2 \partial t_3}\right|_{0} \mathcal{A}_3[t_1 X + t_2 Y + t_3 Z]
+= -4\Big(\langle RX, B(Y,Z)\rangle + \langle RY, B(X,Z)\rangle + \langle RZ, B(X,Y)\rangle\Big).
+\end{equation}
+For the eight-sign estimator $\widehat{\Gamma}_3 = (8\epsilon^3)^{-1} \sum_{s_1,s_2,s_3=\pm 1} s_1 s_2 s_3 \mathcal{A}[\epsilon(s_1 J_1 + s_2 J_2 + s_3 J_3)]$:
+Expanding $\mathcal{A}[\epsilon \sum s_i J_i]$ in powers of $\epsilon$, all terms of degree $<3$ vanish upon summing over $s_i \in \{\pm 1\}$ because each $s_i$ has zero mean; all even-degree terms vanish by $s \mapsto -s$ symmetry; and at $O(\epsilon^3)$, only the cross-term $s_1 s_2 s_3$ survives with coefficient $6 \cdot \frac{1}{6} \Gamma_3[J_1,J_2,J_3] \cdot 8 = 8 \Gamma_3[J_1,J_2,J_3]$. Thus $\widehat{\Gamma}_3 = \Gamma_3[J_1,J_2,J_3] + O(\epsilon^2)$.
+\end{document}

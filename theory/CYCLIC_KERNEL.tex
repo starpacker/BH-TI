@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Full Signed-Frequency Cyclic Kernel and Selection Rules (Gate P1.5)}
+
+\subsection*{1. Frequency-Space Representation of $R$ and $B$}
+Let $I_a = (p_a, \ell_a, m_a)$ denote a mode label with $p_a \in \{+1,-1\}$ ($E,B$), $\ell_a \ge 2$, $|m_a| \le \ell_a$. In the spherical-harmonic and signed-frequency basis:
+\begin{align}
+\widetilde{(RJ)}_{I}(\omega) &= R_{p,\ell}(\omega)\, \tilde{J}_{I}(\omega), \qquad R_{p,\ell}(-\omega) = R^*_{p,\ell}(\omega), \\
+\widetilde{B(X,Y)}_{I_3}(\omega_3) &= \sum_{I_1,I_2} \int \frac{d\omega_1}{2\pi}\frac{d\omega_2}{2\pi}\, 2\pi\delta(\omega_3 - \omega_1 - \omega_2)\, \mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2)\, \tilde{X}_{I_1}(\omega_1)\, \tilde{Y}_{I_2}(\omega_2),
+\end{align}
+where $\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2) = \mathcal{B}^{I_3}_{I_2 I_1}(\omega_2,\omega_1)$ (exchange symmetry) and reality requires:
+\begin{equation}
+\big[\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2)\big]^* = (-1)^{m_1+m_2+m_3}\, \mathcal{B}^{\bar{I}_3}_{\bar{I}_1 \bar{I}_2}(-\omega_1,-\omega_2), \qquad \bar{I} \equiv (p,\ell,-m).
+\end{equation}
+By $SO(3)$ covariance, $\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2)$ factors into a Wigner $3j$ symbol and a reduced kernel $b^{(p_3,\ell_3)}_{(p_1,\ell_1)(p_2,\ell_2)}(\omega_1,\omega_2)$:
+\begin{equation}
+\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2) = (-1)^{m_3} \begin{pmatrix} \ell_1 & \ell_2 & \ell_3 \\ m_1 & m_2 & -m_3 \end{pmatrix} b^{(p_3,\ell_3)}_{(p_1,\ell_1)(p_2,\ell_2)}(\omega_1,\omega_2).
+\end{equation}
+
+\subsection*{2. Full Signed-Frequency Cyclic Kernel $K$}
+Substituting into $\Gamma_3[X,Y,Z] = -4\big(\langle RX, B(Y,Z)\rangle + \langle RY, B(X,Z)\rangle + \langle RZ, B(X,Y)\rangle\big)$ and using Plancherel's theorem with $\tilde{X}^*_{I_1}(\omega_1) = (-1)^{m_1}\tilde{X}_{\bar{I}_1}(-\omega_1)$:
+\begin{equation}
+\Gamma_3[J_1, J_2, J_3] = \frac{1}{8\pi} \sum_{I_1,I_2,I_3} \int \frac{d\omega_1}{2\pi}\frac{d\omega_2}{2\pi}\frac{d\omega_3}{2\pi}\, 2\pi\delta(\omega_1+\omega_2+\omega_3)\, K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3)\, \tilde{J}_{1,I_1}(\omega_1)\tilde{J}_{2,I_2}(\omega_2)\tilde{J}_{3,I_3}(\omega_3),
+\end{equation}
+where the **full cyclic kernel** $K$ is the sum of all three feedback terms:
+\begin{equation}
+K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) = C^{(1)}_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) + C^{(2)}_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) + C^{(3)}_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3),
+\end{equation}
+with $\omega_1 + \omega_2 + \omega_3 = 0$ and:
+\begin{align}
+C^{(3)}_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) &= -(-1)^{m_3} R^*_{p_3,\ell_3}(-\omega_3)\, \mathcal{B}^{\bar{I}_3}_{I_1 I_2}(\omega_1,\omega_2) = -R_{p_3,\ell_3}(\omega_3)\, \mathcal{B}^{\bar{I}_3}_{I_1 I_2}(\omega_1,\omega_2)(-1)^{m_3}, \\
+C^{(1)}_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) &= -(-1)^{m_1} R_{p_1,\ell_1}(\omega_1)\, \mathcal{B}^{\bar{I}_1}_{I_2 I_3}(\omega_2,\omega_3), \\
+C^{(2)}_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) &= -(-1)^{m_2} R_{p_2,\ell_2}(\omega_2)\, \mathcal{B}^{\bar{I}_2}_{I_1 I_3}(\omega_1,\omega_3).
+\end{align}
+Note that for $\omega_1,\omega_2 > 0$, $\omega_3 = -(\omega_1+\omega_2) < 0$: $C^{(3)}$ probes the **sum-frequency** output $\mathcal{B}(\omega_1,\omega_2)$ at $\omega_1+\omega_2$, whereas $C^{(1)}$ and $C^{(2)}$ probe **difference-frequency** couplings $\mathcal{B}(\omega_2,-(\omega_1+\omega_2))$ and $\mathcal{B}(\omega_1,-(\omega_1+\omega_2))$.
+For a single real input $J$, $\mathcal{A}_3[J] = \frac{1}{6}\Gamma_3[J,J,J]$.
+
+\subsection*{3. Selection Rules}
+1. **Parity selection rule:** Under $\Omega \mapsto -\Omega$, $T^{(p)}_{\ell m} \mapsto p(-1)^\ell T^{(p)}_{\ell m}$. Since vacuum GR is parity-invariant, $\mathcal{B}^{I_3}_{I_1 I_2}$ vanishes unless:
+   \begin{equation}
+   (-1)^{\ell_1 + \ell_2 + \ell_3}\, p_1 p_2 p_3 = +1.
+   \end{equation}
+2. **Angular momentum ($SO(3)$) selection rules:** The Wigner $3j$ symbol $\begin{pmatrix} \ell_1 & \ell_2 & \ell_3 \\ m_1 & m_2 & m_3 \end{pmatrix}$ vanishes unless:
+   - Triangle inequality: $|\ell_1 - \ell_2| \le \ell_3 \le \ell_1 + \ell_2$.
+   - Azimuthal conservation: $m_1 + m_2 + m_3 = 0$ (in the symmetric form $K_{I_1 I_2 I_3}$).
+3. **Exchange & Reality:** $K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3)$ is totally symmetric under simultaneous permutation of $(I_a, \omega_a)$, and satisfies $K^*_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) = (-1)^{m_1+m_2+m_3} K_{\bar{I}_1 \bar{I}_2 \bar{I}_3}(-\omega_1,-\omega_2,-\omega_3)$.
+\end{document}

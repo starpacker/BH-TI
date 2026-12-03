@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\begin{document}
+\section*{Chandrasekhar Duality, All-Odd-Order Zero Theorem, and Information Framework (Gate P1.6)}
+
+\subsection*{1. Physical Flux-Normalized Linear Duality}
+In Schwarzschild perturbation theory, the Regge-Wheeler ($p=-1$, axial $B$) and Zerilli ($p=+1$, polar $E$) master equations are related by the Chandrasekhar-Darboux transformation $Y = (\partial_{r_*} + f_*)X$. Because $V_{\text{RW}}$ and $V_Z$ are short-ranged ($O(r_*^{-2})$ as $r_* \to \pm\infty$) and Darboux-related, their transmission probabilities are identical for all $\omega \in \mathbb{R} \setminus \{0, \omega_*\}$ (where $\omega_* = -i\frac{n(n+1)}{3M}$ is the algebraically special frequency, purely imaginary and off the real axis):
+\begin{equation}
+|T^{(+)}_\ell(\omega)|^2 = |T^{(-)}_\ell(\omega)|^2 \implies |R^{(+)}_\ell(\omega)|^2 = |R^{(-)}_\ell(\omega)|^2,
+\end{equation}
+by unitarity ($|R^{(\pm)}|^2 + |T^{(\pm)}|^2 = 1$). However, the reflection phases differ by a known frequency-dependent phase $\phi_\ell(\omega)$:
+\begin{equation}
+R^{(+)}_\ell(\omega) = e^{i\phi_\ell(\omega)} R^{(-)}_\ell(\omega).
+\end{equation}
+Define the **flux-preserving linear pairing** $\mathcal{D}: \mathcal{J}_E \to \mathcal{J}_B$ (and vice versa) by swapping $E \leftrightarrow B$ at fixed $(\ell, m, \omega)$ with a fixed relative phase (e.g., $\widetilde{(\mathcal{D}J)}_{(-1,\ell,m)}(\omega) = \tilde{J}_{(+1,\ell,m)}(\omega)$). Then $\|\mathcal{D}J\|^2 = \|J\|^2$ and $\|R(\mathcal{D}J)\|^2 = \|RJ\|^2$, so:
+\begin{equation}
+\mathcal{A}_2[\mathcal{D}J] = \mathcal{A}_2[J].
+\end{equation}
+Define the **cubic duality defect**:
+\begin{equation}
+\mathfrak{D}_3[J] \equiv \mathcal{A}_3[J] - \mathcal{A}_3[\mathcal{D}J].
+\end{equation}
+
+\subsection*{2. All-Odd-Order Vanishing Theorem for Even-$\ell$ Axial Inputs}
+\textbf{Theorem:} Let $J \in \mathcal{J}$ consist purely of axial ($p=-1$, $B$) modes with **even** $\ell$ ($\ell \in \{2, 4, 6, \dots\}$). Then for all odd $n \ge 1$, the $n$-th order absorbed energy vanishes identically:
+\begin{equation}
+\mathcal{A}_{2k+1}[J] = 0 \quad \forall k \ge 0.
+\end{equation}
+\textbf{Proof:} Under the antipodal parity map $\mathcal{P}: \Omega \mapsto -\Omega$, a mode with $(p,\ell)$ transforms as $\mathcal{P} T^{(p)}_{\ell m} = p(-1)^\ell T^{(p)}_{\ell m}$. For $p = -1$ and $\ell$ even, $\mathcal{P} J = -J$. Since vacuum General Relativity is parity-invariant and the Schwarzschild background is parity-even, the scattering map $N_{\text{out}}[\epsilon J]$ commutes with $\mathcal{P}$:
+\begin{equation}
+N_{\text{out}}[-\epsilon J] = N_{\text{out}}[\epsilon \mathcal{P} J] = \mathcal{P} N_{\text{out}}[\epsilon J].
+\end{equation}
+Because $\mathcal{A} = \|N_{\text{in}}\|^2 - \|N_{\text{out}}\|^2$ is invariant under the $L^2(S^2)$ isometry $\mathcal{P}$, we have:
+\begin{equation}
+\mathcal{A}[-\epsilon J] = \mathcal{A}[\epsilon \mathcal{P} J] = \mathcal{A}[\epsilon J].
+\end{equation}
+Therefore $\mathcal{A}[\epsilon J]$ is an even function of $\epsilon$, so all odd-order Taylor coefficients $\mathcal{A}_{2k+1}[J]$ vanish identically. (Note: this holds for even-$\ell$ axial data, **not** for arbitrary axial data containing odd $\ell$.) By contrast, for even-$\ell$ polar ($p=+1$, $E$) data, $\mathcal{P} J = +J$, so parity does not force $\mathcal{A}_3[J] = 0$; whether $\mathcal{A}_3[J] \neq 0$ in full GR is **open** in Phase 1 and will be tested in Phase 2.
+
+\subsection*{3. Initial Information Framework}
+Define the linear absorption operator $Q \equiv I - R^\dagger R$, so $\mathcal{A}_2[J] = \langle J, Q J \rangle_{\text{rad}}$.
+\begin{itemize}
+\item \textbf{Operator equivalence (fixed $R$):} Two candidate second-order response operators $B_1, B_2$ are absorption-equivalent at cubic order if $\langle RJ, B_1(J,J) - B_2(J,J)\rangle_{\text{rad}} = 0$ for all $J \in \mathcal{J}$.
+\item \textbf{Input equivalence (fixed GR):} Two distinct incoming histories $J_1, J_2 \in \mathcal{J}$ (not related by background isometries $O(3) \times \mathbb{R}_t$) are low-order absorption-equivalent if $\mathcal{A}_2[J_1] = \mathcal{A}_2[J_2]$ and $\mathcal{A}_3[J_1] = \mathcal{A}_3[J_2]$.
+\item \textbf{Continuous derivative blindness:} Let $C(X,Y,Z)$ be a real $SO(3)$-invariant symmetric trilinear form on angular modes, with $(X, Q_{\text{ang}}(Y,Z))_\Omega = C(X,Y,Z)$. For $X = RJ$ and $\delta B(J,J) = \lambda M \partial_u Q_{\text{ang}}(X,X)$, we have
+\begin{equation}
+\langle RJ, \delta B(J,J)\rangle_{\text{rad}} = \frac{\lambda M}{32\pi} \int_{-\infty}^\infty du\, \frac{2}{3}\partial_u C(X,X,X) = 0
+\end{equation}
+for all decaying $X$. This is a **response-level** construction, not a claim of a new GR solution.
+\end{itemize}
+\end{document}
