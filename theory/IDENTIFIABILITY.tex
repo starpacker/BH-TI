@@ -1,0 +1,47 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\begin{document}
+
+\section*{Continuous-Frequency Identifiability via Oriented Retarded-Pole Isolation (Gates P3.1 \& P3.2)}
+
+\subsection*{1. Formalization of the Continuous Inverse Problem (P3.1)}
+\begin{itemize}
+\item \textbf{Incoming radiation space $\mathcal{J}$:} Real smooth, rapidly decaying STF Bondi news tensors on $\mathscr{I}^-$ with $\tilde{J}(0,\Omega)=0$.
+\item \textbf{Fixed prior information:} The complex Schwarzschild linear reflection operator $R_{p,\ell}(\omega)$ (known from Zerilli/Regge-Wheeler scattering), $SO(3)$ covariance, parity invariance, reality $\tilde{N}^*_{p\ell m}(\omega)=(-1)^m\tilde{N}_{p\ell,-m}(-\omega)$, and the analyticity/QNM structure of Schwarzschild Green's functions.
+\item \textbf{Unknowns & Admissible Response Class $\mathfrak{B}_{\text{adm}}$:} The symmetric bilinear second-order Bondi-news response $B: \mathcal{J}\times\mathcal{J}\to \mathcal{J}_{\text{out}}$ belongs to $\mathfrak{B}_{\text{adm}}$ if its frequency-space kernel $\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2)$ satisfies: (i) $SO(3)$ Wigner-$3j$ covariance, (ii) parity selection $(-1)^{\ell_1+\ell_2+\ell_3}p_1 p_2 p_3 = 1$, (iii) exchange symmetry, (iv) reality, and (v) meromorphic continuation in $(\omega_1,\omega_2)$ with simple poles only at the Schwarzschild QNM frequencies $\omega_{\ell_3 n}, -\omega_{\ell_3 n}^*$ of the output multipole $\ell_3$ (and no spurious poles in the upper half-plane $\operatorname{Im}\omega > 0$). Note that $\mathfrak{B}_{\text{adm}}$ contains infinitely many distinct admissible responses (e.g., differing by any holomorphic background or by $\delta B = \lambda M \partial_u Q(RJ,RJ)$).
+\item \textbf{Observable & Equivalence Relation:} The observable is the complete cubic absorption functional $\mathcal{A}_3[J] = -2\langle RJ, B(J,J)\rangle_{\text{rad}}$ for all $J\in\mathcal{J}$, equivalently the totally symmetric cyclic kernel $K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3)$ on $\omega_1+\omega_2+\omega_3=0$. Two responses $B_1, B_2 \in \mathfrak{B}_{\text{adm}}$ are \emph{absorption-equivalent} ($B_1 \sim_{\mathcal{A}_3} B_2$) iff $K^{(B_1)} \equiv K^{(B_2)}$.
+\end{itemize}
+
+\subsection*{2. Oriented Retarded-Pole Isolation Theorem (Route R — P3.2)}
+Fix $\omega_1 = a \in \mathbb{R}\setminus\{0\}$ and set $\omega_2 = s - a$, $\omega_3 = -s$ for $s \in \mathbb{C}$, focusing on the $(2,2)+(2,2)\leftrightarrow(4,4)$ EEE channel:
+\begin{equation}
+K(a, s-a, -s) = C_1(a,s) + C_2(a,s) + C_3(a,s).
+\end{equation}
+
+\begin{theorem}[Oriented Retarded-Pole Isolation]
+Let $q_4 = \omega_{4,0} \approx 0.809178 - 0.094164i$ ($M=1$) be the fundamental $\ell=4$ Schwarzschild quasinormal mode frequency, and let $a \in \mathbb{R}\setminus\{0\}$ be chosen such that $q_4 - a \neq \omega_{2,n}, -\omega_{2,n}^*$ for all $\ell=2$ QNMs (which holds generically, e.g., $a \in [0.10, 0.35]$). Then there exists an open disk $D_\delta(q_4) \subset \mathbb{C}$ ($\delta > 0$) on which:
+\begin{enumerate}
+\item $C_1(a,s)$ and $C_2(a,s)$ are holomorphic;
+\item $C_3(a,s) = \frac{g(a,s)}{s - q_4} + h(a,s)$ with $h$ holomorphic on $D_\delta(q_4)$;
+\item Consequently, $\operatorname{Res}_{s=q_4} K(a, s-a, -s) = \operatorname{Res}_{s=q_4} C_3(a,s) = -R_4(-q_4)\,\operatorname{Res}_{s=q_4} \mathcal{B}^{(4,4)}_{(2,2)(2,2)}(a, s-a)$.
+\item Since $\operatorname{Im}(-q_4) > 0$ lies in the physical upper half-plane, $R_4(-q_4)$ is finite and nonzero, so the physical $\ell=4$ QNM residue $\operatorname{Res}_{s=q_4} \mathcal{B}^{(4,4)}_{(2,2)(2,2)}(a, s-a)$ is uniquely recovered by dividing $\operatorname{Res}_{s=q_4} K$ by $-R_4(-q_4)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \texttt{ANALYTIC\_STRUCTURE.md}, deforming the radial $r_*$-contour into the upper-half plane ($r_* \to +\infty$ rotated by $+i\theta$) and lower-half plane ($r_* \to -\infty$ rotated by $-i\theta$) analytically continues the radial Green's function integral for $\mathcal{B}^{(4,4)}_{(2,2)(2,2)}(a, s-a)$ to $D_\delta(q_4)$, with its only singularity at the simple zero $W_4(q_4) = 0$ of the $\ell=4$ Jost Wronskian. Meanwhile:
+\begin{itemize}
+\item In $C_1(a,s) = -R_2(a)\mathcal{B}^{(2,-2)}_{(2,2)(4,-4)}(s-a, -s)$ and $C_2(a,s) = -R_2(s-a)\mathcal{B}^{(2,-2)}_{(2,2)(4,-4)}(a, -s)$, the output frequency is $a$ (real, nonzero) or $s-a$ (avoiding $\ell=2$ QNMs by choice of $a$ and $\delta$), while the input frequency $-s \approx -q_4$ has $\operatorname{Im}(-q_4) > 0$ (no QNM poles in the upper half-plane). Hence $C_1, C_2$ are holomorphic on $D_\delta(q_4)$.
+\item Finally, $-q_4$ is in the upper half-plane ($\operatorname{Im}(-q_4) > 0$), where the Schwarzschild Zerilli potential has no bound states, so $R_4(-q_4) \neq 0$ and is finite.
+\end{itemize}
+\end{proof}
+
+\subsection*{3. Connection to Thermodynamic Measurements & Conditioning}
+\begin{itemize}
+\item \textbf{Exact noiseless identifiability:} Real-frequency cubic absorption data $K(a, s-a, -s)$ for $s \in \mathbb{R}$ uniquely determine the meromorphic continuation to $D_\delta(q_4)$ by the identity theorem.
+\item \textbf{Finite-precision / finite-bandwidth stability:} Analytic continuation from $\mathbb{R}$ to $\operatorname{Im} s = \operatorname{Im} q_4 \approx -0.094$ is mildly ill-posed (exponentially sensitive to high-frequency noise, though $|\operatorname{Im} q_4| \approx 0.094$ is small). For finite-bandwidth packets of width $\sigma_\omega$ centered near $\operatorname{Re} q_4 \approx 0.809$, the Lorentzian peak of width $|\operatorname{Im} q_4|$ dominates $C_3$ over $C_1, C_2$ with contamination $\eta = (|C_1|+|C_2|)/|C_3| < 1$ in the resonant band.
+\end{itemize}
+\end{document}

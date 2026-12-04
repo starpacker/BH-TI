@@ -1,0 +1,27 @@
+# Frozen Phase 3 Prediction for Phase 5 (Gate P3.5)
+protocol_version: "1.1"
+phase_frozen: 3
+theorem_ref: "theory/IDENTIFIABILITY.tex :: Theorem 1 (Oriented Retarded-Pole Isolation)"
+channel: "(2,2) + (2,2) <-> (4,4) EEE"
+target_pole:
+  l: 4
+  n: 0
+  M_q4_real: 0.809178
+  M_q4_imag: -0.094164
+discriminant:
+  formula: "eta(a, s) = (|C1(a,s)| + |C2(a,s)|) / |C3(a,s)| < 1 in the resonant band s ~ Re(q4) = 0.809"
+  residue_relation: "Res_{s=q4} K(a, s-a, -s) = -R4(-q4) * Res_{s=q4} B^{(4,4)}_{(2,2)(2,2)}(a, s-a)"
+parameter_domain:
+  M_a_range: [0.10, 0.35]
+  M_s_resonant_band: [0.70, 0.92]
+  finite_bandwidth_sigma_omega_max: 0.05
+validation_points:
+  - {id: "V1", a: 0.15, s: 0.81, held_out: false}
+  - {id: "V2", a: 0.25, s: 0.81, held_out: false}
+  - {id: "V3_heldout", a: 0.20, s: 0.81, held_out: true}
+  - {id: "V4_heldout", a: 0.30, s: 0.81, held_out: true}
+  - {id: "V5_heldout", a: 0.25, s: 0.76, held_out: true}
+falsification_conditions:
+  - "eta(a, s) >= 1 across all resonant-band points V1-V5"
+  - "Reconstructed |Res K / (-R4(-q4)) - Res B_direct| exceeds propagated uncertainty + 2% bandwidth bound"
+independent_comparison_path: "Direct complex-s evaluation of B^{(4,4)}_{(2,2)(2,2)}(a, s-a) vs K-based reconstruction"

@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+
+\section*{Exact Continuum Blindness Theorem (Gate P3.3)}
+
+\subsection*{1. Explicit Nonzero Angular Trilinear Invariant and Tensor Map}
+Let $X = RJ \in \mathcal{J}_{\text{out}}$ be the linear reflected Bondi news, expanded in real-space-compatible orthonormal STF tensor harmonics $T^{(E)}_{\ell m\, AB}(\Omega)$. Define the $SO(3)$-invariant symmetric trilinear form on angular modes:
+\begin{equation}
+C_{\text{ang}}(X, Y, Z) \equiv \int_{S^2} \Big(X_{AB} Y^{BC} Z_C{}^A\Big)\, d\Omega \quad \text{or equivalently via } W_{I_1 I_2 I_3} = (-1)^{m_3}\begin{pmatrix} \ell_1 & \ell_2 & \ell_3 \\ m_1 & m_2 & -m_3 \end{pmatrix} c_{\ell_1 \ell_2 \ell_3}.
+\end{equation}
+For the $(2,2)+(2,2)\leftrightarrow(4,4)$ polar ($E$) sector, $w_{3j} = \begin{pmatrix} 2 & 2 & 4 \\ 2 & 2 & -4 \end{pmatrix} = \frac{1}{3\sqrt{7}} \neq 0$, so $C_{\text{ang}}$ is **strictly nonzero**. Define the associated symmetric bilinear angular map $Q_{\text{ang}}(Y,Z)$ by:
+\begin{equation}
+\big(X, Q_{\text{ang}}(Y,Z)\big)_\Omega \equiv C_{\text{ang}}(X, Y, Z) \quad \forall X,Y,Z.
+\end{equation}
+
+\subsection*{2. Continuum Derivative-Blindness Deformation}
+Consider the response-level deformation of the second-order Bondi news operator:
+\begin{equation}
+\delta B(J,J)(u,\Omega) \equiv \lambda M\, \partial_u Q_{\text{ang}}\big(RJ(u,\Omega),\, RJ(u,\Omega)\big), \qquad \lambda \in \mathbb{R}\setminus\{0\}.
+\end{equation}
+\textbf{Labeling:} This construction is strictly \texttt{RESPONSE\_LEVEL\_NOT\_GR}; it is not claimed to be a solution of vacuum Einstein equations.
+
+\begin{theorem}[Exact Continuum Blindness]
+For all $J \in \mathcal{J}$ such that $X = RJ \in H^1(\mathbb{R}; L^4(S^2))$ with $\lim_{|u|\to\infty} X(u,\Omega) = 0$:
+\begin{equation}
+\delta \mathcal{A}_3[J] = -2\langle RJ, \delta B(J,J)\rangle_{\text{rad}} = -\frac{\lambda M}{16\pi} \int_{-\infty}^{\infty} du\, \frac{2}{3}\partial_u C_{\text{ang}}(X,X,X) = 0.
+\end{equation}
+In frequency space, $\delta K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) \propto (\omega_1 + \omega_2 + \omega_3)\, W_{I_1 I_2 I_3} = 0$ on $\omega_1+\omega_2+\omega_3 = 0$.
+\end{theorem}
+
+\subsection*{3. Verification of Physical & Structural Properties}
+\begin{enumerate}
+\item \textbf{Nonzero waveform modification:} For $X_{(2,2)}(u) = A e^{-u^2/\sigma^2}\cos(\omega_0 u)$, $Q_{\text{ang}}(X,X)_{(4,4)}$ is nonzero and time-dependent, so $\delta B(J,J) \neq 0$.
+\item \textbf{Reality & signed-frequency consistency:} Since $\lambda M \in \mathbb{R}$, $\partial_u \leftrightarrow -i\omega$, and $C_{\text{ang}}$ is real-valued, $\widetilde{\delta B}^*_{I_3}(\omega_3) = (-1)^{m_3}\widetilde{\delta B}_{\bar{I}_3}(-\omega_3)$.
+\item \textbf{Exchange, rotational covariance, parity, time-translation:} $Q_{\text{ang}}$ is symmetric, $SO(3)$-covariant, parity-even ($E+E\to E$), and $\partial_u$ commutes with $u$-translations.
+\item \textbf{Memory & causal limitations:} $\int_{-\infty}^\infty \delta B(J,J)\,du = \lambda M [Q_{\text{ang}}(X,X)]_{-\infty}^{+\infty} = 0$ (zero added displacement memory). Because $\delta B$ depends on $RJ(u)$ locally in retarded time $u$ rather than bulk causal propagation, it is a response-level deformation (\texttt{RESPONSE\_LEVEL\_NOT\_GR}) and does not belong to the GR-constrained class $\mathfrak{B}_{\text{adm}}$ if bulk analyticity/QNM pole structure is enforced.
+\end{enumerate}
+\end{document}
