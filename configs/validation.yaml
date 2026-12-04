@@ -1,0 +1,44 @@
+protocol_version: '1.1'
+phase: 4
+revision: 1
+approved_baseline: 42f5940d966c18c761675c114a25a98363b44634
+scope: PHASE4_ONLY
+source: complete published Einstein source; no upstream modifications
+nonlinear_residue_development_a: ['0.21', '0.25']
+forbidden_heldout_a: ['0.23', '0.27', '0.29']
+frozen_prediction: configs/frozen_predictions.yaml
+linear:
+  frequencies: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60, 0.80, 1.00]
+  multipoles: [2, 4]
+  parities: [even, odd]
+  negative_frequency_check: all_grid_points
+  method: Vern9
+  precision_bits: 53
+  hierarchy:
+    - {name: coarse, atol: 1.e-9, rtol: 1.e-9, radius: 2000, horizon_exponent: 5}
+    - {name: medium, atol: 1.e-11, rtol: 1.e-11, radius: 2000, horizon_exponent: 5}
+    - {name: fine, atol: 1.e-13, rtol: 1.e-13, radius: 2000, horizon_exponent: 5}
+    - {name: boundary, atol: 1.e-13, rtol: 1.e-13, radius: 4000, horizon_exponent: 5}
+    - {name: horizon, atol: 1.e-13, rtol: 1.e-13, radius: 2000, horizon_exponent: 6}
+  scales: {reflection_amplitude: 1.0, transmission_probability: 1.0}
+  thresholds:
+    flux_absolute: 1.e-6
+    transmission_switch: 1.e-6
+    transmission_relative: 1.e-4
+    transmission_absolute: 1.e-10
+    complex_phase_absolute: 1.e-6
+    signed_reality_absolute: 1.e-8
+nonlinear:
+  benchmark_relative_magnitude: 0.01
+  benchmark_phase_radians: 0.02
+  finest_two_relative: 0.01
+  finite_packet_cubic_relative: 0.02
+  forbidden_normalized_leakage: 0.001
+  absolute_news_scale: 1.0
+  uncertainty: conservative absolute complex envelope; empirical unless explicitly interval-certified
+  run_contract: Specific nonlinear cases and packet grids must be appended and committed before their execution.
+complex:
+  contour: frozen unchanged; radius5e-25 about approved exact binary center
+  direct_A: full cyclic kernel integration, never inferred from target identity
+  direct_B: independent source overlap divided by selected Jost derivative and independent physical factors
+  real_data: pole-cleared analytic continuation with independent declared norm prior

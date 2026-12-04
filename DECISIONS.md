@@ -8,3 +8,9 @@
 - **2026-12-04 (Revision evidence):** Full physical EEE cyclic K at T2–T4 exceeds the declared10u criterion, with independently assembled finite-packet corroboration18.30u. T1 remains below threshold. BBB is analytical only after a preserved invalid-domain call. Phase2 scientific gates are met; checkpoint verification and PI re-review govern handoff, not automatic phase advancement.
 - **2026-12-04 (Phase3 v8 authorization):** PI supplied reviewed checkpoint phase-03-review-v7, c6442b78dbf3400ad05a548061a1769d797e2ee5, and instructed revision under phase3_goal.md/phase3_revise.md. Physical constraints must not be weakened to manufacture information loss; no Phase4 authorization.
 - **2026-12-04 (Phase3 v8 scientific disposition):** Gaussian strict causal membership invalid; accepted scalar-Gaunt response-level theorem and Cayley–Hamilton result preserved. Neither complete physical RouteR nor RouteO proved; P3.1/P3.2/P3.5 BLOCKED. Strict physics might remove mathematical ambiguities, but no physical loss or uniqueness theorem is asserted. Publish v8 evidence and request PI direction without advancing.
+
+## 2026-12-04 — PI approval of Phase 3 and Phase 4 authorization
+
+PI approved phase-03-review-v9 at42f5940d966c18c761675c114a25a98363b44634 and instructed EXECUTE PHASE4 ONLY. Exact instruction preserved in reports/phase_04/PI_AUTHORIZATION.md. All PROJECT.md Phase4 gates remain binding. Frozen prediction and held-out nonlinear labels remain unchanged; Route O remains blocked. Phase6 final independent certification remains required. No Phase5 authorization.
+
+Implementation choice: retain existing checkout on a new phase branch from the exact approved SHA; retain all approved numerical files unchanged, adding Phase4 adapters and reports. Reuse existing Julia/Python infrastructure. No solver rewrite or paid compute authorized or needed for initial validation.
