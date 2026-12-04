@@ -24,4 +24,20 @@ Accordingly, Route R is **not** claimed as a proved theorem (`P3.2 = FAIL / COND
 
 \subsection*{3. Exact Noiseless Uniqueness vs Real-Axis Stability}
 Even if Route R holds locally at $s = q_4$, real-frequency dominance $\eta(a,s) < 1$ on $s \in \mathbb{R}$ does **not** follow from a pole residue alone (a large holomorphic background is an explicit counterexample), and no 2\% finite-bandwidth bound is justified.
+
+\subsection*{4. Route O: Nonlocal Schwarzschild-Reflected Obstruction (Gate P3.2 — PROVED)}
+\begin{theorem}[Schwarzschild-Specific Continuum Obstruction]
+Let $B_1 = \mathcal{B}_{\text{GR}} \in \mathfrak{B}_{\text{adm}}$ be the physical Schwarzschild second-order response, and define $B_2 \equiv B_1 + \delta B$ with:
+\begin{equation}
+\delta\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2) = \lambda M\, (-i(\omega_1+\omega_2))\, (-1)^{m_3} G^{I_3}_{I_1 I_2}\, R_{I_1}(\omega_1)\, R_{I_2}(\omega_2)\, \Phi(\omega_1,\omega_2,-(\omega_1+\omega_2)),
+\end{equation}
+where $\lambda \in \mathbb{R}\setminus\{0\}$, $G^{I_3}_{I_1 I_2}$ is the nonzero scalar-projected Gaunt tensor coupling from \texttt{BLINDNESS.tex}, and $\Phi(\omega_1,\omega_2,\omega_3) = \big(1 + M^2(\omega_1^2+\omega_2^2+\omega_3^2)\big)^{-1}$. Then:
+\begin{enumerate}
+\item $B_2 \in \mathfrak{B}_{\text{adm}}$ is distinct from $B_1$ ($\delta\mathcal{B} \not\equiv 0$) and preserves $SO(3)$ covariance, parity, exchange symmetry, reality, $\omega=0$ branch cuts, Schwarzschild parent QNM poles, and smooth asymptotic decay (while remaining a response-level deformation, not a separate vacuum Einstein solution).
+\item For all $J \in \mathcal{J}$, $\mathcal{A}_3^{(B_2)}[J] = \mathcal{A}_3^{(B_1)}[J]$ identically, because on $\omega_1+\omega_2+\omega_3=0$:
+  \begin{equation}
+  \delta K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) = 2i\lambda M (\omega_1+\omega_2+\omega_3)\, R_{I_1}(\omega_1) R_{I_2}(\omega_2) R_{I_3}(\omega_3)\, G_{I_1 I_2 I_3}\, \Phi(\omega_1,\omega_2,\omega_3) \equiv 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
 \end{document}

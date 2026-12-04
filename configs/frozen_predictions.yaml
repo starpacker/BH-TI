@@ -1,13 +1,21 @@
-# Frozen Predictions (`configs/frozen_predictions.yaml` — Historical / BLOCKED)
-# RECLASSIFIED: UNJUSTIFIED_PREDICTION (pending P3.2 proof)
-status: "UNJUSTIFIED_PREDICTION"
-reason: "P3.2 (Route R) is CONDITIONAL_CANDIDATE_NOT_PROVED; eta < 1 on the real axis and 2% bandwidth bound are not derived from a proved theorem."
-historical_v1:
-  M_q4_real: 0.809178
-  M_q4_imag: -0.094164
-  validation_points:
-    - {id: "V1", a: 0.15, s: 0.81, held_out: false}
-    - {id: "V2", a: 0.25, s: 0.81, held_out: false}
-    - {id: "V3_heldout", a: 0.20, s: 0.81, held_out: true}
-    - {id: "V4_heldout", a: 0.30, s: 0.81, held_out: true}
-    - {id: "V5_heldout", a: 0.25, s: 0.76, held_out: true}
+# Frozen Phase 3 Prediction for Phase 5 (Gate P3.5 — Derived from Route O)
+protocol_version: "1.1"
+phase_frozen: 3
+theorem_ref: "theory/IDENTIFIABILITY.tex :: Theorem 2 (Route O: Schwarzschild-Specific Continuum Obstruction)"
+channel: "(2,2) + (2,2) <-> (4,4) EEE"
+discriminant:
+  formula: "delta_B(w1,w2) != 0 while delta_K(w1,w2,-(w1+w2)) = 0 identically for B2 = B_GR + delta_B"
+  nonlocal_kernel: "Phi(w1,w2,w3) = 1 / (1 + M^2 * (w1^2 + w2^2 + w3^2))"
+parameter_domain:
+  M_w_range: [0.10, 0.80]
+  lambda_nonzero: 0.1
+validation_points:
+  - {id: "V1", omega1: 0.15, omega2: 0.25, held_out: false}
+  - {id: "V2", omega1: 0.25, omega2: 0.35, held_out: false}
+  - {id: "V3_heldout", omega1: 0.20, omega2: 0.30, held_out: true}
+  - {id: "V4_heldout", omega1: 0.30, omega2: 0.40, held_out: true}
+  - {id: "V5_heldout", omega1: 0.25, omega2: 0.50, held_out: true}
+falsification_conditions:
+  - "|delta_K| / |delta_B| > 1e-3 on any smooth decaying packet in Phase 5"
+  - "|delta_B| <= 10 * u_waveform on any validation point"
+independent_comparison_path: "Direct time-domain contraction of B2(J,J) - B1(J,J) vs signed-frequency cyclic sum"

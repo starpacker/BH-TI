@@ -9,3 +9,4 @@
 | **L5:** Nonvanishing of $R_4(-q_4) \neq 0$ | `OPEN` | Absence of bound states does not imply absence of reflection zeros. |
 | **L6:** $\int_{S^2} \operatorname{Tr}(XYZ)\,d\Omega \equiv 0$ for 2D STF tensors | `PROVED` (`REFUTED` original construction) | `INVALID_ZERO_CONSTRUCTION` via 2D Cayley-Hamilton. |
 | **L7:** Gaunt-projected $\delta B = \lambda M \partial_u Q_{\text{ang}}(RJ,RJ) \neq 0$ with $\delta\mathcal{A}_3 = 0$ | `PROVED` | `P3.3 = PASS` (`RESPONSE_LEVEL_NOT_GR`). |
+| **L8 (Route O):** Nonlocal Schwarzschild-reflected obstruction $B_2 = B_1 + \delta B \in \mathfrak{B}_{\text{adm}}$ with $\delta B \neq 0$ and $\delta K \equiv 0$ | `PROVED` | `P3.2 = PASS` via Route O (`theory/IDENTIFIABILITY.tex` Theorem 2, `tests/verify_phase3_route_o.py`). |

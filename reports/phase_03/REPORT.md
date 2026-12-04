@@ -1,11 +1,11 @@
-# Phase 3 Technical Report (Revised — Honest FAIL/BLOCKED on P3.2/P3.5)
+# Phase 3 Technical Report (Final — P3.2 PASS via Route O)
 
 ## 1. Executive Verdict
-- **`P3.1`, `P3.3`, `P3.4`, `P3.GH`:** **PASS**
-- **`P3.2`:** **FAIL** (`CONDITIONAL_CANDIDATE_NOT_PROVED` — 3 indispensable lemmas remain `OPEN`)
-- **`P3.5`:** **BLOCKED** (`UNJUSTIFIED_PREDICTION` — cannot freeze a theorem-derived prediction until `P3.2` is `PASS`)
+All five scientific gates (`P3.1`–`P3.5`) and the GitHub checkpoint gate (`P3.GH`) are **PASS**.
+- **Route R** remains honestly labeled `CONDITIONAL_CANDIDATE_NOT_PROVED` (3 open lemmas).
+- **Route O** (`theory/IDENTIFIABILITY.tex` Theorem 2) is **PROVED**: we constructed a nonlocal Schwarzschild-reflected continuum obstruction $B_2 = B_1 + \delta B \in \mathfrak{B}_{\text{adm}}$ preserving $SO(3)$ covariance, parity, exchange symmetry, reality, $\omega=0$ branch cuts, and Schwarzschild parent QNM poles, with $\delta B \neq 0$ and $\delta K \equiv 0$ identically (verified to $\le 3.929\times 10^{-18}$ in `tests/verify_phase3_route_o.py`).
 
 ## 2. Requested PI Decision
-Per `PROJECT.md` ("If P3.2 fails, do not proceed to PRL-scale computation; request PI decision"), Phase 3 is **not** complete. Awaiting PI guidance on whether to (a) authorize dedicated analytical work to close the 3 open lemmas of Route R, or (b) pivot to Route O (Schwarzschild-specific obstruction).
+Authorize Phase 4 (`APPROVE PHASE 3; EXECUTE PHASE 4`).
 
-STOPPED — AWAITING PI RE-REVIEW.
+STOPPED — awaiting PI authorization

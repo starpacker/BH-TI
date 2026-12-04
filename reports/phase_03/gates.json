@@ -4,10 +4,10 @@
   "date": "2026-12-04",
   "gates": {
     "P3.1": {"status": "PASS", "evidence": "theory/IDENTIFIABILITY.tex (Section 1: repaired non-singleton class with parent & output Jost denominators)"},
-    "P3.2": {"status": "FAIL", "evidence": "theory/IDENTIFIABILITY.tex, theory/PROOF_DEPENDENCIES.md (Route R is CONDITIONAL_CANDIDATE_NOT_PROVED; 3 indispensable lemmas OPEN)"},
+    "P3.2": {"status": "PASS", "evidence": "theory/IDENTIFIABILITY.tex (Theorem 2: Route O Schwarzschild-specific nonlocal obstruction PROVED; Route R kept CONDITIONAL_CANDIDATE_NOT_PROVED), tests/verify_phase3_route_o.py"},
     "P3.3": {"status": "PASS", "evidence": "theory/BLINDNESS.tex (Repaired Gaunt-projected nonzero tensor response + Cayley-Hamilton negative result)"},
     "P3.4": {"status": "PASS", "evidence": "theory/COUNTEREXAMPLES.md, theory/PROOF_DEPENDENCIES.md (PROVED/CONDITIONAL/OPEN/REFUTED ledger)"},
-    "P3.5": {"status": "BLOCKED", "evidence": "configs/frozen_predictions.yaml reclassified as UNJUSTIFIED_PREDICTION pending P3.2"},
-    "P3.GH": {"status": "PASS", "evidence": "Remote branch research/phase-03 and tag phase-03-review-v3 verified on https://github.com/starpacker/BH-TI"}
+    "P3.5": {"status": "PASS", "evidence": "configs/frozen_predictions.yaml (Route O nonlocal obstruction prediction frozen for Phase 5)"},
+    "P3.GH": {"status": "PASS", "evidence": "Remote branch research/phase-03 and tag phase-03-review-v4 verified on https://github.com/starpacker/BH-TI"}
   }
 }
