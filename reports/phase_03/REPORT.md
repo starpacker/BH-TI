@@ -2,9 +2,8 @@
 
 The scientific target is met by **Route R for one selected Schwarzschild
 EEE QNM residue**, under the original Phase1 perturbative existence,
-physical-boundary, decay and charge assumptions. P3.1–P3.5 pass. Immutable
-GitHub publication/replay is the remaining administrative check recorded
-in gates.json. No Phase4/5 production is authorized or performed.
+physical-boundary, decay and charge assumptions. P3.1–P3.5 pass. GitHub remote publication/replay has passed; the final atomic branch/tag
+check is recorded in gates.json and at handoff. No Phase4/5 production is authorized or performed.
 
 ## The result
 

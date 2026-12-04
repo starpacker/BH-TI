@@ -5,7 +5,7 @@
 | phase-02-review-v3, 8a4ad39c2ca985cfb4329653ddbd06d65890d90b | Approved Phase2; source/data preserved. |
 | phase-03-review-v7, c6442b78dbf3400ad05a548061a1769d797e2ee5 | Rejected causal Gaussian/physical-class claim; valid response-level blindness retained. |
 | phase-03-review-v8, 4f1f680489914e9c2e8555a9ac388092e0b6e4c9 | Honest BLOCKED audit; invalid prediction withdrawn; exact statuses/evidence archived in history/v8_final. |
-| revision9 / phase-03-review-v9 | Selected actual Schwarzschild residue Route R proved; P3.1–P3.5 pass under original protocol assumptions; immutable publication verification pending separately in gates.json. |
+| revision9 / phase-03-review-v9 | Selected actual Schwarzschild residue Route R proved; P3.1–P3.5 pass under original protocol assumptions; immutable publication and clean remote replay verified separately; final branch/tag SHA checked at handoff. |
 
 Revision9 closes the actual source/pole/class/data proof rather than
 renaming a blocked conditional identity. It adds exact source tail,

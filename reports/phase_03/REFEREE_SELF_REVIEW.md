@@ -4,7 +4,7 @@
 Route R pass under the original approved Phase1 assumptions.** The
 dedicated independent assessment and its full objection history are in
 theory/research_v9/INDEPENDENT_REVIEW.md. GitHub publication is separately
-verified before handoff (currently pending in gates.json) and cannot compensate for a mathematical failure.
+verified through the clean remote replay and final atomic branch/tag check at handoff and cannot compensate for a mathematical failure.
 
 The theorem's claim is deliberately narrow: recover one oriented EEE
 QNM residue from complete cubic absorption with known complex linear R.

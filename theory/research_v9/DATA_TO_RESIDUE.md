@@ -1,11 +1,12 @@
 # Measurement and stability part of the proposed Route R theorem
 
-**Status: proved implication, awaiting the source/class hypotheses.** This
-note supplies the inverse argument once the Schwarzschild forward lemmas
-are established. It does not assert their conclusions. In particular the
-nonzero full-source overlap, complete physical class membership, and
-regulator/extraction theorem remain separate obligations. A generic
-analytic uniqueness lemma is not the Phase 3 result by itself.
+**Final status: inverse argument integrated with the proved actual-source
+and physical-class lemmas.** This note proves the measurement, uniqueness
+and conditional-stability steps. Their separate forward/class hypotheses
+are established in ROUTE_R_FORWARD_THEOREM, NONZERO_OVERLAP,
+GRAPH_MEMBERSHIP_PROOF and PHYSICAL_CLASS_NOTE. A generic analytic
+uniqueness lemma is not the Phase3 result by itself; the actual
+Schwarzschild proof supplies its physical hypotheses.
 
 ## 1. Exactly what complete absorption data determine
 
@@ -159,15 +160,16 @@ The constants must come from the actual analytic bounds or an explicitly
 bounded prior. Equation(4) is preferable for an exact residue theorem and
 does not retrospectively infer small feedback from numerical cancellation.
 
-## 5. Outstanding integration conditions
+## 5. Integration and scope
 
-Before using this implication as P3.2, prove the actual common source
-continuation, physical regulator independence, feedback holomorphy,
-nonzero full target overlap, and a non-vacuous physical response class
-including GR. The executed Jost and parent certificates close only the
-linear denominator portion. Before freezing P3.5, select the domain and
-five validation points (at least three held out) from a completed theorem.
-No prediction is frozen by this note.
+The actual common source continuation, physical regulator independence,
+feedback holomorphy, nonzero full target overlap and non-vacuous class
+including GR have now been proved in the separate companion notes.
+IDENTIFIABILITY.tex integrates them with this argument under the original
+Phase1 hypotheses. The theorem-derived prediction is frozen separately
+in configs/frozen_predictions.yaml, with five points and three held out.
+This argument identifies only the selected residue and retains the
+analytic-prior, bandwidth, cutoff and soft-test-space limitations above.
 
 ## 6. An explicit pole-cleared rectangle for the actual Schwarzschild class
 

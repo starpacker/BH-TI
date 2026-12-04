@@ -13,8 +13,9 @@ physical nonresonant obstruction has been established merely by that result.
 | Uhlmann and Zhang, *Inverse Boundary Value Problems for Wave Equations with Quadratic Nonlinearities*, [arXiv2104.08386v2](https://arxiv.org/abs/2104.08386v2) | Inverse quadratic derivative nonlinearities from boundary maps, with null-form equivalences | A full boundary map gives more information than complete cubic absorption. Their recovery theorem cannot be transplanted to the smaller observation without the Schwarzschild cyclic/source analysis. |
 | Dotti, *Non-modal linear stability of the Schwarzschild black hole*, PRL112,191101, [arXiv1307.3340v3](https://arxiv.org/abs/1307.3340v3), Eqs28,33 | Gauge-invariant curvature combinations and physical polar-master identities | Supplies the on-shell invariant used to realize a nonsingleton compact covariant source family. This use does not turn those alternative perturbative actions into distinct vacuum-GR solutions for identical data. |
 | Trefethen, *Quantifying the ill-conditioning of analytic continuation*, BIT60,901–915, [arXiv1908.11097](https://arxiv.org/abs/1908.11097), Theorems5.1–5.2 | Exact uniqueness differs from conditional stability; bounded analytic priors give geometric error exponents | The harmonic-measure estimate in DATA_TO_RESIDUE is standard analytic continuation theory. Its novelty is not claimed; the new work must identify a physical meromorphic object to which it applies. |
+| Schlegel and Noack, *On long-term boundedness of Galerkin models*, JFM765,325–352 (2015), [arXiv1310.0053](https://arxiv.org/abs/1310.0053), [publisher DOI](https://doi.org/10.1017/jfm.2014.736) | Energy-preserving quadratic nonlinearities are an established structure in reduced dynamical systems | Such energy-preserving changes are a relevant antecedent to scalar-projection blindness, not a Schwarzschild source-realized response transformation. Their existence does not prove causal/soft/source membership here; no novelty or physical loss is claimed from generic cancellation. |
 
-The expected specific contribution is the conjunction of: actual EEE
+The proved specific contribution is the conjunction of: actual EEE
 rational-source endpoint cancellations; compatible signed Jost/source
 continuation; an executed selected simple-pole certificate and parent
 exclusions; a strictly nonzero complete-GR overlap; holomorphic cyclic
@@ -31,7 +32,8 @@ result proves that a nonzero blindness direction survives the strict
 source-realized class. No inaccessible regular background is inferred just
 because a residue theorem does not reconstruct it.
 
-The final scientific gate additionally needs the actual physical class and
-measurement connection. A novelty audit cannot compensate for an unresolved
-causal/null-limit lemma; no priority claim is based on an absence of search
-hits.
+The actual physical class and measurement connection are now proved in
+GRAPH_MEMBERSHIP_PROOF, PHYSICAL_CLASS_NOTE and DATA_TO_RESIDUE, under the
+original Phase1 assumptions, and accepted in the independent review. The
+novelty audit does not replace those proofs. No publication-priority claim
+is based on an absence of search hits.

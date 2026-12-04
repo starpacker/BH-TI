@@ -1,0 +1,75 @@
+[
+  {
+    "name": "source_tests",
+    "argv": [
+      "/opt/conda/bin/python3",
+      "tests/test_p3_v9_source.py"
+    ],
+    "cwd": "/tmp/bhti_phase3_v9_remote_replay",
+    "PYTHONPATH": "/tmp/bhti-v9-python:src"
+  },
+  {
+    "name": "parent_tests",
+    "argv": [
+      "/opt/conda/bin/python3",
+      "tests/test_p3_v9_parent.py"
+    ],
+    "cwd": "/tmp/bhti_phase3_v9_remote_replay",
+    "PYTHONPATH": "/tmp/bhti-v9-python:src"
+  },
+  {
+    "name": "jost",
+    "argv": [
+      "/opt/conda/bin/python3",
+      "src/p3_v9_jost_certificate.py",
+      "--center",
+      "data/raw/p3/v9/jost_certificate_final.json",
+      "--out",
+      "/tmp/bhti_phase3_v9_remote_replay/data/raw/p3/v9/independent_review/independent_v9_jost.json"
+    ],
+    "cwd": "/tmp/bhti_phase3_v9_remote_replay",
+    "PYTHONPATH": "/tmp/bhti-v9-python:src"
+  },
+  {
+    "name": "finite",
+    "argv": [
+      "/opt/conda/bin/python3",
+      "src/p3_v9_overlap.py",
+      "--certified-finite",
+      "--T",
+      "80",
+      "--eps",
+      ".001",
+      "--bits",
+      "384",
+      "--order",
+      "60",
+      "--gauss",
+      "32",
+      "--out",
+      "/tmp/bhti_phase3_v9_remote_replay/data/raw/p3/v9/independent_review/independent_v9_finite.json"
+    ],
+    "cwd": "/tmp/bhti_phase3_v9_remote_replay",
+    "PYTHONPATH": "/tmp/bhti-v9-python:src"
+  },
+  {
+    "name": "horizon",
+    "argv": [
+      "/opt/conda/bin/python3",
+      "-c",
+      "from p3_v9_overlap import certified_horizon_tail; certified_horizon_tail(fields_path='/tmp/bhti_phase3_v9_remote_replay/data/raw/p3/v9/independent_review/independent_v9_finite_fields.json', out='/tmp/bhti_phase3_v9_remote_replay/data/raw/p3/v9/independent_review/independent_v9_horizon.json')"
+    ],
+    "cwd": "/tmp/bhti_phase3_v9_remote_replay",
+    "PYTHONPATH": "/tmp/bhti-v9-python:src"
+  },
+  {
+    "name": "infinity",
+    "argv": [
+      "/opt/conda/bin/python3",
+      "-c",
+      "from pathlib import Path; from unittest.mock import patch; import p3_v9_tail_bound as t; original=Path.write_text; target=Path('/tmp/bhti_phase3_v9_remote_replay/data/raw/p3/v9/infinity_tail_certificate.json'); archive=Path('/tmp/bhti_phase3_v9_remote_replay/data/raw/p3/v9/independent_review/independent_v9_infinity.json'); redirect=lambda self,data,*a,**kw: original(archive if self==target else self,data,*a,**kw); \nwith patch.object(Path,\"write_text\",redirect): t.certificate()"
+    ],
+    "cwd": "/tmp/bhti_phase3_v9_remote_replay",
+    "PYTHONPATH": "/tmp/bhti-v9-python:src"
+  }
+]

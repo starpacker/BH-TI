@@ -3,7 +3,7 @@
 - Protocol1.1; PROJECT.md unchanged. Authorized work: Phase3 only. No Phase4/5 production.
 - Phase2 approved at 8a4ad39c2ca985cfb4329653ddbd06d65890d90b, phase-02-review-v3; its physical source/data are unchanged.
 - Current branch research/phase-03. Rejected v7 and honest BLOCKED v8 checkpoints, predictions and failure evidence are preserved.
-- **Phase3 scientific target met: P3.1–P3.5 PASS for the selected Schwarzschild EEE QNM-residue Route R, under the original Phase1 perturbative existence/physical-boundary assumptions.** Final immutable publication/replay is recorded separately in reports/phase_03/gates.json.
+- **Phase3 scientific target met: P3.1–P3.5 PASS for the selected Schwarzschild EEE QNM-residue Route R, under the original Phase1 perturbative existence/physical-boundary assumptions.** P3.GH PASS after clean remote replay; final immutable branch/tag verification is recorded separately in reports/phase_03/gates.json.
 - Actual complete-source overlap modulus>.55481928239917; root/simple-pole, source continuation, feedback holomorphy, regulator/extraction and reflection conditioning proved and independently reviewed/replayed.
 - Physical class is an infinite-dimensional local covariant annular source family with the same background/linear R, constraints, causal support and leading memory/charges; physical constraints were not loosened to manufacture loss.
 - Only a selected residue is identified. No full-response reconstruction, practical prior-free continuation or physical information-loss direction is claimed. Route O remains blocked.

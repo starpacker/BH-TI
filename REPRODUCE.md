@@ -102,7 +102,7 @@ The minimal physical replay evaluates all three T2 cyclic terms and compares ful
 
 Primary outputs: results/p2_triads_v3.csv; results/p2_packet_v3.json; results/benchmarks/p2v3_complex.csv. Detailed extraction, error directions, failed runs and verdicts: theory/P2_NORMALIZATION.md and reports/phase_02/REPORT.md, ERROR_BUDGET.md, REFEREE_RESPONSE.md. Review tag phase-02-review-v3 must resolve to the handoff SHA; earlier review tags are immutable.
 
-## Phase3 review-v8 — strict physical target remains BLOCKED
+## Historical Phase3 review-v8 — BLOCKED at that checkpoint
 
 This phase validates the accepted RESPONSE_LEVEL_NOT_GR theorem and falsifies the Gaussian causal membership. Passing these commands does not prove RouteR/RouteO or authorize Phase4. PROJECT and the accepted BLINDNESS.tex remain unchanged.
 
@@ -120,7 +120,7 @@ julia --project=external/BlackHoleNonlinearities.jl src/jl/p3_replay.jl
 
 The first two commands regenerate actual complex Schwarzschild-linear R on the packet supports with boundary checks. The third regenerates the independent physical-STF/time/finite-difference and analytic-Gaunt/noncircular-frequency/cyclic paths. Output includes nonzero coarse finite-difference residuals and explicit derivative error bounds. Linear physical data and actual signed checks are in data/raw/p3/v8; raw complex fields and summaries are in data/processed/p3/v8.
 
-Initial settings: configs/p3_v8_validation.json. Additional frequency/time/angular/boundary and memory checks: configs/p3_v8_refinements.json. These refinements/verification cutoffs are not preregistered Phase5 physical predictions. The physical frozen prediction has been withdrawn in configs/frozen_predictions.yaml, with the original archived under reports/phase_03/history/v7.
+Initial settings: configs/p3_v8_validation.json. Additional frequency/time/angular/boundary and memory checks: configs/p3_v8_refinements.json. These refinements/verification cutoffs are not preregistered Phase5 physical predictions. At v8 the physical prediction was withdrawn; that record is now reports/phase_03/history/v8_final/frozen_predictions.yaml, with the original Gaussian prediction under history/v7. The current configs/frozen_predictions.yaml contains the new revision9 theorem-derived physical prediction.
 
 Historical regression: `python3 tests/p3_v7_causality_red.py` intentionally exits nonzero and reproduces the Gaussian causal-growth failure; its expected failure is saved in data/raw/p3/v8/gaussian_causality_red.log. It is not part of the passing unittest suite. `verify_phase3_route_o.py` is retained only as an explicitly labelled toy-R Gaussian algebra fixture, not Schwarzschild validation. `verify_phase3_pole_isolation.py` checks arithmetic on historical approximate values only and cannot prove pole isolation.
 

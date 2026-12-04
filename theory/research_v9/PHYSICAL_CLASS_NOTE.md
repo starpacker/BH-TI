@@ -1,6 +1,6 @@
-# Local covariant cubic deformations: a real source family, with a strict high-frequency obstruction still to resolve
+# A covariant continuum source family with fixed Schwarzschild linear scattering
 
-**Disposition (continued proof in Sections 8–9):** a genuinely nonsingleton covariant source family is constructed, and its quadratic retarded increment has proved H¹∩L³ regularity, tempering, zero displacement memory, threshold suppression and bounded hard-frequency order. The final Class Theorem in Section 9 uses the already declared Phase 1 GR regularity/boundary assumptions. Earlier hypothetical concerns are retained as investigation history and resolved where indicated. The complete GR source continuation remains a separate Route R dependency; no full nonlinear well-posedness theorem or blindness claim is made.
+**Final disposition:** a genuinely nonsingleton, infinite-dimensional covariant source family is constructed. Its retarded increment has proved H¹∩L³ regularity, tempering, zero displacement memory, threshold suppression and bounded hard-frequency order. Sections8–14 and GRAPH_MEMBERSHIP_PROOF supply the final class/representation theorem under the original Phase1 assumptions. The separate complete-GR source dependency is now proved in SOURCE_CONTINUATION_NOTE and its horizon/infinity/exchange companions. Earlier hypothetical concerns and intermediate conditional wording are preserved as development history, superseded by these final proofs. No full nonlinear well-posedness theorem or physical blindness claim is made.
 
 ## 1. What a covariant cubic term actually proves
 
