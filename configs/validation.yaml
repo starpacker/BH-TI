@@ -76,6 +76,17 @@ complex:
   direct_A: full cyclic kernel integration, never inferred from target identity
   direct_B: independent source overlap divided by selected Jost derivative and independent physical factors
   real_data: pole-cleared analytic continuation with independent declared norm prior
+complex_cyclic_controls_v1:
+  development_a: '0.25'
+  contour: unchanged exact center and radius5e-25
+  boundary_profile: {bits: 512, R: 100, T: 200, order: 80, asymN: 100, horN: 320, tailN: 32, quad: 32, panel: 1, epsh: '1e-12', nodes: 64}
+  point_controls:
+    - {label: regulator, base: fine, nodes: 1, theta: 0, c1m2: 1}
+    - {label: rescaling, base: fine, nodes: 1, theta: 0, mode_horizon_scales: [['1.3', '0.2'], ['-0.7', '0.4'], ['0.8', '-0.3']]}
+    - {label: exchange, base: fine, nodes: 1, theta: 0, reverse_each_source_parent_order: true}
+  evidence_rule: compute actual complete C1,C2,C3 and all8 tails; no target identity or direct reference builds K; point controls are not contour integrals
+  source_regulator_scope: c1m2 alone changes Q by phi1*phi2/r^2; its induced full source remains O(r^-2), consistent with retained exterior jet inventory
+  invariance_rule: require actual changes in raw source/normalizations before comparing normalized outputs; preserve failures, use absolute errors and unchanged original physical thresholds
 benchmark_runs_v1:
   preregistered_reference: external/BlackHoleNonlinearities.jl/figures/data/parity_plane/sectors_22x22_to44.dat
   fixed_parent_frequency: 0.404589188766
