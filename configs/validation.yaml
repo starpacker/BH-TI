@@ -37,6 +37,40 @@ nonlinear:
   absolute_news_scale: 1.0
   uncertainty: conservative absolute complex envelope; empirical unless explicitly interval-certified
   run_contract: Specific nonlinear cases and packet grids must be appended and committed before their execution.
+independent_packet_PDE_v1:
+  status_at_registration: NOT_RUN; transport scaffold only; no physical benchmark PASS
+  source: exact complete EEE rational time operator; no model truncation or source mask
+  propagation: independent characteristic radial/time evolution and RK4; must pass manufactured and physical linear checks before nonlinear packet validation
+  incoming_definition: chi_j(v)=-A_j/g_l * exp(-v^2/(2*64^2)) * exp(-i*omega_j*v) * cutoff(v); phi_j=d_v chi_j; physical n_j=g_l*d_v^2 chi_j
+  cutoff: smooth C-infinity plateau at abs(v)<=5*64; zero at abs(v)>=6*64; transition b(s)/(b(s)+b(1-s)), b(s)=exp(-1/s), s=(6*64-abs(v))/64
+  normalization: A_j positive; physical real tensor mode plus reality partner has integral news_norm_squared=1; no fitted amplitude factors
+  charges: exact zero-DC incoming news from compact second derivative; zero past primitive constants; no independent quadratic incoming news
+  cases:
+    - {id: packet_T2_generic, modes: [[E, 2, 2, '0.25'], [E, 2, 2, '0.35'], [E, 4, -4, '-0.60']], chi_phases: [0, 0, 0]}
+    - {id: packet_T1_cancellation, modes: [[E, 2, 2, '0.15'], [E, 2, 2, '0.25'], [E, 4, -4, '-0.40']], chi_phases: [0, 0, 0]}
+  hierarchy:
+    - {name: coarse, x_inner: -14, x_outer: 200, dx: 0.5, dt: 0.1}
+    - {name: medium, x_inner: -14, x_outer: 200, dx: 0.25, dt: 0.05}
+    - {name: fine, x_inner: -14, x_outer: 200, dx: 0.125, dt: 0.025}
+    - {name: boundary_outer, x_inner: -14, x_outer: 400, dx: 0.125, dt: 0.025}
+    - {name: boundary_inner, x_inner: -16, x_outer: 200, dx: 0.125, dt: 0.025}
+  initial_time: -x_outer-6*64-20
+  final_time: x_outer+6*64+400
+  extra_time_margin_check: replace400 by640; retain both time histories
+  boundaries: derive and include ingoing horizon impedance/forcing and finite-outer quadratic particular correction; do not identify finite-radius zero incoming characteristic with zero incoming news at infinity
+  extraction: physical leading Bondi news, with finite-radius/asymptotic errors; all three signed mixed coefficients saved before contraction
+  mixed_source_convention: full distinct-parent source yields mixed coefficient n_ij=2*B(J_i,J_j); no arbitrary factor fit
+  independent_contraction: -4*Re integral sum_k n1_k*n2_ij dt, with explicit physical angular/reality pairing
+  stationary_reference:
+    method: independently integrated stationary fields and full source plus frequency quadrature; no synthesized output counts as PDE evolution
+    input_Fourier_quadrature_orders: [256, 512, 1024]
+    pair_frequency_quadrature_orders: [24, 32, 48]
+    Gaussian_band_half_widths: [0.09375, 0.109375, 0.125]
+    radial_grid_spacings: [0.5, 0.25, 0.125]
+    outer_radii: [2000, 4000]
+  errors: retain radial/time/boundary/tail/precision/primitive/source/angular/normalization and cancellation errors separately; empirical unless independently enclosed
+  original_acceptance: finest_two_each_resolved_key_coefficient_change<=1%; cubic_comparison<=2% and combined errors; near_zero_absolute_news_scale=1
+  prohibited_inference: no independent physical cubic scaling claim from a polynomial explicitly truncated at second or cubic order
 complex:
   contour: frozen unchanged; radius5e-25 about approved exact binary center
   direct_A: full cyclic kernel integration, never inferred from target identity
