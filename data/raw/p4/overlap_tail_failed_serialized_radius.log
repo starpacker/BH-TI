@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/src/p4_overlap_tail.py", line 151, in <module>
+    if __name__=='__main__':certify(sys.argv[1] if len(sys.argv)>1 else 'data/raw/p4/overlap_tail_refined.json')
+                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_overlap_tail.py", line 113, in certify
+    if not (T==80 and R==arb(1)/30 and prep['incoming_polynomial_order']==10):raise ArithmeticError('unregistered tail contract')
+                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: unregistered tail contract
