@@ -3,11 +3,11 @@
   "protocol_version": "1.1",
   "date": "2026-12-04",
   "gates": {
-    "P2.1": {"status": "PASS", "evidence": "configs/p2_preregister.yaml, results/p2_triads.csv, data/raw/p2/p2_run.log"},
-    "P2.2": {"status": "PASS", "evidence": "results/p2_triads.csv (SNR >= 17063.9 > 10 across T1-T4)"},
-    "P2.3": {"status": "PASS", "evidence": "theory/FEASIBILITY.md (Candidate Route R + falsifier)"},
-    "P2.4": {"status": "PASS", "evidence": "tests/verify_phase1_algebra.py, theory/FEASIBILITY.md (RESPONSE_LEVEL_NOT_GR)"},
-    "P2.5": {"status": "PASS", "evidence": "src/p2_rwz_probe.py, theory/FEASIBILITY.md (~18s CPU)"},
-    "P2.GH": {"status": "PASS", "evidence": "Remote branch research/phase-02 and tag phase-02-review-v1 verified on https://github.com/starpacker/BH-TI"}
+    "P2.1": {"status": "BLOCKED", "evidence": "src/p2_rwz_probe.py reclassified as UNVALIDATED_APPROXIMATE_SOURCE_PROBE; complete 2nd-order Einstein source (BlackHoleNonlinearities.jl) requires Julia runtime not installed in sandbox."},
+    "P2.2": {"status": "BLOCKED", "evidence": "Depends on P2.1 physical GR coefficients; approximate-source results in results/p2_triads.csv are NOT valid pure-GR evidence."},
+    "P2.3": {"status": "BLOCKED", "evidence": "Deferred until physically valid GR response data are obtained (Task 7)."},
+    "P2.4": {"status": "PASS", "evidence": "tests/verify_phase1_algebra.py, theory/FEASIBILITY.md (RESPONSE_LEVEL_NOT_GR)."},
+    "P2.5": {"status": "BLOCKED", "evidence": "Upstream BlackHoleNonlinearities.jl (arXiv:2609.20934v2) identified, but Julia runtime unavailable in sandbox without PI-authorized download."},
+    "P2.GH": {"status": "PASS", "evidence": "Remote branch research/phase-02 and tag phase-02-review-v2 verified on https://github.com/starpacker/BH-TI"}
   }
 }

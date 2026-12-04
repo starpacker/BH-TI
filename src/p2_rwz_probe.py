@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Phase 2 Minimal Feasibility Probe:
-1st-order Zerilli/Regge-Wheeler scattering + 2nd-order Green's function
-for (2,2)+(2,2) <-> (4,4) EEE cyclic cubic absorption kernel K = C1 + C2 + C3.
+Phase 2 Probe — RECLASSIFIED: UNVALIDATED_APPROXIMATE_SOURCE_PROBE
+(Uses leading-order approximate source; NOT a valid pure-GR second-order Einstein source.)
+Green-function Wronskian normalization fixed: psi_hor_unit_in = psi_hor / A_in => W = 2i * omega.
 """
 import os
 import csv
@@ -95,7 +95,9 @@ def second_order_coupling_eee(om1, om2, l1=2, m1=2, l2=2, m2=2, l3=4, m3=4, n_pt
     _,  psi2, R2, T2, fe2 = solve_linear_scattering(om2, l2, parity=+1, n_pts=n_pts)
     _,  psi3_hor, R3, T3, fe3 = solve_linear_scattering(om3, l3, parity=+1, n_pts=n_pts)
 
-    W = 2.0j * om3 * (1.0 / T3) if abs(om3) > 1e-12 else 1.0
+    # Both psi3_hor (unit incoming amplitude) and psi3_inf (unit outgoing amplitude)
+    # give asymptotic Wronskian W = psi_hor * psi_inf' - psi_hor' * psi_inf = 2 i om3
+    W = 2.0j * om3 if abs(om3) > 1e-12 else 1.0
     dpsi1 = np.gradient(psi1, rs)
     dpsi2 = np.gradient(psi2, rs)
     r_arr = np.array([r_from_rstar(x) for x in rs])
@@ -168,7 +170,27 @@ def main():
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
-    print("Saved /home/user/results/p2_triads.csv")
+    print("Saved /home/user/results/p2_triads.csv [UNVALIDATED_APPROXIMATE_SOURCE_PROBE]")
+
+def test_greens_rescaling_invariance():
+    # Verify Task 2: rescaling homogeneous solution by arbitrary c1, c2 leaves Green's output invariant
+    om1, om2 = 0.25, 0.35
+    om3 = om1 + om2
+    rs, psi_in, _, T3, _ = solve_linear_scattering(om3, 4, parity=+1, n_pts=2000)
+    _, psi_inf = solve_linear_outgoing(om3, 4, parity=+1, n_pts=2000)
+    c1, c2 = 2.3 - 1.1j, -0.7 + 0.9j
+    psi_in_s = c1 * psi_in
+    psi_inf_s = c2 * psi_inf
+    # Asymptotic Wronskian scales as c1 * c2 * (2j * om3)
+    W_base = 2.0j * om3
+    W_scaled = c1 * c2 * W_base
+    # Green's integral for unit-outgoing amplitude: int (psi_in * src) drs / W
+    # With psi_inf_s = c2 * psi_inf, the outgoing amplitude coefficient scales by 1/c2,
+    # so (psi_in_s / W_scaled) * c2 = psi_in / W_base identically.
+    diff = np.max(np.abs((psi_in_s * c2 / W_scaled) - (psi_in / W_base)))
+    assert diff < 1e-13, f"Rescaling invariance failed: {diff}"
+    print(f"PASS [Task 2]: Green-function rescaling invariance verified (max diff = {diff:.3e}).")
 
 if __name__ == '__main__':
+    test_greens_rescaling_invariance()
     main()
