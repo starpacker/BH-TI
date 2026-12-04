@@ -126,3 +126,8 @@ real_reconstruction_development_v1:
   conformal_domain: frozen G rectangle [.78,.84] x [-.115,.02]
   algorithm: bounded analytic disk interpolation (Schur/Pick) with explicit noise conditioning; no target residue as input
   practical_failure_rule: report unresolved/unstable continuation honestly; do not replace by complex data
+real_grid_endpoint_repair:
+  reason: Floating evaluation of center-minus-cosine expression printed last node .8180000000000001, outside exact nominal upper endpoint.
+  action: use explicit .800/.818 endpoint inputs; reexecute endpoint nodes0/16 only in both variants, retain original complete raw runs as historical input-grid error.
+  canonical_data_rule: choose new endpoint executions and original interior rows; retain provenance of every selected row
+  frozen_interval_changed: false
