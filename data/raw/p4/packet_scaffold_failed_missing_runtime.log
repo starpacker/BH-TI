@@ -1,0 +1,155 @@
+....EEE...EE.E...EEEEEE...........EEEE...EEEEEE........EEEEEEE..{"stage": "coefficients", "angles": [2, 2, 4], "index": 10000, "seconds": 96.35351475421339}
+{"stage": "coefficients", "angles": [2, 2, 4], "index": 20000, "seconds": 120.8818248314783}
+{"stage": "coefficients", "angles": [2, 2, 4], "index": 30000, "seconds": 152.2161171026528}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/conda/lib/python3.13/unittest/__main__.py", line 18, in <module>
+    main(module=None)
+    ~~~~^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/main.py", line 104, in __init__
+    self.runTests()
+    ~~~~~~~~~~~~~^^
+  File "/opt/conda/lib/python3.13/unittest/main.py", line 270, in runTests
+    self.result = testRunner.run(self.test)
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/runner.py", line 240, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/suite.py", line 84, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/suite.py", line 122, in run
+    test(result)
+    ~~~~^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/case.py", line 707, in __call__
+    return self.run(*args, **kwds)
+           ~~~~~~~~^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/case.py", line 651, in run
+    self._callTestMethod(testMethod)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/unittest/case.py", line 606, in _callTestMethod
+    if method() is not None:
+       ~~~~~~^^
+  File "/liuyutian/BH_TI/repo/tests/test_p4_time_radial_source.py", line 14, in test_symbolic_radius_preserves_complete_source
+    operators=m.compile_radial(angles)
+  File "/liuyutian/BH_TI/repo/src/p4_time_radial_source.py", line 29, in compile_radial
+    cf=t.coefficients(angles)
+  File "/liuyutian/BH_TI/repo/src/p3_v9_tail_identity.py", line 77, in coefficients
+    env[name]=execute(program,env)
+              ~~~~~~~^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p3_v9_tail_identity.py", line 32, in execute
+    if value=='+':a=a+b
+                    ~^~
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/fields.py", line 415, in __add__
+    return f.new(f.numer*g.denom + f.denom*g.numer, f.denom*g.denom)
+           ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/fields.py", line 309, in new
+    return f.raw_new(*numer.cancel(denom))
+                      ~~~~~~~~~~~~^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/rings.py", line 2325, in cancel
+    _, p, q = f.cofactors(g)
+              ~~~~~~~~~~~^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/rings.py", line 2241, in cofactors
+    h, cff, cfg = f._gcd(g)
+                  ~~~~~~^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/rings.py", line 2276, in _gcd
+    return ring.dmp_inner_gcd(f, g)
+           ~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/compatibility.py", line 677, in dmp_inner_gcd
+    H, F, G = dmp_inner_gcd(self.to_dense(f), self.to_dense(g), self.ngens-1, self.domain)
+              ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/euclidtools.py", line 1598, in dmp_inner_gcd
+    h, cff, cfg = _dmp_inner_gcd(f, g, u, K)
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/euclidtools.py", line 1563, in _dmp_inner_gcd
+    return dmp_ff_prs_gcd(f, g, u, K)
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/euclidtools.py", line 1116, in dmp_ff_prs_gcd
+    h = dmp_subresultants(F, G, u, K)[-1]
+        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/euclidtools.py", line 549, in dmp_subresultants
+    return dmp_inner_subresultants(f, g, u, K)[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/euclidtools.py", line 513, in dmp_inner_subresultants
+    h = [ dmp_quo(ch, b, v, K) for ch in h ]
+          ~~~~~~~^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/densearith.py", line 1671, in dmp_quo
+    return dmp_div(f, g, u, K)[0]
+           ~~~~~~~^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/densearith.py", line 1627, in dmp_div
+    return dmp_ff_div(f, g, u, K)
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/densearith.py", line 1477, in dmp_ff_div
+    return dup_ff_div(f, g, K)
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/densearith.py", line 1439, in dup_ff_div
+    c = K.exquo(lc_r, lc_g)
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/domains/field.py", line 25, in exquo
+    return a / b
+           ~~^~~
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/polyclasses.py", line 3147, in __truediv__
+    return f.quo(g)
+           ~~~~~^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/polyclasses.py", line 3057, in quo
+    return f.exquo(g)
+           ~~~~~~~^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/polyclasses.py", line 3051, in exquo
+    return f.new(F.mul(G.invert(mod)).rem(mod), mod, dom)
+                 ~~~~~^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/polyclasses.py", line 512, in mul
+    return F._mul(G)
+           ~~~~~~^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/polyclasses.py", line 1390, in _mul
+    return f.per(dmp_mul(f._rep, g._rep, f.lev, f.dom))
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/densearith.py", line 807, in dmp_mul
+    return dup_mul(f, g, K)
+  File "/opt/conda/lib/python3.13/site-packages/sympy/polys/densearith.py", line 767, in dup_mul
+    coeff += f[j]*g[i - j]
+             ~~~~^~~~~~~~~
+  File "/opt/conda/lib/python3.13/site-packages/sympy/external/pythonmpq.py", line 278, in __mul__
+    p, q = ((ap//x1)*(bp//x2), (aq//x2)*(bq//x1))
+             ~~^^~~
+  File "/opt/conda/lib/python3.13/_pylong.py", line 360, in int_divmod
+    q, r = int_divmod(~a, b)
+           ~~~~~~~~~~^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 363, in int_divmod
+    return _divmod_pos(a, b)
+  File "/opt/conda/lib/python3.13/_pylong.py", line 343, in _divmod_pos
+    q_digit, r = _div2n1n((r << n) + a_digit, b, n)
+                 ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 267, in _div2n1n
+    q1, r = _div3n2n(a >> n, (a >> half_n) & mask, b, b1, b2, half_n)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 279, in _div3n2n
+    q, r = _div2n1n(a12, b1, n)
+           ~~~~~~~~^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 267, in _div2n1n
+    q1, r = _div3n2n(a >> n, (a >> half_n) & mask, b, b1, b2, half_n)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 279, in _div3n2n
+    q, r = _div2n1n(a12, b1, n)
+           ~~~~~~~~^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 268, in _div2n1n
+    q2, r = _div3n2n(r, a & mask, b, b1, b2, half_n)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 279, in _div3n2n
+    q, r = _div2n1n(a12, b1, n)
+           ~~~~~~~~^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 267, in _div2n1n
+    q1, r = _div3n2n(a >> n, (a >> half_n) & mask, b, b1, b2, half_n)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/_pylong.py", line 274, in _div3n2n
+    def _div3n2n(a12, a3, b, b1, b2, n):
+    
+KeyboardInterrupt

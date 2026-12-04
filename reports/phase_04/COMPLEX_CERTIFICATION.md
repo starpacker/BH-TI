@@ -1,5 +1,15 @@
 # Complex-frequency certification — current scope
 
+Latest numerical update: all16/32/64 complete cyclic contours are executed.
+Fine reconstruction differs from independent DOP853 by7.24506e-9 relative;
+medium/fine change is5.22103e-12, and the fine numerical point lies in the
+separate certified direct interval. This is not a certified PathA enclosure.
+The original fine process stopped after40 complete nodes; all files/code
+were preserved and the remaining24 were executed in disjoint8-node chunks.
+The assembler validates original hashes, identical integration body, source
+versions, terminal resource records and all192 channels/47616 tail rows.
+Independent boundary/regulator/rescaling controls remain outstanding.
+
 PASS for the specifically listed linear calculations; NOT_COMPLETE for production nonlinear continuation.
 
 1. Selected simple l4 pole reproduced at the exact approved binary center with radius1e-25,512-bit validated propagation and strict Rouché. Raw: data/raw/p4/jost_certificate_replay.json.

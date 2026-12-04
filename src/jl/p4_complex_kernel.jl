@@ -2,6 +2,7 @@
 include("p4_precision_source.jl")
 include("p4_complex_fields.jl")
 include("p4_laurent.jl")
+include("p4_contour_schedule.jl")
 using SHA
 const CF=P4ComplexFields
 const LS=P4Laurent
@@ -121,17 +122,21 @@ function kernel_point(io,tailio,node,s,spec,outcache)
         println("point ",node," cyclic ",k," finite=",integral," D=",hout.D," seconds=",time()-start);flush(stdout)
     end
 end
-function main(label)
+function main(label;first_node=0,last_node=nothing)
     profiles=Dict("coarse"=>(bits=256,R=40,T=100,order=70,asymN=70,horN=260,tailN=16,quad=16,panel=2,epsh="1e-8",nodes=16),
                   "medium"=>(bits=384,R=60,T=120,order=75,asymN=80,horN=280,tailN=24,quad=24,panel=1,epsh="1e-10",nodes=32),
                   "fine"=>(bits=512,R=80,T=160,order=80,asymN=100,horN=320,tailN=32,quad=32,panel=1,epsh="1e-12",nodes=64))
     spec=profiles[label in ("probe","real_T2") ? "coarse" : label]
     setprecision(BigFloat,spec.bits);q=CF.frozen_center();rho=parse(BigFloat,"5e-25");nodes=label in ("probe","real_T2") ? 1 : spec.nodes
-    prefix=joinpath(@__DIR__,"../../data/raw/p4/complex_A_"*label);cache=Dict()
+    stop=last_node===nothing ? nodes : last_node
+    window=P4ContourSchedule.node_window(nodes,first_node,stop)
+    suffix=first_node==0 && stop==nodes ? "" : "_nodes$(first_node)_$(stop-1)"
+    prefix=joinpath(@__DIR__,"../../data/raw/p4/complex_A_"*label*suffix);cache=Dict()
     open(prefix*"_metadata.txt","w") do meta
         println(meta,"status=NUMERICAL_COMPLETE_CYCLIC_EVALUATION_NOT_INTERVAL_CERTIFIED")
         println(meta,"source_sha256=",P4PrecisionSource.source_hash()," adapter_sha256=",bytes2hex(sha256(read(joinpath(@__DIR__,"p4_precision_source.jl")))))
         println(meta,"center=",q," contour_radius=",rho," a=.25 nodes=",nodes," spec=",spec)
+        println(meta,"first_node=",first_node," stop_node_exclusive=",stop," global_node_count=",nodes)
         println(meta,"arithmetic_provenance=",P4PrecisionSource.provenance())
         println(meta,"no_direct_residue_input=true no_target_identity_shortcut=true both_feedbacks=true all8_exterior_sectors=true")
     end
@@ -139,11 +144,11 @@ function main(label)
       open(prefix*"_tails.csv","w") do tailio
         println(io,"node,cyclic,s_re,s_im,u_re,u_im,v_re,v_im,w_re,w_im,finite_re,finite_im,horizon_leading_re,horizon_leading_im,horizon_consistency,D_re,D_im,Ain1_re,Ain1_im,Ain2_re,Ain2_im,R_re,R_im,atoh_ratio,Wronskian_error,field_final_term,structural_roundoff,seconds")
         println(tailio,"node,cyclic,signout,sign1,sign2,tau_re,tau_im,weight_re,weight_im,n,coefficient_re,coefficient_im")
-        for j in 0:nodes-1
+        for j in window
             theta=2BigFloat(pi)*j/nodes;s=label=="real_T2" ? CB(parse(BigFloat,".6")) : q+rho*exp(im*theta)
             kernel_point(io,tailio,j,s,spec,cache)
         end
       end
     end
 end
-abspath(PROGRAM_FILE)==abspath(@__FILE__) && main(ARGS[1])
+abspath(PROGRAM_FILE)==abspath(@__FILE__) && main(ARGS[1];first_node=length(ARGS)>=2 ? parse(Int,ARGS[2]) : 0,last_node=length(ARGS)>=3 ? parse(Int,ARGS[3]) : nothing)

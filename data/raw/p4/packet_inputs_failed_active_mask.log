@@ -1,0 +1,45 @@
+.EE
+======================================================================
+ERROR: test_signed_reality_and_independent_news_primitive (__main__.PacketInputs.test_signed_reality_and_independent_news_primitive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_inputs.py", line 32, in test_signed_reality_and_independent_news_primitive
+    m=self.module();positive=m.Packet(4,.6);negative=m.Packet(4,-.6)
+                             ~~~~~~~~^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_packet_inputs.py", line 77, in __init__
+    self.A=_normalization(abs(self.omega),self.width)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_packet_inputs.py", line 66, in _normalization
+    derivative=base_derivatives(v,omega,width,2)[...,2]
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_packet_inputs.py", line 45, in base_derivatives
+    numerator=_bump_series(s,ds,order);other=_bump_series(1-s,-ds,order)
+  File "/liuyutian/BH_TI/repo/src/p4_packet_inputs.py", line 26, in _bump_series
+    for n in range(order+1):a[:,n]=-(-derivative)**n/q**(n+1)
+                                   ~~~~~~~~~~~~~~~~~^~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (190,) (184,) 
+
+======================================================================
+ERROR: test_unit_news_energy_and_exact_zero_dc (__main__.PacketInputs.test_unit_news_energy_and_exact_zero_dc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_inputs.py", line 24, in test_unit_news_energy_and_exact_zero_dc
+    m=self.module();p=m.Packet(2,.25)
+                      ~~~~~~~~^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_packet_inputs.py", line 77, in __init__
+    self.A=_normalization(abs(self.omega),self.width)
+           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_packet_inputs.py", line 66, in _normalization
+    derivative=base_derivatives(v,omega,width,2)[...,2]
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_packet_inputs.py", line 45, in base_derivatives
+    numerator=_bump_series(s,ds,order);other=_bump_series(1-s,-ds,order)
+  File "/liuyutian/BH_TI/repo/src/p4_packet_inputs.py", line 26, in _bump_series
+    for n in range(order+1):a[:,n]=-(-derivative)**n/q**(n+1)
+                                   ~~~~~~~~~~~~~~~~~^~~~~~~~~
+ValueError: operands could not be broadcast together with shapes (190,) (184,) 
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.198s
+
+FAILED (errors=2)

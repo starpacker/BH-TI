@@ -62,3 +62,9 @@ All execution failures retained: absent /usr/bin/time before any Julia execution
 Four scoped independent reviews and their actual commands, hashes, outputs and math checks are preserved under data/raw/p4/. These are not final Phase6 certification. Numerical jobs use existing pinned Julia1.12.4/Python/Flint infrastructure. Individual DOP853 jobs use about.2GiB peak RSS and15–90 seconds; Julia jobs about2GiB. Per-run wall times, available resource records and explicit incomplete CPU/peak accounting are retained; no paid compute, large downloads or full numerical relativity. Software tests are not physical gate evidence.
 
 Reproduction commands in REPRODUCE.md; evidence map ARTIFACTS.md. Continue Phase4 under existing PI authorization. Final phase-04-review-v1 and immutable final handoff are not yet created; this progress checkpoint is not the stop condition.
+
+## Latest complete fine contour and independent packet scaffolding
+
+All64 frozen contour nodes are now executed. Fine ResB is approximately-.02963367630717294-.03254371567442302i, differing from independent DOP853 by7.24506e-9 relative. Medium/fine change is5.22103e-12; the fine point lies inside the separate direct interval. This does not certify PathA numerical error. Source/versioned chunk assembly preserves the original interruption and accounts explicitly for unavailable initial-process CPU totals. Independent boundary/normalization/regulator controls remain required.
+
+Physical compact inputs and five-level manufactured transport are implemented, with76/76 full Python tests,17 Julia geometry/potential checks and13 flat transport checks passing. Cases/grids were preregistered before GR evolution. No actual coupled GR packet waveform or absorption comparison is supplied yet; P4.5 remains uncompleted. See PACKET_IMPLEMENTATION_STATUS.md.

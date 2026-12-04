@@ -36,3 +36,11 @@ Failed initial /usr/bin/time launch is retained in data/raw/p4/linear_resources.
 - NEXT_COMPLEX_PATH.md records the original method and remaining work; COMPLEX_CYCLIC_IMPLEMENTATION.md documents the executed coarse contour without a convergence/interval claim.
 
 - Symbolic-radius full source: src/p4_time_radial_source.py; tests/test_p4_time_radial_source.py; time_radial_source_operators.json/log, exact49/54/54 time terms and all3-ordering specialization checks. Full Python regression now70/70, complex_progress_full_suite_with_radial.log. Still no PDE evolution claim.
+
+## Completed64-node contour and packet scaffolding
+
+- complex_A_fine_{channels,tails,evaluated,comparison}.csv/json and complex_A_fine_assembly.json; all64 actual nodes. Original interrupted40-node files/code and missing-accounting disclosure: history/interrupted_complex_fine_v1/. Completed remaining8-node chunk records and source versions: complex_A_fine_nodes* and complex_resume_source_v1/. src/p4_complex_assembly.py checks every node/sector/hash; no interpolation.
+- tests/p4_contour_schedule.jl; contour_schedule_red/green.log; kernel integration body preserved across scheduling-only resumption.
+- src/p4_packet_inputs.py; packet_input_validation.json/log and input RED/GREEN logs. Source definitions were preregistered at6f21e2e. Unit norm/DC/analytic derivatives do not count as GR outputs.
+- src/jl/p4_wave_evolution.jl; tests/p4_wave_evolution.jl; wave_geometry_green.log (17 geometry/potential checks and13 manufactured transport checks). Initial unresolved-edge failures preserved. No P4.5 claim.
+- packet_scaffold_full_suite.log:76/76 Python tests after restoring pinned temporary dependencies. Failed-environment log and dependency_restore.log retained; persistent runtime is outside Git.

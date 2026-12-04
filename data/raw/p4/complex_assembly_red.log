@@ -1,0 +1,32 @@
+FFF
+======================================================================
+FAIL: test_disjoint_actual_chunks_reproduce_complete_inventory (__main__.Assembly.test_disjoint_actual_chunks_reproduce_complete_inventory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_assembly.py", line 7, in setUp
+    self.assertTrue(P.is_file(),'validated contour assembly missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : validated contour assembly missing
+
+======================================================================
+FAIL: test_duplicate_chunk_is_rejected (__main__.Assembly.test_duplicate_chunk_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_assembly.py", line 7, in setUp
+    self.assertTrue(P.is_file(),'validated contour assembly missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : validated contour assembly missing
+
+======================================================================
+FAIL: test_partial_chunk_is_rejected (__main__.Assembly.test_partial_chunk_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_assembly.py", line 7, in setUp
+    self.assertTrue(P.is_file(),'validated contour assembly missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : validated contour assembly missing
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+FAILED (failures=3)

@@ -1,0 +1,29 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 2 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_wave_evolution.jl:4
+tortoise geometry and exact polar potentials: Test Failed at /liuyutian/BH_TI/repo/tests/p4_wave_evolution.jl:7
+  Expression: isdefined(P4WaveEvolution, :tortoise_radius)
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_wave_evolution.jl:7
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_wave_evolution.jl:7 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+tortoise geometry and exact polar potentials: Test Failed at /liuyutian/BH_TI/repo/tests/p4_wave_evolution.jl:8
+  Expression: isdefined(P4WaveEvolution, :zerilli_potential)
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_wave_evolution.jl:7
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_wave_evolution.jl:8 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                | Fail  Total  Time
+tortoise geometry and exact polar potentials |    2      2  1.6s
+RNG of the outermost testset: Random.Xoshiro(0x854d9690d86dfdf0, 0x006cdc4a460f580c, 0xe6d20ceae46c9aa1, 0x12f9e5a2b0b0f810, 0x8d83b378f591d3a9)

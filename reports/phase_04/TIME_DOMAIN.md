@@ -1,5 +1,11 @@
 # Independent finite-packet and time-domain validation — evidence audit
 
+Current implementation update: packet cases/grids are preregistered,
+physical compact input/primitive/DC checks pass, and an independent
+characteristic transport scaffold passes manufactured flat-space tests.
+These are not actual coupled GR packet runs. Details and preserved failures:
+PACKET_IMPLEMENTATION_STATUS.md. P4.5 remains unsatisfied.
+
 P4.5 is not satisfied by current evidence. Phase4 remains in progress; no finite-packet PDE comparison has yet been executed.
 
 The immutable upstream repository contains Julia frequency-domain equations and generated sources, Mathematica derivations, figure data and independent monochromatic TD reference points. Root listing rechecked through the GitHub connector at pinned commit5831ae75e20b31489ef2034c8bbb13a53c5d4a3d: data/raw/p4/upstream_root_audit.json. Existing vendored files are byte-preserved. This establishes the inspected artifact contents, not an exhaustive claim that no other public implementation exists.

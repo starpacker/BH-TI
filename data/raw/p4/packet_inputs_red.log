@@ -1,0 +1,38 @@
+FFF
+======================================================================
+FAIL: test_analytic_derivatives_and_compact_support (__main__.PacketInputs.test_analytic_derivatives_and_compact_support)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_inputs.py", line 12, in test_analytic_derivatives_and_compact_support
+    m=self.module();mp.mp.dps=70;w=mp.mpf(64);omega=mp.mpf('.25')
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_inputs.py", line 9, in module
+    self.assertTrue(P.is_file(),'registered physical input builder missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : registered physical input builder missing
+
+======================================================================
+FAIL: test_signed_reality_and_independent_news_primitive (__main__.PacketInputs.test_signed_reality_and_independent_news_primitive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_inputs.py", line 32, in test_signed_reality_and_independent_news_primitive
+    m=self.module();positive=m.Packet(4,.6);negative=m.Packet(4,-.6)
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_inputs.py", line 9, in module
+    self.assertTrue(P.is_file(),'registered physical input builder missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : registered physical input builder missing
+
+======================================================================
+FAIL: test_unit_news_energy_and_exact_zero_dc (__main__.PacketInputs.test_unit_news_energy_and_exact_zero_dc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_inputs.py", line 24, in test_unit_news_energy_and_exact_zero_dc
+    m=self.module();p=m.Packet(2,.25)
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_inputs.py", line 9, in module
+    self.assertTrue(P.is_file(),'registered physical input builder missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : registered physical input builder missing
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=3)

@@ -189,3 +189,11 @@ Historical regression: `python3 tests/p3_v7_causality_red.py` intentionally exit
 `p3_replay.jl` re-solves four actual Schwarzschild-linear coefficients and compares them with stored data (8 assertions). A clean remote-checkout replay and exact evidence/source hashes are recorded at the final checkpoint. Runtime/depot remain external; the pinned solver/source is committed and unchanged. This is a limited falsification/validation calculation, no new nonlinear production solver or paid computation.
 
 LaTeX proof sources are provided independently of logs. No PDF compilation is claimed when no LaTeX engine is installed. The mathematical statements and their conditional physical hypotheses require reading the proof; a passing script is not a proof of an unestablished physical assumption.
+
+### Persistent local runtime and resumed fine data
+
+Pinned temporary dependencies may disappear between execution environments. The current persistent installation is /liuyutian/BH_TI/tools/python-phase4; use PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src, or install requirements-phase4.txt in a clean isolated environment. Optional exact coefficient caches regenerate from the pinned source and are not proof inputs.
+
+A complete fresh fine run uses the ordinary worker label fine. The archived interrupted run was completed with fine40 48, fine48 56, fine56 64 positional node windows (spaces separate CLI arguments), followed by python3 src/p4_complex_assembly.py and python3 src/p4_complex_absorption.py fine. The global grid remains64, never8. Archived source versions must be restored to their original relative paths in an isolated checkout if reproducing that historical assembly; current worker versions may later add controls. Original40-node resource accounting is explicitly unavailable.
+
+Physical input-only replay: python3 src/p4_packet_inputs.py --out /tmp/packet_inputs_replay.json. Manufactured transport: Julia tests/p4_wave_evolution.jl. These commands do not execute or replace a GR packet benchmark.
