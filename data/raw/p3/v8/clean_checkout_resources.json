@@ -1,0 +1,46 @@
+{
+  "commit": "f721b0c97bde8a24b1ff887bb7cdf875f5f20ed5",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/verify_phase3_causality.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/verify_phase3_v8_evidence.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+        "--project=external/BlackHoleNonlinearities.jl",
+        "src/jl/p3_replay.jl"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_hashes_match": true,
+  "working_tree": "",
+  "wall_seconds": 20.44444441795349,
+  "user_cpu_seconds": 19.495616,
+  "system_cpu_seconds": 1.579157,
+  "max_rss_kib": 1256028,
+  "checkout": "/tmp/bhti-phase3-v8-clean-xvbw_2vh/repo",
+  "scientific_target": "NOT_MET; physical inverse theorem remains BLOCKED"
+}

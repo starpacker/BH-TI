@@ -61,3 +61,9 @@ A PI decision is needed on the next research direction: prioritize a rigorous co
 The combined local replay passed four Python regressions, the symbolic causality audit, the evidence/gate audit and eight independently recomputed physical-linear coefficients. Measured replay cost:21.8846s wall,20.8635s CPU, peakRSS1,253,140KiB, no GPU. These are measured limited-replay resources, not retrospective whole-campaign costs. Raw data/source regeneration is reproducible with REPRODUCE.md; no paid computation or Phase4 nonlinear production was used.
 
 The fresh-context reviewer independently recomputed the seven saved time contractions and identified proof/reporting qualifications, all addressed as recorded in REFEREE_SELF_REVIEW.md. Generic limited propositions remain generic; no missing physical lemma is promoted to PROVED. Final publication/source/hash and clean-checkout evidence is recorded in the checkpoint handoff.
+
+## Clean remote replay and publication integrity
+
+Computational evidence commitf721b0c97bde8a24b1ff887bb7cdf875f5f20ed5 was pushed, independently matched by git ls-remote and fetched at its exact SHA through the GitHub connector. A fresh clone from GitHub passed Python4/4, the causal/evidence audits and actual-Schwarzschild-linear Julia8/8; its working tree remained clean and all computation source hashes matched. Measured replay wall time20.4444s; logs/resources are in data/raw/p3/v8/clean_checkout_replay.log and clean_checkout_resources.json.
+
+The final reporting commit contains identical computation/proof sources. P3.GH is PASS once final research/phase-03 and annotated phase-03-review-v8 resolve to that commit and pinned files are verified at handoff. The full final SHA cannot be embedded inside itself; it is supplied in the final Chinese handoff with immutable links. Scientific P3.1/P3.2/P3.5 remain BLOCKED, P3.3/P3.4 PASS. **PHASE3_TARGET_NOT_MET. No Phase4 authorization or execution.**
