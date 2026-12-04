@@ -229,3 +229,37 @@ ks_linear_packet_qualification_v2:
   independent_reference: actual signed complex Schwarzschild R at each input carrier from already validated linear_fine.csv; no frequency-domain scattered output supplied to evolution
   thresholds: original magnitude/phase and one-percent finest-two coefficient criteria unchanged; empirical boundary/time/primitive errors reported separately
   no_nonlinear_shortcut: This pure-sector linear boundary is not a mixed-sector second-order boundary. Nonlinear source particular and exterior mixed sectors still require implementation/validation before physical quadratic packet acceptance.
+matched_linear_exterior_v3:
+  scope: Physical linear qualification of the matched compact characteristic exterior only; no quadratic packet or P4.5 award
+  prerequisites: manufactured complete Schwarzschild operator, source sign, shared KS grid, matched chart, causal accepted-history buffer, retained soft primitive tail and nonzero-log counter checked independently
+  inputs: same data/processed/p4/packet_input_parameters.csv physical compact news; no frequency scattered output used as input or initial data
+  development_probes:
+    - {case: packet_T2_generic, slot: 3, reason: highest carrier frequency and l4}
+    - {case: packet_T1_cancellation, slot: 1, reason: lowest carrier and soft/initial sensitivity}
+  coordinate_interior: T=t+x-r
+  coordinate_exterior: u=t-x, q=1/r, includes actual q=0 scri endpoint
+  hierarchy:
+    - {name: coarse, inner: 1.5, worldtube: 200, dr: 0.5, exterior_intervals: 1600, dt: 0.1}
+    - {name: medium, inner: 1.5, worldtube: 200, dr: 0.25, exterior_intervals: 3200, dt: 0.05}
+    - {name: fine, inner: 1.5, worldtube: 200, dr: 0.125, exterior_intervals: 6400, dt: 0.025}
+  independent_controls:
+    - {name: initial_order5, base: fine, initial_order: 5}
+    - {name: initial_order6, base: fine, initial_order: 6}
+    - {name: initial_margin60, base: fine, initial_margin: 60}
+    - {name: primitive_half, base: fine, primitive_step: 0.0125}
+    - {name: time_extended, base: fine, u_stop: 640}
+  initial_order: 4
+  primitive_step: 0.025
+  initial_margin: 20
+  initial_interior: zero before compact incoming support
+  initial_exterior: causal finite incoming Jost series on initial outgoing null slice; true primitive polynomial tails retained, exact finite-series scri limit; never label this exact full GR corner data
+  initial_time_T: -worldtube-6*width-initial_margin
+  initial_ghost_support: verify largest ghost advanced clock remains below -6*width; seed only those known-zero local ghost histories
+  stop_time_T: u_stop-worldtube+2*x(worldtube)
+  u_stop: 400
+  source: exact homogeneous linear potential on both domains; full nonlinear source still unexecuted
+  log_coefficient_linear: 0; free nonzero A rejected by linear qualification
+  method: same fifth-order KS transport/RK4, sixth-order compact integration and fifth-order outward null transport, matched complete exterior fields with cubic accepted-time ghost interpolation
+  arithmetic: binary64; empirical radial/time/initial/primitive errors, no rigorous enclosure claim
+  thresholds: preserve original one-percent finest-two resolved coefficients and original phase/magnitude reference criteria; retain all underresolved coarse results
+  nonlinear_boundary_rule: do not infer nonlinear readiness from these linear probes; complete memory/initial particular/mixed-source handling still required before either original quadratic packet
