@@ -1,0 +1,38 @@
+{
+  "commit": "1011c75e2bcc28961d0512be6fe4d1d42913ec13",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/verify_phase2_evidence.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+        "--project=external/BlackHoleNonlinearities.jl",
+        "src/jl/p2_replay.jl"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "wall_seconds": 69.23464226722717,
+  "user_cpu_seconds": 67.46306,
+  "system_cpu_seconds": 2.23982,
+  "max_rss_kib": 1870332,
+  "git_status": "",
+  "checkout": "/tmp/bhti-phase2-clean-7wljy9ww/repo",
+  "source_hashes_match": true
+}

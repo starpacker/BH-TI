@@ -19,7 +19,7 @@ BBB在这些偶数l输入下的零值是解析宇称选择规则，不是独立�
 
 连续频率部分只给出Phase2要求的可检验候选：Schwarzschild定向推迟QNM极点的留数分离。已明确非单点模型类、复反射先验、共享极点、除以反射系数的条件数以及反例路径。留数非零、解析延拓、反馈正则性和稳定性尚未证明；不等于完成Phase3。
 
-科学门槛P2.1–P2.5满足；GitHub门槛须以最终交付时的远程分支/标签及固定提交文件核验为准。仓库 https://github.com/starpacker/BH-TI ，分支 research/phase-02 ，新标签 phase-02-review-v3。最终完整提交SHA、固定报告/门槛/清单链接和干净检出复跑结果在交付消息中提供，不在提交内部自我引用。
+科学门槛P2.1–P2.5满足；GitHub门槛P2.GH在远程分支/标签及固定文件核验后通过。已从GitHub干净克隆计算提交1011c75e2bcc28961d0512be6fe4d1d42913ec13，Python、全部证据哈希和Julia三通道复跑均通过，计算源码与最终检查点一致。仓库 https://github.com/starpacker/BH-TI ，分支 research/phase-02 ，新标签 phase-02-review-v3。最终完整提交SHA、固定报告/门槛/清单链接和干净检出复跑结果在交付消息中提供，不在提交内部自我引用。
 
 详细技术报告 REPORT.md；逐条审稿回复 REFEREE_RESPONSE.md；误差预算 ERROR_BUDGET.md；源与物理归一化 theory/P2_NORMALIZATION.md；完整数据 results/p2_triads_v3.csv、results/p2_packet_v3.json；复跑命令 REPRODUCE.md。
 

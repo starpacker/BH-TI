@@ -68,3 +68,11 @@ The independent path recomputes physical Q/R at each leg's own output/parent coo
 Scientific gates P2.1–P2.5 meet their Phase2 criteria. T1 remains below the >10u criterion; the all-triad preservation requirement is satisfied. P2.GH is finalized only after independently verifying the published branch/tag and pinned evidence. Exact full SHA and remote/clean-checkout replay verification accompany the final handoff. All limitations in the report remain binding; no Phase3 approval is implied.
 
 The contract's canonical `results/p2_triads.csv` now contains the same revised physical data as `p2_triads_v3.csv`. The previous contents are byte-preserved at `results/history/p2_triads_approximate_v1.csv` and in the old immutable review tags, classified UNVALIDATED_APPROXIMATE_SOURCE_PROBE. This changes the current deliverable without rewriting historical evidence.
+
+## Clean remote-checkout replay and final checkpoint
+
+The computational commit1011c75e2bcc28961d0512be6fe4d1d42913ec13 was pushed and independently matched by git ls-remote; the GitHub connector fetched the gate file at that exact SHA. A fresh clone **from GitHub** checked out that commit and passed the two Python regression tests, complete evidence/vendor-hash audit and all-three-channel Julia physical replay (5/5). All computation-source hashes matched and the clone working tree remained clean. Logs/resources: data/raw/p2/v3/clean_checkout_replay.log and clean_checkout_resources.json. Measured fresh-checkout replay wall time 69.2346s; max RSS 1870332KiB.
+
+This final reporting/checkpoint commit retains those identical calculation sources. All six gates P2.1–P2.5 and P2.GH are PASS when the final branch and annotated phase-02-review-v3 tag are verified at handoff. The final commit SHA cannot be embedded inside itself; the handoff supplies its full SHA and pinned report/gate/manifest links. No Phase1/older Phase2 tag was moved.
+
+**STOPPED — awaiting PI re-review. No Phase3 execution or self-approval.**

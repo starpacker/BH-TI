@@ -1,0 +1,16 @@
+
+COMMAND ['python3', '-m', 'unittest', 'discover', '-s', 'tests']
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.009s
+
+OK
+
+COMMAND ['python3', 'tests/verify_phase2_evidence.py']
+PASS: four complete triads; physical complex benchmarks; conservative cyclic error propagation; independent finite-packet contraction; all129 upstream file hashes.
+T1 remains below10u; BBB remains analytical only; Phase3 theorem unproved.
+
+COMMAND ['/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia', '--project=external/BlackHoleNonlinearities.jl', 'src/jl/p2_replay.jl']
+C=ComplexF64[-0.12066036655834647 + 0.11144566543476733im, -0.11244506643547653 + 0.16136337324476158im, 0.29538712172978526 - 0.2628244241681075im] K=0.062281688735962265 + 0.009984614511421408im
+Test Summary:         | Pass  Total   Time
+clean physical replay |    5      5  41.3s

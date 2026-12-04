@@ -49,6 +49,7 @@ Verification commands:
 python3 -m unittest discover -s tests
 python3 tests/p2v3_stf_spinweight.py
 python3 tests/verify_phase1_algebra.py
+python3 tests/verify_phase2_evidence.py
 julia --project=external/BlackHoleNonlinearities.jl tests/p2v3_upstream_identity.jl
 julia --project=external/BlackHoleNonlinearities.jl tests/p2v3_green_rescaling.jl
 julia --project=external/BlackHoleNonlinearities.jl tests/p2v3_domain_guard.jl

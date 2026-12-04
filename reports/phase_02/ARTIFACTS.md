@@ -6,7 +6,7 @@
 | P2.2 | results/p2_triads_v3.csv; reports/phase_02/ERROR_BUDGET.md; src/jl/p2_packet.jl; p2_packet_validation.jl; p2_packet_direct.jl; src/p2_packet_analyze.py; data/raw/p2/v3/packet*.csv; results/p2_packet_v3.json |
 | P2.3 | theory/FEASIBILITY.md; actual complex full products/eta in results/p2_triads_v3.csv |
 | P2.4 | theory/CYCLIC_KERNEL.tex; tests/verify_phase1_algebra.py; data/raw/p2/v3/phase1_algebra.log; theory/FEASIBILITY.md |
-| P2.5 | literature/solver_provenance.md; upstream_manifest.json; external_sha256.json; external/BlackHoleNonlinearities.jl/; results/benchmarks/p2v3_complex.csv; data/raw/p2/v3/td_benchmark_exact.csv; replay_resources.json; REPRODUCE.md |
+| P2.5 | literature/solver_provenance.md; upstream_manifest.json; external_sha256.json; external/BlackHoleNonlinearities.jl/; results/benchmarks/p2v3_complex.csv; data/raw/p2/v3/td_benchmark_exact.csv; replay_resources.json; clean_checkout_replay.log; clean_checkout_resources.json; REPRODUCE.md |
 | P2.GH | REPORT.md; gates.json; this manifest; evidence_sha256.json; verified branch research/phase-02 and immutable phase-02-review-v3 checkpoint reported at handoff |
 
 All raw complex amplitudes and source-integral values are stored in the raw cyclic CSVs, including failed/unsuccessful evaluations. Numerical log files are under data/raw/p2/v3/. Input source hashes and vendor hashes allow the exact implementation to be audited. Full technical response: REFEREE_RESPONSE.md. Chinese handoff: EXECUTIVE_SUMMARY_ZH.md. Whole-branch independent review and fixes: INDEPENDENT_REVIEW.md. No independent PI scientific approval is inferred from the code review.
