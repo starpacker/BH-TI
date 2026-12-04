@@ -1,0 +1,14 @@
+....E
+======================================================================
+ERROR: test_td_normalization_diagnostic_rejected (__main__.Comparisons.test_td_normalization_diagnostic_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_benchmarks.py", line 20, in test_td_normalization_diagnostic_rejected
+    self.m.validate_td_rows([row],[.2])
+    ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_benchmark_analyze' has no attribute 'validate_td_rows'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.021s
+
+FAILED (errors=1)

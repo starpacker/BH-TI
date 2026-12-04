@@ -1,3 +1,27 @@
+# Phase4 in-progress reproduction (authorized Phase4 only)
+
+This section reproduces the completed initial numerical validation, not a complete production framework. Phase3 remains approved at42f5940d966c18c761675c114a25a98363b44634. No Phase5 or held-out nonlinear targets are run. Original phase instructions follow below as historical approved checkpoints.
+
+Use the existing pinned Julia environment in external/BlackHoleNonlinearities.jl and requirements-phase3-v9.txt plus NumPy/SciPy. Set JULIA_DEPOT_PATH to your instantiated depot and OPENBLAS_NUM_THREADS=1. Commands from repo root:
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py'
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_linear_validation.jl data/raw/p4
+python src/p4_linear_analyze.py
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_benchmarks.jl data/raw/p4
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_td_reference.jl data/raw/p4/td_reference.csv
+python src/p4_benchmark_analyze.py
+julia --project=external/BlackHoleNonlinearities.jl tests/p4_production_integration.jl data/raw/p4/production_integration.csv
+python src/p3_v9_jost_certificate.py --center data/raw/p3/v9/jost_certificate_final.json --out data/raw/p4/jost_certificate_replay.json
+python src/p4_conditioning.py
+```
+
+Set PYTHONPATH to include src and the installed python-flint packages. Initial run commands/resources are retained in data/raw/p4/*resources.json. These development runs take a few CPU minutes and about2GiB peak RSS per Julia process in the recorded environment. No new upstream edits or large downloads are needed. Do not run historical scripts that overwrite approved Phase2/3 evidence.
+
+Remaining required work and current gate states: reports/phase_04/gates.json and docs/superpowers/plans/2026-12-04-phase4-production.md.
+
+---
+
 # Current Phase3 revision9 reproduction
 
 From the repository root, install requirements-phase3-v9.txt in an isolated

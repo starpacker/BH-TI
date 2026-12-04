@@ -1,0 +1,14 @@
+.E..
+======================================================================
+ERROR: test_duplicate_or_wrong_sector_rejected (__main__.Comparisons.test_duplicate_or_wrong_sector_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_benchmarks.py", line 13, in test_duplicate_or_wrong_sector_rejected
+    self.assertEqual(set(self.m.validate_benchmark_rows([row],contract)),{'parity_eee'})
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_benchmark_analyze' has no attribute 'validate_benchmark_rows'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.021s
+
+FAILED (errors=1)

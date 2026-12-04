@@ -1,0 +1,40 @@
+{
+  "phase": 4,
+  "approved_baseline": "42f5940d966c18c761675c114a25a98363b44634",
+  "phase_status": "IN_PROGRESS",
+  "target": "NOT_MET",
+  "gates": {
+    "P4.1": {
+      "status": "NOT_RUN",
+      "evidence": "Physical axial map derived; independent convention/source review in progress; complete production continuation interface outstanding."
+    },
+    "P4.2": {
+      "status": "PASS",
+      "evidence": "results/benchmarks/linear_validation.json:12 frequencies x l2/l4 x both parities x signed frequencies x5 independent variants; exact thresholds met."
+    },
+    "P4.3": {
+      "status": "PASS",
+      "evidence": "results/benchmarks/nonlinear_validation.json; INITIAL_INDEPENDENT_REVIEW.md.3 published cases in eee/eoo/ooe, magnitude discrepancy<=1.93e-5;2 independently published monochromatic TD complex references with phase discrepancy<=8.16e-6rad; no reference-uncertainty relaxation."
+    },
+    "P4.4": {
+      "status": "NOT_RUN",
+      "evidence": "Three resolutions and separate boundary variation pass for current real benchmark subset; complete complex residue and separate source/regulator error controls outstanding."
+    },
+    "P4.5": {
+      "status": "NOT_RUN",
+      "evidence": "reports/phase_04/TIME_DOMAIN.md: two independent finite-packet evolutions not yet executed; monochromatic references do not satisfy gate."
+    },
+    "P4.6": {
+      "status": "NOT_RUN",
+      "evidence": "Physical/algebra tests and real complete cyclic/mixed signed controls in progress; no numerical forbidden-zero claim."
+    },
+    "P4.7": {
+      "status": "NOT_RUN",
+      "evidence": "Commands/raw/software/resource logs partially complete; clean full production replay outstanding."
+    },
+    "P4.GH": {
+      "status": "NOT_RUN",
+      "evidence": "Final phase-04-review-v1 not created; phase still in progress."
+    }
+  }
+}

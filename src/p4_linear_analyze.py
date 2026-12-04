@@ -4,7 +4,7 @@ from pathlib import Path
 import yaml
 
 
-def analyze_rows(rows,contract):
+def analyze_rows(rows,contract,require_master=False):
     keys={(int(r['ell']),float(r['omega']),r['parity']):r for r in rows}
     expected={(l,s*w,p) for l in contract['multipoles'] for w in contract['frequencies'] for s in (1,-1) for p in ('even','odd')}
     if set(keys)!=expected or len(rows)!=len(expected):
@@ -13,8 +13,19 @@ def analyze_rows(rows,contract):
     metrics=['R_re','R_im','transmission','flux_residual','initial_current_residual']
     if any(not math.isfinite(float(r[k])) for r in rows for k in metrics):raise ValueError('nonfinite solver data')
     threshold=contract.get('thresholds',{})
-    flux=max(abs(float(r['flux_residual'])) for r in rows)
+    flux=max(max(abs(float(r['flux_residual'])), abs(float(r['R_re'])**2+float(r['R_im'])**2+float(r['transmission'])-1)) for r in rows)
     initial=max(abs(float(r['initial_current_residual'])) for r in rows)
+    for r in rows:
+        ampkeys=('ain_re','ain_im','aout_re','aout_im')
+        if require_master or any(k in r for k in ampkeys):
+            if not all(k in r for k in ampkeys):raise ValueError('incomplete master amplitude diagnostics')
+            if any(not math.isfinite(float(r[k])) for k in ampkeys):raise ValueError('nonfinite master amplitudes')
+            ai=complex(float(r['ain_re']),float(r['ain_im']));ao=complex(float(r['aout_re']),float(r['aout_im']))
+            if ai==0:raise ValueError('zero incoming amplitude')
+            actual=(1 if r['parity']=='even' else -1)*ao/ai
+            stored=complex(float(r['R_re']),float(r['R_im']))
+            if abs(actual-stored)>1e-12 or abs(1/abs(ai)**2-float(r['transmission']))>1e-12:
+                raise ValueError('physical R or transmission disagrees with raw master amplitudes')
     phase=reality=reltrans=abstrans=0.
     def R(r):return complex(float(r['R_re']),float(r['R_im']))
     for l in contract['multipoles']:
@@ -29,7 +40,7 @@ def analyze_rows(rows,contract):
             for p in ('even','odd'):
                 pos,neg=keys[l,w,p],keys[l,-w,p]
                 reality=max(reality,abs(R(neg)-R(pos).conjugate()),abs(float(pos['transmission'])-float(neg['transmission'])))
-    physical_pass=(flux<=threshold.get('flux_absolute',1e-6) and reltrans<=threshold.get('transmission_relative',1e-4) and abstrans<=threshold.get('transmission_absolute',1e-10))
+    physical_pass=(initial<=threshold.get('flux_absolute',1e-6) and flux<=threshold.get('flux_absolute',1e-6) and reltrans<=threshold.get('transmission_relative',1e-4) and abstrans<=threshold.get('transmission_absolute',1e-10))
     return dict(row_count=len(rows),frequency_count=len(contract['frequencies']),flux_max=flux,
                 initial_current_max=initial,transmission_relative_max=reltrans,transmission_small_absolute_max=abstrans,
                 complex_phase_absolute_max=phase,signed_reality_absolute_max=reality,
@@ -44,7 +55,7 @@ def main():
     summary={};loaded={}
     for spec in contract['hierarchy']:
         label=spec['name'];path=root/f'data/raw/p4/linear_{label}.csv'
-        rows=list(csv.DictReader(path.open()));summary[label]=analyze_rows(rows,contract)
+        rows=list(csv.DictReader(path.open()));summary[label]=analyze_rows(rows,contract,require_master=True)
         loaded[label]={(int(r['ell']),float(r['omega']),r['parity']):r for r in rows}
     envelope=[]
     for key,f in loaded['fine'].items():

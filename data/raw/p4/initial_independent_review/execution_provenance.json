@@ -1,0 +1,34 @@
+{
+  "scope": "Independent review; only linear interval replay and algebra/schema tests executed; no nonlinear GR run.",
+  "environment": {
+    "PYTHONPATH": "/tmp/bhti-v9-python:src",
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python_flint": "0.9.0",
+    "flint": "3.6.0"
+  },
+  "commands": [
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python src/p3_v9_jost_certificate.py --center data/raw/p4/jost_certificate_replay.json --out /tmp/p4_review_jost_replay.json",
+      "exit_code": 0,
+      "preserved_output": "jost_replay.json"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python src/p4_conditioning.py /tmp/p4_review_conditioning.json",
+      "exit_code": 0,
+      "preserved_output": "conditioning_replay.json"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python -m unittest discover -s tests -p 'test_p4*.py' -v",
+      "exit_code": 0,
+      "preserved_output": "unit_tests.log"
+    }
+  ],
+  "hashes": {
+    "src/p3_v9_jost_certificate.py": "b0e48954dfcfc853fdd17c41d851e5e34269e158b31d2733ce2c1e484d029324",
+    "src/p4_conditioning.py": "ad9d6711f838e3e8052f519239df1c38f922de90551727b77621eaf7a01e5c0e",
+    "data/raw/p4/initial_independent_review/jost_replay.json": "55e6bda542e0945302249a8fbe1c455ff7e2525c59a8fe43679148780f80e362",
+    "data/raw/p4/initial_independent_review/conditioning_replay.json": "b8932f3321c1c7c634e22f5525bc385319bcbed8a006283cb05c663b7e423d21"
+  },
+  "notes": "Replay JSON files contain measured internal elapsed times and numerical bounds. Outputs copied from original independent /tmp runs; no replay rerun for archival."
+}

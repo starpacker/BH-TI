@@ -11,3 +11,11 @@
 - Earlier unsupported source `src/p2_rwz_probe.py`, old raw files and `results/history/p2_triads_approximate_v1.csv` remain `UNVALIDATED_APPROXIMATE_SOURCE_PROBE`. Their numerical values are not primary GR evidence. Earlier review tags remain immutable.
 
 The independent l=2 time-domain table documents its own angular normalization: the evolved (2,0)×(2,0)→(4,0) value is multiplied by sqrt(70)/6 to provide the stored (2,2)×(2,2)→(4,4) reference. This published conversion is already present in the stored TD table; the replay uses its complex values directly and does not apply it twice.
+
+## Phase4 extension (approved source bytes unchanged)
+
+The new physical adapter is src/jl/p4_production.jl, with independently derived fixed-STF E/B crosswalk in theory/phase4/PHYSICAL_NORMALIZATION.md. It calls the preserved full Einstein solver and signed Phase2 wrapper; no upstream code is modified. Actual negative-frequency eoo/eoe controls and complete T2 cyclic replay are retained under data/raw/p4. The new linear interval-conditioning extension is documented separately in theory/phase4/COMPLEX_LINEAR_EXTENSION.md.
+
+Source benchmarks use the immutable parity-plane table (EEE/E→BB/BB→E) and two exact-frequency independent published TD rows. The mixed polarization coefficient b is one half of the exchange-summed kernel, as fixed by the published2ip b polynomial; raw kernel and half are separately recorded, with no fitted factors. Independent scoped review checked this convention. Published single-grid monochromatic TD data are not described as a fresh finite-packet time evolution.
+
+No source identity/certificate or approved input dataset is changed. No complex nonlinear held-out target is evaluated. See reports/phase_04/INDEPENDENT_PATHS.md for unimplemented production residue requirements.

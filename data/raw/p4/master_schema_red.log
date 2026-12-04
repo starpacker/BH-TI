@@ -1,0 +1,14 @@
+..E..
+======================================================================
+ERROR: test_production_schema_requires_master_amplitudes (__main__.LinearEvidence.test_production_schema_requires_master_amplitudes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_analysis.py", line 18, in test_production_schema_requires_master_amplitudes
+    with self.assertRaises(ValueError):self.m.analyze_rows(rows,{'frequencies':[.2],'multipoles':[2]},require_master=True)
+                                       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: analyze_rows() got an unexpected keyword argument 'require_master'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.024s
+
+FAILED (errors=1)

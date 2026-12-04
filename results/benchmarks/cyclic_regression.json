@@ -1,0 +1,88 @@
+{
+  "status": "PASS_PHYSICAL_CYCLIC_REGRESSION",
+  "C": [
+    {
+      "channel": 1,
+      "value": [
+        -0.12066146325419291,
+        0.11144641469322156
+      ],
+      "approved_reference": [
+        -0.12066036655834647,
+        0.11144566543476733
+      ],
+      "absolute_difference": 1.3282055604574754e-06,
+      "approved_uncertainty": 0.00014347363546202656,
+      "within_approved_uncertainty": true
+    },
+    {
+      "channel": 2,
+      "value": [
+        -0.11244394154768923,
+        0.16136221876292928
+      ],
+      "approved_reference": [
+        -0.11244506643547653,
+        0.16136337324476158
+      ],
+      "absolute_difference": 1.6118935557632506e-06,
+      "approved_uncertainty": 0.0001646559401160965,
+      "within_approved_uncertainty": true
+    },
+    {
+      "channel": 3,
+      "value": [
+        0.2953850380777856,
+        -0.2628227767630709
+      ],
+      "approved_reference": [
+        0.29538712172978526,
+        -0.2628244241681075
+      ],
+      "absolute_difference": 2.656228343000481e-06,
+      "approved_uncertainty": 0.00030621063480007547,
+      "within_approved_uncertainty": true
+    }
+  ],
+  "K": [
+    0.06227963327590347,
+    0.009985856693079886
+  ],
+  "K_approved": [
+    0.062281688735962265,
+    0.009984614511421408
+  ],
+  "K_absolute_difference": 2.4016517911578606e-06,
+  "approved_uK": 0.0006143402103781985,
+  "signed_reality_controls": [
+    {
+      "case": "signed_eoo",
+      "cyclic": "0",
+      "B_re": "-0.0045843281567004715",
+      "B_im": "-0.1740556690820548",
+      "R_re": "0",
+      "R_im": "0",
+      "C_re": "0",
+      "C_im": "0",
+      "K_re": "0",
+      "K_im": "0",
+      "reality_absolute": "0.0",
+      "reality_normalized": "0.0"
+    },
+    {
+      "case": "signed_eoe",
+      "cyclic": "0",
+      "B_re": "-0.028698600686149902",
+      "B_im": "-0.017952834512406673",
+      "R_re": "0",
+      "R_im": "0",
+      "C_re": "0",
+      "C_im": "0",
+      "K_re": "0",
+      "K_im": "0",
+      "reality_absolute": "0.0",
+      "reality_normalized": "0.0"
+    }
+  ],
+  "scope": "existing nonheldout development case; no Phase5 target experiment"
+}

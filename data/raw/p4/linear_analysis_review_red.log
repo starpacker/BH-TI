@@ -1,0 +1,14 @@
+F...
+======================================================================
+FAIL: test_forged_recorded_flux_cannot_pass (__main__.LinearEvidence.test_forged_recorded_flux_cannot_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_analysis.py", line 20, in test_forged_recorded_flux_cannot_pass
+    self.assertFalse(self.m.analyze_rows(rows,{'frequencies':[.2],'multipoles':[2]})['P4_2_numerical_thresholds_pass'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.468s
+
+FAILED (failures=1)

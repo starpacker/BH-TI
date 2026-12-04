@@ -1,0 +1,13 @@
+# Independent finite-packet and time-domain validation — evidence audit
+
+P4.5 is not satisfied by current evidence. Phase4 remains in progress; no finite-packet PDE comparison has yet been executed.
+
+The immutable upstream repository contains Julia frequency-domain equations and generated sources, Mathematica derivations, figure data and independent monochromatic TD reference points. Root listing rechecked through the GitHub connector at pinned commit5831ae75e20b31489ef2034c8bbb13a53c5d4a3d: data/raw/p4/upstream_root_audit.json. Existing vendored files are byte-preserved. This establishes the inspected artifact contents, not an exhaustive claim that no other public implementation exists.
+
+The published method is described in Bucciotti et al. v2 SectionIV.1: Kerr–Schild time/radius evolution, multidomain Chebyshev spatial discretization and RK4 stepping, inner boundary inside the horizon, driven incoming outer characteristic and asymptotic quadratic particular-solution correction. Primary source: https://arxiv.org/html/2609.20934v2#S4.SS1 . It supplies methodological provenance and stored independent complex values, not two matched compact-time packet runs.
+
+The Phase4 scripts compare the stored monochromatic complex amplitudes under the exact published normalization. These checks support phase validation only. A fresh finite-packet solver must independently evolve the linear fields and complete quadratic Einstein source; a Fourier transform of a scattering output does not qualify. The source's inverse-frequency factors need a causal time-operator treatment and correct constraint/primitive initial data. Omitting such terms or replacing them with a local approximate source would violate authorization.
+
+Outstanding: an executable independently validated second-order GR PDE path, two physical packets (generic and cancellation/control), three resolutions and boundary variations, matched STF news extraction, complex waveform and independently contracted cubic absorption. No epsilon^3 scaling of a truncated polynomial is accepted as physical validation.
+
+If these requirements cannot be executed, the handoff must mark P4.5 BLOCKED. Current task state is uncompleted implementation, not evidence that independent time evolution is impossible. No external messages to authors have been sent or authorized.

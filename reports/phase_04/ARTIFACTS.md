@@ -1,0 +1,24 @@
+# Phase4 progress evidence manifest
+
+Status: IN_PROGRESS, not final handoff. No final review tag or P4.GH PASS is claimed.
+
+| Gate or PI task | Exact current evidence |
+|---|---|
+| PI approval, immutable baseline | PI_AUTHORIZATION.md; approved_baseline_sha256.json; data/raw/p4/preservation_audit.json; previous_remote_tags.txt |
+| P4.1 partial: source and news map | theory/phase4/PHYSICAL_NORMALIZATION.md; src/p4_physical.py; src/jl/p4_production.jl; literature/solver_provenance.md; INITIAL_INDEPENDENT_REVIEW.md |
+| P4.2 | configs/validation.yaml; configs/p4_linear_grid.csv; src/jl/p4_linear_validation.jl; src/p4_linear_analyze.py; data/raw/p4/linear_{coarse,medium,fine,boundary,horizon}.csv; results/benchmarks/linear_validation.json; linear_error_envelope.csv |
+| P4.3 | src/jl/p4_benchmarks.jl; src/jl/p4_td_reference.jl; src/p4_benchmark_analyze.py; data/raw/p4/benchmarks_*.csv; td_reference.csv; results/benchmarks/nonlinear_validation.json; immutable upstream parity-plane and TD reference tables |
+| P4.4 partial | All5 benchmark/linear variants, raw finite and corrected source integrals, per-complex-amplitude variation; ERROR_BUDGET.md; still missing complete residue/packet refinements |
+| P4.5 outstanding | TIME_DOMAIN.md; upstream_root_audit.json; no independent finite-packet PDE evolution artifact yet |
+| P4.6 partial | tests/p4_production_integration.jl; data/raw/p4/production_integration.csv/log; results/benchmarks/cyclic_regression.json; angular_stf_regression.log; tests/test_p4_physical.py |
+| PI Task5 linear subset | data/raw/p4/jost_certificate_replay.json/log; actual_conditioning.json/log; src/p4_conditioning.py; theory/phase4/COMPLEX_LINEAR_EXTENSION.md; COMPLEX_CERTIFICATION.md |
+| Independent scoped review | INITIAL_INDEPENDENT_REVIEW.md; REVIEW_RESPONSE.md; data/raw/p4/initial_independent_review/* |
+| Conditioning, independent paths, readiness | CONDITIONING.md; INDEPENDENT_PATHS.md; PHASE5_READINESS.md; all explicit missing work retained |
+| Tests/reproduction/resources | tests/test_p4*.py; data/raw/p4/*_red.log and *_green.log; unit_regression.log; *resources.json; software_versions.json; root REPRODUCE.md |
+| Final P4.GH | Not yet executed; progress branch publication is not final tagged review checkpoint |
+
+`evidence_sha256.json` inventories current Phase4 evidence with sizes and SHA256, excluding itself. Relative paths in that file are repository-relative. Current raw files are ordinary tracked text/JSON/CSV and need no external data store. Initial numerical jobs use the pinned immutable upstream MIT code and existing runtime/depot; all upstream source and reference bytes remain preserved.
+
+Third-party dependencies/license: external/BlackHoleNonlinearities.jl/LICENSE (MIT), Project.toml and Manifest.toml; Julia1.12.4. Python versions in software_versions.json and approved requirements-phase3-v9.txt. Runtime/depot are installed outside Git; clean setup uses normal public Julia/Python package installation. No credentials, private data, licensed publisher full text or external messages are included.
+
+Failed initial /usr/bin/time launch is retained in data/raw/p4/linear_resources.log. No numerical output was produced by that failed launch. Subsequent numerical logs distinguish actual execution and scope from literature inputs and software tests.

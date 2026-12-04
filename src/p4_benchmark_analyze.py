@@ -14,11 +14,37 @@ def compare(value,reference,magnitude_limit=.01,phase_limit=.02):
                 magnitude_pass=mag<=magnitude_limit,phase_pass=phase<=phase_limit,complex_pass=mag<=magnitude_limit and phase<=phase_limit)
 
 
+def validate_benchmark_rows(rows,contract):
+    expected={c['id']:c for c in contract['cases']}
+    if len(rows)!=len(expected) or len({r['id'] for r in rows})!=len(rows):
+        raise ValueError('missing or duplicate benchmark cases')
+    if {r['id'] for r in rows}!=set(expected):raise ValueError('unregistered benchmark')
+    for r in rows:
+        if r['sector']!=expected[r['id']]['sector'] or float(r['omega'])!=float(contract['fixed_parent_frequency']):
+            raise ValueError('wrong benchmark sector or frequency')
+        names=('Q_kernel_re','Q_kernel_im','Q_comparison_re','Q_comparison_im','wronskian_error')
+        if any(not math.isfinite(float(r[k])) for k in names):raise ValueError('nonfinite benchmark')
+        q=complex(float(r['Q_kernel_re']),float(r['Q_kernel_im']))
+        z=complex(float(r['Q_comparison_re']),float(r['Q_comparison_im']))
+        if abs(z-q/2)>1e-13*max(1,abs(q)):raise ValueError('wrong preregistered half-kernel convention')
+        if abs(float(r['wronskian_error']))>1e-6:raise ValueError('unresolved Green Wronskian normalization')
+    return {r['id']:r for r in rows}
+
+
+def validate_td_rows(rows,frequencies):
+    if len(rows)!=len(frequencies):raise ValueError('missing TD reference rows')
+    if [float(r['omega']) for r in rows]!=list(frequencies):raise ValueError('TD row frequency/order mismatch')
+    for r in rows:
+        if any(not math.isfinite(float(r[k])) for k in ('Q_re','Q_im','wronskian_error')):
+            raise ValueError('nonfinite TD comparison diagnostics')
+        if abs(float(r['wronskian_error']))>1e-6:raise ValueError('unresolved TD-reference Green normalization')
+
+
 def main():
     config=yaml.safe_load((ROOT/'configs/validation.yaml').read_text())
     b=config['benchmark_runs_v1'];runs={}
     for v in b['hierarchy']:
-        runs[v['name']]={r['id']:r for r in csv.DictReader((ROOT/f"data/raw/p4/benchmarks_{v['name']}.csv").open())}
+        runs[v['name']]=validate_benchmark_rows(list(csv.DictReader((ROOT/f"data/raw/p4/benchmarks_{v['name']}.csv").open())),b)
         if set(runs[v['name']])!={c['id'] for c in b['cases']}:raise ValueError('missing benchmark cases')
     results=[]
     z=lambda r:complex(float(r['Q_comparison_re']),float(r['Q_comparison_im']))
@@ -33,7 +59,7 @@ def main():
     for line in (ROOT/tdconfig['reference']).read_text().splitlines():
         if line.strip() and not line.startswith('#'):reference.append([float(x) for x in line.split()])
     tdrows=list(csv.DictReader((ROOT/'data/raw/p4/td_reference.csv').open()))
-    if len(tdrows)!=len(tdconfig['row_indices']):raise ValueError('missing independent TD reference rows')
+    validate_td_rows(tdrows,tdconfig['frequencies'])
     td=[]
     for row,index in zip(tdrows,tdconfig['row_indices']):
         w,re,im,relerr=reference[index]

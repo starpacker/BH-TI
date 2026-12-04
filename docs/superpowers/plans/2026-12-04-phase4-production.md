@@ -32,9 +32,9 @@
 
 Files: reports/phase_04/PI_AUTHORIZATION.md, approved_baseline_sha256.json; configs/validation.yaml; STATUS.md; DECISIONS.md.
 
-- [ ] Record PI approval, immutable source baseline and previous remote tags.
-- [ ] Preregister frequency grid, hierarchy, boundaries, nonzero scales and exact P4 thresholds before numerical runs.
-- [ ] Verify baseline files against approved commit and run existing v9 evidence audit.
+- [x] Record PI approval, immutable source baseline and previous remote tags.
+- [x] Preregister frequency grid, hierarchy, boundaries, nonzero scales and exact P4 thresholds before numerical runs.
+- [x] Verify baseline files against approved commit and run existing v9 evidence audit.
 
 ### Task 2: Physical normalization and production interface
 
@@ -42,9 +42,9 @@ Files: theory/phase4/PHYSICAL_NORMALIZATION.md; src/p4_physical.py; src/jl/p4_pr
 
 Consumes published Q strain and master incoming/outgoing amplitudes; produces physical news map, R, bilinear B and all cyclic terms.
 
-- [ ] Derive axial tensor contraction directly and crosscheck Eq19/25 corrected extraction.
-- [ ] Write tests for axial directions/reality, complex reflection phase, mixed news conversion, cyclic label validation and held-out guard; run RED.
-- [ ] Add the interface without changing upstream or approved wrapper; run GREEN.
+- [x] Derive axial tensor contraction directly and crosscheck Eq19/25 corrected extraction.
+- [x] Write tests for axial directions/reality, complex reflection phase, mixed news conversion, cyclic label validation and held-out guard; run RED.
+- [x] Add the interface without changing upstream or approved wrapper; run GREEN.
 - [ ] Execute angular STF projection checks; keep forbidden zero analytic unless actual projection is computed.
 
 ### Task 3: Linear and nonlinear real-frequency validation
@@ -54,16 +54,16 @@ Files: src/jl/p4_linear_validation.jl; src/p4_linear_analyze.py; data/raw/p4/lin
 Consumes exact potentials/news map; produces phase/flux/absorption and uncertainty tables.
 
 - [ ] Test analysis rejects missing frequencies/parities, wrong phase and unverified rows.
-- [ ] Run at least12 fixed frequencies, l2/l4, E/B, three tolerances and separate boundary/horizon variations, direct negative-frequency solves.
-- [ ] Compare complex physical R against Chandrasekhar transformation and absorption against P4.2 thresholds.
-- [ ] Reproduce >=3 published second-order cases in >=2 allowed parity combinations at fixed benchmark labels; retain all cyclic signed controls and failures.
+- [x] Run at least12 fixed frequencies, l2/l4, E/B, three tolerances and separate boundary/horizon variations, direct negative-frequency solves.
+- [x] Compare complex physical R against Chandrasekhar transformation and absorption against P4.2 thresholds.
+- [x] Reproduce >=3 published second-order cases in >=2 allowed parity combinations at fixed benchmark labels; retain all cyclic signed controls and failures.
 - [ ] Refine nonlinear coefficients in three resolutions and separate tails/regulators; report per-amplitude errors.
 
 ### Task 4: Complex solver and independent residue paths
 
 Files: new src/p4_* continuation/path modules; reports/phase_04/INDEPENDENT_PATHS.md, COMPLEX_CERTIFICATION.md; data/raw/p4/complex_*.
 
-- [ ] Reexecute selected-pole certificate without modifying it or frozen domain.
+- [x] Reexecute selected-pole certificate without modifying it or frozen domain.
 - [ ] Bound actual R4(-q), D4'(q), parents, W and endpoint errors; retain same sheet.
 - [ ] Implement Path A complete cyclic contour, including actual C1/C2; explicitly reject reuse of final target identity to compute K.
 - [ ] Implement Path B from independently assembled source-overlap, derivative and physical normalization; compare substantive algorithm differences.
