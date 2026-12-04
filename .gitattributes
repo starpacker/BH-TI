@@ -1,0 +1,4 @@
+
+# Preserve exact hashed worker inputs, including the original CSV CRLF bytes.
+data/raw/p4/linear_packet_source_versions/* -text
+data/raw/p4/linear_packet_source_versions/*.csv whitespace=cr-at-eol

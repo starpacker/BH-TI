@@ -62,3 +62,7 @@ Failed initial /usr/bin/time launch is retained in data/raw/p4/linear_resources.
 - Independent LINEAR_PACKET_INDEPENDENT_REVIEW.md and linear_packet_independent_review/*; important provenance admission gap repaired with four adversarial RED/GREEN subcases and current45-record reanalysis. Exact old analyzer preserved at the recorded hash, fixture links portable. Author disposition: LINEAR_PACKET_REVIEW_RESPONSE.md.
 - Python85/85: linear_packet_full_python_suite.log/resources.json. New Julia37/12 boundary/history checks and actual logs. Initial worker docstring failure preserved in linear_packet_history/launcher_docstring_failure.
 - Candidate full exterior: CHARACTERISTIC_EXTERIOR_PLAN.md, src/p4_characteristic_identity.py and p4_characteristic_source.py; exact full49/54/54 finite-q operator conversion and coordinate identity results/logs. No exterior/nonlinear PDE orP4.5 PASS claim.
+
+The worker input CSV archive preserves its original CRLF bytes and SHA256.
+.gitattributes disables text normalization for hashed worker-input archives;
+CR-at-EOL is accepted as the source format, not rewritten to change evidence.
