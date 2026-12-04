@@ -110,3 +110,18 @@ The local KS characteristic equations also pass38 manufactured algebra
 checks, including the horizon and source sign. Full GR evolution, outer
 source particular solution, asymptotic news and physical errors remain
 outstanding. P4.5 is still NOT_RUN.
+
+## Executed linear physical packet carriers
+
+45 actual PDE evolutions now provide three levels and separate outer/inner,
+series-order, primitive-step and time-window controls for five distinct
+parents. The largest fine complex carrier discrepancy is1.0973e-5 and the
+largest medium/fine change3.3961e-4. Each coefficient's absolute empirical
+contributions are retained and summed in
+results/benchmarks/linear_packet_carriers.json; max relative sum4.7032e-4.
+No original threshold changes, no cancellation of error terms, and no
+certified enclosure claim. Arithmetic precision is binary64 and not yet
+separately varied for this PDE; roundoff is not assigned a proved zero.
+This ledger does not bound whole-band waveform or nonlinear source errors.
+Physical quadratic waveforms, mixed exterior, extraction/causal primitive
+constraints and cubic energy errors remain mandatory and unexecuted.

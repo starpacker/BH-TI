@@ -1,0 +1,17 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_linear_packet_smoke.jl:3
+packet history interpolation/causal guards only: Test Failed at /liuyutian/BH_TI/repo/tests/p4_linear_packet_smoke.jl:4
+  Expression: isfile(target)
+
+Stacktrace:
+ [1] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_linear_packet_smoke.jl:4 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_linear_packet_smoke.jl:4
+Test Summary:                                   | Fail  Total  Time
+packet history interpolation/causal guards only |    1      1  1.4s
+RNG of the outermost testset: Random.Xoshiro(0xa4039dda4a8fd5d7, 0xe7ec4d344864fdd9, 0xa9e01b7f3316c6d7, 0x011afc5c9ae47b8f, 0xb4e5f57b5f70127e)

@@ -1,0 +1,8 @@
+.../liuyutian/BH_TI/repo/src/p4_linear_packet_analysis.py:53: ResourceWarning: unclosed file <_io.TextIOWrapper name='/liuyutian/BH_TI/repo/data/raw/p4/linear_packet_source_versions/60f8c834c6aafb198c0a011d6757f3f27bad5ddc3097909f9fac5658f6766e7e.csv' mode='r' encoding='UTF-8'>
+  registered=next(row for row in csv.DictReader((ROOT/r['archived_inputs']['data/processed/p4/packet_input_parameters.csv']).open()) if row['case']==case and int(row['slot'])==slot)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.
+----------------------------------------------------------------------
+Ran 4 tests in 0.473s
+
+OK

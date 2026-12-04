@@ -1,0 +1,77 @@
+{
+  "status": "SCOPED_LINEAR_REVIEW",
+  "exact_algebra": [
+    {
+      "ell": 2,
+      "orders": [
+        2,
+        3,
+        4
+      ],
+      "potential_coefficients": "match exact rational Zerilli U",
+      "recurrence": "all required residual coefficients vanish"
+    },
+    {
+      "ell": 4,
+      "orders": [
+        2,
+        3,
+        4
+      ],
+      "potential_coefficients": "match exact rational Zerilli U",
+      "recurrence": "all required residual coefficients vanish"
+    }
+  ],
+  "characteristic_map": "verified orders0..4",
+  "upwind_stencils": "exact through polynomial degree5",
+  "causal_history": [
+    {
+      "profile": "coarse",
+      "minimum_ghost_delay": 0.5100882777308016,
+      "dt": 0.1
+    },
+    {
+      "profile": "medium",
+      "minimum_ghost_delay": 0.25504731928168667,
+      "dt": 0.05
+    },
+    {
+      "profile": "fine",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "boundary_outer",
+      "minimum_ghost_delay": 0.12625608416794876,
+      "dt": 0.025
+    },
+    {
+      "profile": "boundary_inner",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "order2",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "order4",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "primitive_fine",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "time_extended",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    }
+  ],
+  "terminal_snapshot_count": 45,
+  "provenance_missing_hash_map_and_wrong_command_accepted": true,
+  "scope": "linear only; no PDE rerun and no P4.5 claim"
+}

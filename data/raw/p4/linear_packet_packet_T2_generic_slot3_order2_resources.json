@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+    "--startup-file=no",
+    "src/jl/p4_linear_packet_run.jl",
+    "packet_T2_generic",
+    "order2",
+    "3"
+  ],
+  "started_UTC": "2026-12-04T19:55:16.801827+00:00",
+  "returncode": 0,
+  "wall_seconds": 14.38881582673639,
+  "child_maxrss_KiB": 477632,
+  "child_user_seconds": 13.723897000000001,
+  "child_system_seconds": 0.423562,
+  "input_sha256": {
+    "src/jl/p4_linear_packet.jl": "66bfb8bff568575113c3c1e9898cc9d8377c2e1fef16214760886d56a9685d9f",
+    "src/jl/p4_linear_packet_run.jl": "8a5923ff5a890676017f396cde8cb319867742e5b92cbb4b095d9f1e6d27ad8b",
+    "src/jl/p4_time_boundary.jl": "12be58457d7e463a910c98b063f108b7b410a25ff6cdbacc4e04e57455930428",
+    "src/jl/p4_packet_profile.jl": "2524563cdd2fe459d33b025357fd6564ea1e91bce7280380b1ec48a83e556193",
+    "src/jl/p4_ks_evolution.jl": "26cb867b75314b5ded876300cb55e366797a961bd773046dd2b1fc25bd3d1cc8",
+    "configs/validation.yaml": "2b80eadbac2b462dbcd50473efb1dcc376719d4de2ecbc3ae1ac3b67a210469a",
+    "data/processed/p4/packet_input_parameters.csv": "60f8c834c6aafb198c0a011d6757f3f27bad5ddc3097909f9fac5658f6766e7e"
+  },
+  "archived_inputs": {
+    "src/jl/p4_linear_packet.jl": "data/raw/p4/linear_packet_source_versions/66bfb8bff568575113c3c1e9898cc9d8377c2e1fef16214760886d56a9685d9f.jl",
+    "src/jl/p4_linear_packet_run.jl": "data/raw/p4/linear_packet_source_versions/8a5923ff5a890676017f396cde8cb319867742e5b92cbb4b095d9f1e6d27ad8b.jl",
+    "src/jl/p4_time_boundary.jl": "data/raw/p4/linear_packet_source_versions/12be58457d7e463a910c98b063f108b7b410a25ff6cdbacc4e04e57455930428.jl",
+    "src/jl/p4_packet_profile.jl": "data/raw/p4/linear_packet_source_versions/2524563cdd2fe459d33b025357fd6564ea1e91bce7280380b1ec48a83e556193.jl",
+    "src/jl/p4_ks_evolution.jl": "data/raw/p4/linear_packet_source_versions/26cb867b75314b5ded876300cb55e366797a961bd773046dd2b1fc25bd3d1cc8.jl",
+    "configs/validation.yaml": "data/raw/p4/linear_packet_source_versions/2b80eadbac2b462dbcd50473efb1dcc376719d4de2ecbc3ae1ac3b67a210469a.yaml",
+    "data/processed/p4/packet_input_parameters.csv": "data/raw/p4/linear_packet_source_versions/60f8c834c6aafb198c0a011d6757f3f27bad5ddc3097909f9fac5658f6766e7e.csv"
+  },
+  "scope": "independent linear PDE only; no quadratic packet/source evolved"
+}

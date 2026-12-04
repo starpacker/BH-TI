@@ -1,0 +1,47 @@
+/liuyutian/BH_TI/repo/src/p4_linear_packet_analysis.py:45: ResourceWarning: unclosed file <_io.TextIOWrapper name='/liuyutian/BH_TI/repo/data/processed/p4/packet_input_parameters.csv' mode='r' encoding='UTF-8'>
+  registered=next(row for row in csv.DictReader((ROOT/'data/processed/p4/packet_input_parameters.csv').open()) if row['case']==case and int(row['slot'])==slot)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/liuyutian/BH_TI/repo/src/p4_linear_packet_analysis.py:66: ResourceWarning: unclosed file <_io.TextIOWrapper name='/liuyutian/BH_TI/repo/data/raw/p4/linear_fine.csv' mode='r' encoding='UTF-8'>
+  rows=list(csv.DictReader((ROOT/'data/raw/p4/linear_fine.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+FF..FF
+======================================================================
+FAIL: test_complete_source_map_and_registered_command_are_required (__main__.PacketAnalysis.test_complete_source_map_and_registered_command_are_required) (bad=['/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia', '--startup-file=no', 'src/jl/p4_linear_packet_run.jl', 'packet_T2_generic', 'fine', '1'], empty_map=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_packet_analysis.py", line 31, in test_complete_source_map_and_registered_command_are_required
+    with self.assertRaisesRegex(ValueError,'provenance|command'):self.m.analyze('packet_T2_generic',1,'fine')
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_complete_source_map_and_registered_command_are_required (__main__.PacketAnalysis.test_complete_source_map_and_registered_command_are_required) (bad=['not-the-PDE-worker'], empty_map=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_packet_analysis.py", line 31, in test_complete_source_map_and_registered_command_are_required
+    with self.assertRaisesRegex(ValueError,'provenance|command'):self.m.analyze('packet_T2_generic',1,'fine')
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_physical_width_and_g_metadata_are_authenticated (__main__.PacketAnalysis.test_physical_width_and_g_metadata_are_authenticated) (metadata='case=packet_T2_generic slot=1 label=fine ell=2 omega=0.25 A=1.056076002197598 width=65.0 g=3.4641016151377544')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_packet_analysis.py", line 40, in test_physical_width_and_g_metadata_are_authenticated
+    with self.assertRaisesRegex(ValueError,'physical input'):self.m.analyze('packet_T2_generic',1,'fine')
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_physical_width_and_g_metadata_are_authenticated (__main__.PacketAnalysis.test_physical_width_and_g_metadata_are_authenticated) (metadata='case=packet_T2_generic slot=1 label=fine ell=2 omega=0.25 A=1.056076002197598 width=64.0 g=4.0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_packet_analysis.py", line 40, in test_physical_width_and_g_metadata_are_authenticated
+    with self.assertRaisesRegex(ValueError,'physical input'):self.m.analyze('packet_T2_generic',1,'fine')
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.461s
+
+FAILED (failures=4)

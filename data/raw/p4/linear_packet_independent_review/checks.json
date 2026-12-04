@@ -1,0 +1,1701 @@
+{
+  "status": "SCOPED_LINEAR_REVIEW",
+  "exact_algebra": [
+    {
+      "ell": 2,
+      "orders": [
+        2,
+        3,
+        4
+      ],
+      "potential_coefficients": "match exact rational Zerilli U",
+      "recurrence": "all required residual coefficients vanish"
+    },
+    {
+      "ell": 4,
+      "orders": [
+        2,
+        3,
+        4
+      ],
+      "potential_coefficients": "match exact rational Zerilli U",
+      "recurrence": "all required residual coefficients vanish"
+    }
+  ],
+  "characteristic_map": "verified orders0..4",
+  "upwind_stencils": "exact through polynomial degree5",
+  "causal_history": [
+    {
+      "profile": "coarse",
+      "minimum_ghost_delay": 0.5100882777308016,
+      "dt": 0.1
+    },
+    {
+      "profile": "medium",
+      "minimum_ghost_delay": 0.25504731928168667,
+      "dt": 0.05
+    },
+    {
+      "profile": "fine",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "boundary_outer",
+      "minimum_ghost_delay": 0.12625608416794876,
+      "dt": 0.025
+    },
+    {
+      "profile": "boundary_inner",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "order2",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "order4",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "primitive_fine",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    },
+    {
+      "profile": "time_extended",
+      "minimum_ghost_delay": 0.1275244557480164,
+      "dt": 0.025
+    }
+  ],
+  "terminal_snapshot_count": 45,
+  "terminal_snapshot_resources": [
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_coarse_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_medium_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_boundary_outer_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_boundary_inner_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_order2_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_order4_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_primitive_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot1_time_extended_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_coarse_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_medium_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_boundary_outer_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_boundary_inner_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_order2_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_order4_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_primitive_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot2_time_extended_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_coarse_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_medium_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_boundary_outer_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_boundary_inner_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_order2_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_order4_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_primitive_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T2_generic_slot3_time_extended_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_coarse_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_medium_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_boundary_outer_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_boundary_inner_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_order2_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_order4_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_primitive_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_time_extended_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_coarse_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_medium_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_boundary_outer_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_boundary_inner_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_order2_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_order4_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_primitive_fine_resources.json",
+    "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_time_extended_resources.json"
+  ],
+  "records": [
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "coarse",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9597810138246365,
+        0.2663725891157488
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 5.2473941161780486e-05,
+      "magnitude_relative_discrepancy": 5.246661546303969e-05,
+      "phase_discrepancy_rad": 8.768142577846535e-07,
+      "outgoing_real_mode_energy": 0.9906252107685154,
+      "news_Fourier_quadrature_variation": 2.219635695629808e-15,
+      "output_differentiation_IBP_relative_difference": 1.3019376602254482e-08,
+      "primitive_Fourier_quadrature_variation": 1.3155964569805504e-15,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        2.859568359321775e-09,
+        -2.3924732512955463e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_coarse_resources.json": "d5735878dc4f43d3ebe2a6439d34f323ebcee3a1857f800d5d728e36a1979dd2",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_coarse_metadata.txt": "b6ae55746138daf31135d66cb1e2c0bdf603e9ea89260b85a8bb66a706008c26",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_coarse_wave.csv": "d7510096cd51798fdf9f6e756bba80c0395e8de4e77e964374ab991d6882dd59"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "medium",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9598294565843614,
+        0.2663872660594293
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 1.6952651950438263e-06,
+      "magnitude_relative_discrepancy": 1.6656800938835937e-06,
+      "phase_discrepancy_rad": 3.1533168574511014e-07,
+      "outgoing_real_mode_energy": 0.9907339481543451,
+      "news_Fourier_quadrature_variation": 6.510789692920801e-16,
+      "output_differentiation_IBP_relative_difference": 8.138040497616196e-10,
+      "primitive_Fourier_quadrature_variation": 4.1092329562794854e-16,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        2.837218111865759e-09,
+        -2.413541728977013e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_medium_resources.json": "3c34b0b518492699dc371e73860d1a1c934c8bccd7642c4579dd7835fb9c9a4e",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_medium_metadata.txt": "713acef52757ecb710d12c1fa2b41d27c68bee764c79c6fa25c3a3d438a19c21",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_medium_wave.csv": "9f5ff6dc6239cccf6501713d9d92dbec0d6427e79d6731b0d30845a0beee8c60"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "fine",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9598310037733921,
+        0.2663877132621765
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 3.361373001221931e-07,
+      "magnitude_relative_discrepancy": 4.896183864155359e-08,
+      "phase_discrepancy_rad": 3.3255229407603794e-07,
+      "outgoing_real_mode_energy": 0.9907374169958945,
+      "news_Fourier_quadrature_variation": 1.7292174389510358e-16,
+      "output_differentiation_IBP_relative_difference": 5.008317571222025e-11,
+      "primitive_Fourier_quadrature_variation": 1.8160415555377922e-16,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        2.8671629594299644e-09,
+        -2.3779855606096247e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_fine_resources.json": "d1480463742622cbc1d2b7c28faa93149541285a5249ba1f281035b47bf93e2f",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_fine_metadata.txt": "c652d43571b6692b94b8e21c7bb88a17b569fa8febbe532ba3db157e17b2efb4",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_fine_wave.csv": "f83527a401c21ec884d37e04899d7a9b40cae09fdb58b5b7569aafe168971c0e"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "boundary_outer",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9598310377120867,
+        0.26638739787996024
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 1.0246092267858787e-07,
+      "magnitude_relative_discrepancy": 1.0080271379192796e-07,
+      "phase_discrepancy_rad": 1.835901978893947e-08,
+      "outgoing_real_mode_energy": 0.9907373067121568,
+      "news_Fourier_quadrature_variation": 3.7511993069965236e-16,
+      "output_differentiation_IBP_relative_difference": 5.085832922422965e-11,
+      "primitive_Fourier_quadrature_variation": 3.6320831110755847e-17,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        4.669141198039991e-10,
+        -3.135283751323834e-10
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_boundary_outer_resources.json": "565010ae9a9afd8969b5a5ff49dde84f0378e5bba71bef5aceff07efc49df17f",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_boundary_outer_metadata.txt": "65d9e57621715597cc312dbcd751038d863677143c16cf015fd0c49a2c652608",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_boundary_outer_wave.csv": "80df4349dddcb977b7e39dd982e3cc6d99b23d5a4e10335c5749c80a4c524a28"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "boundary_inner",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9598310037897188,
+        0.2663877132463417
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 3.361161282752944e-07,
+      "magnitude_relative_discrepancy": 4.895029651207365e-08,
+      "phase_discrepancy_rad": 3.325325932465546e-07,
+      "outgoing_real_mode_energy": 0.9907374170162405,
+      "news_Fourier_quadrature_variation": 1.677587329518866e-16,
+      "output_differentiation_IBP_relative_difference": 5.008326812170619e-11,
+      "primitive_Fourier_quadrature_variation": 1.4528332444302339e-16,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        2.8671629627709155e-09,
+        -2.37798555573685e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_boundary_inner_resources.json": "d1661ff79382440bc119536e200c1b7f6c029de6d13941997354a2a9e1dd13ba",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_boundary_inner_metadata.txt": "1713f82df04e4ff31aa65a39a5f8e13d152b8e55709658aaa93bd3a0bba6a64c",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_boundary_inner_wave.csv": "729e5a075f7c9c76cbceec37cdc5c8b37cbbf3602f20bc5d36214091b3e475aa"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "order2",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9598323152959387,
+        0.26638296150487895
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 4.616456150967368e-06,
+      "magnitude_relative_discrepancy": 5.5973874450243376e-08,
+      "phase_discrepancy_rad": 4.6161169300419975e-06,
+      "outgoing_real_mode_energy": 0.9907374059034826,
+      "news_Fourier_quadrature_variation": 3.381285361465237e-16,
+      "output_differentiation_IBP_relative_difference": 5.008313084167156e-11,
+      "primitive_Fourier_quadrature_variation": 2.0546164781397427e-16,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        -2.5374730104189004e-08,
+        2.2915424580469366e-08
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_order2_resources.json": "fb9d31c3f96144a833704ef14507ec73f55db37c791962903a5475c040ef0851",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_order2_metadata.txt": "2229f5e571de0e18e8cfdf5872ca4c13fb5e60a743d37ed4d8583b79c077a85c",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_order2_wave.csv": "4b83fcd6ff16e74de92a8fa568e8bbe8894023f9efbdadb9712da88ab93ab536"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "order4",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9598310930877147,
+        0.26638739064215394
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 4.930386050114353e-08,
+      "magnitude_relative_discrepancy": 4.917882093454813e-08,
+      "phase_discrepancy_rad": 3.5091634890790824e-09,
+      "outgoing_real_mode_energy": 0.9907374168404512,
+      "news_Fourier_quadrature_variation": 1.677587329518866e-16,
+      "output_differentiation_IBP_relative_difference": 5.00831906691849e-11,
+      "primitive_Fourier_quadrature_variation": 2.0546164781397427e-16,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        4.4004843600920016e-10,
+        -2.917980022989327e-10
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_order4_resources.json": "f66315cf060f8b961319bd96d59e16a33db9c471ea6430b835a63a7db8191927",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_order4_metadata.txt": "3b9f1fe531d7d014bc22f569fd467290b6be8e237a9a01d39f98fc3e1feb3ffa",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_order4_wave.csv": "e7dda34c1065c1c3bdb02754baaa31ee62eaeef182663d0091aa175931e60d02"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "primitive_fine",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9598310037733915,
+        0.26638771326217436
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 3.3613729845670813e-07,
+      "magnitude_relative_discrepancy": 4.89618398675663e-08,
+      "phase_discrepancy_rad": 3.325522921966036e-07,
+      "outgoing_real_mode_energy": 0.9907374169958869,
+      "news_Fourier_quadrature_variation": 1.8755996534982618e-16,
+      "output_differentiation_IBP_relative_difference": 5.00831906691849e-11,
+      "primitive_Fourier_quadrature_variation": 1.8160415555377922e-16,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        2.8671615818613994e-09,
+        -2.3779866781848436e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_primitive_fine_resources.json": "a9e9a7999b21188ee174ae7c998c20d81fa67e1df0231bf801493e429b93a3d4",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_primitive_fine_metadata.txt": "1a4540c8928e23c35139e01980d7bf793e38fee0129a21d0e76e7d347c1915d3",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_primitive_fine_wave.csv": "91886ecd06a27e244f7eecd361f6a5462c68ba62dabf844981a3d73d47a99a26"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "label": "time_extended",
+      "ell": 2,
+      "omega": 0.25,
+      "carrier_R": [
+        -0.9598310087312282,
+        0.2663877129217268
+      ],
+      "stationary_R": [
+        -0.9598311393562816,
+        0.26638740711097675
+      ],
+      "relative_complex_discrepancy": 3.3383854288320425e-07,
+      "magnitude_relative_discrepancy": 4.425732916988863e-08,
+      "phase_discrepancy_rad": 3.3089192549635756e-07,
+      "outgoing_real_mode_energy": 0.9907374169958947,
+      "news_Fourier_quadrature_variation": 3.9565818035145507e-16,
+      "output_differentiation_IBP_relative_difference": 5.008317571222025e-11,
+      "primitive_Fourier_quadrature_variation": 3.6320831110755847e-17,
+      "input_Fourier512_1024_relative_difference": 9.897765317621301e-15,
+      "output_window_DC_from_endpoint": [
+        1.6038385898102982e-09,
+        -5.683801377321325e-10
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_time_extended_resources.json": "45b847fd7ab1f8822a31c724b6fbc28c0c5db16b775487992629a1fbc7a53eb7",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_time_extended_metadata.txt": "ec03a468bd9fe8d7ed74d4e16ff08af19d6c4fc8d7596eaafbe916b0580bf416",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot1_time_extended_wave.csv": "3e0978e56426e70a4a45ad1e3562b4ee58749c24e903a5053a2cc4535bf02008"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "coarse",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.6091218513858336,
+        -0.5956449480725177
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 0.0004538947688279052,
+      "magnitude_relative_discrepancy": 0.0004520736492453679,
+      "phase_discrepancy_rad": 4.062786027834707e-05,
+      "outgoing_real_mode_energy": 0.7094210855597882,
+      "news_Fourier_quadrature_variation": 1.1072530618196955e-14,
+      "output_differentiation_IBP_relative_difference": 4.999111263087801e-08,
+      "primitive_Fourier_quadrature_variation": 9.965467098608092e-15,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        -3.744726382134104e-09,
+        2.786761974752656e-09
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_coarse_resources.json": "a8762cd98be3d64c05e62d5db004eac4043fbbfbc054338c0fbd9d919e4c28fc",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_coarse_metadata.txt": "804370b2c66f0dd30a47825dd79146322514e02fb9947313415f94cff7093f27",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_coarse_wave.csv": "861704a824e8c5f4bccc6aa04b4400a1d817d59c9302676cab244f9466e7a2b8"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "medium",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.6094128916090797,
+        -0.5958808182189971
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 1.4460768213085684e-05,
+      "magnitude_relative_discrepancy": 1.4458608861774174e-05,
+      "phase_discrepancy_rad": 2.498959783962206e-07,
+      "outgoing_real_mode_energy": 0.7100567666446105,
+      "news_Fourier_quadrature_variation": 2.6568281229171332e-15,
+      "output_differentiation_IBP_relative_difference": 3.1261578899456962e-09,
+      "primitive_Fourier_quadrature_variation": 2.6618657907636402e-15,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        -3.639688203732587e-09,
+        2.8661436839714927e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_medium_resources.json": "5d36be5511d458f50f6bc9397c3fbe7557bae70d33e75daf521960dff867c714",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_medium_metadata.txt": "10d8cdc9697116a95cae880e4b9eea5d1a612d485f89b3eda3be5992274a6a5f",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_medium_wave.csv": "6b9c804f3e80dc889bc949952bc4f154c3a02e8d2c864939a028a6ce4cd38c19"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "fine",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.609421362958986,
+        -0.5958892389246757
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 4.6511520973863725e-07,
+      "magnitude_relative_discrepancy": 4.4521877457814817e-07,
+      "phase_discrepancy_rad": 1.345823511764716e-07,
+      "outgoing_real_mode_energy": 0.7100770362568027,
+      "news_Fourier_quadrature_variation": 9.047129512859943e-16,
+      "output_differentiation_IBP_relative_difference": 1.946682662182083e-10,
+      "primitive_Fourier_quadrature_variation": 6.413668951744417e-16,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        -3.64289061114802e-09,
+        2.858106988027311e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_fine_resources.json": "a0624c1a173f2056a4d7fa064982f7c28ad9e65900d55874bf4881a39e8200fd",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_fine_metadata.txt": "6d16d1dddebeb00362ba5d8c5e6e135377fa94a1404ac63944806c14f9a4bc16",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_fine_wave.csv": "026565e186d50a3405016dbac20e4cfb451e9589f012f7dac876e7cadb4c81e9"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "boundary_outer",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.6094210415525918,
+        -0.5958890932306093
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 8.343695545075981e-07,
+      "magnitude_relative_discrepancy": 8.343415931762252e-07,
+      "phase_discrepancy_rad": 6.8307693557379445e-09,
+      "outgoing_real_mode_energy": 0.7100764737567555,
+      "news_Fourier_quadrature_variation": 5.087667710443508e-16,
+      "output_differentiation_IBP_relative_difference": 1.953886999411438e-10,
+      "primitive_Fourier_quadrature_variation": 6.413668951744417e-16,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        -3.1398841190293915e-09,
+        2.552863823156595e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_boundary_outer_resources.json": "c16f575d8b6b65a21f6fa2fa6bf556dcaab1004d571a35e928509cb4c8ce57b9",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_boundary_outer_metadata.txt": "ae61dc515dbe6d095f47dec1e89a42d335dff8e77764ef9cb2db4981a7fdd467",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_boundary_outer_wave.csv": "4ebd0cbb1df99b480fa3a640eb7dc8e95cc981a6ca7d4419a969fdcc19b5308f"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "boundary_inner",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.6094213627239347,
+        -0.5958892386669914
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 4.6551304518229867e-07,
+      "magnitude_relative_discrepancy": 4.456273158620356e-07,
+      "phase_discrepancy_rad": 1.346057155910065e-07,
+      "outgoing_real_mode_energy": 0.7100770356858237,
+      "news_Fourier_quadrature_variation": 8.611341436733754e-16,
+      "output_differentiation_IBP_relative_difference": 1.9466817308235876e-10,
+      "primitive_Fourier_quadrature_variation": 6.413668951744417e-16,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        -3.6428906367560147e-09,
+        2.8581069319132476e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_boundary_inner_resources.json": "10776302958cd150ed0e5b1dbb5f847a24c35daa89f266c0d818787fdc64439c",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_boundary_inner_metadata.txt": "13d92242831bc010a925851b390966de318ef8face7932fdeebcc8b3b8a57a5e",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_boundary_inner_wave.csv": "7c87cd19e565dbb00f74929dde5534940f1a35a252f56e8e1118ce6c9577fb9b"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "order2",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.6094191838784081,
+        -0.5958914703451713
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 3.552380933069428e-06,
+      "magnitude_relative_discrepancy": 4.4287036590537673e-07,
+      "phase_discrepancy_rad": 3.524667592051186e-06,
+      "outgoing_real_mode_energy": 0.7100770321986596,
+      "news_Fourier_quadrature_variation": 1.0480154925751209e-15,
+      "output_differentiation_IBP_relative_difference": 1.9466816686379173e-10,
+      "primitive_Fourier_quadrature_variation": 8.17585578466724e-16,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        1.2717695362050516e-08,
+        -4.382519890889221e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_order2_resources.json": "0743631f04eaa4cf1930b2ebfccde40faa6b89dcbaa9e1d069a6a855f7d09d2a",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_order2_metadata.txt": "0d6309ec7d89ca9a6947d0f6c6be4cdbdd486fb7f742821dd67e50f74a672f27",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_order2_wave.csv": "c62319d1bc3796dced734f8616c70f5cc652e038dece164b180a431f49ced065"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "order4",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.6094212811387753,
+        -0.5958893229096158
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 4.4497722239998054e-07,
+      "magnitude_relative_discrepancy": 4.4496722611490255e-07,
+      "phase_discrepancy_rad": 2.9826502540663437e-09,
+      "outgoing_real_mode_energy": 0.710077036201452,
+      "news_Fourier_quadrature_variation": 8.364074193430785e-16,
+      "output_differentiation_IBP_relative_difference": 1.9466835728089812e-10,
+      "primitive_Fourier_quadrature_variation": 6.168469276561045e-16,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        -3.1404591140838355e-09,
+        2.5505837156673906e-09
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_order4_resources.json": "39726adef57f9d127023b83faf41ad1e3ee9a7ade8c9f9ef247118365e591206",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_order4_metadata.txt": "c9be767a347f24193f33baea2119663e864464c7f88d2ddcb126db21ae4717f4",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_order4_wave.csv": "12eefb34f3c7a654d5688b310a06ebaeb778c84a4d0bee58b9672dfa7cf3a39e"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "primitive_fine",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.6094213629589742,
+        -0.5958892389246756
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 4.651152165094823e-07,
+      "magnitude_relative_discrepancy": 4.4521878447762583e-07,
+      "phase_discrepancy_rad": 1.345823415837395e-07,
+      "outgoing_real_mode_energy": 0.7100770362567921,
+      "news_Fourier_quadrature_variation": 8.611341436733754e-16,
+      "output_differentiation_IBP_relative_difference": 1.9466817515556305e-10,
+      "primitive_Fourier_quadrature_variation": 5.170865220122325e-16,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        -3.642886370751403e-09,
+        2.8581094400257275e-09
+      ],
+      "energy_quadrature_variation": 2.220446049250313e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_primitive_fine_resources.json": "9d4b5a8be2c554b319029d6055c9148ac7878ef24647f398ba6357e6cd7c4f79",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_primitive_fine_metadata.txt": "5981c414649c131918c41875d4d37e8843535502e830b70f9a82382addfa8c84",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_primitive_fine_wave.csv": "d020cc4eea477cfd3787452a693f82c8fe1885d4567b9fa88db29bfef8601f3d"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "label": "time_extended",
+      "ell": 2,
+      "omega": 0.35,
+      "carrier_R": [
+        -0.6094213650497278,
+        -0.5958892375707483
+      ],
+      "stationary_R": [
+        -0.6094215540887231,
+        -0.5958895862432615
+      ],
+      "relative_complex_discrepancy": 4.653334011168728e-07,
+      "magnitude_relative_discrepancy": 4.4457546327337716e-07,
+      "phase_discrepancy_rad": 1.374330385796258e-07,
+      "outgoing_real_mode_energy": 0.7100770362568027,
+      "news_Fourier_quadrature_variation": 8.364074193430786e-17,
+      "output_differentiation_IBP_relative_difference": 1.946679888838195e-10,
+      "primitive_Fourier_quadrature_variation": 3.2068344758722084e-16,
+      "input_Fourier512_1024_relative_difference": 9.535054130370411e-15,
+      "output_window_DC_from_endpoint": [
+        -2.9543277434176005e-10,
+        1.946448026646661e-10
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_time_extended_resources.json": "9c3d2d82c2867a6fa86c4d542ca90a91725869d0c8a7d6b11ea1f553df00e3dd",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_time_extended_metadata.txt": "297967f0b870c94a53430047737cd1f84917760c70cfce056e2ff0da1c8ad584",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot2_time_extended_wave.csv": "489d975656442552f65064603af3bc04215603966170ea6237d7a85b68dec946"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "coarse",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.5913556942146614,
+        -0.7923707394655858
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 0.01103725840131761,
+      "magnitude_relative_discrepancy": 0.010975129792196458,
+      "phase_discrepancy_rad": 0.001175914690153877,
+      "outgoing_real_mode_energy": 0.9771706918635754,
+      "news_Fourier_quadrature_variation": 1.1354030678995704e-15,
+      "output_differentiation_IBP_relative_difference": 4.2707604869667157e-07,
+      "primitive_Fourier_quadrature_variation": 8.399660154573833e-16,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        2.6900417965279223e-09,
+        1.0994792743381061e-10
+      ],
+      "energy_quadrature_variation": 2.220446049250313e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_coarse_resources.json": "5fc9d038dd2173c72b2becc36cb445703088281e4d594cb22cd8bfcb4f131784",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_coarse_metadata.txt": "e65b30b80e94e2213ac1619d99f8a24ca1e44973cb7c32b48bbf04225bcfcb7a",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_coarse_wave.csv": "9cb57ffd72d9f63aeb3a1cc661b2674fc4bbe7622e7bf2a5c3b4848ed523ea0e"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "medium",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.59677781026341,
+        -0.8015767298508543
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 0.00035056015739015205,
+      "magnitude_relative_discrepancy": 0.00035026641946379005,
+      "phase_discrepancy_rad": 1.4350312758870155e-05,
+      "outgoing_real_mode_energy": 0.9985847387431659,
+      "news_Fourier_quadrature_variation": 1.6695298749798652e-16,
+      "output_differentiation_IBP_relative_difference": 2.6987670120179692e-08,
+      "primitive_Fourier_quadrature_variation": 1.6799320309147667e-16,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        7.348818485407946e-10,
+        1.237379254556837e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_medium_resources.json": "47d96caee09d1c12351a1531d0f2d8440b1c99c9d24e0c6634e8e371ddfdcf9b",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_medium_metadata.txt": "5aa493cd3176e38a4626c85afefebdf7d1bea39864d5eb87b9afcd49b4da15f7",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_medium_wave.csv": "2c0e281efd34b91fde9a420be4f5281f8ae77a056eba09128d59a5c560a43481"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "fine",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.5969687309635718,
+        -0.8018574573403748
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 1.0972726157211926e-05,
+      "magnitude_relative_discrepancy": 1.0971582415424393e-05,
+      "phase_discrepancy_rad": 1.584263172181326e-07,
+      "outgoing_real_mode_energy": 0.9992726114278428,
+      "news_Fourier_quadrature_variation": 0.0,
+      "output_differentiation_IBP_relative_difference": 1.6866576479231926e-09,
+      "primitive_Fourier_quadrature_variation": 1.8782211093523484e-16,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        7.129343556723685e-10,
+        1.2459362821544708e-09
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_fine_resources.json": "6466dd04278d51067326d50890f9868a9bfd33904e9312001689706b0f1f8a57",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_fine_metadata.txt": "cc1a1a74f205ab96dd5fb1b24a2c736e646fcf734d3bb897d492115005ce9856",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_fine_wave.csv": "019661a78d6ed6db20da247cdcd1979bd2ab5272989000467c2c8996d7ae7344"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "boundary_outer",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.5969634049969685,
+        -0.8018491209806166
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 2.0849127448187288e-05,
+      "magnitude_relative_discrepancy": 2.08419265703685e-05,
+      "phase_discrepancy_rad": 5.479219292547525e-07,
+      "outgoing_real_mode_energy": 0.9992526234736159,
+      "news_Fourier_quadrature_variation": 7.083215375950749e-16,
+      "output_differentiation_IBP_relative_difference": 1.6874156544311327e-09,
+      "primitive_Fourier_quadrature_variation": 1.8782211093523484e-16,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        -1.5565547913023516e-11,
+        -8.408450865731969e-13
+      ],
+      "energy_quadrature_variation": 2.220446049250313e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_boundary_outer_resources.json": "4fe82133a3fc83c1ed3ef06776da1a4f41299e01d552ab75f5d7240c6ef06933",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_boundary_outer_metadata.txt": "228056884c4a5c82fbf622bd23bcd8446e26f573609b29973c8a87fda5c60908",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_boundary_outer_wave.csv": "608441854ebdb66c4c7e27cfc6cfb6229b828ea7098d615accbd53ecc78dacc6"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "boundary_inner",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.5969687309007425,
+        -0.8018574573132019
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 1.0972785978619799e-05,
+      "magnitude_relative_discrepancy": 1.0971641749367296e-05,
+      "phase_discrepancy_rad": 1.5846049834148447e-07,
+      "outgoing_real_mode_energy": 0.9992726113082663,
+      "news_Fourier_quadrature_variation": 2.3610717919835833e-16,
+      "output_differentiation_IBP_relative_difference": 1.6866578260873878e-09,
+      "primitive_Fourier_quadrature_variation": 0.0,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        7.129343589117316e-10,
+        1.2459362890342573e-09
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_boundary_inner_resources.json": "29ee0ae13ffcbec3c15e7b73ec4176054b976cc39365c0ba7edc9f52a1f908b3",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_boundary_inner_metadata.txt": "2fc92a8921234f8ef0e07961c30c31bde8be6f66de66697ab8112a9c6be6a579",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_boundary_inner_wave.csv": "68521b24255b3442b0a0c9c52336c9952ab940194ac57df220fcafc03b20df84"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "order2",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.5968718691069634,
+        -0.8019295747791437
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 0.000121453413862997,
+      "magnitude_relative_discrepancy": 1.0959876865676384e-05,
+      "phase_discrepancy_rad": 0.00012095855988546223,
+      "outgoing_real_mode_energy": 0.9992726104974082,
+      "news_Fourier_quadrature_variation": 3.079592560183829e-15,
+      "output_differentiation_IBP_relative_difference": 1.6866577400064461e-09,
+      "primitive_Fourier_quadrature_variation": 2.8902643512904666e-15,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        5.251569056951578e-08,
+        9.432542106307335e-08
+      ],
+      "energy_quadrature_variation": 2.220446049250313e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_order2_resources.json": "3c69c1257a1713556c8aef367b4d33fd886125085613b0e6605348979c914de3",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_order2_metadata.txt": "34b526a9b358c46e6718f854eff11edda5ef59b1e42db1c6a71f403e7f9436ba",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_order2_wave.csv": "bffa9a1ce62669cfc6ff7bac245ad2287c16002e0fb0fa42bfeeaa6c3e735162"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "order4",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.5969689811212924,
+        -0.801857272072417
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 1.0971870377614098e-05,
+      "magnitude_relative_discrepancy": 1.0970804023913037e-05,
+      "phase_discrepancy_rad": 1.529670188971584e-07,
+      "outgoing_real_mode_energy": 0.9992726126655689,
+      "news_Fourier_quadrature_variation": 3.441824009833116e-16,
+      "output_differentiation_IBP_relative_difference": 1.6866577577959839e-09,
+      "primitive_Fourier_quadrature_variation": 0.0,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        -5.0142861074010885e-12,
+        1.237836168977047e-11
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_order4_resources.json": "2d2667786dc5a3f118a931641a229532652ba79b24f69bc00243508229a159b9",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_order4_metadata.txt": "354c6e7b31b3bb66306ab0c9c3b8440b11c4e0e05f926e0be64f316f7b083a22",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_order4_wave.csv": "312c28458d1d24bb3c2e34bf5bc3d08140c99210da8179bea18472de3b1b7703"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "primitive_fine",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.5969687309634545,
+        -0.8018574573403187
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 1.0972726273249632e-05,
+      "magnitude_relative_discrepancy": 1.0971582530590863e-05,
+      "phase_discrepancy_rad": 1.584263778831407e-07,
+      "outgoing_real_mode_energy": 0.9992726114273478,
+      "news_Fourier_quadrature_variation": 2.3610717919835833e-16,
+      "output_differentiation_IBP_relative_difference": 1.6866576479231926e-09,
+      "primitive_Fourier_quadrature_variation": 0.0,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        7.129303900439991e-10,
+        1.2459810265550133e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_primitive_fine_resources.json": "6faad1fbf8916275c24f6bdf741751a0f0ddf131159b4ab0b6886bafdee4960a",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_primitive_fine_metadata.txt": "9f222bfc42efa25a3dfce969910af385dea8010352a3118d9c89f890612da051",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_primitive_fine_wave.csv": "6e3e5228e766f70e84278620567af9e12370133ba94ea397514f2ff14304f9be"
+      }
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "label": "time_extended",
+      "ell": 4,
+      "omega": -0.6,
+      "carrier_R": [
+        -0.5969687266811367,
+        -0.8018574532873681
+      ],
+      "stationary_R": [
+        -0.5969754077637746,
+        -0.8018661605054733
+      ],
+      "relative_complex_discrepancy": 1.0978550389939337e-05,
+      "magnitude_relative_discrepancy": 1.0977392558936385e-05,
+      "phase_discrepancy_rad": 1.5944136439833067e-07,
+      "outgoing_real_mode_energy": 0.9992726114278431,
+      "news_Fourier_quadrature_variation": 4.1738246874496627e-16,
+      "output_differentiation_IBP_relative_difference": 1.6866577142414794e-09,
+      "primitive_Fourier_quadrature_variation": 1.8782211093523484e-16,
+      "input_Fourier512_1024_relative_difference": 9.683273767692058e-15,
+      "output_window_DC_from_endpoint": [
+        -9.514577257453592e-12,
+        8.277785050017372e-10
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_time_extended_resources.json": "bdbd867ea00076ee986a86347f3c4d3d98a2ca24ddab834c6ca31882cd8e461e",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_time_extended_metadata.txt": "e2ac6fa775d0ae8e27e8bf5816dbc5a59a3f7c8435c9d2f6bd17596c60cb1d75",
+        "data/raw/p4/linear_packet_packet_T2_generic_slot3_time_extended_wave.csv": "7f1799ef0bb283fbd055b0499cf0539789a8b0c84d9a54a0c6fb87ae0434fd27"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "coarse",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028579147091071,
+        0.5961080326804371
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 2.600562477604499e-06,
+      "magnitude_relative_discrepancy": 2.1852421525585728e-06,
+      "phase_discrepancy_rad": 1.40983909641733e-06,
+      "outgoing_real_mode_energy": 0.9998967270489909,
+      "news_Fourier_quadrature_variation": 1.779576384502209e-15,
+      "output_differentiation_IBP_relative_difference": 1.6876546841133506e-09,
+      "primitive_Fourier_quadrature_variation": 1.691696302137071e-15,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        -3.9875343927451914e-08,
+        1.1085363023048853e-08
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_coarse_resources.json": "1ae95aa63c6d62eeb9faf725d79c589aff40aa2a4ba32e33223c18d9fda65cdc",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_coarse_metadata.txt": "eecf25476b79ea597e62c24af481fca58d76305720600353c799bf2df81ff3ab",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_coarse_wave.csv": "2e79567f94afff9b91a899fdb886abbb61faa67e342f49e6ded019d2c3820c88"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "medium",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028596234528382,
+        0.5961092868175398
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 1.3996748018758493e-06,
+      "magnitude_relative_discrepancy": 6.560949144267037e-08,
+      "phase_discrepancy_rad": 1.3981362858382793e-06,
+      "outgoing_real_mode_energy": 0.9999019805099711,
+      "news_Fourier_quadrature_variation": 4.563481960680455e-16,
+      "output_differentiation_IBP_relative_difference": 1.0548916092765114e-10,
+      "primitive_Fourier_quadrature_variation": 3.175271702632386e-16,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        -4.006146568204193e-08,
+        1.0383100642156456e-08
+      ],
+      "energy_quadrature_variation": 2.220446049250313e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_medium_resources.json": "14d287c115cd34b1009d5b79204895d7622d77d03631d2d1594c6b1dccd6dff3",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_medium_metadata.txt": "d09151c5d135089aa92ffefceb7f1398eb11a1d817dada9d4837abc0b9dce76e",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_medium_wave.csv": "6759400519f6591c28b840cd7812d6d384329023e1e60bcf0f5b4a6c0b18438b"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "fine",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028596736635714,
+        0.5961093248576652
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 1.3987485710539464e-06,
+      "magnitude_relative_discrepancy": 2.616834761999471e-09,
+      "phase_discrepancy_rad": 1.3987461249956822e-06,
+      "outgoing_real_mode_energy": 0.9999021385879541,
+      "news_Fourier_quadrature_variation": 1.8948827461429727e-16,
+      "output_differentiation_IBP_relative_difference": 5.778468898834176e-12,
+      "primitive_Fourier_quadrature_variation": 3.9384398288463214e-16,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        -4.0156196493884545e-08,
+        1.0011473279841524e-08
+      ],
+      "energy_quadrature_variation": 2.220446049250313e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_fine_resources.json": "fd73bdba2ab137c70a0aeac020daa89da6f9b9a640dcd743ae5f20b9457e7a00",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_fine_metadata.txt": "39c7c718b4e97f7e382bf00bf24950c2350c88f000a91da0bb490bab4f1564f8",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_fine_wave.csv": "bfa1e60a6b52583bdb0cbaac32239c7c9d7196571bdc7cbfd90f5a4f46a0219b"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "boundary_outer",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028604531927337,
+        0.5961082735653241
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 8.999575718630639e-08,
+      "magnitude_relative_discrepancy": 3.448675279453036e-09,
+      "phase_discrepancy_rad": 8.992965569246666e-08,
+      "outgoing_real_mode_energy": 0.9999021321879701,
+      "news_Fourier_quadrature_variation": 8.474173259534329e-17,
+      "output_differentiation_IBP_relative_difference": 6.586979717736478e-12,
+      "primitive_Fourier_quadrature_variation": 2.4908880573356194e-16,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        1.7631768695191447e-10,
+        -5.867802416658726e-11
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_boundary_outer_resources.json": "9e7431171b0ce20a9584e21d56b2cb799279556851f9776803d57cdec84f5689",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_boundary_outer_metadata.txt": "f60ee096cc31cbc6b7814722194618f77d5cb8daf76ea9c31b2b368ab8317127",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_boundary_outer_wave.csv": "f79dd5bddce204571c541be9a0f27d758620fef26f247b4672e8d52786e07acb"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "boundary_inner",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028596736637347,
+        0.5961093248582873
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 1.3987489722151043e-06,
+      "magnitude_relative_discrepancy": 2.616332812598492e-09,
+      "phase_discrepancy_rad": 1.3987465271130244e-06,
+      "outgoing_real_mode_energy": 0.9999021385892978,
+      "news_Fourier_quadrature_variation": 8.474173259534329e-17,
+      "output_differentiation_IBP_relative_difference": 5.778712738104343e-12,
+      "primitive_Fourier_quadrature_variation": 3.175271702632386e-16,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        -4.015619648784202e-08,
+        1.001147328202321e-08
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_boundary_inner_resources.json": "a299dbf583ad1fe708221e96b2e90bc9b22bfb004b6e17e4cc5cdd40d66db495",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_boundary_inner_metadata.txt": "60309e6be8034dc897a7ef62eff625811d5ffa4cd60405146f475320c209689e",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_boundary_inner_wave.csv": "271244ccfc3cb7bffb1586e02dcd2c34fa62c23548c2b7a8db12768fa4822f03"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "order2",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028635612510452,
+        0.5961040045095768
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 5.190905279449039e-06,
+      "magnitude_relative_discrepancy": 5.2920544663733695e-08,
+      "phase_discrepancy_rad": 5.190635651038489e-06,
+      "outgoing_real_mode_energy": 0.9999021078559989,
+      "news_Fourier_quadrature_variation": 3.4160484511052504e-15,
+      "output_differentiation_IBP_relative_difference": 5.7788425095386186e-12,
+      "primitive_Fourier_quadrature_variation": 3.943359805566395e-15,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        2.2064570671368436e-07,
+        -8.962547778912747e-08
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_order2_resources.json": "562cdd8df20a90e33a98b147471c19574902e63fec034e98f0ab38e3203e9054",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_order2_metadata.txt": "0a1ab93b29a830baa77c3f720508da02a18403fda7f4fbccd9963af7358feeb0",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_order2_wave.csv": "8aaf59b5210a091afb8fd50e39c5339a0e4a4ae1f0d5e5fa2b6c33bd1527e182"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "order4",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028605181793409,
+        0.59610819043904
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 1.5577482663950458e-08,
+      "magnitude_relative_discrepancy": 8.255749765233668e-10,
+      "phase_discrepancy_rad": 1.555559037728509e-08,
+      "outgoing_real_mode_energy": 0.9999021381123616,
+      "news_Fourier_quadrature_variation": 1.6948346519068658e-16,
+      "output_differentiation_IBP_relative_difference": 5.778733517002906e-12,
+      "primitive_Fourier_quadrature_variation": 1.761323836518602e-16,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        5.394997416227031e-10,
+        -2.6069141942252792e-11
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_order4_resources.json": "4365f975953318549f53f784864caee1f9526713a1a4169c1210ad27e2f28acf",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_order4_metadata.txt": "31a3eaa35b742c01e5b90149e9506bb959be6165f69ed30a06188981b14eb7d2",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_order4_wave.csv": "07b8ca5c4c1395845d4d62dba5e4629f7799aee5be6aa9bedf104fc6936dfe20"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "primitive_fine",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028596736635695,
+        0.5961093248576651
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 1.3987485720929238e-06,
+      "magnitude_relative_discrepancy": 2.6168363163661186e-09,
+      "phase_discrepancy_rad": 1.3987461260653847e-06,
+      "outgoing_real_mode_energy": 0.9999021385879503,
+      "news_Fourier_quadrature_variation": 1.6948346519068658e-16,
+      "output_differentiation_IBP_relative_difference": 5.778686876899812e-12,
+      "primitive_Fourier_quadrature_variation": 1.9692199144231607e-16,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        -4.015619622460996e-08,
+        1.0011475931414899e-08
+      ],
+      "energy_quadrature_variation": 2.220446049250313e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_primitive_fine_resources.json": "62a0b19bf8d82b602f82e6b542ebd4c1b3d10b81e3f65cecdc7836506e043bf9",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_primitive_fine_metadata.txt": "d05829c678bda94be64edfed7f64960de26a1707aab4fd0b605ef55cd5f5df11",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_primitive_fine_wave.csv": "27ff19547502f92ecf21a76950e90efcec50904abf4024abd8b28046fa8634d6"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "label": "time_extended",
+      "ell": 2,
+      "omega": 0.15,
+      "carrier_R": [
+        -0.8028596700246555,
+        0.5961092941124376
+      ],
+      "stationary_R": [
+        -0.8028605095693475,
+        0.5961082034201413
+      ],
+      "relative_complex_discrepancy": 1.37643656532036e-06,
+      "magnitude_relative_discrepancy": 2.3867377924973374e-08,
+      "phase_discrepancy_rad": 1.376229636274094e-06,
+      "outgoing_real_mode_energy": 0.9999021385879557,
+      "news_Fourier_quadrature_variation": 3.4939911438844735e-16,
+      "output_differentiation_IBP_relative_difference": 5.778821724632655e-12,
+      "primitive_Fourier_quadrature_variation": 8.80661918259301e-17,
+      "input_Fourier512_1024_relative_difference": 9.321590884465372e-15,
+      "output_window_DC_from_endpoint": [
+        -1.994942574953485e-08,
+        1.4660263860801687e-09
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_time_extended_resources.json": "b061aa142f3128cb74bf0132aac70a939a5f1d4795ff98d34e89d34b8e1e987a",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_time_extended_metadata.txt": "1f35d1f9492b8b70911b73791ce752b5fbd39e5ecea105f38a12bf88a613fc55",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot1_time_extended_wave.csv": "3895e54b41d0590684f2877da0c11a85ab07610e14f380a2b2ba0f7ff4b580ec"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "coarse",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.13449057404040196,
+        -0.9900465719794682
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 0.0008630070206233053,
+      "magnitude_relative_discrepancy": 0.0008602973195469669,
+      "phase_discrepancy_rad": 6.836417456983054e-05,
+      "outgoing_real_mode_energy": 0.9982248928865933,
+      "news_Fourier_quadrature_variation": 3.1936796011180178e-15,
+      "output_differentiation_IBP_relative_difference": 8.524389227834565e-08,
+      "primitive_Fourier_quadrature_variation": 3.6163282054469446e-15,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        1.2818253150724797e-08,
+        1.6122601574619496e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_coarse_resources.json": "ebcda6f0890898afe64766ed8a23eb1ad6380289cf6c5fb148a70fd9f11a453b",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_coarse_metadata.txt": "a1482b45cc8704311700751565ddd7da399ded1c018749c618ee4c6510464463",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_coarse_wave.csv": "fa6697ebbbee2505e42478e473d98fa547e3532cb095075f5d0a80f20e09cb8e"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "medium",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.13467065100753564,
+        -0.9908629899021202
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 2.7068149776744666e-05,
+      "magnitude_relative_discrepancy": 2.706754641935231e-05,
+      "phase_discrepancy_rad": 1.8073199546100884e-07,
+      "outgoing_real_mode_energy": 0.9999438579102796,
+      "news_Fourier_quadrature_variation": 6.286070026566527e-16,
+      "output_differentiation_IBP_relative_difference": 5.332956485536974e-09,
+      "primitive_Fourier_quadrature_variation": 1.0154489507961452e-15,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        1.2677748177202793e-08,
+        2.1691524472933034e-09
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_medium_resources.json": "bcc5f5c0ed96931635d6d2252b582ebc1ca198e8d6562fdc8c5aa4dbf85e32c3",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_medium_metadata.txt": "d144a8ed2bdd467cf5b3cd4f6919c08b78a875025287c8ff1c3a35fcde291266",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_medium_wave.csv": "a56a2525c8010b3e4619627b89babea06c8b875bb368f6b326b544a7d5c794a8"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "fine",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.1346752814298333,
+        -0.9908888299319999
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 1.5381591614853756e-06,
+      "magnitude_relative_discrepancy": 8.393189382317825e-07,
+      "phase_discrepancy_rad": 1.2889835997416004e-06,
+      "outgoing_real_mode_energy": 0.9999980018633643,
+      "news_Fourier_quadrature_variation": 3.737919242917335e-16,
+      "output_differentiation_IBP_relative_difference": 3.3251919061079183e-10,
+      "primitive_Fourier_quadrature_variation": 2.507472456470314e-16,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        1.2732515991872016e-08,
+        1.896926632245691e-09
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_fine_resources.json": "0fb2e0493ac66dc6e2f5d424e996bb124e16a4f8725eabf029b3ddf365fdfc1b",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_fine_metadata.txt": "61faad0c05a0c0a54340b93b705467eef64db754bd7dce0d567c498650197688",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_fine_wave.csv": "3f92b8c352072ee6007a09ef4b8e6c5922fcd5813e8331e8ec164127a8702aee"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "boundary_outer",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.1346738984952833,
+        -0.9908881434360179
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 1.7058434493551607e-06,
+      "magnitude_relative_discrepancy": 1.7058073367573054e-06,
+      "phase_discrepancy_rad": 1.109971197901557e-08,
+      "outgoing_real_mode_energy": 0.9999962261167907,
+      "news_Fourier_quadrature_variation": 3.1343405705878916e-16,
+      "output_differentiation_IBP_relative_difference": 3.333236607116723e-10,
+      "primitive_Fourier_quadrature_variation": 2.507472456470314e-16,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        -1.0430488563823049e-14,
+        -2.6008327396094337e-12
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_boundary_outer_resources.json": "381b9206386b17a580e1a1875619432cef16fb2f75e6294faf22ffbb139347de",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_boundary_outer_metadata.txt": "3711fe27ee3c53bdd7c725c7ccba21a9804450476ec199c41e9c3a1d5993d465",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_boundary_outer_wave.csv": "880b6abbfacbfd6fe9fbaa1bb44e7d021d896666b4911111f86adf433d5675a4"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "boundary_inner",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.13467528142980928,
+        -0.990888829932097
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 1.5381590798247723e-06,
+      "magnitude_relative_discrepancy": 8.393188453061052e-07,
+      "phase_discrepancy_rad": 1.2889835628877997e-06,
+      "outgoing_real_mode_energy": 0.9999980018635628,
+      "news_Fourier_quadrature_variation": 3.737919242917335e-16,
+      "output_differentiation_IBP_relative_difference": 3.325193081012838e-10,
+      "primitive_Fourier_quadrature_variation": 3.546101555217298e-16,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        1.2732515988845665e-08,
+        1.896926632291758e-09
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_boundary_inner_resources.json": "5c358c2dcd0377281beb1d9b86fcaef84c50606ac97395d084a2c55dfdee5ca6",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_boundary_inner_metadata.txt": "6fe30743ba6431ec1796ad2c793f3589772d39ab14f9f50dd1dd6809bb8b2390",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_boundary_inner_wave.csv": "6df3b581cd05fc7f574c3c8d9c23fd8975bf8394d280c8bd1683b6c44e8e3010"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "order2",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.1350819310155012,
+        -0.9908336434823888
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 0.00041166689628894317,
+      "magnitude_relative_discrepancy": 6.731031518550944e-07,
+      "phase_discrepancy_rad": 0.00041166648745795354,
+      "outgoing_real_mode_energy": 0.9999980299172613,
+      "news_Fourier_quadrature_variation": 8.662607684060747e-15,
+      "output_differentiation_IBP_relative_difference": 3.325193931791144e-10,
+      "primitive_Fourier_quadrature_variation": 8.048361645754978e-15,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        9.887487073078134e-07,
+        2.3068784057851112e-07
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_order2_resources.json": "d4e947b7de7a15c447389578c2d969ae02839a1c253d1190c29d24cf915cbf33",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_order2_metadata.txt": "be5a0dbfdf399783fcd1517e00c76877336e83cadfb3fb3782930ec76105a290",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_order2_wave.csv": "baeb6281f64b7027b559a1cd13826f9878e69657f8d67be0c5fdf13fc5bd409f"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "order4",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.13467398319984583,
+        -0.9908890049434289
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 8.410026833360602e-07,
+      "magnitude_relative_discrepancy": 8.407407005382492e-07,
+      "phase_discrepancy_rad": 2.099019159422457e-08,
+      "outgoing_real_mode_energy": 0.999998008087658,
+      "news_Fourier_quadrature_variation": 1.9712873202910464e-16,
+      "output_differentiation_IBP_relative_difference": 3.3251946079196203e-10,
+      "primitive_Fourier_quadrature_variation": 1.1213757728752007e-16,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        1.4117865396827365e-10,
+        1.4325800448176811e-11
+      ],
+      "energy_quadrature_variation": 0.0,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_order4_resources.json": "3135f653de4f4e0f85edce99f7173ecbacee2ff4f08a67ff4e8d93ed29769fff",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_order4_metadata.txt": "816647217f939d976a02c15033f980e0d8329c6ab85febbc3567fe178a645fcf",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_order4_wave.csv": "302e8a2a2ca414593aa3512a18cc58eba47e42349cf2c21754c88652070fff4e"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "primitive_fine",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.1346752814297991,
+        -0.9908888299318644
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 1.53815922412562e-06,
+      "magnitude_relative_discrepancy": 8.393190771206979e-07,
+      "phase_discrepancy_rad": 1.2889835841202188e-06,
+      "outgoing_real_mode_energy": 0.9999980018631442,
+      "news_Fourier_quadrature_variation": 3.343296608627084e-16,
+      "output_differentiation_IBP_relative_difference": 3.325191943512772e-10,
+      "primitive_Fourier_quadrature_variation": 2.644759470812509e-16,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        1.2732525461382286e-08,
+        1.896943545030806e-09
+      ],
+      "energy_quadrature_variation": 2.220446049250313e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_primitive_fine_resources.json": "2fcc20ecb651a94b77eec0af182f1c3ad08ece13b4845615a08f236e71f34455",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_primitive_fine_metadata.txt": "ce19901f8c20d1316f7e98eae89c293d211e85a2f7491456272d7a18c25230e8",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_primitive_fine_wave.csv": "387ae65563230b5df969bbada84f54fabe5f06969ded3ba292e226f4b6f0d070"
+      }
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "label": "time_extended",
+      "ell": 4,
+      "omega": -0.4,
+      "carrier_R": [
+        0.1346752597450714,
+        -0.9908888644902707
+      ],
+      "stationary_R": [
+        0.13467411722480754,
+        -0.9908898351980102
+      ],
+      "relative_complex_discrepancy": 1.4992086432087065e-06,
+      "magnitude_relative_discrepancy": 8.079959017825026e-07,
+      "phase_discrepancy_rad": 1.2628422178437623e-06,
+      "outgoing_real_mode_energy": 0.9999980018633671,
+      "news_Fourier_quadrature_variation": 4.179120760783855e-16,
+      "output_differentiation_IBP_relative_difference": 3.3251908434175744e-10,
+      "primitive_Fourier_quadrature_variation": 1.1213757728752007e-16,
+      "input_Fourier512_1024_relative_difference": 9.862725611978528e-15,
+      "output_window_DC_from_endpoint": [
+        4.612427135997057e-09,
+        8.295580045354032e-09
+      ],
+      "energy_quadrature_variation": 1.1102230246251565e-16,
+      "physical_news_map": "n_out=g*dT(Gchi_prime); corrected leading coefficient, no fitted phase/amplitude",
+      "scope": "independent linear parent only; no mixed quadratic news or cubic absorption",
+      "input_sha256": {
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_time_extended_resources.json": "aaacee6dc4819b820147340537928727fccf4f1bd4b550337b1f8b81040ae084",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_time_extended_metadata.txt": "4f16cfb78fdbcee13f1f7a505f3fdeb1d885132da9eeffed86e9da0e7c991e07",
+        "data/raw/p4/linear_packet_packet_T1_cancellation_slot3_time_extended_wave.csv": "e894cf7ff840123e7947d7326234fa0459132e979d095db81da05a05e5cafc09"
+      }
+    }
+  ],
+  "provenance_missing_hash_map_and_wrong_command_accepted": true,
+  "scope": "linear only; no PDE rerun and no P4.5 claim"
+}

@@ -1,3 +1,9 @@
+Current development:45 actual independent linear parent evolutions and
+controls are complete; see LINEAR_PACKET_VALIDATION.md and independent
+review. This supersedes older statements that no physical linear time
+output exists. No complete quadratic GR wave-packet result orP4.5 PASS
+follows; the earlier benchmark limitations below remain applicable.
+
 # Independent finite-packet and time-domain validation — evidence audit
 
 Current implementation update: packet cases/grids are preregistered,

@@ -53,3 +53,12 @@ Failed initial /usr/bin/time launch is retained in data/raw/p4/linear_resources.
 - KS local equations/method: src/jl/p4_ks_evolution.jl; tests/p4_ks_evolution.jl and p4_ks_manufactured.jl; ks_evolution_* and ks_manufactured_* logs.38 local checks and10 manufactured evolution checks; no physical GR packet claim.
 - Independent scoped review: KS_AND_CONTROLS_INDEPENDENT_REVIEW.md; ks_controls_independent_review/* contains fresh exact algebra/source inventory, provenance, boundary and comparison replay. Review metadata-number minor repaired with complex_scale_metadata_RED/GREEN tests; author disposition below/ledger. No second review pass requested.
 - Full current Python regression/resources: post_review_full_python_suite.log and corresponding resources JSON. This is software validation, not a physical Phase4 gate.
+
+## Actual independent linear packets and complete exterior preparation
+
+- Preregistration6ddd738: configs/validation.yaml ks_linear_packet_qualification_v2. Same physical inputs/thresholds; pure linear scope explicit.
+- src/jl/p4_{time_boundary,linear_packet,linear_packet_run}.jl; src/p4_linear_packet_jobs.py.45 successful physical parent evolutions: linear_packet_{case}_slot{slot}_{profile}_{wave,final,metadata,resources}.csv/txt/json plus actual logs; exact seven input files archived in linear_packet_source_versions. Duplicate T1slot2/T2slot1 parent alias explicit.
+- src/p4_linear_packet_analysis.py and p4_linear_packet_budget.py; linear_packet_qualification.json/log; results/benchmarks/linear_packet_carriers.json; LINEAR_PACKET_VALIDATION.md. Actual output differentiated to physical leading news; signed complex carrier and independent-control errors, not whole-band/second-order acceptance.
+- Independent LINEAR_PACKET_INDEPENDENT_REVIEW.md and linear_packet_independent_review/*; important provenance admission gap repaired with four adversarial RED/GREEN subcases and current45-record reanalysis. Exact old analyzer preserved at the recorded hash, fixture links portable. Author disposition: LINEAR_PACKET_REVIEW_RESPONSE.md.
+- Python85/85: linear_packet_full_python_suite.log/resources.json. New Julia37/12 boundary/history checks and actual logs. Initial worker docstring failure preserved in linear_packet_history/launcher_docstring_failure.
+- Candidate full exterior: CHARACTERISTIC_EXTERIOR_PLAN.md, src/p4_characteristic_identity.py and p4_characteristic_source.py; exact full49/54/54 finite-q operator conversion and coordinate identity results/logs. No exterior/nonlinear PDE orP4.5 PASS claim.

@@ -1,0 +1,12 @@
+status=EXECUTED_INDEPENDENT_LINEAR_PACKET_NOT_QUADRATIC_VALIDATION
+case=packet_T2_generic slot=1 label=fine ell=2 omega=0.25 A=1.056076002197598 width=64.0 g=3.4641016151377544
+profile=(1.5, 200.0, 0.125, 0.025, 3, 0.025, 400.0) steps=48896 maximum_field=0.6763181098555002 elapsed_seconds=10.284189939498901
+coordinate=T=t+x-r physical_retarded_u=T+r-2x no_frequency_scattered_output_input=true
+finite_asymptotic_boundary=true causal_zero_past_primitives=true no_quadratic_source_evolved=true
+src/jl/p4_linear_packet.jl sha256=66bfb8bff568575113c3c1e9898cc9d8377c2e1fef16214760886d56a9685d9f
+src/jl/p4_linear_packet_run.jl sha256=8a5923ff5a890676017f396cde8cb319867742e5b92cbb4b095d9f1e6d27ad8b
+src/jl/p4_time_boundary.jl sha256=12be58457d7e463a910c98b063f108b7b410a25ff6cdbacc4e04e57455930428
+src/jl/p4_packet_profile.jl sha256=2524563cdd2fe459d33b025357fd6564ea1e91bce7280380b1ec48a83e556193
+src/jl/p4_ks_evolution.jl sha256=26cb867b75314b5ded876300cb55e366797a961bd773046dd2b1fc25bd3d1cc8
+configs/validation.yaml sha256=2b80eadbac2b462dbcd50473efb1dcc376719d4de2ecbc3ae1ac3b67a210469a
+data/processed/p4/packet_input_parameters.csv sha256=60f8c834c6aafb198c0a011d6757f3f27bad5ddc3097909f9fac5658f6766e7e

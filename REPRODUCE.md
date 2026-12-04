@@ -215,3 +215,27 @@ requirements-phase3-v9.txt and the existing production runtime requirements;
 the absolute tools directory is a local dependency installation, not a
 required proof input. All optional exact source caches can be regenerated
 from the pinned complete source.
+
+Independent physical linear packet carrier stage (quadratic gate incomplete):
+
+```bash
+python3 src/p4_linear_packet_jobs.py packet_T2_generic coarse 1
+PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 src/p4_linear_packet_analysis.py
+PYTHONPATH=src python3 src/p4_linear_packet_budget.py
+OPENBLAS_NUM_THREADS=1 JULIA_DEPOT_PATH=/liuyutian/BH_TI/tools/depot /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no tests/p4_time_boundary.jl
+OPENBLAS_NUM_THREADS=1 JULIA_DEPOT_PATH=/liuyutian/BH_TI/tools/depot /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no tests/p4_linear_packet_smoke.jl
+python3 src/p4_characteristic_identity.py
+python3 src/p4_characteristic_source.py
+```
+
+Worker refuses overwriting any existing attempt; execute it in a clean output
+tree after inspecting/preserving prior/live work. All45 registered runs are
+already included with waveform/final state, terminal resources and archived
+exact inputs. Analysis consumes their actual PDE news derivatives and signed
+physical R references. Current guard authenticates the full source map,
+worker command, archived parameters and metadata. The review snapshot and
+historical malicious admission fixture are explicitly distinguished from
+current corrected behavior in its REPLAY.md and author response.
+
+The last two commands only verify candidate exterior coordinates and all
+complete source coefficients; they do not evolve a nonlinear packet.

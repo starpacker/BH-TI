@@ -1,5 +1,7 @@
 # Phase4 technical progress report
 
+Current linear-packet update:45 actual independent physical parent evolutions (five distinct inputs, three levels and six controls) complete; fine carrier max relative discrepancy1.0973e-5, medium/fine max3.3961e-4. Current Python suite85/85 and new Julia boundary/history37/12 pass. Full quadratic packets andP4.5 remain NOT_RUN. LINEAR_PACKET_VALIDATION.md and independent review give precise scope.
+
 Current update: the complete16/32/64 contours and separate64-node R100/T200 boundary are executed. Fine/boundary residue change9.35214e-15; single-node regulator/rescaling/exchange controls and independent scoped replay are complete. Exact horizon-regular full-source compiler and KS manufactured evolution are validated within their explicitly limited scope. Current Python regression81/81 and Julia input/local/manufactured checks588/38/10 pass. Physical GR packet evolution and complete production error ledger remain outstanding; P4.5 NOT_RUN. Later/current ledger sections supersede historical running notes below.
 
 

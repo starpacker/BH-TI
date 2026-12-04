@@ -202,7 +202,7 @@ complex_cyclic_development_v1:
   preserve_all_failed_runs: true
 ks_linear_packet_qualification_v2:
   scope: Independent linear physical packet qualification only; no nonlinear packet gate awarded by this stage
-  preserved_v1: independent_packets_v1 hierarchy and all physical inputs/cases/thresholds remain unchanged in history
+  preserved_v1: independent_packet_PDE_v1 hierarchy and all physical inputs/cases/thresholds remain unchanged in history
   coordinate: T=t+x-r; future horizon excision at r_inner<2
   rationale: exact full-source KS transformation removes coordinate poles using actual parent equation; uniform-r ingoing grid resolves regular ingoing fields without Schwarzschild-time horizon impedance approximation
   inputs: data/processed/p4/packet_input_parameters.csv; same compact chi/news/unit-flux definitions, no fitted amplitude

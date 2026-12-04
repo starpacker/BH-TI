@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_nonfinite_or_duplicate_time_is_rejected (__main__.PacketAnalysis.test_nonfinite_or_duplicate_time_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_packet_analysis.py", line 17, in test_nonfinite_or_duplicate_time_is_rejected
+    self.assertTrue(P.is_file(),'independent PDE output analysis missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : independent PDE output analysis missing
+
+======================================================================
+FAIL: test_physical_news_derivative_on_irregular_last_step (__main__.PacketAnalysis.test_physical_news_derivative_on_irregular_last_step)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_packet_analysis.py", line 12, in test_physical_news_derivative_on_irregular_last_step
+    self.assertTrue(P.is_file(),'independent PDE output analysis missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : independent PDE output analysis missing
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=2)
