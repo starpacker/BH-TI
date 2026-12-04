@@ -1,0 +1,32 @@
+.F.F..E.
+======================================================================
+ERROR: test_source_provenance_is_checked (__main__.Contour.test_source_provenance_is_checked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 37, in test_source_provenance_is_checked
+    self.m.validate_metadata('probe',text)
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_complex_absorption' has no attribute 'validate_metadata'
+
+======================================================================
+FAIL: test_bad_wronskian_is_rejected (__main__.Contour.test_bad_wronskian_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 34, in test_bad_wronskian_is_rejected
+    with self.assertRaisesRegex(ValueError,'Wronskian'):self.m.validate_raw_geometry('probe',rows,tails)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_nonfinite_raw_values_are_rejected (__main__.Contour.test_nonfinite_raw_values_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 29, in test_nonfinite_raw_values_are_rejected
+    with self.assertRaisesRegex(ValueError,'nonfinite'):self.m.validate_raw_geometry('probe',rows,tails)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.165s
+
+FAILED (failures=2, errors=1)

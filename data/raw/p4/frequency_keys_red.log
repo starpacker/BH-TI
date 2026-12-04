@@ -1,0 +1,42 @@
+ERROR: LoadError: Some tests did not pass: 2 passed, 3 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:5
+signed frequency cache preserves physical equality at zero: Test Failed at /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:11
+  Expression: isequal(key(2, -a), key(2, Complex{BigFloat}(-(big".25"), big"0")))
+   Evaluated: isequal((2, -0.25 - 0.0im), (2, -0.25 + 0.0im))
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:6
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:11 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+signed frequency cache preserves physical equality at zero: Test Failed at /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:14
+  Expression: haskey(fields, key(ells[k], ws[ij[1]] + ws[ij[2]]))
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:6
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:14 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+signed frequency cache preserves physical equality at zero: Test Failed at /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:14
+  Expression: haskey(fields, key(ells[k], ws[ij[1]] + ws[ij[2]]))
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:6
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_frequency_keys.jl:14 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                              | Pass  Fail  Total  Time
+signed frequency cache preserves physical equality at zero |    2     3      5  1.6s
+RNG of the outermost testset: Random.Xoshiro(0x4518c4f96c000808, 0x1f6128137f6dfdad, 0x653c14fdeab9350d, 0x0268954ee801bcaf, 0xae44bb51d7f43319)

@@ -1,5 +1,21 @@
 # Phase4 in-progress reproduction (authorized Phase4 only)
 
+New complete complex PathA (run regeneration in a disposable checkout to
+preserve archived failures/logs; medium/fine jobs may take tens of minutes):
+
+```bash
+OPENBLAS_NUM_THREADS=1 JULIA_DEPOT_PATH=/liuyutian/BH_TI/tools/depot /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_complex_kernel.jl real_T2
+OPENBLAS_NUM_THREADS=1 JULIA_DEPOT_PATH=/liuyutian/BH_TI/tools/depot /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_complex_kernel.jl coarse
+PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p4_complex_absorption.py real_T2
+PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p4_complex_absorption.py coarse
+PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p4_time_source.py --out /tmp/replayed_time_source.json
+```
+
+The32/64-node profiles use worker/analyzer labels medium/fine. These are
+only a=.25 development calculations on the frozen contour. No PathB or
+target identity builds K. Numerical field/tail errors remain estimates;
+local time-operator validation is not a finite-packet PDE benchmark.
+
 This section reproduces the completed initial numerical validation, not a complete production framework. Phase3 remains approved at42f5940d966c18c761675c114a25a98363b44634. No Phase5 or held-out nonlinear targets are run. Original phase instructions follow below as historical approved checkpoints.
 
 Use the existing pinned Julia environment in external/BlackHoleNonlinearities.jl and requirements-phase3-v9.txt plus NumPy/SciPy. Set JULIA_DEPOT_PATH to your instantiated depot and OPENBLAS_NUM_THREADS=1. Commands from repo root:

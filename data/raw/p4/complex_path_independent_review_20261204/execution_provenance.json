@@ -1,0 +1,59 @@
+{
+  "scope": "Progress checkpoint; no live production/source mutation or nonlinear source solve by reviewer. Medium/fine hierarchy excluded.",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+  "mpmath_version": "1.3.0",
+  "julia_binary": "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+  "julia_version": "1.12.4",
+  "commands": [
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python -m unittest discover -s tests -p 'test_p4_complex_absorption.py' -v",
+      "exit_code": 0,
+      "final_log": "post_fix_complex_tests.log",
+      "tests": 8
+    },
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python -m unittest discover -s tests -p 'test_p4_tail_moments.py' -v",
+      "exit_code": 0,
+      "log": "moment_tests.log",
+      "tests": 2
+    },
+    {
+      "command": "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no tests/p4_complex_fields.jl",
+      "exit_code": 0,
+      "log": "complex_fields_replay.log",
+      "tests": 5
+    },
+    {
+      "command": "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no tests/p4_laurent.jl",
+      "exit_code": 0,
+      "log": "laurent_replay.log",
+      "tests": 5
+    }
+  ],
+  "inline_audits": {
+    "initial_fail_closed_audit.json": "Copied-record NaN coefficient/weight and bad W checks, preserving initial accepted failures.",
+    "post_fix_fail_closed_audit.json": "Same malformed cases now rejected; original metadata accepted and false independent-path flags rejected.",
+    "math_audit.json": "Completed raw inventories, sum C=K and coarse contour recomputation, independent all8 phase factorization and immutable source hash."
+  },
+  "sha256": {
+    "src/p4_complex_absorption.py": "b28b3a8d70850495ef770fc9aadf45df0aa46c04d0dec6c739215f38f44db69d",
+    "src/p4_tail_moments.py": "1b051b10c177c771e4705518441bb57a968a016f8824b39c10b32ee727e8fa85",
+    "src/jl/p4_precision_source.jl": "8bf7f5f39518fe47b3e1d3b04806ce6f736fe68378169de0eb13426f8979136f",
+    "src/jl/p4_complex_fields.jl": "034ce807c5215a26ffbfdf069a30eeeb6990312ef7dfed2e6347bffbab0ffd54",
+    "src/jl/p4_laurent.jl": "c9e7b0fb5f6ed80abd0d65ee1997e6cb1d8368ed2b501556b480155fee5aa102",
+    "src/jl/p4_complex_kernel.jl": "f06439ac6b513da0c04dd46ce27877f1e33891d31fa1a248df89371fca86b76a",
+    "configs/p4_q4_binary.csv": "2dada38916de64d7ad26fd2f0cf4cb6c39e62676399520e90ad368973da6e8ec",
+    "data/raw/p4/complex_A_real_T2_metadata.txt": "d8daf919c9df0c9b3a154391e11b86cc5dda5ace03dc9dd53699972047815ab2",
+    "data/raw/p4/complex_A_real_T2_channels.csv": "335a4d679a556c34465aa6fdaa84a3f492cc834e32d44f1d586619857ff64bdf",
+    "data/raw/p4/complex_A_real_T2_tails.csv": "fdd1bc2654d93c1ac6c32d7fcb48db2a3d188edaa37d79677e3f6a1df57fea91",
+    "data/raw/p4/complex_A_real_T2_evaluated.json": "ee77c3861c313ac3bc1076ecd934a8d598a46781aa38c3d9c5973624a21ff1b9",
+    "data/raw/p4/complex_A_probe_metadata.txt": "d8daf919c9df0c9b3a154391e11b86cc5dda5ace03dc9dd53699972047815ab2",
+    "data/raw/p4/complex_A_probe_channels.csv": "2cec4277899d353106b121c49231cbec72b03519701a68a08631756593ac3bf0",
+    "data/raw/p4/complex_A_probe_tails.csv": "b030ba8f5e77ebb7ff25aba0086299043a3322bf3b86e628cfe7efa09eecc553",
+    "data/raw/p4/complex_A_probe_evaluated.json": "26b8c23ce2821527fecaa379dee44c34b3a021416564ce6310eb5a98beca2951",
+    "data/raw/p4/complex_A_coarse_metadata.txt": "86185207507a5dc4086fd72656e1c8fd5c7b8b42ab082a63134fe890d8497ecc",
+    "data/raw/p4/complex_A_coarse_channels.csv": "721792b6c2cff79d312ed7271d1f91fdac9348439a9aaa835c54aa2eb53a5640",
+    "data/raw/p4/complex_A_coarse_tails.csv": "984af512bd5e0852fae1ed66130ef2163be010c24dc96acbc9e6e27e4a93da78",
+    "data/raw/p4/complex_A_coarse_evaluated.json": "b06ccb26c53a75909fa2292b3a63173a784d2209eb122e9e63eaa3dfc23543f4"
+  }
+}

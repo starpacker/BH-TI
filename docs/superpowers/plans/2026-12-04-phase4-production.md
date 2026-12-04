@@ -65,7 +65,7 @@ Files: new src/p4_* continuation/path modules; reports/phase_04/INDEPENDENT_PATH
 
 - [x] Reexecute selected-pole certificate without modifying it or frozen domain.
 - [x] Bound actual R4(-q), D4'(q), parents, W and endpoint errors; retain same sheet.
-- [ ] Implement Path A complete cyclic contour, including actual C1/C2; explicitly reject reuse of final target identity to compute K.
+- [x] Implement Path A complete cyclic contour, including actual C1/C2; explicitly reject reuse of final target identity to compute K. Real T2 and16-node frozen contour executed; hierarchy validation pending.
 - [x] Implement Path B from independently assembled source-overlap, derivative and physical normalization; compare substantive algorithm differences.
 - [ ] Test rescalings, regulator dependence, precision, reflection nonvanishing and feedback holomorphy on development cases only.
 
@@ -74,7 +74,7 @@ Files: new src/p4_* continuation/path modules; reports/phase_04/INDEPENDENT_PATH
 Files: reports/phase_04/CONDITIONING.md, src/p4_* real continuation/error tooling; data/raw/p4/conditioning_*.
 
 - [ ] Evaluate actual contour kernel error amplification and necessary working precision.
-- [ ] Implement pole-cleared real-frequency/finite-packet reconstruction with stated analytic norm prior, data count/band and independent errors.
+- [x] Implement pole-cleared real-frequency reconstruction with stated analytic norm prior, data count/band and independent errors. Actual17-node datasets execute; practical recovery UNRESOLVED. Finite-packet error assessment remains separate.
 - [ ] Quantify continuation, finite bandwidth, time cutoff and DC correction leakage; sensitivity to norm prior.
 - [ ] Report feasibility for Phase5 without evaluating held-out targets or silently substituting complex data.
 
@@ -82,7 +82,7 @@ Files: reports/phase_04/CONDITIONING.md, src/p4_* real continuation/error toolin
 
 Files: new PDE implementation/reuse adapter and physical extraction; reports/phase_04/TIME_DOMAIN.md; data/raw/p4/time_domain_*.
 
-- [ ] Audit available independent TD source/code and published method; reconstruct exact physical source in time if needed.
+- [x] Audit available independent TD source/code and published method; reconstruct exact physical source in time if needed. Complete local compiler passes27 comparisons; no PDE result claimed.
 - [ ] Independently evolve two matched physical finite-packet cases, with convergence/boundary study and complex waveform/energy contraction.
 - [ ] Verify perturbative outputs only to justified order; do not claim independent full nonlinear scaling from a truncated polynomial.
 - [ ] If method or required independent validation unavailable, document precise missing evidence and mark P4.5 BLOCKED, never PASS from FFT synthesis or literature points.

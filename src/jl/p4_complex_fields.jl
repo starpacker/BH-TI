@@ -7,6 +7,10 @@ potentials are inherited physical inputs, not fitted boundary conditions.
 module P4ComplexFields
 const CB=Complex{BigFloat}
 cb(x)=CB(x)
+# Signed zeros encode no physical distinction in a nonsoft frequency.
+# Preserve every nonzero bit; never round nearby contour frequencies together.
+frequency_key(ell,z)=(ell,CB(iszero(real(z)) ? zero(BigFloat) : real(z),
+                           iszero(imag(z)) ? zero(BigFloat) : imag(z)))
 function frozen_center()
     rows=readlines(joinpath(@__DIR__,"../../configs/p4_q4_binary.csv"))[2:end]
     x=[split(row,',') for row in rows]
@@ -152,7 +156,7 @@ function canonical_outgoing(z,ell;T=BigFloat(100),order=70,asymN=70)
 end
 function homogeneous(z,ell;R=BigFloat(3),T=BigFloat(100),order=70,asymN=70,horN=260,cache=Dict())
     z=CB(z);h=horizon_field(z,ell;R,order,horN)
-    getout(w)=get!(cache,(ell,w,T,order,asymN)) do
+    getout(w)=get!(cache,(frequency_key(ell,w),T,order,asymN)) do
         canonical_outgoing(w,ell;T,order,asymN)
     end
     plus=getout(z);minus=getout(-z)

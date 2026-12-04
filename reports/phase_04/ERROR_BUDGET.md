@@ -35,3 +35,27 @@ The independently assembled DOP853 direct residue has three tolerance/quadrature
 Actual complete real K data now exist at17 nodes and two numerical variants; canonical endpoint reruns preserve the exact frozen I. Empirical H error adds radial/quadrature/tolerance variation, the inherited source-reference floor times P sum|C| and observed frequency-rounding/source-arithmetic sensitivity2.59255e-4. Largest estimated |delta H|≈.06094. It is not an interval source-error certificate. The original upper node slightly outside I is preserved as an input-grid error and excluded rather than broadening I.
 
 Real continuation has explicit norm priors, conformal/Schur arithmetic and analytic noise formulas; numerical evaluation and source error remain estimated/conditional. All practical cases are unresolved. No arbitrary resolution difference is promoted to a rigorous continuation bound. All finite-packet temporal/window/DC/bandwidth errors and independent PDE errors remain unexecuted.
+
+## Complete complex PathA: current numerical status
+
+The frozen16-node coarse contour now has actual complete source, horizon,
+finite-r and all8 infinity-sector outputs. Its reconstruction differs from
+independent DOP853 by1.87962e-6 relative. That discrepancy is a comparison,
+not a rigorous PathA error bound, and the coarse value is outside the sharp
+direct-reference interval. The32/64-node hierarchy is running.
+
+The Python analyzer rejects inconsistent source/adapter provenance, changed
+contour/profile, missing/duplicate channels/tail orders, nonfinite inputs
+and Wronskian residuals exceeding1e-12. This last diagnostic screen neither
+certifies the fields nor replaces the fixed original physical thresholds.
+Taylor last terms and small structural residuals are retained as diagnostics.
+Estimated finite Taylor/quad, leading horizon omission and finite exterior
+jet truncation errors still need their full hierarchy and independent
+boundary/regulator/rescaling assessment. Real-axis source growth can cause
+large cancellation against exterior tails; both pieces are saved separately.
+No discrepancy is removed by changing the frozen radius or dropping a phase.
+
+The exact local time-source compiler has no radial/frequency truncation;
+27 symbol checks agree at90 digits. It has not produced a PDE waveform,
+boundary error or packet error estimate. All required temporal and extraction
+errors remain to be established by an actual independent evolution.

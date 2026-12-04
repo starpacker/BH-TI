@@ -60,6 +60,7 @@ function Base.:/(a::Jet,b::Jet)
 end
 Base.:/(a::Jet,b::Number)=a/cast(b)
 Base.:/(a::Number,b::Jet)=cast(a)/b
+Base.inv(a::Jet)=cast(1)/a
 function Base.:^(a::Jet,power::Integer)
     power<0 && return cast(1)/(a^(-power))
     out=cast(1);base=a

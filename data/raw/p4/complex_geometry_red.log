@@ -1,0 +1,41 @@
+EE.EE
+======================================================================
+ERROR: test_actual_frozen_probe_geometry (__main__.Contour.test_actual_frozen_probe_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 14, in test_actual_frozen_probe_geometry
+    rows,tails=self.raw();self.m.validate_raw_geometry('probe',rows,tails)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_complex_absorption' has no attribute 'validate_raw_geometry'
+
+======================================================================
+ERROR: test_missing_or_duplicate_tail_order_is_rejected (__main__.Contour.test_missing_or_duplicate_tail_order_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 22, in test_missing_or_duplicate_tail_order_is_rejected
+    with self.assertRaisesRegex(ValueError,'tail'):self.m.validate_raw_geometry('probe',rows,altered)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_complex_absorption' has no attribute 'validate_raw_geometry'
+
+======================================================================
+ERROR: test_shifted_contour_is_rejected (__main__.Contour.test_shifted_contour_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 18, in test_shifted_contour_is_rejected
+    with self.assertRaisesRegex(ValueError,'frozen'):self.m.validate_raw_geometry('probe',rows,tails)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_complex_absorption' has no attribute 'validate_raw_geometry'
+
+======================================================================
+ERROR: test_wrong_signed_phase_is_rejected (__main__.Contour.test_wrong_signed_phase_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 25, in test_wrong_signed_phase_is_rejected
+    with self.assertRaisesRegex(ValueError,'phase'):self.m.validate_raw_geometry('probe',rows,tails)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_complex_absorption' has no attribute 'validate_raw_geometry'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.045s
+
+FAILED (errors=4)

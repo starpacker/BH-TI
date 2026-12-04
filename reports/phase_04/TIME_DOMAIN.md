@@ -10,4 +10,14 @@ The Phase4 scripts compare the stored monochromatic complex amplitudes under the
 
 Outstanding: an executable independently validated second-order GR PDE path, two physical packets (generic and cancellation/control), three resolutions and boundary variations, matched STF news extraction, complex waveform and independently contracted cubic absorption. No epsilon^3 scaling of a truncated polynomial is accepted as physical validation.
 
+Preparatory implementation now exists: src/p4_time_source.py compiles the
+complete regularized source exactly at each exterior grid radius into real
+time derivatives and retarded parent/output primitives. All27 manufactured
+local-field comparisons against the full source pass at90 decimal digits
+(maximum normalized difference about1.06e-88). Exact coefficients, actual
+values and provenance are archived in data/raw/p4/time_source_validation.json.
+See theory/phase4/TIME_SOURCE_COMPILER.md for support, normalization and
+remaining primitive/boundary obligations. This is not a PDE evolution and
+does not promote P4.5.
+
 If these requirements cannot be executed, the handoff must mark P4.5 BLOCKED. Current task state is uncompleted implementation, not evidence that independent time evolution is impossible. No external messages to authors have been sent or authorized.

@@ -2,7 +2,7 @@
 
 ## Verdict and scope
 
-IN_PROGRESS — positive production-readiness target NOT_MET. P4.2/P4.3 PASS; no other full Phase4 gate is promoted by partial checks. The direct gravitational residue path and controlled endpoint certificate are now implemented at the approved a=1/4 development anchor. Actual real-kernel continuation has been exercised and is unresolved at the declared data/prior scale. Complete complex-contour thermodynamic reconstruction and independent finite-packet time evolution remain outstanding. No Phase5 authorization or execution.
+IN_PROGRESS — positive production-readiness target NOT_MET. P4.2/P4.3 PASS; no other full gate is promoted by partial checks. Direct PathB is checked at a=1/4. Complete complex PathA executes the16-node frozen contour;32/64-node refinements are running. Real-data continuation remains unresolved. Full contour error validation and independent packet time evolution remain outstanding. No Phase5 authorization or execution.
 
 PI approval: phase-03-review-v9 at42f5940d966c18c761675c114a25a98363b44634, exact directive PI_AUTHORIZATION.md. Branch research/phase-04 starts there. PROJECT.md and frozen_predictions.yaml remain unchanged;508 approved source/theory/data files are byte-protected. All previous tags and failures preserved. RouteO remains blocked; no physical nonresonant information-loss claim. Held-out a=.23,.27,.29 nonlinear residue targets untouched.
 
@@ -39,6 +39,8 @@ All15 noisy cases (1/3/5/9/17 nodes,3 priors) are unresolved.17-node nominal inc
 No independently justified uniform GR norm prior or compact-time packet noise map has yet been supplied. Practical real-absorption reconstruction is therefore not established, and complex data have not been silently substituted for this path. See REAL_CONTINUATION_INDEPENDENT_REVIEW.md and CONDITIONING.md.
 
 ## Remaining required work and strongest objection
+
+New complex PathA evidence: actual C1+C2+C3, all8 exterior sectors and physical news are evaluated on the unchanged frozen16-node contour. Coarse reconstructed ResB differs from independent PathB by1.87962e-6 relative. Feedback integrals are actually computed, not replaced by zeros. Real T2 regression passes original uncertainties. The32/64 hierarchy is running. Provenance/nonfinite-value/geometry screens were repaired after independent review; no source term or contour changed. See COMPLEX_PATH_INDEPENDENT_REVIEW.md and theory/phase4/COMPLEX_CYCLIC_IMPLEMENTATION.md. The exact complete-source time compiler also passes27 local comparisons, but provides no independent PDE output. The remaining requirements below concern full validation, not absence of the coarse implementation.
 
 The objection to production readiness is still valid: source/linear agreement and a direct gravitational residue do not constitute independent thermodynamic recovery. Actual full C1+C2+C3 evaluation on the unchanged tiny complex contour, substantive independent A/B comparison, a justified real-data prior/conditioning verdict, physical bandwidth/cutoff/DC error studies and two independent second-order GR finite-packet PDE/contraction validations remain mandatory. A Fourier transform of frequency output will not satisfy the time-domain gate. BBB cannot be certified by a hard-coded zero.
 

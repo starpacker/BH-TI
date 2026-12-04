@@ -1,6 +1,10 @@
 # Next complex-contour implementation — research plan, not result
 
-Status: UNIMPLEMENTED. This note prevents a future executor from replacing actual complete K by the theorem identity. No extra nonlinear held-out cases, contour changes or source truncation are authorized.
+Status: IMPLEMENTED; real T2 regression and frozen 16-node complete contour executed.
+The 32/64-node hierarchy is running; no convergence or interval PASS is yet
+claimed for PathA. See COMPLEX_CYCLIC_IMPLEMENTATION.md. This note records
+the original method and remaining certification work, not a completed gate.
+No extra nonlinear held-out cases, contour changes or source truncation are authorized.
 
 ## Proposed independent PathA
 
@@ -25,4 +29,4 @@ Finally execute actual K=C1+C2+C3 at16/32/64 nodes on **the frozen radius5e-25 c
 
 ## Separate remaining time-domain work
 
-P4.5 still needs actual independent GR PDE evolution, not inverse Fourier output synthesis. One possible full-source strategy is an exact rational frequency-to-time compiler: the audited denominators are only u,v,u+v, so represent them as retarded input/output primitives, with polynomial factors as time derivatives. Full regularized source coefficient caches are source-hashed exact rational functions; use them rather than the bare-source environment that sets regulator coefficients to zero. Temporal derivative/primitive initial data, constraints and corrected physical extraction must be explicit. Test the compiled operator on arbitrary two-tone fields against the entire pinned source before evolving finite packets. This remains a research/implementation route, not available validation evidence.
+P4.5 still needs actual independent GR PDE evolution, not inverse Fourier output synthesis. The exact rational frequency-to-time compiler is now implemented in src/p4_time_source.py: all three angular orderings, three radii and three frequency pairs pass27 full-source symbol comparisons. See TIME_SOURCE_COMPILER.md. The audited denominators u,v,u+v become retarded input/output primitives, with polynomial factors as time derivatives. Complete regularized source coefficient caches are source-hashed exact rational functions; the bare-source environment is not used. Temporal derivative/primitive initial data, constraints and corrected physical extraction still need implementation in an actual PDE solver. The local compiler checks remain preparatory evidence, not finite-packet GR validation.
