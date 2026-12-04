@@ -16,6 +16,13 @@ class DirectResidue(unittest.TestCase):
   master_res=Ao*I/dp
   measured_news_res=-1j*s*g4*master_res
   self.assertAlmostEqual(abs(2*got*J1*J2-measured_news_res),0,places=13)
+ def test_actual_horizon_initial_data_accepts_complex_scaling(self):
+  import mpmath as mp
+  mp.mp.dps=60;z=mp.mpc('.55','-.09');scale=mp.mpc('1.3','.2')
+  h=self.m.Horizon(z,2,1e-12,scale=scale)
+  base=self.m.horizon_coefficients(z,2,64);r=mp.mpf('2.01')
+  expected=sum(c*(r-2)**k for k,c in enumerate(base))*scale
+  self.assertLess(abs(h(r)[0]-expected),mp.mpf('1e-50'))
  def test_horizon_and_jost_coefficients_satisfy_exact_equation(self):
   import mpmath as mp
   mp.mp.dps=60;z=mp.mpc('.55','-.09');c=self.m.horizon_coefficients(z,2,48)

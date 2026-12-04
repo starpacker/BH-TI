@@ -131,3 +131,10 @@ real_grid_endpoint_repair:
   action: use explicit .800/.818 endpoint inputs; reexecute endpoint nodes0/16 only in both variants, retain original complete raw runs as historical input-grid error.
   canonical_data_rule: choose new endpoint executions and original interior rows; retain provenance of every selected row
   frozen_interval_changed: false
+direct_gravitational_residue_controls_v1:
+  base_variant: fine
+  cases:
+    - {name: regulator, cfree: {c1m2: 1}}
+    - {name: rescaling, homogeneous_scales: [['1.3', '0.2'], ['-0.7', '0.4'], ['0.8', '-0.3']]}
+  scientific_purpose: actual full-source regulator and homogeneous-normalization invariance at the nonheldout q4 development anchor
+  comparison_tolerance: unchanged one-percent numerical coefficient criterion and combined propagated uncertainty

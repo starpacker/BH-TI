@@ -1,0 +1,13 @@
+E..
+======================================================================
+ERROR: test_actual_horizon_initial_data_accepts_complex_scaling (__main__.DirectResidue.test_actual_horizon_initial_data_accepts_complex_scaling)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_direct_residue.py", line 22, in test_actual_horizon_initial_data_accepts_complex_scaling
+    h=self.m.Horizon(z,2,1e-12,scale=scale)
+TypeError: Horizon.__init__() got an unexpected keyword argument 'scale'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.568s
+
+FAILED (errors=1)
