@@ -1,40 +1,50 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
 \newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
 \begin{document}
 
-\section*{Exact Continuum Blindness Theorem (Gate P3.3)}
+\section*{Exact Continuum Blindness Theorem (Gate P3.3 — Repaired)}
 
-\subsection*{1. Explicit Nonzero Angular Trilinear Invariant and Tensor Map}
-Let $X = RJ \in \mathcal{J}_{\text{out}}$ be the linear reflected Bondi news, expanded in real-space-compatible orthonormal STF tensor harmonics $T^{(E)}_{\ell m\, AB}(\Omega)$. Define the $SO(3)$-invariant symmetric trilinear form on angular modes:
-\begin{equation}
-C_{\text{ang}}(X, Y, Z) \equiv \int_{S^2} \Big(X_{AB} Y^{BC} Z_C{}^A\Big)\, d\Omega \quad \text{or equivalently via } W_{I_1 I_2 I_3} = (-1)^{m_3}\begin{pmatrix} \ell_1 & \ell_2 & \ell_3 \\ m_1 & m_2 & -m_3 \end{pmatrix} c_{\ell_1 \ell_2 \ell_3}.
-\end{equation}
-For the $(2,2)+(2,2)\leftrightarrow(4,4)$ polar ($E$) sector, $w_{3j} = \begin{pmatrix} 2 & 2 & 4 \\ 2 & 2 & -4 \end{pmatrix} = \frac{1}{3} \neq 0$, so $C_{\text{ang}}$ is **strictly nonzero**. Define the associated symmetric bilinear angular map $Q_{\text{ang}}(Y,Z)$ by:
-\begin{equation}
-\big(X, Q_{\text{ang}}(Y,Z)\big)_\Omega \equiv C_{\text{ang}}(X, Y, Z) \quad \forall X,Y,Z.
-\end{equation}
+\subsection*{1. Negative Result: Vanishing of $\int_{S^2} \operatorname{Tr}(XYZ)\,d\Omega$ (\texttt{INVALID\_ZERO\_CONSTRUCTION})}
+\begin{proposition}
+For any three $2\times 2$ symmetric trace-free (STF) tensors $X_{AB}, Y_{AB}, Z_{AB}$ on $(S^2, \gamma_{AB})$, $\operatorname{Tr}(XYZ) \equiv 0$ identically.
+\end{proposition}
+\begin{proof}
+In two dimensions, Cayley-Hamilton for a traceless $2\times 2$ matrix $A$ gives $A^2 = \frac{1}{2}\operatorname{Tr}(A^2) I_2$. Polarizing yields $XY + YX = \operatorname{Tr}(XY) I_2$. Multiplying by $Z$ and taking the trace (using $\operatorname{Tr}(Z) = 0$ and $\operatorname{Tr}(YXZ) = \operatorname{Tr}((YXZ)^T) = \operatorname{Tr}(ZXY) = \operatorname{Tr}(XYZ)$ for symmetric matrices) gives $2\operatorname{Tr}(XYZ) = 0$, hence $\operatorname{Tr}(XYZ) \equiv 0$.
+\end{proof}
 
-\subsection*{2. Continuum Derivative-Blindness Deformation}
-Consider the response-level deformation of the second-order Bondi news operator:
+\subsection*{2. Repaired Nonzero Angular Trilinear Invariant via Scalar Gaunt Projection}
+Project physical polar ($E$) STF tensor modes onto $\ell \in \{2,4\}$ via the $SO(3)$-equivariant, reality-preserving isomorphism:
 \begin{equation}
-\delta B(J,J)(u,\Omega) \equiv \lambda M\, \partial_u Q_{\text{ang}}\big(RJ(u,\Omega),\, RJ(u,\Omega)\big), \qquad \lambda \in \mathbb{R}\setminus\{0\}.
+x_{\ell m}(u) \equiv \int_{S^2} X^{AB}(u,\Omega)\, T^{(E)*}_{\ell m\, AB}(\Omega)\, d\Omega, \qquad x_{\ell,-m}(u) = (-1)^m x^*_{\ell m}(u).
 \end{equation}
-\textbf{Labeling:} This construction is strictly \texttt{RESPONSE\_LEVEL\_NOT\_GR}; it is not claimed to be a solution of vacuum Einstein equations.
+Define the real-valued scalar projection field $\Phi_X(u,\Omega) \equiv \sum_{\ell\in\{2,4\}}\sum_{m=-\ell}^{\ell} x_{\ell m}(u)\, Y_{\ell m}(\Omega)$ (real since $Y_{\ell,-m} = (-1)^m Y_{\ell m}^*$). Define the symmetric trilinear form:
+\begin{equation}
+C_{\text{ang}}(X, Y, Z) \equiv \int_{S^2} \Phi_X(\Omega)\, \Phi_Y(\Omega)\, \Phi_Z(\Omega)\, d\Omega.
+\end{equation}
+For the $(2,2)+(2,2)\leftrightarrow(4,4)$ coupling, the Gaunt coefficient is:
+\begin{equation}
+G_{(2,2)(2,2)}^{(4,-4)} = \sqrt{\frac{5 \cdot 5 \cdot 9}{4\pi}} \begin{pmatrix} 2 & 2 & 4 \\ 0 & 0 & 0 \end{pmatrix} \begin{pmatrix} 2 & 2 & 4 \\ 2 & 2 & -4 \end{pmatrix} = \frac{15}{2\sqrt{\pi}} \cdot \sqrt{\frac{2}{35}} \cdot \frac{1}{3} = \sqrt{\frac{5}{14\pi}} \neq 0.
+\end{equation}
+Define the associated symmetric bilinear STF tensor map $Q_{\text{ang}}(Y,Z)$ by $(X, Q_{\text{ang}}(Y,Z))_\Omega \equiv C_{\text{ang}}(X,Y,Z)$.
+
+\subsection*{3. Continuum Derivative-Blindness Deformation \& Admissible Incident Packet}
+For $\lambda \in \mathbb{R}\setminus\{0\}$, define:
+\begin{equation}
+\delta B(J,J)(u,\Omega) \equiv \lambda M\, \partial_u Q_{\text{ang}}\big(RJ(u,\Omega),\, RJ(u,\Omega)\big), \qquad [\texttt{RESPONSE\_LEVEL\_NOT\_GR}].
+\end{equation}
+In frequency space, including the linear reflection factors $R_{I}(\omega)$:
+\begin{equation}
+\widetilde{\delta B}_{I_3}(\omega_3) = \lambda M (-i\omega_3) \sum_{I_1,I_2} \int \frac{d\omega_1}{2\pi}\frac{d\omega_2}{2\pi}\, 2\pi\delta(\omega_3-\omega_1-\omega_2)\, (-1)^{m_3} G^{I_3}_{I_1 I_2}\, R_{I_1}(\omega_1) R_{I_2}(\omega_2)\, \tilde{J}_{I_1}(\omega_1)\tilde{J}_{I_2}(\omega_2).
+\end{equation}
+Note that $\delta B$ is \textbf{not} entire in $(\omega_1,\omega_2)$ because $R_{I_1}(\omega_1)R_{I_2}(\omega_2)$ carries Schwarzschild QNM poles and $\omega=0$ branch cuts.
 
 \begin{theorem}[Exact Continuum Blindness]
-For all $J \in \mathcal{J}$ such that $X = RJ \in H^1(\mathbb{R}; L^4(S^2))$ with $\lim_{|u|\to\infty} X(u,\Omega) = 0$:
+Let $J \in \mathcal{J}$ be an admissible real, smooth, rapidly decaying incident packet (e.g., $J_{(2,\pm 2)}(v) = A e^{-v^2/\sigma^2}\cos(\omega_0 v)$ with $\omega_0 > 0$). Then $X = RJ \in H^1(\mathbb{R}; L^4(S^2))$ with $\lim_{|u|\to\infty} X(u,\Omega) = 0$, $\delta B(J,J) \neq 0$ in the $(4,\pm 4)$ channel, and:
 \begin{equation}
 \delta \mathcal{A}_3[J] = -2\langle RJ, \delta B(J,J)\rangle_{\text{rad}} = -\frac{\lambda M}{16\pi} \int_{-\infty}^{\infty} du\, \frac{2}{3}\partial_u C_{\text{ang}}(X,X,X) = 0.
 \end{equation}
-In frequency space, $\delta K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) \propto (\omega_1 + \omega_2 + \omega_3)\, W_{I_1 I_2 I_3} = 0$ on $\omega_1+\omega_2+\omega_3 = 0$.
 \end{theorem}
-
-\subsection*{3. Verification of Physical & Structural Properties}
-\begin{enumerate}
-\item \textbf{Nonzero waveform modification:} For $X_{(2,2)}(u) = A e^{-u^2/\sigma^2}\cos(\omega_0 u)$, $Q_{\text{ang}}(X,X)_{(4,4)}$ is nonzero and time-dependent, so $\delta B(J,J) \neq 0$.
-\item \textbf{Reality & signed-frequency consistency:} Since $\lambda M \in \mathbb{R}$, $\partial_u \leftrightarrow -i\omega$, and $C_{\text{ang}}$ is real-valued, $\widetilde{\delta B}^*_{I_3}(\omega_3) = (-1)^{m_3}\widetilde{\delta B}_{\bar{I}_3}(-\omega_3)$.
-\item \textbf{Exchange, rotational covariance, parity, time-translation:} $Q_{\text{ang}}$ is symmetric, $SO(3)$-covariant, parity-even ($E+E\to E$), and $\partial_u$ commutes with $u$-translations.
-\item \textbf{Memory & causal limitations:} $\int_{-\infty}^\infty \delta B(J,J)\,du = \lambda M [Q_{\text{ang}}(X,X)]_{-\infty}^{+\infty} = 0$ (zero added displacement memory). Because $\delta B$ depends on $RJ(u)$ locally in retarded time $u$ rather than bulk causal propagation, it is a response-level deformation (\texttt{RESPONSE\_LEVEL\_NOT\_GR}) and does not belong to the GR-constrained class $\mathfrak{B}_{\text{adm}}$ if bulk analyticity/QNM pole structure is enforced.
-\end{enumerate}
+All required invariances (reality, signed-frequency consistency, exchange symmetry, $SO(3)$ covariance, parity, time-translation invariance, regularity/decay, and zero added displacement memory $\int \delta B\, du = 0$) hold. Because $\delta B$ is local in retarded time $u$ rather than arising from bulk Einstein evolution, it is strictly \texttt{RESPONSE\_LEVEL\_NOT\_GR}.
 \end{document}

@@ -1,8 +1,11 @@
-# Proof Dependencies & Assumption Ledger (`theory/PROOF_DEPENDENCIES.md`)
+# Proof Dependencies & Lemma Status (`theory/PROOF_DEPENDENCIES.md`)
 
-1. **Lemma L1 (Schwarzschild QNM Spectrum):** $q_4 = \omega_{4,0} \approx 0.809178 - 0.094164i$ is a simple zero of $W_4(s)$ and is distinct from all $\ell=2$ QNM poles ($q_2 \approx 0.373672 - 0.088962i$) and from $\omega = 0$ branch cut.
-2. **Lemma L2 (Holomorphy of $C_1, C_2$ on $D$):** For fixed real $a > 0$ with $a \notin \{q_4, q_4 - q_2, \dots\}$ and $s \in D_\delta(q_4)$ (small disk of radius $\delta < \min_n |q_4 - q_{2,n}|$):
-   - $s - a$ is away from $\ell=2$ QNM poles (since $\operatorname{Re}(q_4 - a)$ can be chosen away from $\operatorname{Re}(q_2)$ or $\operatorname{Im}(q_4) \neq \operatorname{Im}(q_2)$),
-   - $-s = -q_4$ has $\operatorname{Im}(-q_4) > 0$ (upper half-plane, where $R_4(-s)$ and $\mathcal{B}(\cdot, -s)$ have **no** QNM poles!).
-   - Thus $C_1(a,s)$ and $C_2(a,s)$ are holomorphic on $D_\delta(q_4)$.
-3. **Lemma L3 (Nonvanishing Residue & Conditioning of $R_4(-q_4)$):** Since $\operatorname{Im}(-q_4) > 0$, $-q_4$ lies in the physical upper half-plane where $R_4(-q_4)$ is finite and nonzero (no bound states in Schwarzschild). Thus $\operatorname{Res}_{s=q_4} K(a,s-a,-s) = \operatorname{Res}_{s=q_4} C_3(a,s) = -R_4(-q_4) \operatorname{Res}_{s=q_4} \mathcal{B}^{(4,4)}_{(2,2)(2,2)}(a, s-a)$, and dividing by $R_4(-q_4)$ is well-conditioned.
+| Lemma / Statement | Status | Notes |
+|---|---|---|
+| **L1:** $q_4 \approx 0.809178 - 0.094164i$ is a simple zero of $W_4(s)$ distinct from $\ell=2$ QNMs | `PROVED` (literature/known Schwarzschild spectrum) | Verified numerically in `tests/verify_phase3_pole_isolation.py`. |
+| **L2:** Holomorphy of $C_1(a,s), C_2(a,s)$ on $D_\delta(q_4)$ | `CONDITIONAL` | Requires full analytic continuation of the difference-frequency radial integrals, not just absence of linear QNM denominators. |
+| **L3:** Split-Jost / endpoint-subtracted analytic continuation of $I(a,s)$ to $D_\delta(q_4)$ | `OPEN` | Single contour rotation fails because $\psi_{4,\text{hor}}$ has both $e^{-isr_*}$ and $e^{+isr_*}$ at $+\infty$. |
+| **L4:** Nonvanishing of continued radial overlap $I(a,q_4) \neq 0$ | `OPEN` | Not proved analytically from `SourceEEE.jl`. |
+| **L5:** Nonvanishing of $R_4(-q_4) \neq 0$ | `OPEN` | Absence of bound states does not imply absence of reflection zeros. |
+| **L6:** $\int_{S^2} \operatorname{Tr}(XYZ)\,d\Omega \equiv 0$ for 2D STF tensors | `PROVED` (`REFUTED` original construction) | `INVALID_ZERO_CONSTRUCTION` via 2D Cayley-Hamilton. |
+| **L7:** Gaunt-projected $\delta B = \lambda M \partial_u Q_{\text{ang}}(RJ,RJ) \neq 0$ with $\delta\mathcal{A}_3 = 0$ | `PROVED` | `P3.3 = PASS` (`RESPONSE_LEVEL_NOT_GR`). |

@@ -1,0 +1,7 @@
+# Phase 3 Referee Response (`REFEREE_RESPONSE.md`)
+
+1. **Task 0 (Epistemic Status):** Reclassified Route R as `CONDITIONAL_CANDIDATE_NOT_PROVED`, $\int \operatorname{Tr}(XYZ)\,d\Omega$ as `INVALID_ZERO_CONSTRUCTION`, and the previous `eta<1` / 2% prediction as `UNJUSTIFIED_PREDICTION`. Updated `reports/phase_03/gates.json` (`P3.2 = FAIL`, `P3.5 = BLOCKED`).
+2. **Task 1 (`P3.3` — `theory/BLINDNESS.tex`):** Proved $\operatorname{Tr}(XYZ) \equiv 0$ for 2D STF tensors via Cayley-Hamilton; replaced it with the scalar Gaunt projection $C_{\text{ang}}(X,Y,Z) = \int \Phi_X\Phi_Y\Phi_Z\,d\Omega$ ($G_{(2,2)(2,2)}^{(4,-4)} = \sqrt{5/(14\pi)} \neq 0$, verified in SymPy), explicit admissible packet $J$, and full frequency-domain formula including $R(\omega_1)R(\omega_2)$.
+3. **Task 2 (`P3.1` — `theory/IDENTIFIABILITY.tex`):** Repaired $\mathfrak{B}_{\text{adm}}$ to include parent Jost denominators, output Green's function denominators, $\omega=0$ branch cuts, and regularizable $1/r$ asymptotics.
+4. **Tasks 3–7 (`P3.2`):** Honestly identified the 3 open indispensable lemmas for Route R (split-Jost continuation of $I(a,s)$, analytic nonvanishing of $I(a,q_4)$, and analytic nonvanishing of $R_4(-q_4)$) and marked `P3.2 = FAIL` (`CONDITIONAL_CANDIDATE_NOT_PROVED`).
+5. **Tasks 8–10 (`P3.4`, `P3.5`, `P3.GH`):** Updated `PROOF_DEPENDENCIES.md` (`PROVED/CONDITIONAL/OPEN/REFUTED`), reclassified `configs/frozen_predictions.yaml`, and published `phase-03-review-v3`.
