@@ -39,14 +39,11 @@ def verify_derivative_blindness():
     assert sp.integrate(integrand, (u, -sp.oo, sp.oo)) == 0
     print("PASS [P1.6]: Derivative blindness identity verified symbolically.")
 
-def verify_cyclic_kernel_fixture():
+def run_cyclic_fixture(N=1024, T=40.0):
     """
     Algebraic test fixture (NOT a pure-GR witness) for Gate P1.5:
     Modes: (l=2, m=+2), (l=2, m=-2), (l=4, m=+4), (l=4, m=-4), all polar (p=+1).
     """
-    # Grid parameters
-    N = 1024
-    T = 40.0
     du = T / N
     u = np.linspace(-T/2, T/2, N, endpoint=False)
     freqs = np.fft.fftfreq(N, d=du) * 2.0 * np.pi  # signed angular frequencies
@@ -197,7 +194,15 @@ def verify_cyclic_kernel_fixture():
     gamma_flip_conj = cyclic_freq(J1, J2, J3, flip_conj=True)
     assert abs(gamma_drop_C1 - gamma_A) > 1e-4, "Negative control (drop C1) was not detected!"
     assert abs(gamma_flip_conj - gamma_A) > 1e-4, "Negative control (flip conj) was not detected!"
-    print(f"PASS [P1.5]: Negative controls detected: |drop_C1 - A| = {abs(gamma_drop_C1 - gamma_A):.3e}, |flip_conj - A| = {abs(gamma_flip_conj - gamma_A):.3e}")
+    print(f"PASS [P1.5, N={N}]: Negative controls detected: |drop_C1 - A| = {abs(gamma_drop_C1 - gamma_A):.3e}, |flip_conj - A| = {abs(gamma_flip_conj - gamma_A):.3e}")
+    return gamma_A
+
+def verify_cyclic_kernel_fixture():
+    g512 = run_cyclic_fixture(N=512, T=40.0)
+    g1024 = run_cyclic_fixture(N=1024, T=40.0)
+    conv_diff = abs(g1024 - g512)
+    print(f"PASS [P1.5]: Grid convergence |gamma(1024) - gamma(512)| = {conv_diff:.3e}")
+    assert conv_diff < 1e-12, f"Grid convergence failed: {conv_diff}"
 
 if __name__ == '__main__':
     verify_kerr_endpoint()
