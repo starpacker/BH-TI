@@ -1,0 +1,20 @@
+ERROR: LoadError: ParseError:
+# Error @ /liuyutian/BH_TI/repo/src/jl/p4_complex_fields.jl:38:37
+    A=pmul(CB[0,1],pmul(r2,den));B=pmul(padd(CB[4,2],-2im*z.*r3),den)
+    C=padd(-2L^2*(L+1).*r3,padd(-6L^2.*r2,CB[-36L-18,-18L]));c=CB[1]
+#                                   └┘ ── ambiguous `.` syntax; add whitespace to clarify (eg `1.+2` might be `1.0+2` or `1 .+ 2`)
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/src/jl/p4_complex_fields.jl:38
+ [2] include(mapexpr::Function, mod::Module, _path::String)
+   @ Base ./Base.jl:307
+ [3] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_complex_fields.jl:4
+ [4] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [5] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [6] _start()
+   @ Base ./client.jl:550
+in expression starting at /liuyutian/BH_TI/repo/src/jl/p4_complex_fields.jl:38
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_complex_fields.jl:4
