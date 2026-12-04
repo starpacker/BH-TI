@@ -10,9 +10,10 @@ All real-frequency uncertainty estimates below are conservative empirical absolu
 | Full T2 cyclic response | Actual three signed-channel solves through new physical adapter |data/raw/p4/production_integration.csv (run status must be checked). Compare each C against approved Phase2 absolute uncertainties. No inference of uncomputed K components. |
 | q4 root | Fresh approved512-bit horizon/outgoing propagation and Rouché |data/raw/p4/jost_certificate_replay.json; fixed center/contour unchanged. |
 | R4(-q),D4'(q) | Validated Frobenius/Volterra/Taylor plus parameter ball; independent W basis at r3 |data/raw/p4/actual_conditioning.json; no grid-difference certification. New chamber proof theory/phase4/COMPLEX_LINEAR_EXTENSION.md requires independent review. |
-| Nonlinear direct residue | Approved source interval and tails preserved |Current Phase3 overlap enclosures establish nonzero, not1% production accuracy. Independent PathB and improved endpoint precision still required. |
+| Nonlinear direct residue | Reviewed residual-transport infinity tail; direct interval physical conversion; independent DOP853 at3 refinements plus boundary/regulator/scales | overlap_tail_refined.json; direct_residue_certificate.json; direct_residue_validation.json. Sharp interval and empirical path errors distinguished below. |
 | Complete complex contour K | NOT_RUN |Requires actual C1,C2,C3 with high precision and uniform endpoint errors; cannot derive K by the final identity. |
-| Real-data continuation and finite packet | NOT_RUN |Analytic norm prior, sampled-data conditioning, bandwidth, temporal truncation, DC correction, spectral resolution and all cancellations remain unresolved. |
+| Real-data continuation | Actual17-node complete real K at2 variants, conditional bounded-analytic priors and explicit noise diagnostics | real_continuation_assessment.json; practical recovery unresolved; independent GR norm prior missing. |
+| Finite packet | NOT_RUN |Bandwidth, compact-time truncation, DC correction and temporal discretization remain outstanding. |
 | Independent time evolution | NOT_RUN |Temporal/spatial discretization, inside-horizon/outer characteristic conditions, physical source/extraction and cubic packet contraction all require execution. |
 
 Arithmetic: real sweeps use53-bit complex arithmetic; initial-current cancellation near horizon is retained in raw diagnostics. Tighter tolerance does not necessarily improve roundoff, and deeper horizon starts sometimes worsen flux; the full envelope retains this.
@@ -24,3 +25,13 @@ Angular projection: actual permitted generated source expressions contain their 
 Source/regulator: immutable complete published source, not approximate model. The regulated-master physical TT map is inherited with pinned provenance. Regulator independence for all needed production channels still requires controls; the EEE proof is preserved but does not validate every axial sector automatically.
 
 Cancellation: each C error propagates by an absolute sum to K; never estimate K uncertainty from cancellation of individual errors or from K-relative tolerance alone. Full contour and continuation cancellation are not yet measured.
+
+## New direct-residue and real-data evidence (supersedes pending rows above)
+
+The full source overlap is now sharply interval-enclosed by the reviewed finite-polynomial residual transport tail. Raw: overlap_tail_refined.json. Relative rectangle radius<1.71e-10 includes finite integration, horizon tail, infinity residual/jet remainder and serialization widening. Physical residue interval: direct_residue_certificate.json, relative rectangle radius<1.588e-8, including actual parent and output connection factors, derivative and STF normalization. These are direct gravitational inputs and consume no K.
+
+The independently assembled DOP853 direct residue has three tolerance/quadrature levels, separate T80/120 endpoints, an actual c1m2=1 regulator solve and three arbitrary complex homogeneous scales. All raw individual quantities are retained. Conservative estimated relative error≈7.76e-7 is dominated by determinant derivative step variation. Regulator/rescaling relative changes≈1.11e-14/1.26e-11. The coarse result misses the sharp interval and is preserved; derivative finite-difference estimates are not individually certified. Final medium/fine/boundary residues agree with the separate interval.
+
+Actual complete real K data now exist at17 nodes and two numerical variants; canonical endpoint reruns preserve the exact frozen I. Empirical H error adds radial/quadrature/tolerance variation, the inherited source-reference floor times P sum|C| and observed frequency-rounding/source-arithmetic sensitivity2.59255e-4. Largest estimated |delta H|≈.06094. It is not an interval source-error certificate. The original upper node slightly outside I is preserved as an input-grid error and excluded rather than broadening I.
+
+Real continuation has explicit norm priors, conformal/Schur arithmetic and analytic noise formulas; numerical evaluation and source error remain estimated/conditional. All practical cases are unresolved. No arbitrary resolution difference is promoted to a rigorous continuation bound. All finite-packet temporal/window/DC/bandwidth errors and independent PDE errors remain unexecuted.

@@ -18,6 +18,27 @@ python src/p4_conditioning.py
 
 Set PYTHONPATH to include src and the installed python-flint packages. Initial run commands/resources are retained in data/raw/p4/*resources.json. These development runs take a few CPU minutes and about2GiB peak RSS per Julia process in the recorded environment. No new upstream edits or large downloads are needed. Do not run historical scripts that overwrite approved Phase2/3 evidence.
 
+Additional executed development-anchor paths (no held-out targets):
+
+```bash
+python src/p4_overlap_tail.py
+python src/p4_direct_certificate.py
+python src/p4_direct_residue.py --variant coarse --out data/raw/p4/direct_residue_coarse.json
+python src/p4_direct_residue.py --variant medium --out data/raw/p4/direct_residue_medium.json
+python src/p4_direct_residue.py --variant fine --out data/raw/p4/direct_residue_fine.json
+python src/p4_direct_residue.py --variant boundary --out data/raw/p4/direct_residue_boundary.json
+python src/p4_direct_residue.py --variant regulator --out data/raw/p4/direct_residue_regulator.json
+python src/p4_direct_residue.py --variant rescaling --out data/raw/p4/direct_residue_rescaling.json
+python src/p4_direct_analyze.py
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_real_kernel_data.jl data/raw/p4 R2000
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_real_kernel_data.jl data/raw/p4 R4000
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_real_kernel_data.jl data/raw/p4 R2000 endpoints
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p4_real_kernel_data.jl data/raw/p4 R4000 endpoints
+python src/p4_real_continuation.py
+```
+
+Run numerical regeneration in a clean disposable checkout so committed raw logs and historical failures remain preserved in the working research tree. Refined source/physical-residue interval outputs are certificates under documented inputs; independently integrated DOP853 errors are estimated. Real continuation intentionally reports unresolved cases with conditional analytic priors, not a physical reconstruction PASS. Exact input hashes and independent replay evidence are archived in reports/phase_04/ARTIFACTS.md.
+
 Remaining required work and current gate states: reports/phase_04/gates.json and docs/superpowers/plans/2026-12-04-phase4-production.md.
 
 ---

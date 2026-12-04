@@ -1,0 +1,28 @@
+.F
+======================================================================
+FAIL: test_published_radius_covers_exact_serialized_artifact (__main__.DirectCertificate.test_published_radius_covers_exact_serialized_artifact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_direct_certificate.py", line 16, in test_published_radius_covers_exact_serialized_artifact
+    self.assertLessEqual(actual,arb(r['physical_B_relative_rectangle_radius_upper']))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [1.587206881560476280072552644674058593164587463505696606454114236416875865480594581171546274585160611798579927612425e-8 +/- 3.24e-123] not less than or equal to [1.587206879589834686451516064315181723102356334919477858535923276844237615107976056325391595109962401231629091141462e-8 +/- 5.63e-123]
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.030s
+
+FAILED (failures=1)
+.F..
+======================================================================
+FAIL: test_published_radius_covers_exact_serialized_artifact (__main__.TailSubtraction.test_published_radius_covers_exact_serialized_artifact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_overlap_tail.py", line 30, in test_published_radius_covers_exact_serialized_artifact
+    self.assertLessEqual(actual,arb(r['full_relative_rectangle_radius_upper']))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [1.709066043508026474787407980807975210848922173855574043104384786587465493853187843496086061399789546670133249593455e-10 +/- 2.48e-125] not less than or equal to [1.709066041529570786073788288515170251957549088898258311687443374171558337930415068466095865692417022998458016347165e-10 +/- 3.08e-125]
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.039s
+
+FAILED (failures=1)

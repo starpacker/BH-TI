@@ -1,0 +1,52 @@
+{
+  "scope": "Authorized a=.25 direct GR replay, no thermodynamic input or heldout computation.",
+  "commands": [
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python -c \"import p4_direct_certificate as p; p.certify('data/raw/p4/direct_independent_review/certificate_replay.json')\"",
+      "exit_code": 0,
+      "log": "certificate_replay.log"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python -m unittest discover -s tests -p 'test_p4_direct*.py' -v",
+      "exit_code": 0,
+      "log": "unit_tests.log"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python src/p4_direct_residue.py --variant fine --out data/raw/p4/direct_independent_review/dop853_fine_replay.json",
+      "exit_code": 0,
+      "log": "dop853_fine_replay.log"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python data/raw/p4/direct_independent_review/math_checks.py",
+      "exit_code": 0,
+      "log": "math_checks.log"
+    }
+  ],
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "hashes": {
+    "src/p4_direct_certificate.py": "ebc3b32a50bb6c4c00c2ec85e9992f4450a2355686d0310e8fdfc2e87558a28b",
+    "src/p4_direct_residue.py": "4a5d09bb80e6837efa618506a19d8da2cf09640212a31234f7ee9f5f72e42ded",
+    "data/raw/p4/direct_independent_review/certificate_replay.json": "9715fd72c091b4bd81bede63a6a9e17022722a59bf1fbce2e1ef5da4d570c51a",
+    "data/raw/p4/direct_independent_review/dop853_fine_replay.json": "4e3d8e5d4ff2d868985062d01c45e47115300235a95f0fa7b04506f33fb71ce5",
+    "data/raw/p4/direct_independent_review/math_checks.py": "6e6cba7506226b3857e34f4cb3acefec18a099ece333dad365f32ec3e092f241"
+  },
+  "post_fix_checks": {
+    "commands": [
+      "PYTHONPATH=/tmp/bhti-v9-python:src python -m unittest discover -s tests -p 'test_p4_direct*.py' -v",
+      "PYTHONPATH=/tmp/bhti-v9-python:src python -c \"import p4_direct_certificate as p; p.certify('data/raw/p4/direct_independent_review/post_fix_certificate.json')\""
+    ],
+    "exit_codes": [
+      0,
+      0
+    ],
+    "ball_audit": "post_fix_ball_audit.json",
+    "hashes": {
+      "src/p4_direct_certificate.py": "ecbd59041b8ac92cd18f9c5fdf90e0445c4ec8d186fb3e494f40fc50f8f5de34",
+      "src/p4_overlap_tail.py": "bed87cc59ca2d36d129805b946c6eba9a5ee43bfa6adbe3d802146997cc4c487",
+      "data/raw/p4/direct_independent_review/post_fix_certificate.json": "25fe322a459c73d2bd6ba5f7c69f0709f99e45bfe2aff513225d2b80c1ae77a1",
+      "data/raw/p4/direct_independent_review/post_fix_ball_audit.json": "33c8c6be1f1845976da874a2bd5e334b7f160a11a5fb664c0a93ef508bbbc72e"
+    }
+  }
+}

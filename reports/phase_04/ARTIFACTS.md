@@ -22,3 +22,13 @@ Status: IN_PROGRESS, not final handoff. No final review tag or P4.GH PASS is cla
 Third-party dependencies/license: external/BlackHoleNonlinearities.jl/LICENSE (MIT), Project.toml and Manifest.toml; Julia1.12.4. Python versions in software_versions.json and approved requirements-phase3-v9.txt. Runtime/depot are installed outside Git; clean setup uses normal public Julia/Python package installation. No credentials, private data, licensed publisher full text or external messages are included.
 
 Failed initial /usr/bin/time launch is retained in data/raw/p4/linear_resources.log. No numerical output was produced by that failed launch. Subsequent numerical logs distinguish actual execution and scope from literature inputs and software tests.
+
+## Subsequent source/residue and real-data evidence
+
+- Complete refined endpoint: src/p4_overlap_tail.py; theory/phase4/CONTROLLED_OVERLAP_TAIL.md; data/raw/p4/overlap_tail_refined.json/log; tail_independent_review/*; TAIL_INDEPENDENT_REVIEW.md.
+- Direct physical interval: src/p4_direct_certificate.py; theory/phase4/DIRECT_RESIDUE_NORMALIZATION.md; data/raw/p4/direct_residue_certificate.json/log.
+- Independently integrated gravitational reference: src/p4_direct_residue.py; direct_residue_{coarse,medium,fine,boundary,regulator,rescaling}.json/log; direct_source_versions/*; results/benchmarks/direct_residue_validation.json; direct_independent_review/*; DIRECT_RESIDUE_INDEPENDENT_REVIEW.md.
+- Actual real kernels: src/jl/p4_real_kernel_data.jl; data/raw/p4/real_kernel_{R2000,R4000}*.csv/log and real_kernel_channels_*; data/processed/p4/real_kernel_*_canonical.csv. Original input-grid error retained; canonical endpoint lineage explicit.
+- Conditional real continuation: src/p4_real_continuation.py; theory/phase4/REAL_DATA_CONTINUATION.md; real_continuation_assessment.json/log; historical pre-endpoint assessment retained under history/; real_continuation_independent_review/*; REAL_CONTINUATION_INDEPENDENT_REVIEW.md.
+- All new tests and RED/GREEN error-reproduction logs are retained. Tests distinguish estimated direct numerical errors from interval reference, exact serialized-ball radii, data completeness, bounded interpolation and invalid error/prior inputs.
+- NEXT_COMPLEX_PATH.md is explicitly an unimplemented research plan and is not evidence of a completed contour or PDE calculation.

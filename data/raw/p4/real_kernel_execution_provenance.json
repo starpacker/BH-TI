@@ -1,0 +1,77 @@
+{
+  "julia_version": "1.12.4",
+  "runs": [
+    {
+      "variant": "R2000",
+      "row_count": 17,
+      "solver_wall_seconds_sum": 21.09919500350952,
+      "execution_exit_code": 0,
+      "source_revision": "8d19eda984d51d0cbc5d651c04c7623e1a9cdfed",
+      "command": [
+        "julia",
+        "--project=external/BlackHoleNonlinearities.jl",
+        "src/jl/p4_real_kernel_data.jl",
+        "data/raw/p4",
+        "R2000"
+      ],
+      "input_source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+      "result_sha256": "69dbca8cf5787215bd83c629c63788610607ad1fd05e4384f4dca5c314e54040",
+      "resource_scope": "solver wall time measured per node; compilation overhead and full CPU accounting not measured for these runs"
+    },
+    {
+      "variant": "R2000_endpoints",
+      "row_count": 2,
+      "solver_wall_seconds_sum": 12.073855876922607,
+      "execution_exit_code": 0,
+      "source_revision": "9f9da7b77b4877df72ee3e9d6c5b61986e4b7984",
+      "command": [
+        "julia",
+        "--project=external/BlackHoleNonlinearities.jl",
+        "src/jl/p4_real_kernel_data.jl",
+        "data/raw/p4",
+        "R2000",
+        "endpoints"
+      ],
+      "input_source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+      "result_sha256": "d4d98297fdb384143f3813da458a516c9147d28e6e91d954e96ab2c8ce808133",
+      "resource_scope": "solver wall time measured per node; compilation overhead and full CPU accounting not measured for these runs"
+    },
+    {
+      "variant": "R4000",
+      "row_count": 17,
+      "solver_wall_seconds_sum": 37.730305671691895,
+      "execution_exit_code": 0,
+      "source_revision": "8d19eda984d51d0cbc5d651c04c7623e1a9cdfed",
+      "command": [
+        "julia",
+        "--project=external/BlackHoleNonlinearities.jl",
+        "src/jl/p4_real_kernel_data.jl",
+        "data/raw/p4",
+        "R4000"
+      ],
+      "input_source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+      "result_sha256": "cda11c05c986372a361c953ebe22df074480b04a6e4e7bbf50d21d38abcf5866",
+      "resource_scope": "solver wall time measured per node; compilation overhead and full CPU accounting not measured for these runs"
+    },
+    {
+      "variant": "R4000_endpoints",
+      "row_count": 2,
+      "solver_wall_seconds_sum": 13.496932029724121,
+      "execution_exit_code": 0,
+      "source_revision": "9f9da7b77b4877df72ee3e9d6c5b61986e4b7984",
+      "command": [
+        "julia",
+        "--project=external/BlackHoleNonlinearities.jl",
+        "src/jl/p4_real_kernel_data.jl",
+        "data/raw/p4",
+        "R4000",
+        "endpoints"
+      ],
+      "input_source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+      "result_sha256": "20819d3e2d8a8d41e733e192d711c071646131d374693de68806c540b4587137",
+      "resource_scope": "solver wall time measured per node; compilation overhead and full CPU accounting not measured for these runs"
+    }
+  ],
+  "endpoint_live_resources": "real_endpoint_live_resources.json",
+  "scope": "All four process exit statuses independently observed as0; no fabricated CPU or whole-process wall time"
+}

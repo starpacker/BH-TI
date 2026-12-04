@@ -22,6 +22,12 @@ class TailSubtraction(unittest.TestCase):
    via=sum((c*w**k for k,c in enumerate(residual)),acb(0))/(L+3*w)**2
    self.assertTrue(direct.overlaps(via))
    self.assertTrue(abs(direct-via)<arb('1e-90'))
+ def test_published_radius_covers_exact_serialized_artifact(self):
+  import json
+  r=json.loads((P.parents[1]/'data/raw/p4/overlap_tail_refined.json').read_text())
+  B=self.m.parse_acb_ball(r['full_overlap'])
+  actual=(B.real.rad()+B.imag.rad())/abs(B).lower()
+  self.assertLessEqual(actual,arb(r['full_relative_rectangle_radius_upper']))
  def test_serialized_overlap_preserves_radius(self):
   z=acb(arb('1.23456789123456789','1e-12'),arb('-.3456789123456789','2e-12'))
   text=self.m.serialize_ball(z)

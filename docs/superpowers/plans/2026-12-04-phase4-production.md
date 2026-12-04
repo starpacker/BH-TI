@@ -45,7 +45,7 @@ Consumes published Q strain and master incoming/outgoing amplitudes; produces ph
 - [x] Derive axial tensor contraction directly and crosscheck Eq19/25 corrected extraction.
 - [x] Write tests for axial directions/reality, complex reflection phase, mixed news conversion, cyclic label validation and held-out guard; run RED.
 - [x] Add the interface without changing upstream or approved wrapper; run GREEN.
-- [ ] Execute angular STF projection checks; keep forbidden zero analytic unless actual projection is computed.
+- [x] Execute angular STF projection checks; keep forbidden zero analytic unless actual projection is computed.
 
 ### Task 3: Linear and nonlinear real-frequency validation
 
@@ -53,7 +53,7 @@ Files: src/jl/p4_linear_validation.jl; src/p4_linear_analyze.py; data/raw/p4/lin
 
 Consumes exact potentials/news map; produces phase/flux/absorption and uncertainty tables.
 
-- [ ] Test analysis rejects missing frequencies/parities, wrong phase and unverified rows.
+- [x] Test analysis rejects missing frequencies/parities, wrong phase and unverified rows.
 - [x] Run at least12 fixed frequencies, l2/l4, E/B, three tolerances and separate boundary/horizon variations, direct negative-frequency solves.
 - [x] Compare complex physical R against Chandrasekhar transformation and absorption against P4.2 thresholds.
 - [x] Reproduce >=3 published second-order cases in >=2 allowed parity combinations at fixed benchmark labels; retain all cyclic signed controls and failures.
@@ -64,9 +64,9 @@ Consumes exact potentials/news map; produces phase/flux/absorption and uncertain
 Files: new src/p4_* continuation/path modules; reports/phase_04/INDEPENDENT_PATHS.md, COMPLEX_CERTIFICATION.md; data/raw/p4/complex_*.
 
 - [x] Reexecute selected-pole certificate without modifying it or frozen domain.
-- [ ] Bound actual R4(-q), D4'(q), parents, W and endpoint errors; retain same sheet.
+- [x] Bound actual R4(-q), D4'(q), parents, W and endpoint errors; retain same sheet.
 - [ ] Implement Path A complete cyclic contour, including actual C1/C2; explicitly reject reuse of final target identity to compute K.
-- [ ] Implement Path B from independently assembled source-overlap, derivative and physical normalization; compare substantive algorithm differences.
+- [x] Implement Path B from independently assembled source-overlap, derivative and physical normalization; compare substantive algorithm differences.
 - [ ] Test rescalings, regulator dependence, precision, reflection nonvanishing and feedback holomorphy on development cases only.
 
 ### Task 5: Real-data reconstruction and conditioning
@@ -97,3 +97,7 @@ Files: reports/phase_04/{REPORT.md,EXECUTIVE_SUMMARY_ZH.md,gates.json,ARTIFACTS.
 - [ ] Audit every original gate and each of10 PI tasks against actual evidence.
 - [ ] Publish code/data/reports on research/phase-04 and unique phase-04-review-v1; independently verify branch/tag exact SHA, pinned files, clean replay and preservation of previous tags.
 - [ ] Deliver Chinese summary and technical report with pinned immutable links. Stop without Phase5.
+
+## Current execution evidence
+
+Direct PathB at a=.25 is now independently integrated and interval-compared; no held-out source evaluated. Full-source residual tail and physical normalization reviewed separately. Actual regulator and complex homogeneous-scale controls executed. Real-data bounded-analytic continuation is implemented with actual17-node complete kernels, explicit priors and noise propagation; it remains unresolved rather than being relabeled practical recovery. Frozen endpoint rounding repaired by reexecution, with original data retained. Complete complex contour and independent packet PDE remain next required work.

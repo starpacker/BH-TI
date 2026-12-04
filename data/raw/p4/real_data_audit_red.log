@@ -1,0 +1,26 @@
+.E/liuyutian/BH_TI/repo/tests/test_p4_real_continuation.py:16: ResourceWarning: unclosed file <_io.TextIOWrapper name='/liuyutian/BH_TI/repo/data/raw/p4/real_kernel_R4000.csv' mode='r' encoding='UTF-8'>
+  rows=list(csv.DictReader((root/'data/raw/p4/real_kernel_R4000.csv').open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+E..
+======================================================================
+ERROR: test_missing_real_cyclic_data_rejected (__main__.AnalyticContinuation.test_missing_real_cyclic_data_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_real_continuation.py", line 12, in test_missing_real_cyclic_data_rejected
+    with self.assertRaises(ValueError):self.m.validate_real_rows([],[])
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_real_continuation' has no attribute 'validate_real_rows'
+
+======================================================================
+ERROR: test_outside_frozen_interval_rejected (__main__.AnalyticContinuation.test_outside_frozen_interval_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_real_continuation.py", line 18, in test_outside_frozen_interval_rejected
+    with self.assertRaises(ValueError):self.m.validate_real_rows(rows,[])
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'p4_real_continuation' has no attribute 'validate_real_rows'
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.038s
+
+FAILED (errors=2)

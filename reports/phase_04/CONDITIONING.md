@@ -1,28 +1,33 @@
-# Reconstruction conditioning — interim measured evidence
+# Reconstruction conditioning — executed development assessment
 
-This report is IN_PROGRESS, not a Phase5 feasibility approval. Linear enclosures below are rigorous using the documented extension of approved interval algorithms. Nonlinear errors and practical real-data continuation remain unresolved.
+Phase4 remains NOT_READY. The actual linear factors and direct residue are now tightly controlled. The executed real-data continuation remains unresolved; complete complex cyclic-contour evaluation and independent packet PDE validation are outstanding.
 
-## Actual linear factors
+## Actual pole and linear factors
 
-Freshly replayed selected-pole certificate: data/raw/p4/jost_certificate_replay.json. The exact frozen center, radius1e-25 pole disk and radius5e-25 contour remain unchanged.
+Fresh selected-pole certificate: data/raw/p4/jost_certificate_replay.json. Frozen binary center, radius1e-25 pole disk and radius5e-25 contour unchanged.
 
-Direct Wronskian extraction using independently propagated h(-q), F(-q), F(q), without a nonlinear target identity, gives:
+Direct validated Wronskian extraction gives R4(-q)≈-.144315021+.136177533i, .1984216364614<|R4(-q)|<.1984216367469 and inverse reflection<5.03977296949. The determinant derivative modulus lies in(11.8578090187,11.8578090503). Proof: theory/phase4/COMPLEX_LINEAR_EXTENSION.md; raw enclosures: actual_conditioning.json. Independent replay verified the values.
 
-- R4(-q)≈-.144315021+.136177533i.
-- .1984216364614 < |R4(-q)| < .1984216367469.
-- 1/|R4(-q)| <5.03977296949.
-- 11.8578090187 < |D4'(q)| <11.8578090503.
+For uniform absolute complete-K contour error epsilon_C, the reflection/residue division contributes<2.51988648475e-24 epsilon_C, with separate R uncertainty. This does not assert that epsilon_C is achievable. Resolving D≈O(5e-25) by cancellation of O(1) field terms needs about25 decimal guard digits. The approved512-bit linear propagation resolves its certificate; full source errors must still be propagated.
 
-Raw outward-rounded enclosures, states, basis W consistency and runtime are in data/raw/p4/actual_conditioning.json; proof in theory/phase4/COMPLEX_LINEAR_EXTENSION.md. These linear values do not involve any held-out nonlinear source computation. The inverse-reflection factor is moderate; the original1e19 was a proof bound, not a measured numerical condition number.
+## Direct gravitational reference and source endpoint
 
-## Frozen complex contour
+The new exact-residual tail subtracts a finite polynomial reference and rigorously bounds the actual field difference. No convergent infinite Jost series or fitted tail exponent is assumed. The full source overlap is≈-.7107837567-.8342788429i with relative rectangular radius<1.71e-10. The old.6505 absolute tail disk is preserved unchanged; the refined tail error is<1.76e-11. Code, bounds and exact serialization: p4_overlap_tail.py and overlap_tail_refined.json; independent math review verifies residual transport and analytic integration.
 
-For a uniform absolute error epsilon_C in complete K on the prescribed contour, the residue division contributes less than2.51988648475e-24 epsilon_C, plus separate uncertainty from R(q). This does not assert that epsilon_C is easy to achieve: K contains an output pole and must be evaluated with all source and normalization errors.
+Combining physical master/news factors, parent normalization disks and determinant derivative gives a direct physical residue modulus≈.04401418188 and relative interval rectangle radius<1.588e-8. Independently integrated DOP853 result≈-.02963367653-.03254371544i has conservative empirical relative uncertainty≈7.76e-7. The dominant numerical uncertainty is the direct derivative finite-difference step variation, not source overlap or reflection amplification. Details: direct_residue_validation.json and DIRECT_RESIDUE_INDEPENDENT_REVIEW.md.
 
-Evaluating a Jost determinant that is O(radius) on this tiny contour by cancellation of O(1) field terms requires approximately25 additional decimal guard digits. This is a determinant-evaluation issue, not an assertion that multiplying a correctly resolved pole integral by the radius necessarily loses25 digits. The approved512-bit propagation already resolves its linear certificate. The finite source/endpoint bounds may set a much larger practical error floor than arithmetic.
+## Actual real data and conditional continuation
 
-## Nonlinear limitation still to close
+Executed17 real Chebyshev–Lobatto nodes on exact frozen I=[.800,.818], a=.25, with all3 actual cyclic contributions at two radial/tolerance/quadrature variants. Every Q,B,R, incoming amplitude and raw/corrected source integral is retained. Canonical endpoint selection and strict data audit preserve I; the original one-ulp-outside upper node is retained and excluded.
 
-The approved full-overlap certificate proves nonzero with a relatively broad absolute infinity-tail bound (about.65 versus finite contribution magnitude about1.2). That interval certificate alone does not demonstrate a1% production residue reference. Tail improvement and independent source-overlap/quadrature normalization are mandatory. A midpoint from that certificate is not a1% physical benchmark.
+The observed one-ulp frequency perturbation changed fine H by2.59255e-4. This generated-source floating-arithmetic sensitivity is charged as an empirical error floor, not interpreted as a physical discontinuity. With all source/variant floors, the largest estimated absolute H error is about.06094. These remain estimates, not rigorous measured-data bounds.
 
-Real-data reconstruction must use H=P K with its analytic norm prior and explicitly propagated physical packet errors. Exact uniqueness supplies no numerical procedure or feasible data count. Conditioning diagnostics and a controlled continuation implementation are still required. Finite-bandwidth, compact-time cutoff, zero-DC correction and analytic-prior sensitivity have not yet been numerically certified; do not replace this path with complex data and call it validated.
+The frozen rectangle is conformally mapped to the disk; Schur/Pick interpolation gives exact target disks under a declared |H|<=M prior, and an explicit cardinal/Blaschke inequality propagates noise. Priors100,1e4,1e8 were declared before evaluation, never fitted to the direct residue. All15 noisy evaluations (1/3/5/9/17 samples and3 priors) are UNRESOLVED at this data/prior scale. The17-node nominal exact interpolation is incompatible under these M at both120 and200 digits; uncertain physical data are not thereby refuted.
+
+The closest sampled pseudohyperbolic target distance is≈.988843 and17-node Blaschke modulus≈.835618. Cardinal target sensitivity is≈1.27e11. The illustrative count≈821 derived from repeatedly using the best sampled distance is only an optimistic geometric diagnostic, not a sufficient number of independent physical observations; repeated measurements do not create independent analytic zeros.
+
+No independently justified uniform GR norm M has yet been certified. The bounded-analytic ambient class is a conditioning tool, not a relaxed physical candidate class or a physical loss theorem. Exact Phase3 real-data uniqueness remains valid. Current computation therefore does not establish practical recovery from real absorption data, and direct complex access is not substituted silently.
+
+## Still required
+
+A production complex-contour complete K evaluation, independent norm-prior justification or an honestly failed real-reconstruction feasibility result, frequency-bandwidth control, compact-time cutoff and zero-DC correction error propagation, and actual independent finite-packet PDE comparison. The existing real monochromatic kernels are not packet absorption measurements. No Phase5 held-out result has been used.

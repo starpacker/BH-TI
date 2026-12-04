@@ -1,0 +1,16 @@
+E......
+======================================================================
+ERROR: test_boundary_extremal_constant_is_supported (__main__.AnalyticContinuation.test_boundary_extremal_constant_is_supported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_real_continuation.py", line 34, in test_boundary_extremal_constant_is_supported
+    result=self.m.schur_disk(nodes,[2,2,2],mp.mpc('.2','.1'),2)
+  File "/liuyutian/BH_TI/repo/src/p4_real_continuation.py", line 38, in schur_disk
+    if abs(alpha)>=1:raise ValueError('nominal data incompatible with declared bounded analytic prior at current precision')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: nominal data incompatible with declared bounded analytic prior at current precision
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.050s
+
+FAILED (errors=1)

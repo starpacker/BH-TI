@@ -1,0 +1,14 @@
+F.....
+======================================================================
+FAIL: test_invalid_noise_bounds_cannot_form_negative_disk (__main__.AnalyticContinuation.test_invalid_noise_bounds_cannot_form_negative_disk)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_real_continuation.py", line 21, in test_invalid_noise_bounds_cannot_form_negative_disk
+    with self.assertRaises(ValueError):self.m.noisy_disk([mp.mpc(0)],[mp.mpc(0)],errors,mp.mpc('.2'),1)
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.062s
+
+FAILED (failures=1)

@@ -148,11 +148,12 @@ def certify(out='data/raw/p4/overlap_tail_refined.json'):
     tail=value+acb(arb(0,radius),arb(0,radius))
     full=parse_acb_ball(finite['finite_integral'])+parse_acb_ball(horizon['integral'])+tail
     # Charge all human-readable serialization widening before reporting bounds.
-    tail=parse_acb_ball(serialize_ball(tail));full=parse_acb_ball(serialize_ball(full))
+    tail_text=serialize_ball(tail);full_text=serialize_ball(full)
+    tail=parse_acb_ball(tail_text);full=parse_acb_ball(full_text)
     result=dict(status='CERTIFIED_REFINED_FULL_SOURCE_OVERLAP',development_a='1/4',q_box=fields['q_box'],T=str(T),bits=ctx.prec,
-        tail_integral=serialize_ball(tail),tail_reference=serialize_ball(value),tail_field_error_upper=str(field_error),tail_jet_error_upper=str(jet_error),
-        full_overlap=serialize_ball(full),full_modulus_lower=str(abs(full).lower()),full_modulus_upper=str(abs(full).upper()),
-        full_relative_rectangle_radius_upper=str(j.up((full.real.rad()+full.imag.rad())/abs(full).lower())),
+        tail_integral=tail_text,tail_reference=serialize_ball(value),tail_field_error_upper=str(field_error),tail_jet_error_upper=str(jet_error),
+        full_overlap=full_text,full_modulus_lower=str(abs(full).lower()),full_modulus_upper=str(abs(full).upper()),
+        full_relative_rectangle_radius_upper=str(j.up((1+arb('1e-40'))*(full.real.rad()+full.imag.rad())/abs(full).lower())),
         parents={'a':ma,'b':mb},output_polynomial_error_upper=str(output_error),
         source_error_integral_upper=str(source_error),reference_source_integral_upper=str(source_reference),
         reference_jet_precision=K,cauchy_radius=str(R),reference_cauchy_bound=str(M),

@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/src/p4_direct_analyze.py", line 71, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/liuyutian/BH_TI/repo/src/p4_direct_analyze.py", line 44, in main
+    center=mp.mpc(str(bcert.real.mid()),str(bcert.imag.mid()))
+  File "/opt/conda/lib/python3.13/site-packages/mpmath/ctx_mp_python.py", line 375, in __new__
+    real = cls.context.mpf(real)
+  File "/opt/conda/lib/python3.13/site-packages/mpmath/ctx_mp_python.py", line 79, in __new__
+    v._mpf_ = mpf_pos(cls.mpf_convert_arg(val, prec, rounding), prec, rounding)
+                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/mpmath/ctx_mp_python.py", line 86, in mpf_convert_arg
+    if isinstance(x, basestring): return from_str(x, prec, rounding)
+                                         ~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/site-packages/mpmath/libmp/libmpf.py", line 1329, in from_str
+    return from_rational(int(p), int(q), prec, rnd)
+                         ~~~^^^
+ValueError: invalid literal for int() with base 10: '[-0.02963367629229430860802727578613884680047396268178019411674477759242374169213135958217738435338425279689774186621167 +'

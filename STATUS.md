@@ -7,6 +7,8 @@
 - Phase4 IN_PROGRESS. No P4 scientific PASS claimed until required physical evidence exists. Plan: docs/superpowers/plans/2026-12-04-phase4-production.md.
 - P4.2/P4.3 PASS:480 linear complex rows and3 allowed-parity published source benchmarks plus2 independent monochromatic TD phase references. All approved thresholds unchanged.
 - Physical axial news map and actual complex R4(-q), D4 derivative bounds derived, executed and independently reviewed; full real T2 cyclic regression and mixed signed reality pass.
-- Independent nonlinear residue paths, practical real-data continuation, full uncertainty ledger and two finite-packet PDE validations remain required. Phase4 target NOT_MET; final review tag not yet created.
+- Direct gravitational PathB now has a sharp source-overlap/physical-residue interval and separate DOP853 integration,3 refinements, independent boundary, regulator and complex-scale controls.
+- Actual17-node complete real kernels and bounded-analytic continuation executed; practical recovery remains unresolved under declared priors/data. No uniform GR analytic-norm prior silently assumed.
+- Complete complex-contour thermodynamic PathA, practical packet error control, full production ledger and two independent finite-packet PDE validations remain required. Phase4 target NOT_MET; final review tag not yet created.
 - Route O remains BLOCKED. Accepted derivative blindness remains RESPONSE_LEVEL_NOT_GR. No physical nonresonant information-loss claim.
 - Held-out a=.23,.27,.29 nonlinear targets not evaluated; no Phase5 execution.

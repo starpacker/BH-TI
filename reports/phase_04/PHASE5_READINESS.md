@@ -1,9 +1,11 @@
 # Phase5 readiness — NOT_READY
 
-Phase5 is unauthorized and has not been executed. Held-out nonlinear targets a=.23,.27,.29 are untouched; configs/frozen_predictions.yaml is byte-identical to the approved checkpoint.
+Phase5 is unauthorized and has not been executed. Held-out nonlinear targets a=.23,.27,.29 are untouched; frozen predictions remain byte-identical.
 
-Demonstrated: exact-source reuse, fixed STF axial normalization, full-grid real linear flux/phase tests, multiple allowed-parity published source comparisons, independent published monochromatic TD phase comparison, fresh selected-pole certificate and actual linear reflection/derivative enclosures.
+Demonstrated: exact-source reuse, fixed-STF axial map and physical phase/flux checks, mixed-parity external benchmarks, independent published monochromatic TD phase references, selected-pole replay, actual linear conditioning, tightly enclosed complete source overlap, direct physical residue certificate and separately integrated DOP853 gravitational reference. Actual direct-source regulator and complex rescaling controls pass. Initial, tail, direct and real-continuation scoped reviews are preserved.
 
-Still required before numerical readiness: independent convention review; all-channel regression; actual complete complex cyclic contour implementation; substantive independent direct residue path with controlled endpoints; practical real-data continuation and justified analytic priors; bandwidth/time-cutoff/DC error studies; two independent finite-packet PDE validations; full production uncertainty ledger; clean replay and immutable Phase4 GitHub review checkpoint.
+Real-data continuation has been implemented and exercised on17 actual complete cyclic kernel samples with explicit conditional norm priors and noise propagation. It remains unresolved with current data errors. The17-point analytic extrapolation has large conditioning, and a uniform physical GR analytic-norm prior has not been independently certified. These limitations cannot be erased by access to complex-frequency solver values. No physical information-loss claim follows.
 
-Moderate actual inverse-reflection factor<5.04 does not remove the tiny-contour determinant precision requirement or real analytic-continuation instability. The current broad nonzero-overlap interval does not certify1% residue accuracy. No numerical production readiness claim is made.
+Still missing: complete frozen complex-contour cyclic evaluation (including both feedbacks), quantitative independent A/B comparison, compact-time finite-packet/DC/bandwidth errors, two independently evolved second-order GR packet cases and contractions, complete production-wide error control and clean immutable final Phase4 handoff.
+
+Moderate inverse reflection<5.04 does not eliminate tiny-determinant arithmetic cancellation or real continuation instability. No all-gate PASS, production readiness or Phase4 completion is claimed. Final phase-04-review-v1 is not yet created.
