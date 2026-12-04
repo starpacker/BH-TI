@@ -22,6 +22,12 @@ class TailSubtraction(unittest.TestCase):
    via=sum((c*w**k for k,c in enumerate(residual)),acb(0))/(L+3*w)**2
    self.assertTrue(direct.overlaps(via))
    self.assertTrue(abs(direct-via)<arb('1e-90'))
+ def test_serialized_overlap_preserves_radius(self):
+  z=acb(arb('1.23456789123456789','1e-12'),arb('-.3456789123456789','2e-12'))
+  text=self.m.serialize_ball(z)
+  reparsed=self.m.parse_acb_ball(text)
+  self.assertTrue(reparsed.contains(z))
+  self.assertLess(reparsed.real.rad()+reparsed.imag.rad(),(z.real.rad()+z.imag.rad())*arb('1.001'))
  def test_damped_transport_bound(self):
   # Exact scalar e(t)=.1 exp(-2t)+.7(exp(-t)-exp(-2t));
   # total forcing integral=.7 and initial=.1, so integral e=.4.

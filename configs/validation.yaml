@@ -106,3 +106,8 @@ direct_gravitational_residue_v1:
   derivative_step_sizes: ['0.0001', '0.00003', '0.00001']
   precision_status: DOP853 field and derivative errors empirical; rigorous anchor enclosure is separate
   no_target_identity_shortcut: true
+direct_horizon_tail_implementation:
+  leading_series_start: '1e-8'
+  leading_coefficient_check: '1e-9'
+  interpretation: independently evaluated complete-source EF leading analytic coefficient; residual error estimated and checked against separate interval enclosure
+  scope_record: explicit implementation detail of direct-path horizon endpoint, not a changed physical target or acceptance threshold

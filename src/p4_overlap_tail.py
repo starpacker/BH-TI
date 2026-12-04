@@ -15,6 +15,17 @@ ROOT=Path(__file__).resolve().parents[1]
 I=acb(0,1)
 
 
+def serialize_ball(value):
+    # Decimal strings of exact dyadic endpoints avoid Arb's adaptive
+    # human-display rounding of inexact midpoints to a few correct digits.
+    def exact(v):
+        n,e=map(int,v.man_exp())
+        return str(n<<e) if e>=0 else str(n*5**(-e))+'e'+str(e)
+    def component(v):
+        return '['+exact(v.mid())+' +/- '+exact(v.rad())+']'
+    return component(value.real)+' + '+component(value.imag)+'j' 
+
+
 def polynomial_coefficients(z,ell,N,sign):
     if sign not in (-1,1):raise ValueError('incoming -1 or outgoing +1 required')
     L=arb((ell-1)*(ell+2))/2
@@ -85,7 +96,7 @@ def parent_transport(freq,state,T):
     meta=dict(norm_bound=str(N),polynomial_min=str(lower),polynomial_max=str(upper),
         initial_residual_variable=str(e0),residual_sup=str(residual_sup),residual_l1=str(residual_l1),
         damping_lower=str(damping),e_uniform_upper=str(emax),e_l1_upper=str(e_l1),
-        gamma_at_T=str(gamma),gamma_tail_variation_upper=str(gamma_change),n_reference_error_upper=str(n_error))
+        gamma_at_T=serialize_ball(gamma),gamma_tail_variation_upper=str(gamma_change),n_reference_error_upper=str(n_error))
     return P,gamma,N,nref,n_error,emax,meta
 
 
@@ -136,9 +147,11 @@ def certify(out='data/raw/p4/overlap_tail_refined.json'):
     radius=j.up(field_error+jet_error)
     tail=value+acb(arb(0,radius),arb(0,radius))
     full=parse_acb_ball(finite['finite_integral'])+parse_acb_ball(horizon['integral'])+tail
+    # Charge all human-readable serialization widening before reporting bounds.
+    tail=parse_acb_ball(serialize_ball(tail));full=parse_acb_ball(serialize_ball(full))
     result=dict(status='CERTIFIED_REFINED_FULL_SOURCE_OVERLAP',development_a='1/4',q_box=fields['q_box'],T=str(T),bits=ctx.prec,
-        tail_integral=str(tail),tail_reference=str(value),tail_field_error_upper=str(field_error),tail_jet_error_upper=str(jet_error),
-        full_overlap=str(full),full_modulus_lower=str(abs(full).lower()),full_modulus_upper=str(abs(full).upper()),
+        tail_integral=serialize_ball(tail),tail_reference=serialize_ball(value),tail_field_error_upper=str(field_error),tail_jet_error_upper=str(jet_error),
+        full_overlap=serialize_ball(full),full_modulus_lower=str(abs(full).lower()),full_modulus_upper=str(abs(full).upper()),
         full_relative_rectangle_radius_upper=str(j.up((full.real.rad()+full.imag.rad())/abs(full).lower())),
         parents={'a':ma,'b':mb},output_polynomial_error_upper=str(output_error),
         source_error_integral_upper=str(source_error),reference_source_integral_upper=str(source_reference),

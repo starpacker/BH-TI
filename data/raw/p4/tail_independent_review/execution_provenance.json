@@ -1,0 +1,35 @@
+{
+  "scope": "Independent review of endpoint only; reuses approved finite overlap and source jets. No heldout or new finite nonlinear integrator.",
+  "commands": [
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python src/p4_overlap_tail.py data/raw/p4/tail_independent_review/overlap_tail_replay.json",
+      "exit_code": 0,
+      "log": "replay.log"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python -m unittest discover -s tests -p 'test_p4_overlap_tail.py' -v",
+      "exit_code": 0,
+      "log": "unit_tests.log"
+    },
+    {
+      "command": "PYTHONPATH=/tmp/bhti-v9-python:src python data/raw/p4/tail_independent_review/math_checks.py",
+      "exit_code": 0,
+      "log": "math_checks.log"
+    }
+  ],
+  "python_version": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+  "python_flint_version": "0.9.0",
+  "flint_version": "3.6.0",
+  "hashes": {
+    "src/p4_overlap_tail.py": "5012e261f6f5bef4d64e561792ff9e5767536ecc153fc757e570c25241bc478e",
+    "data/raw/p4/tail_independent_review/overlap_tail_replay.json": "8333ff023033448d8087872a25f64a3eb75aef360fb7dc92afc0d82ef7236219",
+    "data/raw/p4/tail_independent_review/math_checks.py": "a89cae5594d30e9a09de67060bb50d074d912bf9d4be25d02410d733905db167",
+    "data/raw/p3/v9/tail_bound_preparation.json": "5290bc72956021c67219021eed81a517c83243da28159bc475d738cf51d746c0",
+    "data/raw/p3/v9/overlap_finite_T80_fields.json": "7c5ee44e671411c6d7a6a6855c7179d5f23ddcdff5210681e4b5fcd98ae033f1"
+  },
+  "prep_pole_hash_verified": true,
+  "prep_polynomial_disk_zero_exclusions": [
+    "[0.457351221181559181841407802850928108330920874695906249468211117412370784100100281208949104306908475377272423400216 +/- 5.56e-115]",
+    "[0.187883336465663029231579984987053779342805351859491072946381351143682537831723606231206266699709370044646944433860 +/- 1.02e-115]"
+  ]
+}
