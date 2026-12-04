@@ -91,3 +91,18 @@ controlled_overlap_tail_v1:
   precision_bits: 384
   method: exact residual transport plus analytic complex integral; no infinite asymptotic-series convergence assumed
   output_scope: rigorous source-overlap enclosure; direct physical residue requires separate normalization and independently calculated comparator
+direct_gravitational_residue_v1:
+  development_a: '0.25'
+  pole: approved exact binary center, rounded only to the declared field arithmetic
+  field_method: independently assembled complex DOP853, factored horizon and outgoing fields
+  source_method: full pinned scalar RPN, mpmath60-digit source evaluation; no nonlinear source truncation
+  extraction: direct Green overlap times output horizon/outgoing connection, divided by determinant derivative and parent amplitudes; independent master-to-STF conversion
+  hierarchy:
+    - {name: coarse, tail_start: 80, ode_tolerance: 1.e-10, quadrature_order: 12, source_digits: 60, asymptotic_order: 24, horizon_cutoff: '0.001', panel: 2}
+    - {name: medium, tail_start: 80, ode_tolerance: 1.e-12, quadrature_order: 20, source_digits: 60, asymptotic_order: 30, horizon_cutoff: '0.001', panel: 2}
+    - {name: fine, tail_start: 80, ode_tolerance: 3.e-14, quadrature_order: 28, source_digits: 70, asymptotic_order: 36, horizon_cutoff: '0.0001', panel: 1}
+    - {name: boundary, tail_start: 120, ode_tolerance: 3.e-14, quadrature_order: 28, source_digits: 70, asymptotic_order: 36, horizon_cutoff: '0.0001', panel: 1}
+  tail_strategy: independently integrate complete finite-polynomial source on t=T/y, then bound/compare residual corrections separately
+  derivative_step_sizes: ['0.0001', '0.00003', '0.00001']
+  precision_status: DOP853 field and derivative errors empirical; rigorous anchor enclosure is separate
+  no_target_identity_shortcut: true
