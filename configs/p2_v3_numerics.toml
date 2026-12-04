@@ -1,0 +1,26 @@
+# Frozen before revised cyclic runs; original T1–T4 frequencies unchanged.
+# Adaptive radial mesh: resolution controlled by rtol/atol, quadrature order and panels.
+[base]
+rmax=2000.0
+rmin=5.0
+quad_rmin=3.0
+rtol=1e-10
+atol=1e-10
+quad_rtol=1e-10
+oo=8
+solver_lin="default"
+solver_scd="verne"
+# convergence: R=1000,2000,4000; decisive validation adds R=8000.
+# independent tests: tolerances 1e-9/1e-10/1e-11; quad orders 6/8/12;
+# horizon exponent 4/5/6; source cutoff exponent 3/4/5;
+# free regularization coefficients, exchange, signed reality, Wronskian.
+
+[packet]
+triad="T2"
+center_omega1=0.25
+center_omega2=0.35
+parent_halfwidth=0.003
+reference_halfwidth=0.006
+quadrature_orders=[5,9,13]
+envelope="exp(1-1/(1-x^2)) for |x|<1; zero otherwise"
+rmax=4000.0

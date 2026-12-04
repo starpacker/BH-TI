@@ -1,0 +1,115 @@
+{
+  "triad": "T2",
+  "parent_halfwidth": 0.003,
+  "reference_halfwidth": 0.006,
+  "levels": [
+    {
+      "n": 5,
+      "Gamma_kernel": 1.5127476939539817e-09,
+      "Gamma_direct": 1.5127476939539808e-09,
+      "contraction_defect": 8.271806125530277e-25,
+      "u_solver": 1.511913376846991e-11,
+      "weight_mass": 3.05133845546074e-07,
+      "max_K_variation": 0.005162779224844452,
+      "integrated_abs_cyclic": 1.8363834994937164e-08
+    },
+    {
+      "n": 9,
+      "Gamma_kernel": 1.500854597557291e-09,
+      "Gamma_direct": 1.5008545975572906e-09,
+      "contraction_defect": 4.1359030627651384e-25,
+      "u_solver": 1.5000316370487903e-11,
+      "weight_mass": 3.027358768450076e-07,
+      "max_K_variation": 0.005524986016052526,
+      "integrated_abs_cyclic": 1.8219495848001438e-08
+    },
+    {
+      "n": 13,
+      "Gamma_kernel": 1.5022989066400835e-09,
+      "Gamma_direct": 1.502298906640083e-09,
+      "contraction_defect": 6.203854594147708e-25,
+      "u_solver": 1.501472350659845e-11,
+      "weight_mass": 3.030266411779408e-07,
+      "max_K_variation": 0.0056195799793611586,
+      "integrated_abs_cyclic": 1.8236991318814407e-08,
+      "u_quadrature": 1.0448787313897934e-11,
+      "u_total": 2.5463510820496385e-11,
+      "significance": 58.998105847636495
+    }
+  ],
+  "independent_contraction": {
+    "levels": [
+      {
+        "n": 5,
+        "legs": [
+          -2.929805217548177e-09,
+          -2.730077503951078e-09,
+          7.506326532983254e-09
+        ],
+        "total": 1.8464438114839987e-09
+      },
+      {
+        "n": 9,
+        "legs": [
+          -2.906779632016984e-09,
+          -2.708619390401162e-09,
+          7.14700091465905e-09
+        ],
+        "total": 1.5316018922409041e-09
+      },
+      {
+        "n": 13,
+        "legs": [
+          -2.909568814604426e-09,
+          -2.7112209042603416e-09,
+          7.111945921543284e-09
+        ],
+        "total": 1.4911562026785168e-09
+      }
+    ],
+    "refined_leg3_n17": 7.11924435083296e-09,
+    "Gamma": 1.4984546319681928e-09,
+    "u_quadrature_by_leg": [
+      2.0236402943751354e-11,
+      1.885659969073643e-11,
+      2.7756563826089487e-11
+    ],
+    "u_quadrature": 6.684956646057727e-11,
+    "u_solver": 1.501472350659845e-11,
+    "u_total": 8.186428996717571e-11,
+    "significance": 18.3041303182256,
+    "difference_from_K": 3.844274671890721e-12,
+    "combined_comparison_uncertainty": 1.0732780078767209e-10,
+    "note": "Independent parent convolutions at each reflected output grid; order5 leg3 retained as underresolved, decisive leg3 levels9/13/17."
+  },
+  "solver_sensitivity_maxima": {
+    "R8000": [
+      1.036638279742934e-05,
+      6.20342875055644e-06,
+      5.857207103765948e-06
+    ],
+    "horizon": [
+      2.5322420080235394e-05,
+      1.767258859294834e-05,
+      1.6442310962284052e-05
+    ],
+    "tight": [
+      8.058121077063037e-07,
+      6.342340444034123e-07,
+      1.0432244409613913e-07
+    ],
+    "free": [
+      5.85682126572083e-07,
+      2.9976866903694094e-07,
+      1.987016347041409e-06
+    ]
+  },
+  "channel_uncertainty_envelope": [
+    0.00015178686414317217,
+    0.0001646559401160965,
+    0.00030621063480007547
+  ],
+  "domain": "C-infinity compact frequency packets, conjugate modes included; Schwartz time profiles",
+  "interpretation": "Physical GR finite-band cubic mixed contraction, independently assembled output-grid parent convolutions, no nonlinear time evolution.",
+  "uncertainty_limit": "Conservative sampled band envelope from four independent solver variations on 25 nodes, retaining the center budget if larger. Not a certified uniform analytic bound between nodes."
+}

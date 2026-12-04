@@ -1,0 +1,29 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 2 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p2v3_domain_guard.jl:3
+generated source sector domain: Test Failed at /liuyutian/BH_TI/repo/tests/p2v3_domain_guard.jl:4
+  Expression: _qfactor_signed("ooo", (2, 2, 0.25), (2, 2, 0.35), 4; rmax = 100.0)
+    Expected: ArgumentError
+  No exception thrown
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p2v3_domain_guard.jl:4
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p2v3_domain_guard.jl:4 [inlined]
+generated source sector domain: Test Failed at /liuyutian/BH_TI/repo/tests/p2v3_domain_guard.jl:5
+  Expression: _qfactor_signed("eee", (2, 2, 0.25), (2, -2, 0.35), 3; rmax = 100.0)
+    Expected: ArgumentError
+  No exception thrown
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p2v3_domain_guard.jl:4
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p2v3_domain_guard.jl:5 [inlined]
+Test Summary:                  | Fail  Total   Time
+generated source sector domain |    2      2  43.2s
+RNG of the outermost testset: Random.Xoshiro(0x6fb5acc5020747bf, 0x0f65896f1d2d0747, 0x027338438007f0d1, 0x8d297a8162de1efb, 0x8648bbed8dc8ea86)

@@ -2,12 +2,31 @@
   "phase": 2,
   "protocol_version": "1.1",
   "date": "2026-12-04",
+  "scope": "Phase 2 revision only; no Phase 3 execution",
   "gates": {
-    "P2.1": {"status": "BLOCKED", "evidence": "src/p2_rwz_probe.py reclassified as UNVALIDATED_APPROXIMATE_SOURCE_PROBE; complete 2nd-order Einstein source (BlackHoleNonlinearities.jl) requires Julia runtime not installed in sandbox."},
-    "P2.2": {"status": "BLOCKED", "evidence": "Depends on P2.1 physical GR coefficients; approximate-source results in results/p2_triads.csv are NOT valid pure-GR evidence."},
-    "P2.3": {"status": "BLOCKED", "evidence": "Deferred until physically valid GR response data are obtained (Task 7)."},
-    "P2.4": {"status": "PASS", "evidence": "tests/verify_phase1_algebra.py, theory/FEASIBILITY.md (RESPONSE_LEVEL_NOT_GR)."},
-    "P2.5": {"status": "BLOCKED", "evidence": "Upstream BlackHoleNonlinearities.jl (arXiv:2609.20934v2) identified, but Julia runtime unavailable in sandbox without PI-authorized download."},
-    "P2.GH": {"status": "PASS", "evidence": "Remote branch research/phase-02 and tag phase-02-review-v2 verified on https://github.com/starpacker/BH-TI"}
+    "P2.1": {
+      "status": "PASS",
+      "evidence": "All 12 cyclic EEE solves at T1\u2013T4; complete physical normalization and estimated error budget: results/p2_triads_v3.csv, theory/P2_NORMALIZATION.md, reports/phase_02/ERROR_BUDGET.md."
+    },
+    "P2.2": {
+      "status": "PASS",
+      "evidence": "T2\u2013T4 complete physical K exceed10u_K; T1 retained below threshold. Independently assembled T2 output-grid parent convolutions give Gamma3=1.4984546319681928e-9 +/-8.186428996717571e-11 (18.30u), agreeing with K convolution within combined uncertainty. results/p2_triads_v3.csv; results/p2_packet_v3.json; packet_direct*.csv."
+    },
+    "P2.3": {
+      "status": "PASS",
+      "evidence": "Concrete oriented Schwarzschild retarded-pole candidate, non-singleton Jost-overlap class, shared-pole audit, known R and residue-conditioning assumptions, route and falsifiers in theory/FEASIBILITY.md. Candidate only, no Phase3 theorem proved."
+    },
+    "P2.4": {
+      "status": "PASS",
+      "evidence": "Accepted derivative response-level identity retained; tests/verify_phase1_algebra.py and data/raw/p2/v3/phase1_algebra.log; RESPONSE_LEVEL_NOT_GR."
+    },
+    "P2.5": {
+      "status": "PASS",
+      "evidence": "Complete immutable MIT-licensed source, corrected physical benchmark, runtime, dependencies, numerical scope and resource measurements: literature/solver_provenance.md and data/raw/p2/v3/replay_resources.json."
+    },
+    "P2.GH": {
+      "status": "BLOCKED",
+      "evidence": "Revised immutable checkpoint not yet published/verified. Earlier v1/v2 tags retained."
+    }
   }
 }

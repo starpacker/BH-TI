@@ -1,0 +1,29 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p2v3_green_rescaling.jl:3
+physical Green normalization invariance: Error During Test at /liuyutian/BH_TI/repo/tests/p2v3_green_rescaling.jl:3
+  Got exception outside of a @test
+  MethodError: no method matching _qfactor_signed(::String, ::Tuple{Int64, Int64, Float64}, ::Tuple{Int64, Int64, Float64}, ::Int64; rmax::Float64, scales::Tuple{ComplexF64, ComplexF64, ComplexF64})
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    _qfactor_signed(::String, ::Any, ::Any, ::Int64; rmin, rmax, atol, rtol, solver_lin, solver_scd, quad_rmin, quad_rtol, oo, symmetry_factor, cfree) got unsupported keyword argument "scales"
+     @ Main /liuyutian/BH_TI/repo/src/jl/bhti_qfactor.jl:12
+  
+  Stacktrace:
+   [1] kwerr(::@NamedTuple{rmax::Float64, scales::Tuple{ComplexF64, ComplexF64, ComplexF64}}, ::Function, ::String, ::Tuple{Int64, Int64, Float64}, ::Tuple{Int64, Int64, Float64}, ::Int64)
+     @ Base ./error.jl:175
+   [2] top-level scope
+     @ /liuyutian/BH_TI/repo/tests/p2v3_green_rescaling.jl:4
+   [3] macro expansion
+     @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ /liuyutian/BH_TI/repo/tests/p2v3_green_rescaling.jl:5 [inlined]
+   [5] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [6] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [7] _start()
+     @ Base ./client.jl:550
+Test Summary:                           | Error  Total   Time
+physical Green normalization invariance |     1      1  50.8s
+RNG of the outermost testset: Random.Xoshiro(0x2ca321183ecc9d70, 0x58001ac86f6e0c72, 0x17a34ffad21f12db, 0x8f2ddad8c62535c9, 0x9514fd4512b6998c)
