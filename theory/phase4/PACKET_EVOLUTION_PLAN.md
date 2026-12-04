@@ -94,3 +94,16 @@ frequency grid without repeatedly interpreting the huge generated source.
 Do not label P4.5 PASS until both actual packet cases, their convergence and
 boundary studies, underlying complex coefficients and independently assembled
 cubic absorption agree within the original2% and absolute-scale requirements.
+
+## Registered KS linear qualification stage
+
+The original coordinate method/input cases and all thresholds remain
+preserved. A separate v2 linear qualification uses T=t+x-r and inside-
+horizon excision, with the same spacings/time steps in uniform r. It uses
+the asymptotic recursion and extraction in KS_ASYMPTOTIC_BOUNDARY.md,
+retarded input primitives, and interpolated outgoing boundary history.
+The numerical profile, independent radius/order/time studies and unchanged
+thresholds are registered in configs/validation.yaml before physical runs.
+This stage tests linear parent propagation only. It does not replace the
+required complete second-order source and mixed exterior correction, and
+cannot satisfy P4.5 by itself.

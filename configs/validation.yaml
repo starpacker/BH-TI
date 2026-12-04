@@ -200,3 +200,32 @@ complex_cyclic_development_v1:
     - {name: fine, bits: 512, real_radius: 80, jost_height: 160, field_order: 80, jost_order: 100, horizon_order: 320, tail_order: 32, quadrature_order: 32, panel: 1, horizon_cutoff: '1e-12', nodes: 64}
   uncertainty: finite-field/quadrature and finite exterior expansions initially estimated; no rigorous enclosure label without independent bound
   preserve_all_failed_runs: true
+ks_linear_packet_qualification_v2:
+  scope: Independent linear physical packet qualification only; no nonlinear packet gate awarded by this stage
+  preserved_v1: independent_packets_v1 hierarchy and all physical inputs/cases/thresholds remain unchanged in history
+  coordinate: T=t+x-r; future horizon excision at r_inner<2
+  rationale: exact full-source KS transformation removes coordinate poles using actual parent equation; uniform-r ingoing grid resolves regular ingoing fields without Schwarzschild-time horizon impedance approximation
+  inputs: data/processed/p4/packet_input_parameters.csv; same compact chi/news/unit-flux definitions, no fitted amplitude
+  hierarchy:
+    - {name: coarse, r_inner: 1.5, r_outer: 200, dr: 0.5, dt: 0.1}
+    - {name: medium, r_inner: 1.5, r_outer: 200, dr: 0.25, dt: 0.05}
+    - {name: fine, r_inner: 1.5, r_outer: 200, dr: 0.125, dt: 0.025}
+    - {name: boundary_outer, r_inner: 1.5, r_outer: 400, dr: 0.125, dt: 0.025}
+    - {name: boundary_inner, r_inner: 1.25, r_outer: 200, dr: 0.125, dt: 0.025}
+  start_T: -r_outer-6*64-20
+  stop_T: u_stop-r_outer+2*x(r_outer)
+  extraction_retarded_interval: [-384, 400]
+  extended_retarded_stop: 640
+  method: fifth-order upwind characteristic transport, RK4, polynomial outflow ghosts inside horizon, causal asymptotic characteristic boundary with outgoing-history interpolation
+  pure_linear_boundary:
+    base_order: 3
+    independent_orders: [2, 4]
+    input_primitive_step: 0.025
+    primitive_step_refinement: 0.0125
+    interpolation: cubic Hermite; input leading compact profile/derivative evaluated analytically
+    zero_past_rule: all boundary primitives and outgoing histories have zero past constants; retain late primitive tails
+    exterior_source: homogeneous linear Zerilli potential included to registered finite order; compare radius and series-order residuals
+  extraction: recover leading outgoing G0 and G0prime after incoming/finite-radius corrections; physical E-news=g_l*dT(G0prime) for evolved chi primitive, with differentiated-output/time-window errors retained
+  independent_reference: actual signed complex Schwarzschild R at each input carrier from already validated linear_fine.csv; no frequency-domain scattered output supplied to evolution
+  thresholds: original magnitude/phase and one-percent finest-two coefficient criteria unchanged; empirical boundary/time/primitive errors reported separately
+  no_nonlinear_shortcut: This pure-sector linear boundary is not a mixed-sector second-order boundary. Nonlinear source particular and exterior mixed sectors still require implementation/validation before physical quadratic packet acceptance.
