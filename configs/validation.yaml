@@ -111,3 +111,18 @@ direct_horizon_tail_implementation:
   leading_coefficient_check: '1e-9'
   interpretation: independently evaluated complete-source EF leading analytic coefficient; residual error estimated and checked against separate interval enclosure
   scope_record: explicit implementation detail of direct-path horizon endpoint, not a changed physical target or acceptance threshold
+real_reconstruction_development_v1:
+  a: '0.25'
+  interval: ['0.800', '0.818']
+  nodes: 17
+  node_rule: Chebyshev-Lobatto, ascending s
+  complete_cyclic: true
+  pole_cleared_function: H=P*K; P=product_l2a_l2b_l4s abs(Ain)**2 on real s
+  hierarchy:
+    - {name: R2000, radius: 2000, tolerance: 1.e-10, order: 8}
+    - {name: R4000, radius: 4000, tolerance: 1.e-11, order: 12}
+  analytic_prior_M_sensitivity: ['100', '10000', '100000000']
+  analytic_prior_status: declared hypotheses for sensitivity only; independent uniform GR norm certification remains required
+  conformal_domain: frozen G rectangle [.78,.84] x [-.115,.02]
+  algorithm: bounded analytic disk interpolation (Schur/Pick) with explicit noise conditioning; no target residue as input
+  practical_failure_rule: report unresolved/unstable continuation honestly; do not replace by complex data
