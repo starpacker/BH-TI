@@ -197,3 +197,21 @@ Pinned temporary dependencies may disappear between execution environments. The 
 A complete fresh fine run uses the ordinary worker label fine. The archived interrupted run was completed with fine40 48, fine48 56, fine56 64 positional node windows (spaces separate CLI arguments), followed by python3 src/p4_complex_assembly.py and python3 src/p4_complex_absorption.py fine. The global grid remains64, never8. Archived source versions must be restored to their original relative paths in an isolated checkout if reproducing that historical assembly; current worker versions may later add controls. Original40-node resource accounting is explicitly unavailable.
 
 Physical input-only replay: python3 src/p4_packet_inputs.py --out /tmp/packet_inputs_replay.json. Manufactured transport: Julia tests/p4_wave_evolution.jl. These commands do not execute or replace a GR packet benchmark.
+
+Current Phase4 progress controls (no full-phase acceptance implied):
+
+```bash
+PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 src/p4_complex_controls.py
+PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 tests/test_p4_ks_source.py
+PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 src/p4_ks_source.py --out data/raw/p4/ks_source_operators.json
+OPENBLAS_NUM_THREADS=1 JULIA_DEPOT_PATH=/liuyutian/BH_TI/tools/depot /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no tests/p4_ks_evolution.jl
+```
+
+The first command reads complete independently executed hierarchy/boundary/
+point-control data and reports numerical changes, not certified errors.
+The latter commands test exact source conversion/local equations; they do
+not produce a GR packet or satisfy P4.5. In a clean environment install
+requirements-phase3-v9.txt and the existing production runtime requirements;
+the absolute tools directory is a local dependency installation, not a
+required proof input. All optional exact source caches can be regenerated
+from the pinned complete source.

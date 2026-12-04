@@ -35,3 +35,32 @@ its log retained, and pinned0.9.0/6.0.4 dependencies restored. The subsequent
 full Python suite passes76/76. Dependencies now also reside outside Git at
 /liuyutian/BH_TI/tools/python-phase4; optional exact coefficient caches are
 regenerable and source-hash checked. Neither is a new physical proof input.
+
+New exact source implementation: the complete source has been rewritten in
+ingoing Kerr–Schild coordinates T=t+x-r using the actual homogeneous parent
+PDE. This removes all four matrix-entry r=2 coordinate poles exactly for
+224,242,422. Each channel has115 real time-domain operators with parent
+orders -1..5 and at most one retarded output primitive. The new parent
+filters are stable causal convolutions with zero past constants, not extra
+physical data. Full original-source90-digit comparisons and symbolic horizon
+regularity pass. Proof/replay: theory/phase4/KS_SOURCE_REGULARIZATION.md;
+src/p4_ks_source.py; ks_source_operators.json and ks_source_green.log.
+
+The local KS transport/source-sign/first-derivative G identities pass38
+manufactured tests including r=2 and the excision interior. An initial
+binary64 identity check exceeded its fixed5e-14 tolerance by one rounding
+unit; that log is preserved, and256-bit evaluation satisfies the unchanged
+tolerance. There is still no completed KS grid evolution or physical GR
+packet output. Before any physical run, preserve/register the numerical
+coordinate-method revision and its grid/boundary/error protocol; the
+original Schwarzschild-x preregistration and cases/thresholds remain intact.
+
+The KS finite-grid manufactured evolution now runs RK4 and fifth-order
+upwind radial transport across the regular horizon. Three spacings
+.125/.0625/.03125 give max-field errors6.035e-7/2.157e-8/7.323e-10,
+with convergence ratios>27 and the original1e-6 finest target unchanged.
+These tests use analytic manufactured outer data. The physical asymptotic
+recurrence, characteristic boundary and E-news extraction obligations are
+derived in theory/phase4/KS_ASYMPTOTIC_BOUNDARY.md; mixed exterior forcing
+cannot be replaced by a single pure-input primitive. Actual physical
+boundary/exterior integration and coupled nonlinear packets remain next.

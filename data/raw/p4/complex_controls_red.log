@@ -1,0 +1,29 @@
+..E...E...
+======================================================================
+ERROR: test_control_intent_metadata_is_mandatory (__main__.Contour.test_control_intent_metadata_is_mandatory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 49, in test_control_intent_metadata_is_mandatory
+    self.m.validate_metadata(label,text+'\n'+flags+'\n')
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_complex_absorption.py", line 19, in validate_metadata
+    if label not in profiles:raise ValueError('unregistered development label')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unregistered development label
+
+======================================================================
+ERROR: test_registered_fine_point_control_geometry (__main__.Contour.test_registered_fine_point_control_geometry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 45, in test_registered_fine_point_control_geometry
+    for label in ('regulator','rescaling'):self.m.validate_raw_geometry(label,rows,tails)
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p4_complex_absorption.py", line 53, in validate_raw_geometry
+    if label not in profiles:raise ValueError('unregistered development label')
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unregistered development label
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.671s
+
+FAILED (errors=2)

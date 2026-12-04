@@ -70,21 +70,31 @@ function exterior_sectors(cf,angles,u,v,h1,h2,hout,N)
     end
     sectors,zerodefect
 end
-function kernel_point(io,tailio,node,s,spec,outcache)
+function kernel_point(io,tailio,node,s,spec,outcache;cfree_c1m2=0,scales=(CB(1),CB(1),CB(1)),swap_inputs=false)
     a=CB(parse(BigFloat,".25"));ws=(a,s-a,-s);ells=(2,2,4);ms=(2,2,-4)
     R=BigFloat(spec.R);T=BigFloat(spec.T);hom=Dict{Tuple{Int,CB},Any}();start=time()
-    for (l,z) in zip(ells,ws),zz in (z,-z)
+    for (index,(l,z)) in enumerate(zip(ells,ws)),zz in (z,-z)
         get!(hom,CF.frequency_key(l,zz)) do
-            CF.homogeneous(zz,l;R,T,order=spec.order,asymN=spec.asymN,horN=spec.horN,cache=outcache)
+            h=CF.homogeneous(zz,l;R,T,order=spec.order,asymN=spec.asymN,horN=spec.horN,cache=outcache)
+            scale=scales[index]
+            if scale==1
+                h
+            else
+                iszero(scale) && error("homogeneous scale must be nonzero")
+                merge(h,(field=r->scale.*h.field(r),D=scale*h.D,Ain=scale*h.Ain,Aout=scale*h.Aout,
+                         hor_max_final_term=abs(scale)*h.hor_max_final_term))
+            end
         end
     end
     println("point ",node," canonical fields done, seconds=",time()-start);flush(stdout)
     rule=gauss_rule(spec.quad);epsh=parse(BigFloat,spec.epsh);panel=BigFloat(spec.panel)
     for k in 1:3
-        ij=filter(!=(k),1:3);i,j=ij;u=ws[i];v=ws[j];w=u+v;angles=(ells[i],ells[j],ells[k])
+        ij=filter(!=(k),1:3);swap_inputs && reverse!(ij)
+        i,j=ij;u=ws[i];v=ws[j];w=u+v;angles=(ells[i],ells[j],ells[k])
         iseven(sum(angles)) || error("forbidden EEE parity")
         abs(ms[i]+ms[j])<=ells[k] || error("invalid angular source projection")
-        cf=P4PrecisionSource.coefficients_eee(angles...,ms[i],ms[j],u,v)
+        cf=iszero(cfree_c1m2) ? P4PrecisionSource.coefficients_eee(angles...,ms[i],ms[j],u,v) :
+            P4PrecisionSource.coefficients_eee(angles...,ms[i],ms[j],u,v;c1m2=cfree_c1m2)
         h1=hom[CF.frequency_key(ells[i],u)];h2=hom[CF.frequency_key(ells[j],v)];hout=hom[CF.frequency_key(ells[k],w)]
         sgn=iseven(ms[i]+ms[j]) ? 1 : -1
         function horizon(logy)
@@ -125,9 +135,14 @@ end
 function main(label;first_node=0,last_node=nothing)
     profiles=Dict("coarse"=>(bits=256,R=40,T=100,order=70,asymN=70,horN=260,tailN=16,quad=16,panel=2,epsh="1e-8",nodes=16),
                   "medium"=>(bits=384,R=60,T=120,order=75,asymN=80,horN=280,tailN=24,quad=24,panel=1,epsh="1e-10",nodes=32),
-                  "fine"=>(bits=512,R=80,T=160,order=80,asymN=100,horN=320,tailN=32,quad=32,panel=1,epsh="1e-12",nodes=64))
-    spec=profiles[label in ("probe","real_T2") ? "coarse" : label]
-    setprecision(BigFloat,spec.bits);q=CF.frozen_center();rho=parse(BigFloat,"5e-25");nodes=label in ("probe","real_T2") ? 1 : spec.nodes
+                  "fine"=>(bits=512,R=80,T=160,order=80,asymN=100,horN=320,tailN=32,quad=32,panel=1,epsh="1e-12",nodes=64),
+                  "boundary"=>(bits=512,R=100,T=200,order=80,asymN=100,horN=320,tailN=32,quad=32,panel=1,epsh="1e-12",nodes=64))
+    point_control=label in ("regulator","rescaling","exchange")
+    spec=profiles[label in ("probe","real_T2") ? "coarse" : point_control ? "fine" : label]
+    setprecision(BigFloat,spec.bits);q=CF.frozen_center();rho=parse(BigFloat,"5e-25");nodes=label in ("probe","real_T2") || point_control ? 1 : spec.nodes
+    cfree_c1m2=label=="regulator" ? BigFloat(1) : 0
+    scales=label=="rescaling" ? (CB(parse(BigFloat,"1.3"),parse(BigFloat,".2")),CB(parse(BigFloat,"-.7"),parse(BigFloat,".4")),CB(parse(BigFloat,".8"),parse(BigFloat,"-.3"))) : (CB(1),CB(1),CB(1))
+    swap_inputs=label=="exchange"
     stop=last_node===nothing ? nodes : last_node
     window=P4ContourSchedule.node_window(nodes,first_node,stop)
     suffix=first_node==0 && stop==nodes ? "" : "_nodes$(first_node)_$(stop-1)"
@@ -137,6 +152,8 @@ function main(label;first_node=0,last_node=nothing)
         println(meta,"source_sha256=",P4PrecisionSource.source_hash()," adapter_sha256=",bytes2hex(sha256(read(joinpath(@__DIR__,"p4_precision_source.jl")))))
         println(meta,"center=",q," contour_radius=",rho," a=.25 nodes=",nodes," spec=",spec)
         println(meta,"first_node=",first_node," stop_node_exclusive=",stop," global_node_count=",nodes)
+        println(meta,"cfree_c1m2=",cfree_c1m2," homogeneous_scale_case=",label=="rescaling" ? "arbitrary_v1" : "unit"," parent_exchange=",swap_inputs)
+        println(meta,"homogeneous_scales=",scales)
         println(meta,"arithmetic_provenance=",P4PrecisionSource.provenance())
         println(meta,"no_direct_residue_input=true no_target_identity_shortcut=true both_feedbacks=true all8_exterior_sectors=true")
     end
@@ -146,7 +163,7 @@ function main(label;first_node=0,last_node=nothing)
         println(tailio,"node,cyclic,signout,sign1,sign2,tau_re,tau_im,weight_re,weight_im,n,coefficient_re,coefficient_im")
         for j in window
             theta=2BigFloat(pi)*j/nodes;s=label=="real_T2" ? CB(parse(BigFloat,".6")) : q+rho*exp(im*theta)
-            kernel_point(io,tailio,j,s,spec,cache)
+            kernel_point(io,tailio,j,s,spec,cache;cfree_c1m2,scales,swap_inputs)
         end
       end
     end

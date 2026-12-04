@@ -1,0 +1,17 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_ks_manufactured.jl:4
+independent KS manufactured time evolution only: Test Failed at /liuyutian/BH_TI/repo/tests/p4_ks_manufactured.jl:5
+  Expression: isdefined(K, :evolve_manufactured)
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_ks_manufactured.jl:5
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_ks_manufactured.jl:5 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                   | Fail  Total  Time
+independent KS manufactured time evolution only |    1      1  1.4s
+RNG of the outermost testset: Random.Xoshiro(0xb89a25b42c2cab95, 0x46f10c1bba965892, 0xfcad77be6da8ca98, 0xcca7ab550cc8d371, 0x15665012d9b9725a)

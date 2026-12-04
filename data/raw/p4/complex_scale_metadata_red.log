@@ -1,0 +1,14 @@
+...F.......
+======================================================================
+FAIL: test_homogeneous_scale_numbers_are_authenticated (test_p4_complex_absorption.Contour.test_homogeneous_scale_numbers_are_authenticated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_complex_absorption.py", line 57, in test_homogeneous_scale_numbers_are_authenticated
+    with self.assertRaisesRegex(ValueError,'scale'):self.m.validate_metadata('rescaling',bad)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.842s
+
+FAILED (failures=1)

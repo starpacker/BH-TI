@@ -15,7 +15,8 @@ SOURCE_PIN='f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327'
 
 def validate_metadata(label,metadata):
     profiles={'real_T2':(1,256,40,100,16),'probe':(1,256,40,100,16),
-              'coarse':(16,256,40,100,16),'medium':(32,384,60,120,24),'fine':(64,512,80,160,32)}
+              'coarse':(16,256,40,100,16),'medium':(32,384,60,120,24),'fine':(64,512,80,160,32),
+              'boundary':(64,512,100,200,32),'regulator':(1,512,80,160,32),'rescaling':(1,512,80,160,32),'exchange':(1,512,80,160,32)}
     if label not in profiles:raise ValueError('unregistered development label')
     nodes,bits,R,T,tailN=profiles[label]
     def capture(pattern):
@@ -41,6 +42,30 @@ def validate_metadata(label,metadata):
     for name,expected in (('bits',bits),('R',R),('T',T),('tailN',tailN)):
         if int(capture(r'\b'+name+r' = (\d+)\b'))!=expected:
             raise ValueError('registered numerical profile metadata mismatch')
+    extra=(70,70,260,16,2,'1e-8') if bits==256 else (75,80,280,24,1,'1e-10') if bits==384 else (80,100,320,32,1,'1e-12')
+    for name,expected in zip(('order','asymN','horN','quad','panel'),extra[:5]):
+        if int(capture(r'\b'+name+r' = (\d+)\b'))!=expected:
+            raise ValueError('registered numerical profile metadata mismatch')
+    if mp.mpf(capture(r'\bepsh = "([^"]+)"'))!=mp.mpf(extra[5]):
+        raise ValueError('registered horizon cutoff metadata mismatch')
+    if label in ('regulator','rescaling','exchange','boundary'):
+        if mp.mpf(capture(r'\bcfree_c1m2=([^\s]+)'))!=(1 if label=='regulator' else 0):
+            raise ValueError('regulator control intent metadata mismatch')
+        wanted='arbitrary_v1' if label=='rescaling' else 'unit'
+        if capture(r'\bhomogeneous_scale_case=([^\s]+)')!=wanted:
+            raise ValueError('homogeneous control intent metadata mismatch')
+        if capture(r'\bparent_exchange=([^\s]+)')!=('true' if label=='exchange' else 'false'):
+            raise ValueError('exchange control intent metadata mismatch')
+        values=capture(r'\bhomogeneous_scales=\(([^\n)]+)\)').split(',')
+        number=r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?'
+        expected=(mp.mpc('1.3','.2'),mp.mpc('-.7','.4'),mp.mpc('.8','-.3')) if label=='rescaling' else (mp.mpc(1),)*3
+        if len(values)!=3:raise ValueError('homogeneous scale inventory mismatch')
+        for value,wanted in zip(values,expected):
+            match=re.fullmatch(r'\s*('+number+r')\s*([+-])\s*('+number+r')im\s*',value)
+            if not match:raise ValueError('invalid homogeneous scale metadata')
+            actual=mp.mpc(match[1],mp.mpf(match[3])*(1 if match[2]=='+' else -1))
+            if not mp.isfinite(actual) or abs(actual-wanted)>mp.mpf('1e-65'):
+                raise ValueError('homogeneous scale values mismatch')
     return dict(source_sha256=source,adapter_sha256=adapter)
 
 
@@ -49,7 +74,7 @@ def validate_raw_geometry(label,rows,tails):
 
     This validates numerical provenance, not the accuracy of the GR solution.
     """
-    profiles={'real_T2':(1,16),'probe':(1,16),'coarse':(16,16),'medium':(32,24),'fine':(64,32)}
+    profiles={'real_T2':(1,16),'probe':(1,16),'coarse':(16,16),'medium':(32,24),'fine':(64,32),'boundary':(64,32),'regulator':(1,32),'rescaling':(1,32),'exchange':(1,32)}
     if label not in profiles:raise ValueError('unregistered development label')
     nodes,degree=profiles[label];tol=mp.mpf('1e-65')
     for row in rows+tails:
@@ -75,6 +100,7 @@ def validate_raw_geometry(label,rows,tails):
         wanted=mp.mpc('.6') if label=='real_T2' else center+mp.mpf('5e-25')*mp.exp(2j*mp.pi*node/nodes)
         if not mp.isfinite(s) or abs(s-wanted)>tol:raise ValueError('frozen contour/frequency mismatch')
         ws=(a,s-a,-s);ij=[j for j in range(3) if j!=k-1]
+        if label=='exchange':ij.reverse()
         u=z(r,'u_re','u_im');v=z(r,'v_re','v_im');w=z(r,'w_re','w_im')
         if max(abs(u-ws[ij[0]]),abs(v-ws[ij[1]]),abs(w+ws[k-1]),abs(u+v-w))>tol:
             raise ValueError('incorrect signed cyclic frequency')
@@ -119,7 +145,7 @@ def evaluate(label):
         z=lambda d,re,im:mp.mpc(d[re],d[im])
         tail=mp.mpc(0);sectors=defaultdict(lambda:mp.mpc(0))
         for t in ts:
-            tau=z(t,'tau_re','tau_im');n=int(t['n']);R=40 if label in ('coarse','probe','real_T2') else 60 if label=='medium' else 80
+            tau=z(t,'tau_re','tau_im');n=int(t['n']);R=40 if label in ('coarse','probe','real_T2') else 60 if label=='medium' else 100 if label=='boundary' else 80
             key=(tau,n,R)
             if key not in moment_cache:moment_cache[key]=tail_moment(tau,n,R)
             value=z(t,'weight_re','weight_im')*z(t,'coefficient_re','coefficient_im')*moment_cache[key]
@@ -151,9 +177,9 @@ def evaluate(label):
             value=mp.mpc(*z);reference=mp.mpc(ref[f'C{k}_re'],ref[f'C{k}_im']);u=mp.mpf(ref[f'u_C{k}'])
             comparison.append(dict(cyclic=k,absolute_difference=mp.nstr(abs(value-reference),30),approved_uncertainty=str(u),within_approved_uncertainty=abs(value-reference)<=u))
         out['real_regression']=comparison;out['real_regression_pass']=all(x['within_approved_uncertainty'] for x in comparison)
-    elif label in ('coarse','medium','fine'):
+    elif label in ('coarse','medium','fine','boundary'):
         N=len(points)
-        if N!=dict(coarse=16,medium=32,fine=64)[label]:raise ValueError('incomplete prescribed contour grid')
+        if N!=dict(coarse=16,medium=32,fine=64,boundary=64)[label]:raise ValueError('incomplete prescribed contour grid')
         rho=mp.mpf('5e-25');resK=contour_residue([mp.mpc(*p['K']) for p in points],rho)
         resC=[contour_residue([mp.mpc(*p['C'][k]) for p in points],rho) for k in range(3)]
         out.update(contour_radius='5e-25',residue_K=pair(resK),residue_C=[pair(z) for z in resC],node_count=N)
@@ -164,5 +190,5 @@ def evaluate(label):
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('label',choices=['real_T2','probe','coarse','medium','fine']);args=p.parse_args();evaluate(args.label)
+    p=argparse.ArgumentParser();p.add_argument('label',choices=['real_T2','probe','coarse','medium','fine','boundary','regulator','rescaling','exchange']);args=p.parse_args();evaluate(args.label)
 if __name__=='__main__':main()

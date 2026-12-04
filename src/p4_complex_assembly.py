@@ -77,4 +77,44 @@ def assemble_fine():
     print(json.dumps({k:result[k] for k in ('status','node_count','channel_rows','tail_rows')},indent=2))
 
 
-if __name__=='__main__':assemble_fine()
+def assemble_boundary():
+    raw=ROOT/'data/raw/p4';versions=raw/'complex_controls_source_v1'
+    version_manifest=json.loads((versions/'provenance.json').read_text())
+    for record in version_manifest['files'].values():
+        if hashlib.sha256((ROOT/record['archive']).read_bytes()).hexdigest()!=record['sha256']:
+            raise ValueError('archived boundary source version hash mismatch')
+    channels=[];tails=[];lineage=[];resources=[];metadata_text=None
+    for first in range(0,64,8):
+        prefix=raw/f'complex_A_boundary_nodes{first}_{first+7}'
+        resource_path=Path(str(prefix)+'_resources.json')
+        if not resource_path.is_file():raise ValueError('boundary chunk has no terminal resource record')
+        resource=json.loads(resource_path.read_text())
+        if resource['returncode']!=0 or set(resource['input_sha256'])!=set(version_manifest['files']):
+            raise ValueError('boundary chunk execution/provenance incomplete')
+        for name,digest in resource['input_sha256'].items():
+            if version_manifest['files'][name]['sha256']!=digest:raise ValueError('boundary executable input hash mismatch')
+        metadata=Path(str(prefix)+'_metadata.txt');text=metadata.read_text()
+        with mp.workdps(150):validate_metadata('boundary',text)
+        if metadata_text is None:metadata_text=text
+        rr=_read(prefix,'_channels.csv');tt=_read(prefix,'_tails.csv')
+        if sorted({int(r['node']) for r in rr})!=list(range(first,first+8)):
+            raise ValueError('boundary chunk node window mismatch')
+        channels.append(rr);tails.append(tt);resources.append(resource)
+        paths=[Path(str(prefix)+suffix) for suffix in ('_channels.csv','_tails.csv','_metadata.txt','_resources.json')]
+        lineage.append(dict(prefix=str(prefix.relative_to(ROOT)),nodes=list(range(first,first+8)),input_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}))
+    rows,tt=merge_records('boundary',channels,tails);output=raw/'complex_A_boundary'
+    metadata_text='\n'.join(line for line in metadata_text.splitlines() if not line.startswith('first_node='))+'\nfirst_node=0 stop_node_exclusive=64 global_node_count=64\nassembly=eight_terminal_8node_windows\n'
+    outputs={Path(str(output)+'_channels.csv'):_csv_text(rows),Path(str(output)+'_tails.csv'):_csv_text(tt),Path(str(output)+'_metadata.txt'):metadata_text}
+    for path,body in outputs.items():
+        temp=path.with_suffix(path.suffix+'.assembly_tmp');temp.write_text(body);temp.replace(path)
+    result=dict(status='ASSEMBLED_ALL64_ACTUAL_BOUNDARY_NODES_NOT_INTERVAL_CERTIFIED',node_count=64,channel_rows=len(rows),tail_rows=len(tt),lineage=lineage,
+                completed_resources=resources,output_sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in outputs},
+                assembler_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+    (raw/'complex_A_boundary_assembly.json').write_text(json.dumps(result,indent=2)+'\n')
+    print(json.dumps({k:result[k] for k in ('status','node_count','channel_rows','tail_rows')},indent=2))
+
+
+if __name__=='__main__':
+    import argparse
+    p=argparse.ArgumentParser();p.add_argument('label',choices=['fine','boundary'],nargs='?',default='fine')
+    (assemble_fine if p.parse_args().label=='fine' else assemble_boundary)()

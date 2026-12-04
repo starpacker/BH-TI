@@ -44,3 +44,12 @@ Failed initial /usr/bin/time launch is retained in data/raw/p4/linear_resources.
 - src/p4_packet_inputs.py; packet_input_validation.json/log and input RED/GREEN logs. Source definitions were preregistered at6f21e2e. Unit norm/DC/analytic derivatives do not count as GR outputs.
 - src/jl/p4_wave_evolution.jl; tests/p4_wave_evolution.jl; wave_geometry_green.log (17 geometry/potential checks and13 manufactured transport checks). Initial unresolved-edge failures preserved. No P4.5 claim.
 - packet_scaffold_full_suite.log:76/76 Python tests after restoring pinned temporary dependencies. Failed-environment log and dependency_restore.log retained; persistent runtime is outside Git.
+
+## Completed boundary/controls and horizon-regular source
+
+- Boundary64: complex_A_boundary_nodes{0_7,...,56_63}_channels/tails/metadata/resources/log; complete assembly/evaluated outputs and exact source snapshots in complex_controls_source_v1. All worker resources terminal0 and disjoint64-node inventory verified.
+- Point controls: complex_A_{regulator,rescaling,exchange}_channels/tails/metadata/resources/evaluated/log; independently changed actual source/fields and all8 sectors. Numerical comparison: src/p4_complex_controls.py; complex_controls_comparison.json/log. These are single-node checks.
+- KS source: src/p4_ks_source.py; tests/test_p4_ks_source.py; theory/phase4/KS_SOURCE_REGULARIZATION.md; ks_source_operators.json/log and RED/GREEN.345 exact full-source time operators, all horizon denominators cancelled on shell.
+- KS local equations/method: src/jl/p4_ks_evolution.jl; tests/p4_ks_evolution.jl and p4_ks_manufactured.jl; ks_evolution_* and ks_manufactured_* logs.38 local checks and10 manufactured evolution checks; no physical GR packet claim.
+- Independent scoped review: KS_AND_CONTROLS_INDEPENDENT_REVIEW.md; ks_controls_independent_review/* contains fresh exact algebra/source inventory, provenance, boundary and comparison replay. Review metadata-number minor repaired with complex_scale_metadata_RED/GREEN tests; author disposition below/ledger. No second review pass requested.
+- Full current Python regression/resources: post_review_full_python_suite.log and corresponding resources JSON. This is software validation, not a physical Phase4 gate.

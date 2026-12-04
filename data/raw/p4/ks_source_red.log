@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_all_three_full_source_matrices_are_regular (__main__.KSSource.test_all_three_full_source_matrices_are_regular)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_ks_source.py", line 13, in test_all_three_full_source_matrices_are_regular
+    self.assertTrue(P.is_file(),'exact horizon-regular full source missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : exact horizon-regular full source missing
+
+======================================================================
+FAIL: test_on_shell_source_equals_entire_original_source (__main__.KSSource.test_on_shell_source_equals_entire_original_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_ks_source.py", line 23, in test_on_shell_source_equals_entire_original_source
+    self.assertTrue(P.is_file(),'exact horizon-regular full source missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : exact horizon-regular full source missing
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+FAILED (failures=2)

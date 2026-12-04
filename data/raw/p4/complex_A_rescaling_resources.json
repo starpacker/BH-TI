@@ -1,0 +1,21 @@
+{
+  "command": [
+    "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+    "--project=external/BlackHoleNonlinearities.jl",
+    "src/jl/p4_complex_kernel.jl",
+    "rescaling"
+  ],
+  "returncode": 0,
+  "wall_seconds": 99.26335478853434,
+  "user_seconds": 97.554662,
+  "system_seconds": 1.649194,
+  "maxrss_kib": 1730844,
+  "input_sha256": {
+    "src/jl/p4_complex_kernel.jl": "e6316f13de2db45a57b595b91e004e58ffddddd4398baeacdbcb80397f0f00c2",
+    "src/jl/p4_contour_schedule.jl": "924e62559775c634b93e48ca45caff1cebdb76551867dad8f88de21bd50e124c",
+    "src/jl/p4_complex_fields.jl": "034ce807c5215a26ffbfdf069a30eeeb6990312ef7dfed2e6347bffbab0ffd54",
+    "src/jl/p4_laurent.jl": "c9e7b0fb5f6ed80abd0d65ee1997e6cb1d8368ed2b501556b480155fee5aa102",
+    "src/jl/p4_precision_source.jl": "8bf7f5f39518fe47b3e1d3b04806ce6f736fe68378169de0eb13426f8979136f",
+    "configs/p4_q4_binary.csv": "2dada38916de64d7ad26fd2f0cf4cb6c39e62676399520e90ad368973da6e8ec"
+  }
+}

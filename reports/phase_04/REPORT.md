@@ -1,5 +1,8 @@
 # Phase4 technical progress report
 
+Current update: the complete16/32/64 contours and separate64-node R100/T200 boundary are executed. Fine/boundary residue change9.35214e-15; single-node regulator/rescaling/exchange controls and independent scoped replay are complete. Exact horizon-regular full-source compiler and KS manufactured evolution are validated within their explicitly limited scope. Current Python regression81/81 and Julia input/local/manufactured checks588/38/10 pass. Physical GR packet evolution and complete production error ledger remain outstanding; P4.5 NOT_RUN. Later/current ledger sections supersede historical running notes below.
+
+
 ## Verdict and scope
 
 IN_PROGRESS — positive production-readiness target NOT_MET. P4.2/P4.3 PASS; no other full gate is promoted by partial checks. Direct PathB is checked at a=1/4. Complete complex PathA executes the16/32-node frozen contours;64-node fine is running. Real-data continuation remains unresolved. Full contour error validation and independent packet time evolution remain outstanding. No Phase5 authorization or execution.

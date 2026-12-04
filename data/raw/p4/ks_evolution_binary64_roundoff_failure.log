@@ -1,0 +1,18 @@
+ERROR: LoadError: Some tests did not pass: 37 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_ks_evolution.jl:3
+KS source sign, characteristics and regular horizon: Test Failed at /liuyutian/BH_TI/repo/tests/p4_ks_evolution.jl:24
+  Expression: ≈(g, gc - source / (1 + beta), atol = 5.0e-14)
+   Evaluated: -357.0091717759389 + 19.621244396586825im ≈ -357.009171775939 + 19.62124439658683im (atol=5.0e-14)
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_ks_evolution.jl:4
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_ks_evolution.jl:24 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                       | Pass  Fail  Total  Time
+KS source sign, characteristics and regular horizon |   37     1     38  1.9s
+RNG of the outermost testset: Random.Xoshiro(0x77545a46d9740103, 0x1e10bfab9969b4e1, 0x6e80b05c9dd7b931, 0x929d79136bc0393d, 0xfc585aa0ad294e46)
