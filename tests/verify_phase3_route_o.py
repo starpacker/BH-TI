@@ -11,7 +11,7 @@ def R_schwarzschild_toy(om):
     return 0.85 * np.exp(1j * 0.4 * np.tanh(om))
 
 def Phi_sym(w1, w2, w3):
-    return 1.0 / (1.0 + w1**2 + w2**2 + w3**2)
+    return np.exp(-(w1**2 + w2**2 + w3**2))
 
 def delta_B(w1, w2, lam=0.1):
     w3 = -(w1 + w2)
