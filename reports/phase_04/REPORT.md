@@ -2,11 +2,20 @@
 
 ## Verdict and scope
 
-IN_PROGRESS — positive production-readiness target NOT_MET. P4.2/P4.3 PASS; no other full gate is promoted by partial checks. Direct PathB is checked at a=1/4. Complete complex PathA executes the16-node frozen contour;32/64-node refinements are running. Real-data continuation remains unresolved. Full contour error validation and independent packet time evolution remain outstanding. No Phase5 authorization or execution.
+IN_PROGRESS — positive production-readiness target NOT_MET. P4.2/P4.3 PASS; no other full gate is promoted by partial checks. Direct PathB is checked at a=1/4. Complete complex PathA executes the16/32-node frozen contours;64-node fine is running. Real-data continuation remains unresolved. Full contour error validation and independent packet time evolution remain outstanding. No Phase5 authorization or execution.
 
 PI approval: phase-03-review-v9 at42f5940d966c18c761675c114a25a98363b44634, exact directive PI_AUTHORIZATION.md. Branch research/phase-04 starts there. PROJECT.md and frozen_predictions.yaml remain unchanged;508 approved source/theory/data files are byte-protected. All previous tags and failures preserved. RouteO remains blocked; no physical nonresonant information-loss claim. Held-out a=.23,.27,.29 nonlinear residue targets untouched.
 
 ## Completed physical interface and benchmarks
+
+Latest hierarchy update:32-node medium PathA is now complete. Its
+reconstructed ResB is approximately-.02963367630705331-.03254371567422682i,
+relative discrepancy7.24374e-9 against the independent DOP853 fine result;
+the numerical point also lies inside the separate certified direct interval.
+This is reference containment, not a certified PathA error enclosure.
+The64-node fine job remains live. Full Python regression now70/70; exact
+symbolic-radius source operators (49/54/54 terms) pass specialization checks
+for all three cyclic angular orderings. No PDE validation is inferred.
 
 The fixed STF orientation T_B=epsilon T_E gives T_B.mbar.mbar=+i T_E.mbar.mbar. The corrected published master/strain maps therefore yield n_B,in=-i omega g_l Ain and n_B,out=+i omega g_l Aout, so physical R_B=-Aout/Ain. Independent tensor and physical-tone tests, actual linear phase checks and scoped independent review support this crosswalk. Derivation: theory/phase4/PHYSICAL_NORMALIZATION.md. No source approximation, fitted factors or upstream edits.
 

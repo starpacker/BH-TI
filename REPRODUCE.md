@@ -9,6 +9,7 @@ OPENBLAS_NUM_THREADS=1 JULIA_DEPOT_PATH=/liuyutian/BH_TI/tools/depot /liuyutian/
 PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p4_complex_absorption.py real_T2
 PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p4_complex_absorption.py coarse
 PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p4_time_source.py --out /tmp/replayed_time_source.json
+PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p4_time_radial_source.py --out /tmp/replayed_radial_time_source.json
 ```
 
 The32/64-node profiles use worker/analyzer labels medium/fine. These are

@@ -54,3 +54,22 @@ corrections under matched finite-boundary conventions. Two finite-packet
 cases, their convergence/boundary errors and absorption contractions still
 require actual execution. Neither a symbol test nor an inverse transform
 of frequency-domain output can replace that evidence.
+
+## Symbolic-radius implementation
+
+`src/p4_time_radial_source.py` now extends the same exact polynomial
+localization by r in a private evaluator namespace. Its permitted radial
+factors are r, r-2, 2r+3 and3r+1, exactly the l2/l4 Schwarzschild factors;
+an unfactored denominator raises rather than being approximated. All
+original coefficient/source assignments are evaluated before collecting
+the finite real time-operator terms. This is a rational identity in r,u,v,
+not interpolation from radial samples. No approved module global is mutated.
+
+The224 source contains49 collected time terms;242 and422 each contain54.
+The CLI saves their complete rational coefficients and provenance for later
+PDE grid evaluation. Specialization is crosschecked against the original
+full finite-radius compiler at2.125,3,5. This avoids a repeated large source
+evaluation at every future grid point. Near-horizon cancellations, causal
+primitive constants and physical extraction still require controlled
+implementation in the actual evolution; algebraic compilation alone does
+not establish numerical horizon regularity or a packet benchmark.

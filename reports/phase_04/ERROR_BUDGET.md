@@ -59,3 +59,5 @@ The exact local time-source compiler has no radial/frequency truncation;
 27 symbol checks agree at90 digits. It has not produced a PDE waveform,
 boundary error or packet error estimate. All required temporal and extraction
 errors remain to be established by an actual independent evolution.
+
+The32-node medium reconstruction is now executed: relative discrepancy7.24374e-9 against independent DOP853; its numerical point lies in the sharp direct interval. Coarse/medium relative change1.88662e-6 is not a bound on the remaining fine error.64-node fine and independent boundary controls remain required.

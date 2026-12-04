@@ -1,7 +1,7 @@
 # Next complex-contour implementation — research plan, not result
 
-Status: IMPLEMENTED; real T2 regression and frozen 16-node complete contour executed.
-The 32/64-node hierarchy is running; no convergence or interval PASS is yet
+Status: IMPLEMENTED; real T2 regression and frozen16/32-node complete contours executed.
+The64-node fine run is live; no full convergence or interval PASS is yet
 claimed for PathA. See COMPLEX_CYCLIC_IMPLEMENTATION.md. This note records
 the original method and remaining certification work, not a completed gate.
 No extra nonlinear held-out cases, contour changes or source truncation are authorized.
