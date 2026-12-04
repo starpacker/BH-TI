@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_damped_transport_bound (__main__.TailSubtraction.test_damped_transport_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_overlap_tail.py", line 8, in setUp
+    self.assertTrue(P.exists(),'controlled complex overlap tail missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : controlled complex overlap tail missing
+
+======================================================================
+FAIL: test_residual_equals_direct_ode_substitution (__main__.TailSubtraction.test_residual_equals_direct_ode_substitution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_overlap_tail.py", line 8, in setUp
+    self.assertTrue(P.exists(),'controlled complex overlap tail missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : controlled complex overlap tail missing
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=2)

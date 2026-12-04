@@ -78,3 +78,16 @@ cyclic_and_reality_v1:
   signed_reality_absolute: 1.e-5
   signed_reality_scale: max(1,abs(B_positive))
   forbidden_BBB: analytic parity proof and domain rejection only; no numerical zero claim
+controlled_overlap_tail_v1:
+  development_a: '0.25'
+  pole: approved exact q4 root ball
+  source: complete immutable EEE; approved rational EBCD jets
+  finite_input: data/raw/p3/v9/overlap_finite_T80.json
+  linear_fields_input: data/raw/p3/v9/overlap_finite_T80_fields.json
+  horizon_input: data/raw/p3/v9/overlap_horizon_tail.json
+  tail_start: 80
+  incoming_polynomial_order: 10
+  outgoing_polynomial_order: 10
+  precision_bits: 384
+  method: exact residual transport plus analytic complex integral; no infinite asymptotic-series convergence assumed
+  output_scope: rigorous source-overlap enclosure; direct physical residue requires separate normalization and independently calculated comparator
