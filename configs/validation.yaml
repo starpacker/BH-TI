@@ -57,3 +57,13 @@ benchmark_runs_v1:
     - {name: fine, radius: 4000, tolerance: 1.e-11, order: 12, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
     - {name: boundary, radius: 8000, tolerance: 1.e-11, order: 12, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
     - {name: horizon_regulator, radius: 4000, tolerance: 1.e-11, order: 12, horizon_exponent: 6, source_horizon_exponent: 4, c1m2: 1}
+phase_sensitive_td_benchmark_v1:
+  reference: external/BlackHoleNonlinearities.jl/figures/data/selfcoup_time_domain/eee_22_22_4_TD.dat
+  row_indices: [0, 20]
+  frequencies: [0.121377, 0.3195435306]
+  sector: eee
+  comparison: single-tone published Q=exchange-summed kernel/2
+  radius: 4000
+  tolerance: 1.e-11
+  quadrature_order: 12
+  evidence_scope: Independent published monochromatic TD complex reference; not two finite-packet evolution cases and not P4.5.
