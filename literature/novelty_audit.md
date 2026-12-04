@@ -40,8 +40,10 @@
 5. **Remaining Novelty Risks:** If only generic finite-dimensional rank counting is achieved without using Schwarzschild-specific analytic structure, the result would not meet PRL novelty.
 
 ### Pillar 3: Information Loss (Continuous Derivative Blindness & Pure-GR Input Degeneracy)
-1. **Closest Existing Mathematical Result:** Hollands–Wald–Zhang (S6, PRD 110, 024070, Eq. 1) on dynamical apparent-horizon entropy $S[C] = A[C]/4 - \frac{1}{4}\int_C V\vartheta$, and generic Volterra null-space arguments.
-2. **Assumptions & Equations:** S6 addresses first-order/leading-order dynamical entropy; it does not construct continuous-time total-derivative deformations $\delta B = \lambda M \partial_u Q(RJ,RJ)$ in Bondi news or non-symmetry pure-GR input degeneracies (D2).
+1. **Closest Existing Mathematical Result:** Hollands–Wald–Zhang (S6, PRD 110, 024070, Eq. 1) on dynamical black hole entropy $S[C] = A[C]/4 - \frac{1}{4}\int_C V\vartheta$ (equal to $1/4$ of the apparent horizon area to leading order), and generic energy-preserving/orthogonal-complement deformations in nonlinear Volterra/operator theory.
+2. **Assumptions & Equations:** S6 establishes a local physical-process first law (Eq. 5) and second law (Eqs. 17–18), where for vacuum perturbations the leading-order entropy change occurs at second order via the modified canonical energy flux. It does not construct continuous-time total-derivative deformations $\delta B = \lambda M \partial_u Q(RJ,RJ)$ in Bondi news or non-symmetry pure-GR input degeneracies (D2).
 3. **Does Our Result Follow Directly?** **No.**
 4. **Additional Physical Analysis Required:** Prove continuum blindness on $\mathcal{J}$ (Phase 3) and construct explicit non-symmetry pure-GR histories with equal $\mathcal{A}_2, \mathcal{A}_3$ and distinct $B(J,J)$ (Phase 5).
-5. **Remaining Novelty Risks:** Must ensure $\delta B$ is strictly labeled `RESPONSE_LEVEL_NOT_GR` and not conflated with a new gravity theory.
+5. **Remaining Novelty Risks:** Energy-preserving nonlinear response transformations ($\langle RJ, \delta B(J,J)\rangle = 0$) and non-uniqueness in scalar inverse problems are mathematically natural; we do **not** claim this general mathematical construction is independently PRL-level. Deeper originality investigation continues in Phase 3, and $\delta B$ is strictly labeled `RESPONSE_LEVEL_NOT_GR`.
+
+**Note on Parity Channels in S4 (Bucciotti et al. 2026):** For even-$\ell$ parents $(2,2)+(2,2)\to(4,4)$, **EEE** and **BBE** are parity-allowed ($p_1 p_2 p_3 (-1)^{\ell_1+\ell_2+\ell_3} = +1$), whereas **BBB** and **EEB** are parity-forbidden ($-1$).

@@ -6,6 +6,7 @@ Includes a multi-mode, signed-frequency, complex-phase algebraic test fixture fo
 """
 import numpy as np
 import sympy as sp
+from sympy.physics.wigner import wigner_3j
 
 def verify_kerr_endpoint():
     eps, M, A2, A3, A4, j2_sq, P2_sq = sp.symbols('eps M A2 A3 A4 j2_sq P2_sq', real=True, positive=True)
@@ -204,7 +205,133 @@ def verify_cyclic_kernel_fixture():
     print(f"PASS [P1.5]: Grid convergence |gamma(1024) - gamma(512)| = {conv_diff:.3e}")
     assert conv_diff < 1e-12, f"Grid convergence failed: {conv_diff}"
 
+def verify_odd_m_cyclic_fixture(N=1024, T=40.0):
+    """
+    ALGEBRAIC VALIDATION ONLY — NOT PURE GR.
+    Independent odd-m fixture: (2,1), (2,1), (4,-2) and conjugate partners (2,-1), (4,2),
+    using actual Wigner 3j coefficients and (-1)^m reality factors.
+    """
+    du = T / N
+    u = np.linspace(-T/2, T/2, N, endpoint=False)
+    freqs = np.fft.fftfreq(N, d=du) * 2.0 * np.pi
+    dom = freqs[1] - freqs[0]
+
+    def make_packet(u, amp, omega0, sigma, phi):
+        return amp * np.exp(-0.5 * (u / sigma)**2) * np.cos(omega0 * u + phi)
+
+    def build_field(u, spec, drop_reality_sign=False):
+        field = {}
+        for (l, m), (amp, om, sig, phi, pm) in spec.items():
+            sig_u = make_packet(u, amp, om, sig, phi) * np.exp(1j * pm)
+            field[(l, m)] = sig_u
+            sign = 1.0 if drop_reality_sign else ((-1)**m)
+            field[(l, -m)] = sign * np.conj(sig_u)
+        return field
+
+    J1 = build_field(u, {(2, 1): (1.0, 0.75, 2.0, 0.2, 0.4)})
+    J2 = build_field(u, {(2, 1): (0.85, 1.05, 1.9, -0.3, 0.6)})
+    J3 = build_field(u, {(4, 2): (0.9, 1.80, 2.0, 0.1, -0.5)})
+
+    def R_op(l, om):
+        alpha = 0.35 if l == 2 else 0.55
+        return 0.85 * np.exp(1j * alpha * np.tanh(om))
+
+    def b_kernel(l3, l1, l2, om1, om2):
+        return 0.30 * (1.0 + 0.12j * (om1 + om2)) * np.exp(-0.05 * (om1**2 + om2**2))
+
+    def ft(x_u):
+        return N * du * np.fft.ifft(x_u)
+
+    def ift(x_om):
+        return np.fft.fft(x_om) / (N * du)
+
+    def apply_R(J):
+        return {I: ift(R_op(I[0], freqs) * ft(x_u)) for I, x_u in J.items()}
+
+    # Actual Wigner 3j couplings for {(2,1),(2,-1),(4,2),(4,-2)}
+    def w3j(l1, m1, l2, m2, l3, m3):
+        return float(wigner_3j(l1, l2, l3, m1, m2, -m3)) * ((-1)**m3)
+
+    couplings = [
+        ((2, 1), (2, 1), (4, 2)),
+        ((2, -1), (2, -1), (4, -2)),
+        ((4, 2), (2, -1), (2, 1)),
+        ((2, -1), (4, 2), (2, 1)),
+        ((4, -2), (2, 1), (2, -1)),
+        ((2, 1), (4, -2), (2, -1)),
+    ]
+
+    om1_g, om2_g = np.meshgrid(freqs, freqs, indexing='ij')
+    idx_sum = np.rint((om1_g + om2_g) / dom).astype(int) % N
+
+    def apply_B(X, Y):
+        out = {I: np.zeros(N, dtype=complex) for I in [(2,1),(2,-1),(4,2),(4,-2)]}
+        for I1, I2, I3 in couplings:
+            if I1 not in X or I2 not in Y:
+                continue
+            w = w3j(I1[0], I1[1], I2[0], I2[1], I3[0], I3[1])
+            K_mat = w * b_kernel(I3[0], I1[0], I2[0], om1_g, om2_g)
+            integrand = K_mat * ft(X[I1])[:, None] * ft(Y[I2])[None, :] * (dom / (2*np.pi))**2
+            out_om = np.zeros(N, dtype=complex)
+            np.add.at(out_om, idx_sum.ravel(), integrand.ravel())
+            out[I3] += ift(out_om * (2*np.pi / dom))
+        return out
+
+    def inner_rad(X, Y):
+        total = sum(np.sum(np.conj(X[I]) * Y[I]).real * du for I in X if I in Y)
+        return total / (32.0 * np.pi)
+
+    # Path A: Time-domain trilinear contraction
+    RX1, RX2, RX3 = apply_R(J1), apply_R(J2), apply_R(J3)
+    gamma_A = -4.0 * (inner_rad(RX1, apply_B(J2, J3)) + inner_rad(RX2, apply_B(J1, J3)) + inner_rad(RX3, apply_B(J1, J2)))
+
+    # Path B: Signed-frequency cyclic-kernel integration
+    def cyclic_freq(J1_in, J2_in, J3_in):
+        om3_g = -(om1_g + om2_g)
+        idx3 = np.rint(om3_g / dom).astype(int) % N
+        triads = [((2,1), (2,1), (4,-2)), ((2,-1), (2,-1), (4,2))]
+        total = 0.0 + 0.0j
+        for I1, I2, I3 in triads:
+            j1 = ft(J1_in[I1])[:, None]
+            j2 = ft(J2_in[I2])[None, :]
+            j3 = ft(J3_in[I3])[idx3]
+            I1_bar, I2_bar, I3_bar = (I1[0], -I1[1]), (I2[0], -I2[1]), (I3[0], -I3[1])
+            # (-1)^m3 * R^*( -om3 ) * B^{I3_bar}_{I1, I2}
+            w3 = w3j(I1[0], I1[1], I2[0], I2[1], I3_bar[0], I3_bar[1])
+            w1 = w3j(I2[0], I2[1], I3[0], I3[1], I1_bar[0], I1_bar[1])
+            w2 = w3j(I1[0], I1[1], I3[0], I3[1], I2_bar[0], I2_bar[1])
+            C3 = -((-1)**I3[1]) * np.conj(R_op(I3[0], -om3_g)) * w3 * b_kernel(I3_bar[0], I1[0], I2[0], om1_g, om2_g)
+            C1 = -((-1)**I1[1]) * R_op(I1[0], om1_g) * w1 * b_kernel(I1_bar[0], I2[0], I3[0], om2_g, om3_g)
+            C2 = -((-1)**I2[1]) * R_op(I2[0], om2_g) * w2 * b_kernel(I2_bar[0], I1[0], I3[0], om1_g, om3_g)
+            total += np.sum((C1 + C2 + C3) * j1 * j2 * j3) * (dom / (2*np.pi))**2
+        return total.real / (8.0 * np.pi)
+
+    gamma_B = cyclic_freq(J1, J2, J3)
+
+    # Path C: Eight-sign polarization extraction
+    def A_model(J):
+        RJ = apply_R(J)
+        return (inner_rad(J, J) - inner_rad(RJ, RJ)) - 2.0 * inner_rad(RJ, apply_B(J, J))
+
+    eps = 0.05
+    gamma_C = sum(
+        s1 * s2 * s3 * A_model({I: eps * (s1*J1.get(I, 0) + s2*J2.get(I, 0) + s3*J3.get(I, 0))
+                                for I in [(2,1),(2,-1),(4,2),(4,-2)]})
+        for s1 in (-1, 1) for s2 in (-1, 1) for s3 in (-1, 1)
+    ) / (8.0 * eps**3)
+
+    tol = 1e-10
+    assert abs(gamma_A - gamma_B) < tol and abs(gamma_A - gamma_C) < tol
+    print(f"Odd-m Fixture [P1.5]: gamma_A = {gamma_A:.12e}, |A-B| = {abs(gamma_A-gamma_B):.3e}, |A-C| = {abs(gamma_A-gamma_C):.3e}")
+
+    # Negative control: remove (-1)^m reality factor from J1
+    J1_bad = build_field(u, {(2, 1): (1.0, 0.75, 2.0, 0.2, 0.4)}, drop_reality_sign=True)
+    gamma_bad_reality = cyclic_freq(J1_bad, J2, J3)
+    assert abs(gamma_bad_reality - gamma_A) > 1e-4, "Negative control (drop (-1)^m reality) not detected!"
+    print(f"PASS [P1.5 odd-m]: Negative control (drop (-1)^m) detected: |bad - A| = {abs(gamma_bad_reality - gamma_A):.3e}")
+
 if __name__ == '__main__':
     verify_kerr_endpoint()
     verify_derivative_blindness()
     verify_cyclic_kernel_fixture()
+    verify_odd_m_cyclic_fixture()

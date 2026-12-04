@@ -38,8 +38,33 @@ e^{i\phi_\ell(\omega)} \equiv \frac{\beta_\ell + i\omega}{\beta_\ell - i\omega},
 \end{equation}
 Thus $|T_\ell^{(+)}(\omega)|^2 = |T_\ell^{(-)}(\omega)|^2$ and $|R_\ell^{(+)}(\omega)|^2 = |R_\ell^{(-)}(\omega)|^2$ (equal absorption probabilities), while the reflection phases differ by $\phi_\ell(\omega) = 2\arctan(\omega/\beta_\ell) \neq 0$ for $\omega \neq 0$.
 
-\subsection*{2. Connection to Physical Bondi News}
-In the conventions of `CONVENTIONS.md` and `equation_crosswalk.md`, the asymptotic physical Bondi news $\tilde{N}_{p\ell m}(\omega)$ at $\mathscr{I}^\pm$ is related to the master-variable amplitudes by the standard frequency-domain strain-to-news factor $\tilde{N}_{p\ell m}(\omega) = -i\omega\, \tilde{h}_{p\ell m}(\omega)$, with $\tilde{h}_{+\ell m} \propto \sqrt{(\ell+2)!/(\ell-2)!}\, X_\ell^{(+)}$ and $\tilde{h}_{-\ell m} \propto i\sqrt{(\ell+2)!/(\ell-2)!}\, X_\ell^{(-)}/\omega$ (or in unit-flux normalization, $\tilde{N}_{\text{in}, p\ell m}(\omega)$ and $\tilde{N}_{\text{out}, p\ell m}(\omega) = R_{p,\ell}(\omega)\tilde{N}_{\text{in}, p\ell m}(\omega)$). Because the unit-flux normalization absorbs the $\omega$-dependent prefactors equally in both incoming and outgoing channels, the physical news reflection coefficient $R_{p,\ell}(\omega)$ satisfies $|R_{(+),\ell}(\omega)|^2 = |R_{(-),\ell}(\omega)|^2$ and $R_{(+),\ell}(\omega) = \pm e^{i\phi_\ell(\omega)} R_{(-),\ell}(\omega)$ (with the relative sign fixed by the choice of $E/B$ harmonic orientation).
+\subsection*{2. Unambiguous Connection to Physical Bondi News}
+In the conventions of \texttt{CONVENTIONS.md} and \texttt{equation\_crosswalk.md}, the asymptotic Bondi news $N_{AB}$ is expanded in real-space-compatible orthonormal STF tensor harmonics $T^{(E)}_{\ell m\, AB}$ and $T^{(B)}_{\ell m\, AB} = \epsilon_A{}^C T^{(E)}_{\ell m\, CB}$. Equivalently, in spin-weighted $s=-2$ spherical harmonics ${}_{-2}Y_{\ell m}(\Omega)$, the complex strain $h = h_+ - i h_\times$ decomposes as $h_{\ell m} = h^{(E)}_{\ell m} + i h^{(B)}_{\ell m}$, and the physical Bondi news is $\tilde{N}_{p\ell m}(\omega) = -i\omega\, \tilde{h}_{p\ell m}(\omega)$ ($p = +1$ for $E$, $p = -1$ for $B$).
+
+In terms of the Zerilli-Moncrief ($X_\ell^{(+)}$) and Regge-Wheeler ($X_\ell^{(-)}$) master variables with asymptotic amplitudes $A_{\text{in}}^{(\pm)}, A_{\text{out}}^{(\pm)}$:
+\begin{itemize}
+\item \textbf{Polar ($p=+1$, $E$):}
+  \begin{equation}
+  \tilde{N}^{\text{in}}_{(+),\ell m}(\omega) = -i\omega \sqrt{\frac{(\ell+2)!}{(\ell-2)!}}\, A_{\text{in}}^{(+)}, \qquad
+  \tilde{N}^{\text{out}}_{(+),\ell m}(\omega) = -i\omega \sqrt{\frac{(\ell+2)!}{(\ell-2)!}}\, A_{\text{out}}^{(+)}.
+  \end{equation}
+\item \textbf{Axial ($p=-1$, $B$):} Because the Regge-Wheeler master variable is related to the metric perturbation by a radial/time derivative ($\partial_v \leftrightarrow -i\omega$ at $\mathscr{I}^-$ vs $\partial_u \leftrightarrow +i\omega$ at $\mathscr{I}^+$), the incoming and outgoing axial news carry opposite signs (matching \texttt{BlackHoleNonlinearities.jl}, where axial enters incoming strain with $+i$ and outgoing strain with $-i$):
+  \begin{equation}
+  \tilde{N}^{\text{in}}_{(-),\ell m}(\omega) = +i \sqrt{\frac{(\ell+2)!}{(\ell-2)!}}\, A_{\text{in}}^{(-)}, \qquad
+  \tilde{N}^{\text{out}}_{(-),\ell m}(\omega) = -i \sqrt{\frac{(\ell+2)!}{(\ell-2)!}}\, A_{\text{out}}^{(-)}.
+  \end{equation}
+\end{itemize}
+Therefore, the physical-news reflection coefficients $R_{p,\ell}(\omega) \equiv \tilde{N}^{\text{out}}_{p,\ell m}(\omega)/\tilde{N}^{\text{in}}_{p,\ell m}(\omega)$ are:
+\begin{equation}
+R_{(+),\ell}(\omega) = \frac{A_{\text{out}}^{(+)}}{A_{\text{in}}^{(+)}}, \qquad
+R_{(-),\ell}(\omega) = -\frac{A_{\text{out}}^{(-)}}{A_{\text{in}}^{(-)}}.
+\end{equation}
+Combining this with the Darboux relation $\frac{A_{\text{out}}^{(+)}}{A_{\text{in}}^{(+)}} = e^{i\phi_\ell(\omega)} \frac{A_{\text{out}}^{(-)}}{A_{\text{in}}^{(-)}}$ yields the \textbf{exact, unambiguous} physical-news reflection relation:
+\begin{equation}
+R_{(+),\ell}(\omega) = -\, e^{i\phi_\ell(\omega)}\, R_{(-),\ell}(\omega), \qquad
+e^{i\phi_\ell(\omega)} = \frac{\beta_\ell + i\omega}{\beta_\ell - i\omega}, \quad \beta_\ell = \frac{\lambda(\lambda+1)}{3M}.
+\end{equation}
+(If an alternative convention flips the sign of $X_\ell^{(-)}$ or $T^{(B)}_{\ell m\, AB}$, $R_{(-),\ell}(\omega)$ acquires a known factor of $-1$.)
 
 Define the **flux-preserving linear pairing** $\mathcal{D}: \mathcal{J}_E \to \mathcal{J}_B$ by $\widetilde{(\mathcal{D}J)}_{(-1,\ell,m)}(\omega) = \tilde{J}_{(+1,\ell,m)}(\omega)$. Then $\mathcal{A}_2[\mathcal{D}J] = \mathcal{A}_2[J]$, and $\mathfrak{D}_3[J] \equiv \mathcal{A}_3[J] - \mathcal{A}_3[\mathcal{D}J]$.
 
