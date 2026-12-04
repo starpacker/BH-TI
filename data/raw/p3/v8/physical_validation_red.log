@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_non_circular_frequency_convolution (test_p3_v8_validation.PhysicalValidationTests.test_non_circular_frequency_convolution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p3_v8_validation.py", line 16, in test_non_circular_frequency_convolution
+    self.assertTrue(P.exists(),'missing signed-frequency convolution')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing signed-frequency convolution
+
+======================================================================
+FAIL: test_physical_stf_basis_norm_and_gaunt (test_p3_v8_validation.PhysicalValidationTests.test_physical_stf_basis_norm_and_gaunt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p3_v8_validation.py", line 8, in test_physical_stf_basis_norm_and_gaunt
+    self.assertTrue(P.exists(),'missing physical STF validation implementation')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : missing physical STF validation implementation
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=2)

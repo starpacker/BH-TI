@@ -1,0 +1,34 @@
+
+COMMAND ['python3', '-m', 'unittest', 'discover', '-s', 'tests']
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.104s
+
+OK
+
+COMMAND ['python3', 'tests/verify_phase3_causality.py']
+{
+  "Gaussian_filter_causality": "REFUTED",
+  "Gaussian_inverse_negative_lag_value": 0.0388908195315563,
+  "Gaussian_log_growth": "6 M^2 y^2",
+  "rational_symmetric_candidate": "upper-tube pole at z1=z2=i gamma/2",
+  "symmetric_filter_support": "total diagonal; proof in theory/CAUSAL_ADMISSIBILITY.tex",
+  "local_derivative_causality": "relative to X only; incident-to-output physical causality UNPROVED",
+  "Jost_nonvanishing": "conditional Wronskian identity only; no unsupported reflection-zero claim",
+  "RouteR": "CONDITIONAL_CANDIDATE_NOT_PROVED",
+  "RouteO": "BLOCKED"
+}
+PASS: falsifiers and conditional identities; no physical R/O theorem claimed.
+
+COMMAND ['python3', 'tests/verify_phase3_v8_evidence.py']
+PASS: accepted proof/PROJECT/Phase2 source/data unchanged; actual Schwarzschild R; independent time/angular/frequency checks; bounded FD errors; Gaussian rejection; P3.2 remains BLOCKED.
+This evidence does not establish either physical information loss or physical uniqueness.
+
+COMMAND ['/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia', '--project=external/BlackHoleNonlinearities.jl', 'src/jl/p3_replay.jl']
+l=2 w=0.252 R=-0.96290491533732 + 0.253739071495671im replay error=0.0
+l=4 w=0.4 R=0.13467411722298742 + 0.9908898351982627im replay error=0.0
+l=4 w=0.5 R=-0.12942327970226772 + 0.9915824440209673im replay error=0.0
+l=4 w=0.6 R=-0.5969754077515774 + 0.8018661605143915im replay error=0.0
+Test Summary:                                 | Pass  Total   Time
+actual Schwarzschild linear input data replay |    8      8  10.2s
+LINEAR DATA VERIFIED ONLY; strict RouteO membership and RouteR remain BLOCKED/CONDITIONAL.

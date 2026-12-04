@@ -1,0 +1,14 @@
+{
+ "scope":"RESPONSE_LEVEL_NOT_GR; falsification/validation in Phase3, no Phase4 production",
+ "freeze_before_new_tests":true,
+ "input_frequency_spacing":0.004,
+ "time_resolutions":[1024,2048],
+ "linear_outer_radii":[2000,4000,8000],
+ "linear_source":"pinned Phase2 Schwarzschild Zerilli solver; actual complex R, no toy substitution",
+ "packet":{"l2_m2":{"center":0.25,"halfwidth":0.06,"phase":0.0},"l4_m4":{"center":0.50,"halfwidth":0.10,"phase":0.7},"envelope":"exp(1-1/(1-x^2)) inside unit support; zero elsewhere","reality":"J_l,-m(-omega)=conj(J_lm(omega)) for even m","zero_frequency":"identically zero near omega=0"},
+ "paths":{"A":"physical STF projection on sphere, scalar product/lift, fourth-order finite-difference time derivative and angular/time inner product","B":"analytic Gaunt coefficients, noncircular signed-frequency convolution and full cyclic contraction","C":"numerical STF Gram and sphere Gaunt integrals, two angular resolutions"},
+ "claims_excluded":["causality of asymptotic R","strict Schwarzschild source-overlap membership of deltaB","proof of RouteO","nonlinear GR evolution","Phase5 physical prediction"],
+ "mathematical_expectations":{"nonzero_deltaB":true,"integrated_cubic_change":0.0,"memory_change":0.0},
+ "causality_checks":"Gaussian multiplier inverse support and imaginary growth; support of local derivative relative to X only; bulk causal cones separately audited",
+ "failure_conditions":["zero waveform modification","nondecaying packet boundary or uncontrolled derivative/convolution error","angular tensor mismatch","cyclic sum disagreement outside refined numerical error"]
+}

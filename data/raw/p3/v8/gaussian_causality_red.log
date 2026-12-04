@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/p3_v7_causality_red.py", line 10, in <module>
+    assert growth <= (1+y)**20, f'v7 CAUSAL GROWTH FAILURE: |Phi(iy,iy,-2iy)|={growth:.6e}; polynomial20={(1+y)**20:.6e}'
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: v7 CAUSAL GROWTH FAILURE: |Phi(iy,iy,-2iy)|=1.393710e+65; polynomial20=3.656158e+15

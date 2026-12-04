@@ -1,21 +1,20 @@
-# Frozen Phase 3 Prediction for Phase 5 (Gate P3.5 — Derived from Route O)
+# Historical v7 prediction preserved verbatim in reports/phase_03/history/v7/frozen_predictions.yaml.
 protocol_version: "1.1"
 phase_frozen: 3
-theorem_ref: "theory/IDENTIFIABILITY.tex :: Theorem 2 (Route O: Schwarzschild-Specific Continuum Obstruction)"
-channel: "(2,2) + (2,2) <-> (4,4) EEE"
-discriminant:
-  formula: "delta_B(w1,w2) != 0 while delta_K(w1,w2,-(w1+w2)) = 0 identically for B2 = B_GR + delta_B"
-  nonlocal_kernel: "Phi(w1,w2,w3) = exp(-M^2 * (w1^2 + w2^2 + w3^2))"
-parameter_domain:
-  M_w_range: [0.10, 0.80]
-  lambda_nonzero: 0.1
-validation_points:
-  - {id: "V1", omega1: 0.15, omega2: 0.25, held_out: false}
-  - {id: "V2", omega1: 0.25, omega2: 0.35, held_out: false}
-  - {id: "V3_heldout", omega1: 0.20, omega2: 0.30, held_out: true}
-  - {id: "V4_heldout", omega1: 0.30, omega2: 0.40, held_out: true}
-  - {id: "V5_heldout", omega1: 0.25, omega2: 0.50, held_out: true}
-falsification_conditions:
-  - "|delta_K| / |delta_B| > 1e-3 on any smooth decaying packet in Phase 5"
-  - "|delta_B| <= 10 * u_waveform on any validation point"
-independent_comparison_path: "Direct time-domain contraction of B2(J,J) - B1(J,J) vs signed-frequency cyclic sum"
+revision: 8
+status: "WITHDRAWN_NO_PHYSICAL_REPLACEMENT"
+gate_P3_5: "BLOCKED"
+reason: "Gaussian strict causal/source membership failed; neither physical Route R nor Route O theorem proved. No theorem-derived physical Phase5 prediction exists."
+production_authorized: false
+historical_prediction:
+  checkpoint: "phase-03-review-v7"
+  commit: "c6442b78dbf3400ad05a548061a1769d797e2ee5"
+  path: "reports/phase_03/history/v7/frozen_predictions.yaml"
+  disposition: "INVALID_PHYSICAL_MEMBERSHIP; algebraic cancellation remains RESPONSE_LEVEL_NOT_GR"
+accepted_mathematical_identity:
+  reference: "theory/BLINDNESS.tex"
+  scope: "RESPONSE_LEVEL_NOT_GR; not a replacement physical prediction"
+  statement: "deltaB = lambda M partial_u Q(RJ,RJ) has zero full cubic contraction on the stated decaying domain"
+validation_only:
+  config: "configs/p3_v8_validation.json"
+  note: "Frozen before v8 mathematical validation, uses actual linear Schwarzschild R; cannot pass P3.2/P3.5 or authorize Phase4/5."

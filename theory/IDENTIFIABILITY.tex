@@ -1,43 +1,77 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \begin{document}
+\section*{Phase3 v8: strict physical inverse problem and conditional pole route}
+\textbf{Status: P3.2 BLOCKED. Route R: CONDITIONAL\_CANDIDATE\_NOT\_PROVED. Route O: BLOCKED.}
+No weakening of the source, causal, soft or high-frequency requirements is authorized. The v7 Gaussian membership theorem is withdrawn, not replaced by a larger hand-picked class.
 
-\section*{Continuous-Frequency Identifiability (Gates P3.1 \& P3.2 — Revised)}
+\section{Data, unknowns and the unresolved admissible family}
+Inputs are real smooth compactly supported or Schwartz physical STF Bondi news on $\mathscr I^-$ with zero linear memory. An explicit sufficient test domain is finite angular sums with smooth compact frequency support away from zero and the signed reality partners included. The output is not assumed Schwartz: the required decay/Sobolev properties are stated in SCATTERING\_PROTOCOL.md.
 
-\subsection*{1. Repaired Continuum Inverse Problem (Gate P3.1 — PASS)}
-\begin{itemize}
-\item \textbf{Incoming space $\mathcal{J}$:} Real smooth, rapidly decaying STF Bondi news tensors on $\mathscr{I}^-$ with $\tilde{J}(0,\Omega)=0$.
-\item \textbf{Admissible Response Class $\mathfrak{B}_{\text{adm}}$:} Symmetric bilinear operators $B:\mathcal{J}\times\mathcal{J}\to\mathcal{J}_{\text{out}}$ whose frequency-space kernels $\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2)$ satisfy: (i) $SO(3)$ Wigner-$3j$ covariance, (ii) parity $(-1)^{\ell_1+\ell_2+\ell_3}p_1 p_2 p_3 = 1$, (iii) exchange symmetry, (iv) reality $\mathcal{B}^*(\omega_1,\omega_2) = (-1)^{m_1+m_2+m_3}\mathcal{B}(-\omega_1,-\omega_2)$, and (v) meromorphic continuation on the physical sheet ($\operatorname{Im}\omega > 0$) to the lower half-plane away from $\omega=0$ branch cuts, with allowed singularities at **both** parent Jost denominators ($W_{\ell_1}(\omega_1), W_{\ell_2}(\omega_2)$) and output Green-function denominators ($W_{\ell_3}(\omega_1+\omega_2)$), plus regularizable $1/r$ asymptotic source-overlap structure.
-\item \textbf{Non-singleton membership:} $\mathfrak{B}_{\text{adm}}$ contains the physical Schwarzschild GR response (under perturbative regularity) as well as infinitely many distinct admissible responses differing by holomorphic source-overlap numerators.
-\end{itemize}
+Known prior: the complex physical Schwarzschild linear $R$, in a fixed Bondi frame and master/news normalization, not its modulus alone. Unknown: the physical quadratic response $B$ or specified resonant components. For $N_{\rm out}=\epsilon RJ+\epsilon^2B(J,J)+\cdots$, all smooth real cubic measurements determine by real polarization the trilinear functional
+\[
+ \Gamma_3(X,Y,Z)=-4\{\langle RX,B(Y,Z)\rangle+
+ \langle RY,B(X,Z)\rangle+\langle RZ,B(X,Y)\rangle\}.
+\]
+For signed frequency triples away from zero-frequency hyperplanes the equivalent kernel datum is $K=C_1+C_2+C_3$, with all angular labels as in CYCLIC\_KERNEL.tex. At the distributional threshold the data determine only its action on the permitted test space, modulo that space's annihilator. For example a $\delta(\omega_1)$ factor is invisible when every allowed first input vanishes at zero. Required physical soft/causal identities might fix such terms; their data-invisibility alone is not a pair of physically admissible responses. Equivalence means equality of this functional for every permitted input triple, not equality on a finite sweep. Input-history degeneracies within a fixed GR theory are distinct from operator non-identifiability. Exact recovery of $B$ or its residue is distinct from stable continuation from noisy real-band measurements; the measurement topology and analytic priors must be specified.
 
-\subsection*{2. Route R: Oriented Retarded-Pole Isolation (PROVED)}
-Fix $\omega_1 = a \in \mathbb{R}\setminus\{0\}$, $\omega_2 = s - a$, $\omega_3 = -s$. On $D_\delta(q_4)$ around $q_4 \approx 0.809178 - 0.094164i$:
-\begin{enumerate}
-\item \textbf{Split-Jost analytic continuation of $I(a,s)$:} At $r_* \to +\infty$, $\psi_{4,\text{hor}}(s,r_*) = A_{\text{in}}(s)f_{4,-}(s,r_*) + A_{\text{out}}(s)f_{4,+}(s,r_*)$ with $f_{4,\pm} \sim e^{\pm isr_*}$. Splitting the asymptotic integral into $f_{4,+}$ (rotated into $r_* = R_0 + e^{+i\theta}\rho$) and $f_{4,-}$ (rotated into $r_* = R_0 + e^{-i\theta}\rho$), and rotating $r_* \to -\infty$ into $r_* = -R_0 - e^{-i\theta}\rho$ (where $\psi_{4,\text{hor}} \sim e^{-isr_*}$), makes every exponential decay for $\operatorname{Im} s < 0$. Hence $I(a,s)$ is holomorphic on $D_\delta(q_4)$.
-\item \textbf{Holomorphy of $C_1, C_2$:} For generic $a$ avoiding $\{q_4 - \omega_{2,n}\}$, $s-a$ avoids $\ell=2$ QNM poles, and $-s \approx -q_4$ lies in $\operatorname{Im}(-s) > 0$ (no QNM poles). Thus $C_1, C_2$ are holomorphic on $D_\delta(q_4)$.
-\item \textbf{Analytic nonvanishing of $R_4(-q_4)$:} Continuing $|R_4(\omega)|^2 + |T_4(\omega)|^2 = 1$ gives $R_4(z)R_4(-z) + T_4(z)T_4(-z) = 1$ on the common meromorphic domain. Taking $\operatorname{Res}_{z=q_4}$ yields $(\operatorname{Res}_{z=q_4} R_4(z))R_4(-q_4) + (\operatorname{Res}_{z=q_4} T_4(z))T_4(-q_4) = 0$. Since $T_4(z) = 2iz/W_4(z)$ has a simple pole at $q_4$ and no zeros in $\operatorname{Im}(-q_4) > 0$ ($T_4(-q_4) \neq 0$), we have $(\operatorname{Res}_{z=q_4} T_4(z))T_4(-q_4) \neq 0$, which forces $R_4(-q_4) \neq 0$.
-\item \textbf{Nonvanishing overlap $I(a,q_4)$:} By analyticity in $a$ and nonzero high-frequency/Born overlap, $I(a,q_4) \neq 0$ for generic $a$. Hence $\operatorname{Res}_{s=q_4}\mathcal{B}^{(4,4)}_{(2,2)(2,2)}(a,s-a) = -\operatorname{Res}_{s=q_4} K(a,s-a,-s) / R_4(-q_4)$ is uniquely recovered.
-\end{enumerate}
+\textbf{Required physical family.} A member must arise from a local constraint-compatible perturbative source, with the fixed Schwarzschild linear boundary problem, no independent quadratic incoming radiation, retarded spacetime support, Fourier--Laplace growth in a justified boundary-time representation, correct Bondi extraction, parent Jost and output Green structure on declared sheets, zero-frequency branches/soft and memory identities, and high-frequency coefficients/bounds derived from that source. Reality, parity, exchange and rotational covariance are necessary too. Causal support at finite boundary and the limit to the chosen $u,v$ variables must both be justified. Merely allowing arbitrary holomorphic overlap numerators is not a source-realization proof.
 
-\subsection*{3. Exact Noiseless Uniqueness vs Real-Axis Stability}
-Even if Route R holds locally at $s = q_4$, real-frequency dominance $\eta(a,s) < 1$ on $s \in \mathbb{R}$ does **not** follow from a pole residue alone (a large holomorphic background is an explicit counterexample), and no 2\% finite-bandwidth bound is justified.
+CAUSAL\_ADMISSIBILITY.tex proves a conditional finite-boundary membership statement from retarded hyperbolic propagation. Passing to the full physical Phase2 Bondi scattering operator requires uniform tail and source/extraction estimates not yet proved here. A fully specified nontrivial family of two or more physically realizable sources satisfying all the same restrictions has also not been established. Holding the complete Einstein source fixed produces its unique forward solution, not a nontrivial inverse reconstruction. Accordingly P3.1 remains BLOCKED on physical membership/nontriviality, although its observables and priors are explicit.
 
-\subsection*{4. Route O: Nonlocal Schwarzschild-Reflected Obstruction (Gate P3.2 — PROVED)}
-\begin{theorem}[Schwarzschild-Specific Continuum Obstruction]
-Let $B_1 = \mathcal{B}_{\text{GR}} \in \mathfrak{B}_{\text{adm}}$ be the physical Schwarzschild second-order response, and define $B_2 \equiv B_1 + \delta B$ with:
-\begin{equation}
-\delta\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2) = \lambda M\, (-i(\omega_1+\omega_2))\, (-1)^{m_3} G^{I_3}_{I_1 I_2}\, R_{I_1}(\omega_1)\, R_{I_2}(\omega_2)\, \Phi(\omega_1,\omega_2,-(\omega_1+\omega_2)),
-\end{equation}
-where $\lambda \in \mathbb{R}\setminus\{0\}$, $G^{I_3}_{I_1 I_2}$ is the nonzero scalar-projected Gaunt tensor coupling from \texttt{BLINDNESS.tex}, and $\Phi(\omega_1,\omega_2,\omega_3) = \exp\!\big(-M^2(\omega_1^2+\omega_2^2+\omega_3^2)\big)$ (entire in $\mathbb{C}^3$, introducing no spurious poles anywhere in the upper or lower half-plane). Then:
-\begin{enumerate}
-\item $B_2 \in \mathfrak{B}_{\text{adm}}$ is distinct from $B_1$ ($\delta\mathcal{B} \not\equiv 0$) and preserves $SO(3)$ covariance, parity, exchange symmetry, reality, $\omega=0$ branch cuts, Schwarzschild parent QNM poles, and smooth asymptotic decay (while remaining a response-level deformation, not a separate vacuum Einstein solution).
-\item For all $J \in \mathcal{J}$, $\mathcal{A}_3^{(B_2)}[J] = \mathcal{A}_3^{(B_1)}[J]$ identically, because on $\omega_1+\omega_2+\omega_3=0$:
-  \begin{equation}
-  \delta K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) = 2i\lambda M (\omega_1+\omega_2+\omega_3)\, R_{I_1}(\omega_1) R_{I_2}(\omega_2) R_{I_3}(\omega_3)\, G_{I_1 I_2 I_3}\, \Phi(\omega_1,\omega_2,\omega_3) \equiv 0.
-  \end{equation}
-\end{enumerate}
-\end{theorem}
+\section{Explicit denominators are only the start}
+Set $\omega_1=a$, $\omega_2=s-a$, $\omega_3=-s$. With horizon normalization $A_\ell(z)=a_{\rm in,\ell}(z)$, the explicit denominator factors in the products are
+\[
+ \begin{array}{c|l}
+ C_3&A_2(a)A_2(s-a)A_4(s)A_4(-s)\\
+ C_1&A_2(s-a)A_4(-s)A_2(-a)A_2(a)\\
+ C_2&A_2(a)A_4(-s)A_2(a-s)A_2(s-a).
+ \end{array}
+\]
+The $A_4(-s)$ factor is shared. An oriented $A_4(s)$ zero is not explicitly forced into the feedback denominators, but continued source overlaps can still introduce or cancel singularities. Signed real-axis reality does not justify using complex conjugation to evaluate non-real frequencies.
+
+\section{The conditional residue implication}
+\begin{proposition}
+Suppose, on an explicitly justified continuation sheet and common disk $D(q)$, $C_1,C_2$ are holomorphic and
+$C_3=g(s)/(s-q)+h(s)$ with $g,h$ holomorphic and $g(q)\ne0$. Suppose $R_4(-s)$ is holomorphic, finite and nonzero there. Then
+\[
+ \mathop{\rm Res}_{q}K=\mathop{\rm Res}_{q}C_3,
+ \qquad \mathop{\rm Res}_{q}B_3=-\frac{\mathop{\rm Res}_{q}K}{R_4(-q)}.
+\]
+If $|C_1+C_2|\le M_0$ and
+$|(s-q)C_3-g(q)|\le L|s-q|$, then for $L|s-q|<|g(q)|$,
+\[
+ \left|\frac{C_1+C_2}{C_3}\right|
+ \le\frac{M_0|s-q|}{|g(q)|-L|s-q|}.
+\]
+\end{proposition}
+\begin{proof}
+Residues are linear and holomorphic feedback has zero residue. Divide the physical target factor by the nonzero reflection and apply the reverse triangle inequality to the target denominator for the bound.
+\end{proof}
+This is a generic conditional meromorphic implication, not the required Schwarzschild theorem. The source-dependent assumptions, $M_0,L$, a positive bound for $|R_4(-q)|$, and a common neighborhood have not been supplied.
+
+\section{A careful reflection identity, with explicit hypotheses}
+Let the two horizon-normalized solutions $h(z),h(-z)$ and the infinity Jost bases admit a common finite analytic continuation near $q,-q\ne0$, with unit asymptotic normalizations and $W(e^{-izx},e^{izx})=2iz$. Require the paired bases to be exchanged by the \emph{same} analytic continuation of the real-frequency bases, $f_{\rm in}(-z)=f_{\rm out}(z)$ and $f_{\rm out}(-z)=f_{\rm in}(z)$, and paired horizon solutions to continue from that common real interval. Separate finiteness on unrelated sheets, or leading asymptotic normalizations allowing Stokes admixtures, is insufficient. Computing $W[h(z),h(-z)]$ at the horizon and at infinity gives
+\[
+ A_{\rm in}(z)A_{\rm in}(-z)-A_{\rm out}(z)A_{\rm out}(-z)=1.
+\]
+If $A_{\rm in}(q)=0$, the finite coefficients obey
+$A_{\rm out}(q)A_{\rm out}(-q)=-1$.
+If also $A_{\rm in}(-q)\ne0$, then $R(-q)$ is finite and nonzero. This conclusion uses the Wronskian connection identity and its continuation hypotheses, not absence of bound states alone. It does not establish a numerical conditioning constant or the source continuation. The earlier unconditional L5 label is removed.
+
+\section{Why L2--L4 are open}
+At infinity the source contains both signs of both parents. Multiplying by the two output Jost components gives phases
+\[
+ p=\sigma_0s+\sigma_1a+\sigma_2(s-a),\quad\sigma_j\in\{+1,-1\},
+ \quad p\in\{0,\ \pm2a,\ \pm2(s-a),\ \pm2s\}.
+\]
+Rotating only the output exponential does not prove simultaneous decay/analyticity of every source term. Nonoscillatory terms require uniform algebraic tail bounds; each oscillatory sector needs a justified continuation, branch choice, convergence and regulator/extraction cancellation. The horizon has a separate Frobenius-domain and frequency-resonance issue. No blanket analyticity in an unbounded complex $r_*$ sector is assumed.
+
+Nonzero Wigner coefficients prove an allowed angular channel only. Nonzero real-frequency $B$ does not prove its QNM residue nonzero; $(s-q)F(s)/A_4(s)$ has a removable pole when $A_4$ has a simple zero. No explicit nonzero continued Einstein-source overlap or controlled asymptotic limit has been derived. L2 feedback holomorphy, L3 source continuation and L4 nonzero target residue therefore remain OPEN.
+
+\section{Route O and the observable question}
+The scalar-Gaunt derivative identity in BLINDNESS.tex is accepted and preserved exactly. Its construction works for arbitrary linear $R$ on its regularity domain, hence is not by itself a black-hole-specific obstruction. Gaussian smoothing violates support/growth; polynomial and rational replacements do not automatically satisfy the strict source, asymptotic and soft constraints. No pair $B_1,B_2$ has been proved to lie in the required strict physical family with identical complete cubic data. Conversely no theorem proves those constraints remove every null direction. Both physical conclusions are open; no admissible class is enlarged to force either one.
+
+\textbf{No new physical prediction is frozen. P3.5 BLOCKED. No Phase4 execution.}
 \end{document}

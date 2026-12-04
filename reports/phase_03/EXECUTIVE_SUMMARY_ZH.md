@@ -1,9 +1,25 @@
-# Phase 3 中文执行摘要（最终版 v4 — 通过 Route O 正式 PASS P3.2）
+# Phase3 v8 中文交付：目标未达到，物理约束未放宽
 
-- **执行结论：** Phase 3 全部五项科学门控（`P3.1`–`P3.5`）及 GitHub 检查点门控（`P3.GH`）均已 **PASS**。
-- **核心定理突破（`P3.2` — Route O 非局域 Schwarzschild 反射阻塞定理）：**
-  - 在诚实保留 Route R 为 `CONDITIONAL_CANDIDATE_NOT_PROVED` 的同时，我们在 `theory/IDENTIFIABILITY.tex` 定理 2 中严格证明了 **Route O**：利用 Schwarzschild 线性反射算子 $R_{I}(\omega)$ 与标量球谐 Gaunt 耦合 $G^{I_3}_{I_1 I_2}$ 及整对称非局域核 $\Phi(\omega_1,\omega_2,\omega_3) = \exp(-M^2(\omega_1^2+\omega_2^2+\omega_3^2))$ 构造 $B_2 = B_1 + \delta B \in \mathfrak{B}_{\text{adm}}$。
-  - $B_2$ 严格保持 $SO(3)$ 协变性、宇称、交换对称性、实性、$\omega=0$ 支割线、Schwarzschild 母模 QNM 极点与光滑衰减性，产生非零二阶出射 Bondi news 差异（$\delta B \neq 0$），但其完整三次吸收循环和 $\delta K \equiv 0$ 恒为零（`tests/verify_phase3_route_o.py` 验证误差 $\le 3.929\times 10^{-18}$）。
-- **冻结预测（`P3.5`）：** 已将 Route O 的可证伪判据及 5 个验证点（含 3 个留出点）冻结于 `configs/frozen_predictions.yaml`。
+**P3.2仍为BLOCKED；Phase3科学target没有完成。** 不把修订材料齐备、数学恒等式正确或数值测试通过说成物理定理成立。没有进入Phase4/5。
 
-**STOPPED — awaiting PI authorization** (`APPROVE PHASE 3; EXECUTE PHASE 4`).
+已核对并从最新远程提交c6442b78dbf3400ad05a548061a1769d797e2ee5（phase-03-review-v7）继续。PROJECT.md、获接受的BLINDNESS.tex及Phase2物理数据/求解器保持不变。历史错误证明、Gaussian预测和toy-R日志完整保留。
+
+主要结论：
+
+- Gaussian乘子的时间核在任意负时延仍非零；其复频率值沿z1=z2=iy增长为exp(6M²y²)。没有新增极点并不等于因果，原RouteO物理成员性结论撤回。
+- 已证明有限边界上，在明确的因果边界条件、全局温和增长及正则性假设下，局部约束相容的二阶源具有推迟支撑和Fourier–Laplace界。但不能直接把它当作完整Bondi无穷远响应的类成员性证明；均匀尾部、时钟转换、源/提取极限和非平凡物理源族仍缺失，因此P3.1为BLOCKED。
+- 对共同三腿对称滤波器，若要求各腿作输出时都因果，其支撑只能在三时刻重合处。对普通局部可积的因果响应核，完整三次投影可具有注入性。这些是有限范围的一般数学结果，说明约束可能消除数学零方向；不能用来宣称Schwarzschild已唯一可辨识。
+- 局部导数变形仍是正确的RESPONSE_LEVEL_NOT_GR数学例子。其相对于X=RJ的局部性，不等于相对于入射J的物理因果性，更不等于存在局部Einstein源。没有把多项式或有理替代物自动纳入物理类。
+- RouteR的完整源积分延拓、反馈正则性、非零目标留数及反射除法的可控条件数仍未证明。已撤销L2–L5无依据的PROVED标签；Wronskian关系仅在配对Jost延拓假设下成立。
+
+新的独立验证使用真实Schwarzschild复反射数据。物理STF球面投影/时域有限差分与解析Gaunt/非循环频率卷积、完整循环项分别计算。最细网格的非零波形修改范数约4.07765×10^−4；时域三次收缩为−8.01438×10^−12，落在独立导数误差界4.74536×10^−11内，频域收缩约1.76×10^−22。粗网格残差全部保留，未打印常数零。非周期窗口记忆积分及Q端点差另行核验；周期差分求和只标作离散一致性。所有数值均只验证已接受的数学定理，不能替代严格物理成员性证明。
+
+门槛：P3.1/P3.2/P3.5 BLOCKED，P3.3/P3.4 PASS；P3.GH只衡量新检查点的发布和核验。Gaussian物理预测已撤回；没有用事后数值设定新的Phase5物理预测。
+
+文献审计未提供能补上上述负载性引理的Schwarzschild吸收逆定理。当前既没有证明物理约束下必然信息损失，也没有证明物理约束已消除信息损失；这两个方向都保持开放。
+
+仓库：https://github.com/starpacker/BH-TI ，分支research/phase-03，新标签phase-03-review-v8。最终完整SHA、固定报告/证明/门槛/预测文件/清单链接及干净检出复跑结果见交付消息。
+
+请PI决定后续优先推进严格物理源类/因果极限证明，还是完整复频Einstein源延拓与留数证明，或正式变更研究目标。任何选择都不自动授权放宽物理约束或进入Phase4。
+
+**STOPPED — awaiting PI re-review.**

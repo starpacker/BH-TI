@@ -1,0 +1,43 @@
+{
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/verify_phase3_causality.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python3",
+        "tests/verify_phase3_v8_evidence.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+        "--project=external/BlackHoleNonlinearities.jl",
+        "src/jl/p3_replay.jl"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "wall_seconds": 21.884642601013184,
+  "user_cpu_seconds": 19.49179,
+  "system_cpu_seconds": 1.3716979999999999,
+  "max_rss_kib": 1253140,
+  "gpu_hours": 0,
+  "scope": "limited Phase3 mathematical/physical-linear-data replay; no Phase4 production"
+}

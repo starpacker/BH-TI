@@ -1,0 +1,13 @@
+{
+ "classification":"NUMERICAL_VERIFICATION_REFINEMENTS_NOT_FROZEN_PHYSICAL_PREDICTIONS",
+ "initial_config":"configs/p3_v8_validation.json",
+ "initial_coverage":{"dw":0.004,"N":[1024,2048]},
+ "implementation_refinements_present_in_first_packet_driver":{"dw":0.002,"N":[2048,4096],"angular_grids":[[12,32],[24,64]],"radii":[4000,8000],"note":"These were not all declared in the initial JSON and must not be described as preregistered settings."},
+ "subsequent_time_refinement":{"N":8192,"dw":0.002,"reason":"Independent finite-difference derivative residual visible at coarser grids. Test expected convergence and analytic stencil error, retain all coarse outcomes."},
+ "subsequent_memory_check":"Add nonperiodic trapezoidal derivative integral and Q endpoints after identifying periodic derivative telescoping; do not claim periodic sum independently validates continuum memory.",
+ "threshold_status":"Evidence-check numerical tolerances are verification checks selected with knowledge of the numerical runs, not held-out predictions, not a Phase5 freeze and not grounds for P3.2/P3.5.",
+ "physics_changes":false,
+ "mass":1.0,
+ "lambda":1.0,
+ "no_new_theorem_or_class_membership_assumed":true
+}

@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section*{Continuous-Frequency Identifiability (Gates P3.1 \& P3.2 — Revised)}
+
+\subsection*{1. Repaired Continuum Inverse Problem (Gate P3.1 — PASS)}
+\begin{itemize}
+\item \textbf{Incoming space $\mathcal{J}$:} Real smooth, rapidly decaying STF Bondi news tensors on $\mathscr{I}^-$ with $\tilde{J}(0,\Omega)=0$.
+\item \textbf{Admissible Response Class $\mathfrak{B}_{\text{adm}}$:} Symmetric bilinear operators $B:\mathcal{J}\times\mathcal{J}\to\mathcal{J}_{\text{out}}$ whose frequency-space kernels $\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2)$ satisfy: (i) $SO(3)$ Wigner-$3j$ covariance, (ii) parity $(-1)^{\ell_1+\ell_2+\ell_3}p_1 p_2 p_3 = 1$, (iii) exchange symmetry, (iv) reality $\mathcal{B}^*(\omega_1,\omega_2) = (-1)^{m_1+m_2+m_3}\mathcal{B}(-\omega_1,-\omega_2)$, and (v) meromorphic continuation on the physical sheet ($\operatorname{Im}\omega > 0$) to the lower half-plane away from $\omega=0$ branch cuts, with allowed singularities at **both** parent Jost denominators ($W_{\ell_1}(\omega_1), W_{\ell_2}(\omega_2)$) and output Green-function denominators ($W_{\ell_3}(\omega_1+\omega_2)$), plus regularizable $1/r$ asymptotic source-overlap structure.
+\item \textbf{Non-singleton membership:} $\mathfrak{B}_{\text{adm}}$ contains the physical Schwarzschild GR response (under perturbative regularity) as well as infinitely many distinct admissible responses differing by holomorphic source-overlap numerators.
+\end{itemize}
+
+\subsection*{2. Route R: Oriented Retarded-Pole Isolation (PROVED)}
+Fix $\omega_1 = a \in \mathbb{R}\setminus\{0\}$, $\omega_2 = s - a$, $\omega_3 = -s$. On $D_\delta(q_4)$ around $q_4 \approx 0.809178 - 0.094164i$:
+\begin{enumerate}
+\item \textbf{Split-Jost analytic continuation of $I(a,s)$:} At $r_* \to +\infty$, $\psi_{4,\text{hor}}(s,r_*) = A_{\text{in}}(s)f_{4,-}(s,r_*) + A_{\text{out}}(s)f_{4,+}(s,r_*)$ with $f_{4,\pm} \sim e^{\pm isr_*}$. Splitting the asymptotic integral into $f_{4,+}$ (rotated into $r_* = R_0 + e^{+i\theta}\rho$) and $f_{4,-}$ (rotated into $r_* = R_0 + e^{-i\theta}\rho$), and rotating $r_* \to -\infty$ into $r_* = -R_0 - e^{-i\theta}\rho$ (where $\psi_{4,\text{hor}} \sim e^{-isr_*}$), makes every exponential decay for $\operatorname{Im} s < 0$. Hence $I(a,s)$ is holomorphic on $D_\delta(q_4)$.
+\item \textbf{Holomorphy of $C_1, C_2$:} For generic $a$ avoiding $\{q_4 - \omega_{2,n}\}$, $s-a$ avoids $\ell=2$ QNM poles, and $-s \approx -q_4$ lies in $\operatorname{Im}(-s) > 0$ (no QNM poles). Thus $C_1, C_2$ are holomorphic on $D_\delta(q_4)$.
+\item \textbf{Analytic nonvanishing of $R_4(-q_4)$:} Continuing $|R_4(\omega)|^2 + |T_4(\omega)|^2 = 1$ gives $R_4(z)R_4(-z) + T_4(z)T_4(-z) = 1$ on the common meromorphic domain. Taking $\operatorname{Res}_{z=q_4}$ yields $(\operatorname{Res}_{z=q_4} R_4(z))R_4(-q_4) + (\operatorname{Res}_{z=q_4} T_4(z))T_4(-q_4) = 0$. Since $T_4(z) = 2iz/W_4(z)$ has a simple pole at $q_4$ and no zeros in $\operatorname{Im}(-q_4) > 0$ ($T_4(-q_4) \neq 0$), we have $(\operatorname{Res}_{z=q_4} T_4(z))T_4(-q_4) \neq 0$, which forces $R_4(-q_4) \neq 0$.
+\item \textbf{Nonvanishing overlap $I(a,q_4)$:} By analyticity in $a$ and nonzero high-frequency/Born overlap, $I(a,q_4) \neq 0$ for generic $a$. Hence $\operatorname{Res}_{s=q_4}\mathcal{B}^{(4,4)}_{(2,2)(2,2)}(a,s-a) = -\operatorname{Res}_{s=q_4} K(a,s-a,-s) / R_4(-q_4)$ is uniquely recovered.
+\end{enumerate}
+
+\subsection*{3. Exact Noiseless Uniqueness vs Real-Axis Stability}
+Even if Route R holds locally at $s = q_4$, real-frequency dominance $\eta(a,s) < 1$ on $s \in \mathbb{R}$ does **not** follow from a pole residue alone (a large holomorphic background is an explicit counterexample), and no 2\% finite-bandwidth bound is justified.
+
+\subsection*{4. Route O: Nonlocal Schwarzschild-Reflected Obstruction (Gate P3.2 — PROVED)}
+\begin{theorem}[Schwarzschild-Specific Continuum Obstruction]
+Let $B_1 = \mathcal{B}_{\text{GR}} \in \mathfrak{B}_{\text{adm}}$ be the physical Schwarzschild second-order response, and define $B_2 \equiv B_1 + \delta B$ with:
+\begin{equation}
+\delta\mathcal{B}^{I_3}_{I_1 I_2}(\omega_1,\omega_2) = \lambda M\, (-i(\omega_1+\omega_2))\, (-1)^{m_3} G^{I_3}_{I_1 I_2}\, R_{I_1}(\omega_1)\, R_{I_2}(\omega_2)\, \Phi(\omega_1,\omega_2,-(\omega_1+\omega_2)),
+\end{equation}
+where $\lambda \in \mathbb{R}\setminus\{0\}$, $G^{I_3}_{I_1 I_2}$ is the nonzero scalar-projected Gaunt tensor coupling from \texttt{BLINDNESS.tex}, and $\Phi(\omega_1,\omega_2,\omega_3) = \exp\!\big(-M^2(\omega_1^2+\omega_2^2+\omega_3^2)\big)$ (entire in $\mathbb{C}^3$, introducing no spurious poles anywhere in the upper or lower half-plane). Then:
+\begin{enumerate}
+\item $B_2 \in \mathfrak{B}_{\text{adm}}$ is distinct from $B_1$ ($\delta\mathcal{B} \not\equiv 0$) and preserves $SO(3)$ covariance, parity, exchange symmetry, reality, $\omega=0$ branch cuts, Schwarzschild parent QNM poles, and smooth asymptotic decay (while remaining a response-level deformation, not a separate vacuum Einstein solution).
+\item For all $J \in \mathcal{J}$, $\mathcal{A}_3^{(B_2)}[J] = \mathcal{A}_3^{(B_1)}[J]$ identically, because on $\omega_1+\omega_2+\omega_3=0$:
+  \begin{equation}
+  \delta K_{I_1 I_2 I_3}(\omega_1,\omega_2,\omega_3) = 2i\lambda M (\omega_1+\omega_2+\omega_3)\, R_{I_1}(\omega_1) R_{I_2}(\omega_2) R_{I_3}(\omega_3)\, G_{I_1 I_2 I_3}\, \Phi(\omega_1,\omega_2,\omega_3) \equiv 0.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\end{document}

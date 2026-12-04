@@ -60,3 +60,29 @@ julia --project=external/BlackHoleNonlinearities.jl src/jl/p2_replay.jl
 The minimal physical replay evaluates all three T2 cyclic terms and compares full K to the frozen value, tests W independently and rejects invalid OOO labels. `data/raw/p2/v3/replay_resources.json` records wall/CPU/RAM for the actual replay; its log has the measured complex values. The full historical approximate Python probe is not rerun as GR evidence.
 
 Primary outputs: results/p2_triads_v3.csv; results/p2_packet_v3.json; results/benchmarks/p2v3_complex.csv. Detailed extraction, error directions, failed runs and verdicts: theory/P2_NORMALIZATION.md and reports/phase_02/REPORT.md, ERROR_BUDGET.md, REFEREE_RESPONSE.md. Review tag phase-02-review-v3 must resolve to the handoff SHA; earlier review tags are immutable.
+
+## Phase3 review-v8 — strict physical target remains BLOCKED
+
+This phase validates the accepted RESPONSE_LEVEL_NOT_GR theorem and falsifies the Gaussian causal membership. Passing these commands does not prove RouteR/RouteO or authorize Phase4. PROJECT and the accepted BLINDNESS.tex remain unchanged.
+
+Use the same pinned Julia environment and numpy/scipy/sympy dependencies as Phase2. From the repository root, with a prepared JULIA_DEPOT_PATH and OPENBLAS_NUM_THREADS=1:
+
+```bash
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p3_linear_data.jl
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p3_linear_fine.jl
+python3 src/p3_v8_validation.py
+python3 tests/verify_phase3_causality.py
+python3 -m unittest discover -s tests
+python3 tests/verify_phase3_v8_evidence.py
+julia --project=external/BlackHoleNonlinearities.jl src/jl/p3_replay.jl
+```
+
+The first two commands regenerate actual complex Schwarzschild-linear R on the packet supports with boundary checks. The third regenerates the independent physical-STF/time/finite-difference and analytic-Gaunt/noncircular-frequency/cyclic paths. Output includes nonzero coarse finite-difference residuals and explicit derivative error bounds. Linear physical data and actual signed checks are in data/raw/p3/v8; raw complex fields and summaries are in data/processed/p3/v8.
+
+Initial settings: configs/p3_v8_validation.json. Additional frequency/time/angular/boundary and memory checks: configs/p3_v8_refinements.json. These refinements/verification cutoffs are not preregistered Phase5 physical predictions. The physical frozen prediction has been withdrawn in configs/frozen_predictions.yaml, with the original archived under reports/phase_03/history/v7.
+
+Historical regression: `python3 tests/p3_v7_causality_red.py` intentionally exits nonzero and reproduces the Gaussian causal-growth failure; its expected failure is saved in data/raw/p3/v8/gaussian_causality_red.log. It is not part of the passing unittest suite. `verify_phase3_route_o.py` is retained only as an explicitly labelled toy-R Gaussian algebra fixture, not Schwarzschild validation. `verify_phase3_pole_isolation.py` checks arithmetic on historical approximate values only and cannot prove pole isolation.
+
+`p3_replay.jl` re-solves four actual Schwarzschild-linear coefficients and compares them with stored data (8 assertions). A clean remote-checkout replay and exact evidence/source hashes are recorded at the final checkpoint. Runtime/depot remain external; the pinned solver/source is committed and unchanged. This is a limited falsification/validation calculation, no new nonlinear production solver or paid computation.
+
+LaTeX proof sources are provided independently of logs. No PDF compilation is claimed when no LaTeX engine is installed. The mathematical statements and their conditional physical hypotheses require reading the proof; a passing script is not a proof of an unestablished physical assumption.

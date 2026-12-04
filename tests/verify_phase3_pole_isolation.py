@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Phase 3 Verification Script:
-1. Verifies Wigner 3j = 1/(3*sqrt(7)) in theory/BLINDNESS.tex.
-2. Verifies separation of s-a from l=2 QNM poles q2, -q2^* for all 5 points in configs/frozen_predictions.yaml.
-3. Verifies YAML syntax of configs/frozen_predictions.yaml.
+1. Verifies Wigner 3j = 1/3 in theory/BLINDNESS.tex.
+2. Checks arithmetic against supplied q2, -q2^* at five historical points (archived v7 config).
+3. Does not prove pole simplicity, complete-spectrum exclusion, source continuation or the withdrawn physical prediction.
 """
 import math
 import sympy as sp
@@ -34,7 +34,7 @@ def verify_pole_separation():
         d_res = abs(s_real - q4)
         print(f"  {pid}: |q4-a-q2|={d1:.4f}, |q4-a+q2*|={d2:.4f}, |s_real-q4|={d_res:.4f}")
         assert d1 > 0.10 and d2 > 0.50, f"Pole too close at {pid}"
-    print("PASS: All 5 validation points in configs/frozen_predictions.yaml are bounded away from l=2 QNM poles.")
+    print("PASS [ARITHMETIC_ONLY]: supplied fundamental q2/q4 values separated at five historical points; no pole simplicity, full-spectrum exclusion or source continuation proved. Route R CONDITIONAL_CANDIDATE_NOT_PROVED.")
 
 if __name__ == '__main__':
     verify_blindness_w3j()

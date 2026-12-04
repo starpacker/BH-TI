@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\section*{Causal admissibility audit: what is proved and what remains open}
+Units $G=M=c=1$ unless $M$ is displayed; Fourier convention $e^{-i\omega t}$. The statements below do not prove a Schwarzschild inverse theorem. In particular no response-level null direction is promoted to a second Einstein solution.
+
+\section{Retarded response at a fixed causal boundary}
+For a stationary bilinear response at a fixed worldtube, write
+\[
+ B_R(J_1,J_2)(t)=\int_{[0,\infty)^2}b_R(\tau_1,\tau_2)
+ J_1(t-\tau_1)J_2(t-\tau_2)\,d\tau_1d\tau_2 .
+\]
+The kernel can be a finite-order tempered distribution. Its Fourier--Laplace transform is
+\[
+ \widehat b_R(z_1,z_2)=\langle b_R,e^{iz_1\tau_1+iz_2\tau_2}\rangle,
+ \qquad \operatorname{Im}z_1,\operatorname{Im}z_2>0.
+\]
+Causal tempered support gives holomorphy in this tube and polynomial bounds in $|z_j|$ and inverse distances to the tube boundary. An allowed fixed time advance changes this to an exponential-type bound $e^{T(\operatorname{Im}z_1+\operatorname{Im}z_2)}$ times those polynomials; it cannot allow Gaussian growth in imaginary frequency. Contact terms are distributions at zero lag, not absolutely integrable memory kernels.
+
+\begin{proposition}[Conditional finite-boundary GR membership]
+Assume a stationary constraint-preserving boundary problem on a bounded radial region with no independent quadratic incoming data, a stable retarded linear propagator $E_R$, and the complete local finite-order quadratic Einstein source $S_{\rm GR}$ in a regular hyperbolic gauge. Assume boundary forcing and extraction are causal, stationary and symmetry preserving, the forced propagators have zero past data, and the composition obeys an explicit global tempered-continuity estimate: for some Schwartz seminorm $p_N$, $|\langle f,B_R(J_1,J_2)\rangle|\leq C_R p_N(f)p_N(J_1)p_N(J_2)$ for all test histories. Local Sobolev continuity alone is not asserted to imply this global estimate. Then
+\[
+ B_R=\mathcal E_R G_{R,\mathrm{ret}}
+ S_{\rm GR}(E_RJ_1,E_RJ_2)
+\]
+has retarded Volterra support in the common boundary time, the angular/reality/exchange constraints of the Einstein equations, and a Fourier--Laplace transform with the stated tube bounds.
+\end{proposition}
+\begin{proof}
+The two linear fields at a source event depend only on their causal pasts. A local finite-order product or derivative does not enlarge their supports. Propagating the source with a retarded Green operator and performing a causal boundary extraction cannot introduce a future input. This proves both nonnegative lags. Time translation covariance yields the stationary form. The stated global Schwartz-pairing estimate gives a tempered distribution kernel by the kernel theorem; stationarity reduces it to lag variables. This estimate is a separate hypothesis, not a consequence of the preceding support argument. Pairing it with the exponentially damped Fourier factors gives the tube transform and differentiation under that pairing gives holomorphy; the tempered seminorms give polynomial frequency/inverse-height bounds. For comparison only, in a nonnegative self-adjoint scalar spatial problem with operator $H$, the retarded resolvent obeys
+$\|(H-z^2)^{-1}\|\leq(\operatorname{Im}z\,|z|)^{-1}$.
+Indeed $\inf_{\lambda\geq0}|\lambda-z^2|\geq\operatorname{Im}z\,|z|$; distinguish $|\operatorname{Re}z|\geq\operatorname{Im}z$ from its complement. This scalar bound does not establish the corresponding estimate for an arbitrary constrained or absorbing gravitational initial-boundary problem. Under the declared global composition hypothesis, finite-order source/boundary derivatives introduce only further finite powers. Input and output resolvents occur at $z_1,z_2,z_1+z_2$, respectively. Real covariant field equations and polarization give the remaining symmetries.
+\end{proof}
+This is a finite-boundary, explicitly conditional support statement, not a proof of the complete physical Bondi-news scattering response class at null infinity. The hypothesis on boundary/gauge constraints is not replaced by a scalar forced-wave equation.
+
+\section{The asymptotic limit must be proved, not assumed}
+For $x=r_*$, a local backscattering event has incoming label $v=t+x$ and outgoing label $u=t-x$, hence $u-v=-2x$. Since the exterior extends to arbitrarily large $x$, a nonnegative $u-v$ lag does not follow from spacetime causality. This kinematic observation is not a proof that a specified exact GR kernel is nonzero on every possible precursor. It shows why a uniform fixed-boundary Volterra condition cannot simply be asserted at null infinity. A causal common-clock boundary map must first be converted to the chosen Bondi labels with its propagation phases, then a uniform limit must be controlled.
+
+The actual Schwarzschild potential is exponentially decaying at the horizon and has an inverse-power/logarithmic tail at infinity. The input-normalized radial construction has parent Jost factors at $z_1,z_2$, an output Green factor at $z_1+z_2$, and the complete source overlap and nonlinear extraction. Threshold branches and contact/soft terms accompany this expression. Finite-radius retarded support and numerical real-axis convergence do not prove uniform tube estimates, correct wavefront support, or the absence of extra source-integral singularities after taking the limit. These are necessary obligations in the strict class, not optional constraints dropped to accommodate a deformation.
+
+\section{Gaussian rejection}
+On the frequency plane $w_3=-w_1-w_2$, the v7 multiplier is
+\[
+ \Phi=\exp[-2M^2(w_1^2+w_1w_2+w_2^2)].
+\]
+\begin{proposition}
+This multiplier is not a causal tempered two-input filter, for any fixed shift of the time origins.
+\end{proposition}
+\begin{proof}
+Its two-dimensional inverse Fourier transform is
+\[
+ k(\tau_1,\tau_2)=\frac{1}{4\pi\sqrt3 M^2}
+ \exp\left[-\frac{\tau_1^2-\tau_1\tau_2+\tau_2^2}{6M^2}\right].
+\]
+It is positive for every real pair, so there is no finite lower bound on either lag support. Independently, setting $z_1=z_2=iy$ gives $\Phi(iy,iy,-2iy)=e^{6M^2y^2}$, which exceeds every fixed polynomial times $e^{Cy}$. Entirety and absence of poles do not repair either failure.
+\end{proof}
+The v7 physical membership assertion is invalid. The Gaussian algebraic cyclic identity remains an identity, with a noncausal smoothing multiplier; it is not Route O.
+
+\section{A rigorous restriction on symmetric multiplier repairs}
+\begin{lemma}[Common symmetric smoothing filter]
+Let $T(t_0,t_1,t_2)$ be a stationary tempered distribution, fully symmetric under all three time permutations. Suppose it is interpreted as a causal response with output $t_0$, so its support is contained in $t_1,t_2\leq t_0$. Then its support lies on $t_0=t_1=t_2$. In lag coordinates its transform is a finite polynomial; no nonzero smooth memory filter satisfies these assumptions.
+\end{lemma}
+\begin{proof}
+Permutation invariance of the support imposes the same inequalities with each of the other times as output. Their intersection is the total diagonal. A stationary distribution supported on this diagonal reduces to a distribution supported at the origin of the two lag variables. The standard one-point-support distribution theorem (e.g. S. Dyatlov, MIT18.155 notes, Theorem4.19, https://math.mit.edu/\~{}dyatlov/18.155/155-notes.pdf) states that every distribution with one-point support is a finite linear combination of derivatives of delta functions, whose Fourier transform is polynomial. A smooth function supported at a point is zero.
+\end{proof}
+This lemma concerns the common fully symmetric multiplier family. The response $B$ itself has only input exchange symmetry; the lemma is not a classification of all causal dark responses, nor does it assume a causal inverse of $R$.
+
+For example, a symmetric attempted replacement
+$\prod_{j=1}^3(\gamma-iw_j)^{-1}$ has an upper-tube singularity when $z_1=z_2=i\gamma/2$, because the third denominator is $\gamma+i(z_1+z_2)$. A polynomial avoids such poles but changes the contact/high-frequency structure; absence of poles is not its physical membership proof.
+
+\section{Why causality may remove null directions}
+\begin{proposition}[Restricted regular-kernel injectivity]
+Let $D$ be a stationary input-symmetric bilinear operator on arbitrary smooth compactly supported scalar histories, with an ordinary locally integrable causal kernel $d(t_0;t_1,t_2)$ and well-defined cubic pairing. If
+$\int X(t)D(X,X)(t)\,dt=0$ for every test history, then $d=0$ almost everywhere. The same proof applies componentwise when the polarized tensor contraction determines its components.
+\end{proposition}
+\begin{proof}
+Polarization makes the fully symmetrized three-time kernel zero as a distribution. On the open region $t_0>t_1,t_2$, the terms taking $t_1$ or $t_2$ as output vanish by causality, so the term taking $t_0$ as output vanishes. Repeating over the other orderings covers almost every time triple. The remaining tie sets have measure zero and carry no locally integrable density. Hence the kernel vanishes almost everywhere.
+\end{proof}
+Instantaneous derivative/contact distributions are excluded by the regular-kernel hypothesis; this proposition does not contradict the accepted derivative blindness. For the physical inverse problem one would additionally need a justified transformation from $J$ to arbitrary $X=RJ$, including the range and causal/invertibility properties of $R$. Those are not established. Thus this is a generic constraint-audit lemma, not a Schwarzschild reconstruction theorem. It explicitly prevents using projection algebra alone as a proof of physical information loss.
+
+\section{Nine-point disposition of remaining candidates}
+The original local derivative $\partial_uQ(X,X)$ is causal relative to $X$, polynomial in the relevant output frequency, real/exchange/rotation/parity preserving, nonzero for suitable packets, and has exact zero complete cubic contraction. After inserting $X=RJ$, neither causal support relative to incident $v$, the required joint high-frequency/soft coefficients, nor a local constrained Schwarzschild Einstein-source realization has been proved. No spurious multiplier pole is introduced, but the original $R$ singularities remain and their sheet/bounds require proof. A polynomial or rational replacement must meet all the same obligations. No candidate currently passes all nine physical requirements.
+
+\textbf{Conclusion:} Route O is BLOCKED under the strict physical requirements, and no general uniqueness or information-loss theorem follows. Physical constraints could remove the response-level ambiguity; that is the unresolved scientific question.
+\end{document}
