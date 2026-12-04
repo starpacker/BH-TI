@@ -1,39 +1,47 @@
-# Literature & Novelty Audit (Phase 1 — Gate P1.1)
+# Literature & Novelty Audit (Phase 1 — Gate P1.1, Revised)
 
 **Audit Date:** 2026-12-04  
-**Search Scope:** arXiv (gr-qc, hep-th), APS (PRL, PRD), INSPIRE/web search for:
-- `nonlinear black hole absorption cubic energy flux second-order scattering Schwarzschild`
-- `"Second-order scattering response of a Schwarzschild black hole" Bucciotti 2609.20934`
-- `"Quadratic Quasinormal Mode Dependence on Linear Mode Parity" Bourg PRL 2025`
-- `"Entropy of dynamical black holes" Hollands Wald Zhang 2024 PRD 110 024070`
-- `"Volterra" identifiability nonlinear system "energy" OR "absorption" OR "phaseless"`
-- `"Chandrasekhar" "Darboux" Regge-Wheeler Zerilli reflection transmission phase`
+**Search Queries Executed:**
+1. `"Second-order scattering response of a Schwarzschild black hole" Bucciotti 2609.20934`
+2. `"Quadratic Quasinormal Mode Dependence on Linear Mode Parity" Bourg PRL 2025`
+3. `"Entropy of dynamical black holes" Hollands Wald Zhang 2024 PRD 110 024070`
+4. `nonlinear black hole absorption cubic energy flux second-order scattering Schwarzschild`
+5. `"Volterra" identifiability nonlinear system "energy" OR "absorption" OR "phaseless"`
+6. `"Chandrasekhar" "Darboux" Regge-Wheeler Zerilli reflection transmission phase`
 
-**Limitation Statement:** No literature search can exhaustively prove novelty. This audit establishes that, as of 2026-12-04, no retrieved primary source combines (1) a full cyclic cubic absorption parity-defect witness in physical Bondi news, (2) a Schwarzschild-specific continuous-frequency identifiability/obstruction theorem from cubic absorption, and (3) an exact continuous response-level blindness theorem paired with non-symmetry pure-GR input degeneracy witnesses.
+**Inspected Primary Sources & Versions:**
+- **S1:** S. Chandrasekhar, *The Mathematical Theory of Black Holes* (1983).
+- **S2:** K. Glampedakis, A. D. Johnson, D. Kennefick, *Darboux transformation in black hole perturbation theory*, PRD 96, 024036 / arXiv:1702.06459 (2017), Eqs. (22)–(29), (33).
+- **S3:** P. Bourg et al., *Quadratic Quasinormal Mode Dependence on Linear Mode Parity*, PRL 134, 061401 (2025-02-14).
+- **S4:** B. Bucciotti, J. Redondo-Yuste, Z. Zhong, A. Kuntz, V. Cardoso, *Second-order scattering response of a Schwarzschild black hole*, arXiv:2609.20934v2 (2026-10-05) & `BlackHoleNonlinearities.jl`.
+- **S5:** J. Chen, Y.-C. Xie, *Nonlinear Response of Schwarzschild Black Holes at Arbitrary Perturbative Order*, arXiv:2610.27048v2 (2026-10-21), Eq. (30) & Table II.
+- **S6:** S. Hollands, R. M. Wald, V. G. Zhang, *Entropy of dynamical black holes*, PRD 110, 024070 / arXiv:2402.00818v2 (2024-07-25), Eqs. (1), (5), (17)–(18).
+- **S7:** D. Brizuela, J. M. Martín-García, M. Tiglio, *Complete gauge-invariant formalism for arbitrary second-order perturbations of a Schwarzschild black hole*, PRD 80, 024021 (2009-07-17).
+- **S8:** C. R. T. Jones, M. S. Ruf, *Absorptive Effects and Classical Black Hole Scattering*, arXiv:2310.00069v2 (2024-03-03), Eq. (6).
+
+**Limitation Statement:** No literature search can exhaustively prove novelty. All assessments below are conditional on the retrieved primary sources as of 2026-12-04.
 
 ---
 
-## Pillar-by-Pillar Comparison
+## Pillar-by-Pillar Equation-Level Comparison
 
-### Pillar 1: GR-Specific Degeneracy Breaking (Cubic Absorption Parity Defect)
-- **Closest Competing Claims:**
-  1. **Bucciotti et al. (2026), arXiv:2609.20934v2:** Computes the second-order scattering response $Q_{\text{in}}, Q_{\text{out}}$ of a Schwarzschild black hole for $(2,2)+(2,2)\to(4,4)$ and other channels, including parity dependence (EEE vs BBB vs mixed) and v2 corrected metric reconstruction + time-domain validation.
-     - *Overlap:* Uses the same second-order Schwarzschild scattering physics and parity-dependent quadratic response.
-     - *Difference:* Bucciotti et al. compute the *scattered waveform amplitude* $Q_{\text{in}}/Q_{\text{out}}$ at sum frequencies; they do **not** formulate the *cubic absorption functional* $\mathcal{A}_3[J] = -2\langle RJ, B(J,J)\rangle_{\text{rad}}$, do **not** sum the three cyclic feedback terms (sum + two difference frequencies) required for total energy absorption, and do **not** prove the flux-matched Chandrasekhar parity defect $\mathfrak{D}_3[J] = \mathcal{A}_3[J] - \mathcal{A}_3[\mathcal{D}J]$ or the all-odd-order vanishing theorem for even-$\ell$ axial data.
-  2. **Bourg et al. (2025), PRL 134, 061401:** Shows that the QQNM/QNM amplitude ratio depends on the even/odd parity ratio of linear QNMs.
-     - *Overlap:* Parity dependence of quadratic GR perturbations.
-     - *Difference:* Ringdown QNMs only, not finite-energy scattering absorption or cubic energy balance.
-- **Assessment:** Genuine novelty gap exists, **conditional** on Phase 2/5 showing that the full cyclic sum $K$ does not identically cancel for EEE while vanishing by parity for BBB.
+### Pillar 1: GR-Specific Degeneracy Breaking ($\mathfrak{D}_3[J] = \mathcal{A}_3[J] - \mathcal{A}_3[\mathcal{D}J]$)
+1. **Closest Existing Mathematical Result:** Bucciotti et al. (S4, arXiv:2609.20934v2) compute the second-order scattering coupling $Q_{\text{in}} = G_N M \mathcal{A}^{(2)}_{\text{out}} / (\mathcal{A}^{(1)}_{\text{in},1}\mathcal{A}^{(1)}_{\text{in},2})$ for $(2,2)+(2,2)\to(4,4)$ in EEE, BBB, and mixed parity channels.
+2. **Assumptions & Equations:** S4 works in the frequency domain with $r_* = r + 2\ln(r/2-1)$, strain amplitudes $\mathcal{A} = \frac{\mu\lambda}{2}(A_+ \mp i A_-)$, and computes the sum-frequency ($\omega_1+\omega_2$) outgoing amplitude. S8 (Jones & Ruf, Eq. 6) gives only linear low-frequency absorption cross sections $\sigma_{\text{abs}}(\omega) \propto \omega^4$.
+3. **Does Our Result Follow Directly?** **No.** S4 provides the forward quadratic amplitude $Q_{\text{in}}$, not the cubic energy absorption $\mathcal{A}_3 = -2\langle RJ, B(J,J)\rangle_{\text{rad}}$. Neither S4 nor S5 (Chen & Xie) evaluates the **three-term cyclic sum** $K = C^{(1)} + C^{(2)} + C^{(3)}$ (which couples sum-frequency $\omega_1+\omega_2$ and two difference-frequency $\omega_1-\omega_3$, $\omega_2-\omega_3$ channels) nor proves whether $K$ survives cyclic cancellation.
+4. **Additional Physical Analysis Required:** Convert S4's strain-normalized $Q_{\text{in}}$ to physical Bondi news $B$, include both difference-frequency feedback terms $C^{(1)}, C^{(2)}$, and test whether $K_{EEE} \neq 0$ while $K_{BBB} = 0$ (all-odd-order parity theorem).
+5. **Remaining Novelty Risks:** If an exact cyclic Ward/energy-conservation identity in GR forces $K_{EEE} \equiv 0$, Pillar 1 would be falsified. No such identity was found in S4, S5, S7, or S8.
 
 ### Pillar 2: Continuous-Frequency Identifiability
-- **Closest Competing Claims:**
-  1. **Bucciotti et al. (2026) & Chen & Xie (2026, arXiv:2610.27048v2):** Compute forward nonlinear scattering kernels and low-frequency $\omega^2$ scaling / QNM pole structure.
-  2. **Volterra GFRF / Nonlinear System Identification:** General multi-sine frequency separation and kernel non-uniqueness under permutation.
-- **Assessment:** None of the retrieved sources solve the *inverse problem* of reconstructing $B(\omega_1,\omega_2)$ from total cubic absorption $\mathcal{A}_3$ (which mixes three cyclic channels) using Schwarzschild-specific analytic/asymptotic structure.
+1. **Closest Existing Mathematical Result:** Volterra Generalized Frequency Response Function (GFRF) identification (S9) and S4/S5 forward kernels.
+2. **Assumptions & Equations:** S9 considers general multi-sine probing where frequency separation isolates $n$-th order GFRFs directly from output spectra, whereas our observable is the **scalar** total absorbed energy $\mathcal{A}_3$, which sums three cyclic terms $C^{(1)}+C^{(2)}+C^{(3)}$.
+3. **Does Our Result Follow Directly?** **No.** Standard Volterra identification measures the full output waveform $N_{\text{out}}(\omega)$, not the contracted scalar $\mathcal{A}_3$.
+4. **Additional Physical Analysis Required:** Prove either a Schwarzschild-specific controlled-limit reconstruction (Route R) or a Schwarzschild-specific obstruction (Route O) using RW/Zerilli asymptotics and QNM/low-frequency structure.
+5. **Remaining Novelty Risks:** If only generic finite-dimensional rank counting is achieved without using Schwarzschild-specific analytic structure, the result would not meet PRL novelty.
 
-### Pillar 3: Information Loss (Response-Level Blindness & Pure-GR Input Degeneracy)
-- **Closest Competing Claims:**
-  1. **Hollands, Wald, Zhang (2024), PRD 110, 024070:** Defines dynamical black hole entropy $S[C] = A[C]/4 - \frac{1}{4}\int_C V\vartheta$ to leading order.
-     - *Overlap:* Horizon area/entropy vs dynamical perturbations.
-     - *Difference:* Our work studies *classical scattering information* in asymptotic Bondi news and endpoint area $\mathscr{S}_2, \mathscr{S}_3, \mathscr{S}_4$, explicitly noting that $\mathscr{S}_3 = 8\pi M \mathcal{A}_3$ carries no independent entropy information beyond absorbed energy.
-  2. **General Volterra null-space:** Generic finite-dimensional rank counting is standard; our proposed **continuous** total-derivative deformation $\delta B(J,J) = \lambda M \partial_u Q(RJ,RJ)$ and pure-GR non-symmetry input degeneracy witnesses (D2) are not found in the retrieved GR literature.
+### Pillar 3: Information Loss (Continuous Derivative Blindness & Pure-GR Input Degeneracy)
+1. **Closest Existing Mathematical Result:** Hollands–Wald–Zhang (S6, PRD 110, 024070, Eq. 1) on dynamical apparent-horizon entropy $S[C] = A[C]/4 - \frac{1}{4}\int_C V\vartheta$, and generic Volterra null-space arguments.
+2. **Assumptions & Equations:** S6 addresses first-order/leading-order dynamical entropy; it does not construct continuous-time total-derivative deformations $\delta B = \lambda M \partial_u Q(RJ,RJ)$ in Bondi news or non-symmetry pure-GR input degeneracies (D2).
+3. **Does Our Result Follow Directly?** **No.**
+4. **Additional Physical Analysis Required:** Prove continuum blindness on $\mathcal{J}$ (Phase 3) and construct explicit non-symmetry pure-GR histories with equal $\mathcal{A}_2, \mathcal{A}_3$ and distinct $B(J,J)$ (Phase 5).
+5. **Remaining Novelty Risks:** Must ensure $\delta B$ is strictly labeled `RESPONSE_LEVEL_NOT_GR` and not conflated with a new gravity theory.

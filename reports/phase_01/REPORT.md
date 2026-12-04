@@ -29,7 +29,7 @@ Phase 1 only: first-principles analytical derivations, literature/novelty audit,
 | P1.GH | PASS | `https://github.com/starpacker/BH-TI` (`research/phase-01`, `phase-01-review-v1`) | Remote commit & tag verified | Remote commit & tag verified on GitHub |
 
 ## 5. Failed Attempts & Uncertainties
-- **GitHub Push (`P1.GH`):** `starpacker/BH-TI` is public and empty, but the sandbox lacks GitHub authentication credentials.
+- **Historical Blocker (Resolved):** Initial Phase 1 handoff (`59d00e3`) was `BLOCKED` on `P1.GH` due to missing sandbox GitHub credentials; resolved after PI provided PAT, with `phase-01-review-v1` (`44fd48fbd05e1faf9c88ffbd32bb716e662d7aa9`) and `phase-01-review-v2` verified remotely.
 - **Open Scientific Questions:** Whether $K_{EEE}$ is nonzero in full GR (to be tested in Phase 2) and whether Route R or Route O succeeds in Phase 3.
 
 ## 6. Strongest Counterargument
