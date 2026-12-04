@@ -17,3 +17,10 @@ preserved as written; this response records the author's verified fix.
 
 The new local/grid KS manufactured checks remain distinct from an actual
 physical packet. No physical acceptance gate is promoted by this review.
+
+Author reproduction fix: the review replay tree initially used absolute
+workspace symlinks. They are now repository-relative, and the replay
+script creates relative links. The independently authored original script
+is preserved as original_review_checks_absolute_links.py; hashes and
+lineage are in portable_replay_correction.json. Physical inputs/results
+are unchanged. The portable replay command has been rerun separately.

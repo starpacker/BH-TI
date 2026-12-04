@@ -1,6 +1,6 @@
 """One-pass scoped independent review checks; writes only this review directory."""
 from pathlib import Path
-import json,hashlib,csv,contextlib,io
+import json,hashlib,csv,contextlib,io,os
 import sympy as s
 import mpmath as mp
 import p4_complex_absorption as ca
@@ -55,9 +55,9 @@ for file,digest in json.loads((raw/'complex_A_boundary_assembly.json').read_text
 # Execute unchanged comparison implementation, directing its output into review-owned tree.
 replay=OUT/'replay_root'; rp=replay/'data/raw/p4';rp.mkdir(parents=True,exist_ok=True)
 for label in labels:
- path=raw/f'complex_A_{label}_evaluated.json';(rp/path.name).symlink_to(path) if not (rp/path.name).exists() else None
+ path=raw/f'complex_A_{label}_evaluated.json';(rp/path.name).symlink_to(os.path.relpath(path,rp)) if not (rp/path.name).exists() else None
 for label in ('fine','rescaling'):
- path=raw/f'complex_A_{label}_channels.csv';(rp/path.name).symlink_to(path) if not (rp/path.name).exists() else None
+ path=raw/f'complex_A_{label}_channels.csv';(rp/path.name).symlink_to(os.path.relpath(path,rp)) if not (rp/path.name).exists() else None
 controls.ROOT=replay
 with contextlib.redirect_stdout(io.StringIO()):controls.main()
 existing=json.loads((raw/'complex_controls_comparison.json').read_text()); replayed=json.loads((rp/'complex_controls_comparison.json').read_text())

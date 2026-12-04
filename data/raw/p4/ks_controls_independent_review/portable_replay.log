@@ -1,0 +1,49 @@
+{
+  "status": "SCOPED_REVIEW_CHECKS_PASS_NOT_PHYSICAL_VALIDATION",
+  "identities_1_to_4": "exact symbolic checks passed",
+  "potentials": [
+    {
+      "ell": 2,
+      "UH": "27/28",
+      "cancelled_c": "(-108*r**4 - 540*r**3 - 651*r**2 - 630*r - 252)/(112*r**4 + 336*r**3 + 252*r**2)"
+    },
+    {
+      "ell": 4,
+      "UH": "121/28",
+      "cancelled_c": "(-1089*r**4 - 2904*r**3 - 889*r**2 - 266*r - 28)/(252*r**4 + 168*r**3 + 28*r**2)"
+    }
+  ],
+  "geometry": {
+    "coarse": {
+      "channels": 48,
+      "tails": 5760
+    },
+    "medium": {
+      "channels": 96,
+      "tails": 17664
+    },
+    "fine": {
+      "channels": 192,
+      "tails": 47616
+    },
+    "boundary": {
+      "channels": 192,
+      "tails": 47616
+    },
+    "regulator": {
+      "channels": 3,
+      "tails": 744
+    },
+    "rescaling": {
+      "channels": 3,
+      "tails": 744
+    },
+    "exchange": {
+      "channels": 3,
+      "tails": 744
+    }
+  },
+  "boundary_assembly": "all eight terminal chunks and byte-identical merged channel/tail outputs verified",
+  "comparisons": "unchanged implementation replay exactly matches stored JSON; input hashes verified",
+  "limitations": "No new Julia GR calculation or PDE evolution; no interval claims or held-out evaluations."
+}
