@@ -1,0 +1,291 @@
+protocol_version: '1.1'
+phase: 4
+revision: 1
+approved_baseline: 42f5940d966c18c761675c114a25a98363b44634
+scope: PHASE4_ONLY
+source: complete published Einstein source; no upstream modifications
+nonlinear_residue_development_a: ['0.21', '0.25']
+forbidden_heldout_a: ['0.23', '0.27', '0.29']
+frozen_prediction: configs/frozen_predictions.yaml
+linear:
+  frequencies: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.50, 0.60, 0.80, 1.00]
+  multipoles: [2, 4]
+  parities: [even, odd]
+  negative_frequency_check: all_grid_points
+  method: Vern9
+  precision_bits: 53
+  hierarchy:
+    - {name: coarse, atol: 1.e-9, rtol: 1.e-9, radius: 2000, horizon_exponent: 5}
+    - {name: medium, atol: 1.e-11, rtol: 1.e-11, radius: 2000, horizon_exponent: 5}
+    - {name: fine, atol: 1.e-13, rtol: 1.e-13, radius: 2000, horizon_exponent: 5}
+    - {name: boundary, atol: 1.e-13, rtol: 1.e-13, radius: 4000, horizon_exponent: 5}
+    - {name: horizon, atol: 1.e-13, rtol: 1.e-13, radius: 2000, horizon_exponent: 6}
+  scales: {reflection_amplitude: 1.0, transmission_probability: 1.0}
+  thresholds:
+    flux_absolute: 1.e-6
+    transmission_switch: 1.e-6
+    transmission_relative: 1.e-4
+    transmission_absolute: 1.e-10
+    complex_phase_absolute: 1.e-6
+    signed_reality_absolute: 1.e-8
+nonlinear:
+  benchmark_relative_magnitude: 0.01
+  benchmark_phase_radians: 0.02
+  finest_two_relative: 0.01
+  finite_packet_cubic_relative: 0.02
+  forbidden_normalized_leakage: 0.001
+  absolute_news_scale: 1.0
+  uncertainty: conservative absolute complex envelope; empirical unless explicitly interval-certified
+  run_contract: Specific nonlinear cases and packet grids must be appended and committed before their execution.
+independent_packet_PDE_v1:
+  status_at_registration: NOT_RUN; transport scaffold only; no physical benchmark PASS
+  source: exact complete EEE rational time operator; no model truncation or source mask
+  propagation: independent characteristic radial/time evolution and RK4; must pass manufactured and physical linear checks before nonlinear packet validation
+  incoming_definition: chi_j(v)=-A_j/g_l * exp(-v^2/(2*64^2)) * exp(-i*omega_j*v) * cutoff(v); phi_j=d_v chi_j; physical n_j=g_l*d_v^2 chi_j
+  cutoff: smooth C-infinity plateau at abs(v)<=5*64; zero at abs(v)>=6*64; transition b(s)/(b(s)+b(1-s)), b(s)=exp(-1/s), s=(6*64-abs(v))/64
+  normalization: A_j positive; physical real tensor mode plus reality partner has integral news_norm_squared=1; no fitted amplitude factors
+  charges: exact zero-DC incoming news from compact second derivative; zero past primitive constants; no independent quadratic incoming news
+  cases:
+    - {id: packet_T2_generic, modes: [[E, 2, 2, '0.25'], [E, 2, 2, '0.35'], [E, 4, -4, '-0.60']], chi_phases: [0, 0, 0]}
+    - {id: packet_T1_cancellation, modes: [[E, 2, 2, '0.15'], [E, 2, 2, '0.25'], [E, 4, -4, '-0.40']], chi_phases: [0, 0, 0]}
+  hierarchy:
+    - {name: coarse, x_inner: -14, x_outer: 200, dx: 0.5, dt: 0.1}
+    - {name: medium, x_inner: -14, x_outer: 200, dx: 0.25, dt: 0.05}
+    - {name: fine, x_inner: -14, x_outer: 200, dx: 0.125, dt: 0.025}
+    - {name: boundary_outer, x_inner: -14, x_outer: 400, dx: 0.125, dt: 0.025}
+    - {name: boundary_inner, x_inner: -16, x_outer: 200, dx: 0.125, dt: 0.025}
+  initial_time: -x_outer-6*64-20
+  final_time: x_outer+6*64+400
+  extra_time_margin_check: replace400 by640; retain both time histories
+  boundaries: derive and include ingoing horizon impedance/forcing and finite-outer quadratic particular correction; do not identify finite-radius zero incoming characteristic with zero incoming news at infinity
+  extraction: physical leading Bondi news, with finite-radius/asymptotic errors; all three signed mixed coefficients saved before contraction
+  mixed_source_convention: full distinct-parent source yields mixed coefficient n_ij=2*B(J_i,J_j); no arbitrary factor fit
+  independent_contraction: -4*Re integral sum_k n1_k*n2_ij dt, with explicit physical angular/reality pairing
+  stationary_reference:
+    method: independently integrated stationary fields and full source plus frequency quadrature; no synthesized output counts as PDE evolution
+    input_Fourier_quadrature_orders: [256, 512, 1024]
+    pair_frequency_quadrature_orders: [24, 32, 48]
+    Gaussian_band_half_widths: [0.09375, 0.109375, 0.125]
+    radial_grid_spacings: [0.5, 0.25, 0.125]
+    outer_radii: [2000, 4000]
+  errors: retain radial/time/boundary/tail/precision/primitive/source/angular/normalization and cancellation errors separately; empirical unless independently enclosed
+  original_acceptance: finest_two_each_resolved_key_coefficient_change<=1%; cubic_comparison<=2% and combined errors; near_zero_absolute_news_scale=1
+  prohibited_inference: no independent physical cubic scaling claim from a polynomial explicitly truncated at second or cubic order
+complex:
+  contour: frozen unchanged; radius5e-25 about approved exact binary center
+  direct_A: full cyclic kernel integration, never inferred from target identity
+  direct_B: independent source overlap divided by selected Jost derivative and independent physical factors
+  real_data: pole-cleared analytic continuation with independent declared norm prior
+complex_cyclic_controls_v1:
+  development_a: '0.25'
+  contour: unchanged exact center and radius5e-25
+  boundary_profile: {bits: 512, R: 100, T: 200, order: 80, asymN: 100, horN: 320, tailN: 32, quad: 32, panel: 1, epsh: '1e-12', nodes: 64}
+  point_controls:
+    - {label: regulator, base: fine, nodes: 1, theta: 0, c1m2: 1}
+    - {label: rescaling, base: fine, nodes: 1, theta: 0, mode_horizon_scales: [['1.3', '0.2'], ['-0.7', '0.4'], ['0.8', '-0.3']]}
+    - {label: exchange, base: fine, nodes: 1, theta: 0, reverse_each_source_parent_order: true}
+  evidence_rule: compute actual complete C1,C2,C3 and all8 tails; no target identity or direct reference builds K; point controls are not contour integrals
+  source_regulator_scope: c1m2 alone changes Q by phi1*phi2/r^2; its induced full source remains O(r^-2), consistent with retained exterior jet inventory
+  invariance_rule: require actual changes in raw source/normalizations before comparing normalized outputs; preserve failures, use absolute errors and unchanged original physical thresholds
+benchmark_runs_v1:
+  preregistered_reference: external/BlackHoleNonlinearities.jl/figures/data/parity_plane/sectors_22x22_to44.dat
+  fixed_parent_frequency: 0.404589188766
+  angular_labels: [[2, 2], [2, 2], [4, 4]]
+  cases:
+    - {id: parity_eee, sector: eee, reference: [0.12451563722191160, 0.021659655913809309], identical_parent: true}
+    - {id: parity_eoo, sector: eoo, reference: [-0.092602860074800147, -0.0063639487596127949], identical_parent: false}
+    - {id: parity_ooe, sector: ooe, reference: [0.065806413505649294, -0.00082501025604178699], identical_parent: true}
+  mixed_reference_convention: Published polarization coefficient b includes a conventional half of the exchange-summed mixed-parent kernel; compute symmetry_factor=true and compare the kernel/2 to b, recording both.
+  hierarchy:
+    - {name: coarse, radius: 1000, tolerance: 1.e-9, order: 6, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
+    - {name: medium, radius: 2000, tolerance: 1.e-10, order: 8, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
+    - {name: fine, radius: 4000, tolerance: 1.e-11, order: 12, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
+    - {name: boundary, radius: 8000, tolerance: 1.e-11, order: 12, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
+    - {name: horizon_regulator, radius: 4000, tolerance: 1.e-11, order: 12, horizon_exponent: 6, source_horizon_exponent: 4, c1m2: 1}
+phase_sensitive_td_benchmark_v1:
+  reference: external/BlackHoleNonlinearities.jl/figures/data/selfcoup_time_domain/eee_22_22_4_TD.dat
+  row_indices: [0, 20]
+  frequencies: [0.121377, 0.3195435306]
+  sector: eee
+  comparison: single-tone published Q=exchange-summed kernel/2
+  radius: 4000
+  tolerance: 1.e-11
+  quadrature_order: 12
+  evidence_scope: Independent published monochromatic TD complex reference; not two finite-packet evolution cases and not P4.5.
+cyclic_and_reality_v1:
+  full_cyclic: {name: T2_development, modes: [[E, 2, 2, 0.25], [E, 2, 2, 0.35], [E, 4, -4, -0.60]]}
+  reality_controls:
+    - {sector: eoo, modes: [[E, 2, 2, 0.25], [B, 4, -4, -0.60]], output: [B, 2, -2]}
+    - {sector: eoe, modes: [[E, 2, 2, 0.25], [B, 2, -2, 0.35]], output: [E, 3, 0]}
+  radius: 2000
+  tolerance: 1.e-10
+  order: 8
+  signed_reality_absolute: 1.e-5
+  signed_reality_scale: max(1,abs(B_positive))
+  forbidden_BBB: analytic parity proof and domain rejection only; no numerical zero claim
+controlled_overlap_tail_v1:
+  development_a: '0.25'
+  pole: approved exact q4 root ball
+  source: complete immutable EEE; approved rational EBCD jets
+  finite_input: data/raw/p3/v9/overlap_finite_T80.json
+  linear_fields_input: data/raw/p3/v9/overlap_finite_T80_fields.json
+  horizon_input: data/raw/p3/v9/overlap_horizon_tail.json
+  tail_start: 80
+  incoming_polynomial_order: 10
+  outgoing_polynomial_order: 10
+  precision_bits: 384
+  method: exact residual transport plus analytic complex integral; no infinite asymptotic-series convergence assumed
+  output_scope: rigorous source-overlap enclosure; direct physical residue requires separate normalization and independently calculated comparator
+direct_gravitational_residue_v1:
+  development_a: '0.25'
+  pole: approved exact binary center, rounded only to the declared field arithmetic
+  field_method: independently assembled complex DOP853, factored horizon and outgoing fields
+  source_method: full pinned scalar RPN, mpmath60-digit source evaluation; no nonlinear source truncation
+  extraction: direct Green overlap times output horizon/outgoing connection, divided by determinant derivative and parent amplitudes; independent master-to-STF conversion
+  hierarchy:
+    - {name: coarse, tail_start: 80, ode_tolerance: 1.e-10, quadrature_order: 12, source_digits: 60, asymptotic_order: 24, horizon_cutoff: '0.001', panel: 2}
+    - {name: medium, tail_start: 80, ode_tolerance: 1.e-12, quadrature_order: 20, source_digits: 60, asymptotic_order: 30, horizon_cutoff: '0.001', panel: 2}
+    - {name: fine, tail_start: 80, ode_tolerance: 3.e-14, quadrature_order: 28, source_digits: 70, asymptotic_order: 36, horizon_cutoff: '0.0001', panel: 1}
+    - {name: boundary, tail_start: 120, ode_tolerance: 3.e-14, quadrature_order: 28, source_digits: 70, asymptotic_order: 36, horizon_cutoff: '0.0001', panel: 1}
+  tail_strategy: independently integrate complete finite-polynomial source on t=T/y, then bound/compare residual corrections separately
+  derivative_step_sizes: ['0.0001', '0.00003', '0.00001']
+  precision_status: DOP853 field and derivative errors empirical; rigorous anchor enclosure is separate
+  no_target_identity_shortcut: true
+direct_horizon_tail_implementation:
+  leading_series_start: '1e-8'
+  leading_coefficient_check: '1e-9'
+  interpretation: independently evaluated complete-source EF leading analytic coefficient; residual error estimated and checked against separate interval enclosure
+  scope_record: explicit implementation detail of direct-path horizon endpoint, not a changed physical target or acceptance threshold
+real_reconstruction_development_v1:
+  a: '0.25'
+  interval: ['0.800', '0.818']
+  nodes: 17
+  node_rule: Chebyshev-Lobatto, ascending s
+  complete_cyclic: true
+  pole_cleared_function: H=P*K; P=product_l2a_l2b_l4s abs(Ain)**2 on real s
+  hierarchy:
+    - {name: R2000, radius: 2000, tolerance: 1.e-10, order: 8}
+    - {name: R4000, radius: 4000, tolerance: 1.e-11, order: 12}
+  analytic_prior_M_sensitivity: ['100', '10000', '100000000']
+  analytic_prior_status: declared hypotheses for sensitivity only; independent uniform GR norm certification remains required
+  conformal_domain: frozen G rectangle [.78,.84] x [-.115,.02]
+  algorithm: bounded analytic disk interpolation (Schur/Pick) with explicit noise conditioning; no target residue as input
+  practical_failure_rule: report unresolved/unstable continuation honestly; do not replace by complex data
+real_grid_endpoint_repair:
+  reason: Floating evaluation of center-minus-cosine expression printed last node .8180000000000001, outside exact nominal upper endpoint.
+  action: use explicit .800/.818 endpoint inputs; reexecute endpoint nodes0/16 only in both variants, retain original complete raw runs as historical input-grid error.
+  canonical_data_rule: choose new endpoint executions and original interior rows; retain provenance of every selected row
+  frozen_interval_changed: false
+direct_gravitational_residue_controls_v1:
+  base_variant: fine
+  cases:
+    - {name: regulator, cfree: {c1m2: 1}}
+    - {name: rescaling, homogeneous_scales: [['1.3', '0.2'], ['-0.7', '0.4'], ['0.8', '-0.3']]}
+  scientific_purpose: actual full-source regulator and homogeneous-normalization invariance at the nonheldout q4 development anchor
+  comparison_tolerance: unchanged one-percent numerical coefficient criterion and combined propagated uncertainty
+complex_cyclic_development_v1:
+  a: '0.25'
+  center: configs/p4_q4_binary.csv copied exactly from approved selected-pole certificate
+  contour_radius: '5e-25'
+  source: complete published EEE via recorded high-precision arithmetic adapter; vendor bytes unchanged
+  method: independent Julia canonical Taylor fields, real radial Green integrals, all8 signed exterior sectors, complete-source Laurent jets and physical incomplete-Gamma moments
+  difference_feedbacks: both actually evaluated; no off-axis conjugation
+  reference_guard: no direct gravitational residue or thermodynamic target identity used to construct K
+  preliminary_runs:
+    - {name: real_T2, s: '0.6', purpose: approved real-kernel regression}
+    - {name: probe, theta: '0', purpose: single actual frozen-contour point before full production sweep}
+  hierarchy:
+    - {name: coarse, bits: 256, real_radius: 40, jost_height: 100, field_order: 70, jost_order: 70, horizon_order: 260, tail_order: 16, quadrature_order: 16, panel: 2, horizon_cutoff: '1e-8', nodes: 16}
+    - {name: medium, bits: 384, real_radius: 60, jost_height: 120, field_order: 75, jost_order: 80, horizon_order: 280, tail_order: 24, quadrature_order: 24, panel: 1, horizon_cutoff: '1e-10', nodes: 32}
+    - {name: fine, bits: 512, real_radius: 80, jost_height: 160, field_order: 80, jost_order: 100, horizon_order: 320, tail_order: 32, quadrature_order: 32, panel: 1, horizon_cutoff: '1e-12', nodes: 64}
+  uncertainty: finite-field/quadrature and finite exterior expansions initially estimated; no rigorous enclosure label without independent bound
+  preserve_all_failed_runs: true
+ks_linear_packet_qualification_v2:
+  scope: Independent linear physical packet qualification only; no nonlinear packet gate awarded by this stage
+  preserved_v1: independent_packet_PDE_v1 hierarchy and all physical inputs/cases/thresholds remain unchanged in history
+  coordinate: T=t+x-r; future horizon excision at r_inner<2
+  rationale: exact full-source KS transformation removes coordinate poles using actual parent equation; uniform-r ingoing grid resolves regular ingoing fields without Schwarzschild-time horizon impedance approximation
+  inputs: data/processed/p4/packet_input_parameters.csv; same compact chi/news/unit-flux definitions, no fitted amplitude
+  hierarchy:
+    - {name: coarse, r_inner: 1.5, r_outer: 200, dr: 0.5, dt: 0.1}
+    - {name: medium, r_inner: 1.5, r_outer: 200, dr: 0.25, dt: 0.05}
+    - {name: fine, r_inner: 1.5, r_outer: 200, dr: 0.125, dt: 0.025}
+    - {name: boundary_outer, r_inner: 1.5, r_outer: 400, dr: 0.125, dt: 0.025}
+    - {name: boundary_inner, r_inner: 1.25, r_outer: 200, dr: 0.125, dt: 0.025}
+  start_T: -r_outer-6*64-20
+  stop_T: u_stop-r_outer+2*x(r_outer)
+  extraction_retarded_interval: [-384, 400]
+  extended_retarded_stop: 640
+  method: fifth-order upwind characteristic transport, RK4, polynomial outflow ghosts inside horizon, causal asymptotic characteristic boundary with outgoing-history interpolation
+  pure_linear_boundary:
+    base_order: 3
+    independent_orders: [2, 4]
+    input_primitive_step: 0.025
+    primitive_step_refinement: 0.0125
+    interpolation: cubic Hermite; input leading compact profile/derivative evaluated analytically
+    zero_past_rule: all boundary primitives and outgoing histories have zero past constants; retain late primitive tails
+    exterior_source: homogeneous linear Zerilli potential included to registered finite order; compare radius and series-order residuals
+  extraction: recover leading outgoing G0 and G0prime after incoming/finite-radius corrections; physical E-news=g_l*dT(G0prime) for evolved chi primitive, with differentiated-output/time-window errors retained
+  independent_reference: actual signed complex Schwarzschild R at each input carrier from already validated linear_fine.csv; no frequency-domain scattered output supplied to evolution
+  thresholds: original magnitude/phase and one-percent finest-two coefficient criteria unchanged; empirical boundary/time/primitive errors reported separately
+  no_nonlinear_shortcut: This pure-sector linear boundary is not a mixed-sector second-order boundary. Nonlinear source particular and exterior mixed sectors still require implementation/validation before physical quadratic packet acceptance.
+matched_linear_exterior_v3:
+  scope: Physical linear qualification of the matched compact characteristic exterior only; no quadratic packet or P4.5 award
+  prerequisites: manufactured complete Schwarzschild operator, source sign, shared KS grid, matched chart, causal accepted-history buffer, retained soft primitive tail and nonzero-log counter checked independently
+  inputs: same data/processed/p4/packet_input_parameters.csv physical compact news; no frequency scattered output used as input or initial data
+  development_probes:
+    - {case: packet_T2_generic, slot: 3, reason: highest carrier frequency and l4}
+    - {case: packet_T1_cancellation, slot: 1, reason: lowest carrier and soft/initial sensitivity}
+  coordinate_interior: T=t+x-r
+  coordinate_exterior: u=t-x, q=1/r, includes actual q=0 scri endpoint
+  hierarchy:
+    - {name: coarse, inner: 1.5, worldtube: 200, dr: 0.5, exterior_intervals: 1600, dt: 0.1}
+    - {name: medium, inner: 1.5, worldtube: 200, dr: 0.25, exterior_intervals: 3200, dt: 0.05}
+    - {name: fine, inner: 1.5, worldtube: 200, dr: 0.125, exterior_intervals: 6400, dt: 0.025}
+  independent_controls:
+    - {name: initial_order5, base: fine, initial_order: 5}
+    - {name: initial_order6, base: fine, initial_order: 6}
+    - {name: initial_margin60, base: fine, initial_margin: 60}
+    - {name: primitive_half, base: fine, primitive_step: 0.0125}
+    - {name: time_extended, base: fine, u_stop: 640}
+  initial_order: 4
+  primitive_step: 0.025
+  initial_margin: 20
+  initial_interior: zero before compact incoming support
+  initial_exterior: causal finite incoming Jost series on initial outgoing null slice; true primitive polynomial tails retained, exact finite-series scri limit; never label this exact full GR corner data
+  initial_time_T: -worldtube-6*width-initial_margin
+  initial_ghost_support: verify largest ghost advanced clock remains below -6*width; seed only those known-zero local ghost histories
+  stop_time_T: u_stop-worldtube+2*x(worldtube)
+  u_stop: 400
+  source: exact homogeneous linear potential on both domains; full nonlinear source still unexecuted
+  log_coefficient_linear: 0; free nonzero A rejected by linear qualification
+  method: same fifth-order KS transport/RK4, sixth-order compact integration and fifth-order outward null transport, matched complete exterior fields with cubic accepted-time ghost interpolation
+  arithmetic: binary64; empirical radial/time/initial/primitive errors, no rigorous enclosure claim
+  thresholds: preserve original one-percent finest-two resolved coefficients and original phase/magnitude reference criteria; retain all underresolved coarse results
+  nonlinear_boundary_rule: do not infer nonlinear readiness from these linear probes; complete memory/initial particular/mixed-source handling still required before either original quadratic packet
+
+incoming_memory_initial_v1:
+  scope: complete-source FINITE incoming initial hierarchy qualification; not bulk GR packet or full-corner certificate
+  input_cases: [packet_T2_generic, packet_T1_cancellation]
+  reference_slots: [1, 2, 3]
+  fixed_inputs: data/raw/p4/incoming_particular_probe_inputs.csv
+  source: exact complete published incoming coefficients and exact leading primitive equals causal compact-input flux plus local term
+  preserve_previous_attempts: true
+  native_moment_error_goal: abs(error) <= 1e-27 + 8*eps(binary64)*abs(native_reference)
+  native_reference: independent 80/110-digit compact input quadrature with exact native binary64 constants
+  ideal_input_rounding: retain and report separately the difference from original decimal/exact-g reference
+  profiles:
+    coarse: {step: 0.1, parent_step: 0.05, bits: 192, initial_order: 4, exterior_intervals: 1600, initial_margin: 20}
+    medium: {step: 0.05, parent_step: 0.025, bits: 256, initial_order: 4, exterior_intervals: 3200, initial_margin: 20}
+    fine: {step: 0.025, parent_step: 0.0125, bits: 256, initial_order: 4, exterior_intervals: 6400, initial_margin: 20}
+    precision192: {step: 0.05, parent_step: 0.025, bits: 192, initial_order: 4, exterior_intervals: 3200, initial_margin: 20}
+    parent_half: {step: 0.05, parent_step: 0.0125, bits: 256, initial_order: 4, exterior_intervals: 3200, initial_margin: 20}
+    slice60: {step: 0.05, parent_step: 0.025, bits: 256, initial_order: 4, exterior_intervals: 3200, initial_margin: 60}
+    order5: {step: 0.05, parent_step: 0.025, bits: 256, initial_order: 5, exterior_intervals: 3200, initial_margin: 20}
+    order6: {step: 0.05, parent_step: 0.025, bits: 256, initial_order: 6, exterior_intervals: 3200, initial_margin: 20}
+    radial_fine: {step: 0.05, parent_step: 0.025, bits: 256, initial_order: 4, exterior_intervals: 6400, initial_margin: 20}
+  flux_quadrature_order: 8
+  flux_step: half the particular step, so every RK stage uses an actual high-precision causal prefix node
+  exterior_radius: 200
+  failure_rule: retain every failed/nonfinite attempt and unresolved moment; no endpoint fit, zeroing, source deletion, held-out nonlinear target or Phase5 evaluation
+  physical_gate_rule: component arithmetic/refinement cannot replace original independent quadratic PDE, physical-news and cubic-contraction acceptance

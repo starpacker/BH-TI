@@ -7,3 +7,10 @@ data/raw/p4/matched_packet_source_versions/*.csv whitespace=cr-at-eol
 
 # Retain the exact diagnostic whitespace in this preserved failed-test log.
 data/raw/p4/characteristic_exterior_red.log -whitespace
+
+# Preserve exact captured inputs for the high-precision initial-memory jobs.
+data/raw/p4/incoming_memory_source_versions/* -text
+data/raw/p4/incoming_memory_source_versions/*.csv whitespace=cr-at-eol
+
+# Preserve verbatim diagnostic spacing in the expected API RED log.
+data/raw/p4/incoming_leading_primitive_red.log -whitespace

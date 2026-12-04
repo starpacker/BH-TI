@@ -1,0 +1,9 @@
+status=EXECUTED_FINITE_INITIAL_HIERARCHY_NOT_BULK_GR_OR_CORNER_CERTIFICATE
+index=6 case=packet_T1_cancellation reference_slot=3 profile=slice60
+N=4 step=0.05 parent_step=0.025 bits=256 intervals=3200 margin=60.0
+primitive=exact_complete_source_flux_plus_local; every_RK_stage_constrained=true; endpoint_fit=false
+full_GR_corner_certified=false; quadratic_packet_evolved=false; P4_5_pass=false; rigorous_interval=false
+sample_uses_integrated_late_delta; field_uses_canonical_absolute_Q; coefficient_defect_is_not_field_bound
+source=data/raw/p4/incoming_initial_source_terms_order4_224.csv sha256=64b550fc3ab97dbd8ad904ca8fbd22013a6b17950b9c6149fcc953838ca5744a
+primitive_inventory=data/raw/p4/incoming_primitive_terms_224.csv sha256=c1364c4595a712f41523182e2ae9ec7bf983f836b345be7e38e7d7f6f580101c
+native_goal_pass=true initial_constraint=8.58967918381618e-12

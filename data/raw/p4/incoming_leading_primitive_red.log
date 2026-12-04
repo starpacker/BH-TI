@@ -1,0 +1,31 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_incoming_leading_primitive.jl:4
+source-derived leading primitive at every RK/sample stage: Error During Test at /liuyutian/BH_TI/repo/tests/p4_incoming_leading_primitive.jl:4
+  Got exception outside of a @test
+  MethodError: no method matching Main.P4IncomingParticular.ParticularSeries(::var"#source#source##0"{Int64}, ::Int64, ::Int64; vmin::Float64, vmax::Float64, step::Float64, tail_c0::Matrix{ComplexF64}, tail_c1::Matrix{ComplexF64}, leading_primitive::var"#primitive#primitive##0")
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    Main.P4IncomingParticular.ParticularSeries(::Any, ::Any, ::Any; vmin, vmax, step, tail_c0, tail_c1) got unsupported keyword argument "leading_primitive"
+     @ Main.P4IncomingParticular /liuyutian/BH_TI/repo/src/jl/p4_incoming_particular.jl:32
+    Main.P4IncomingParticular.ParticularSeries(::F, ::Int64, ::Int64, !Matched::Float64, !Matched::Float64, !Matched::Float64, !Matched::Matrix{ComplexF64}, !Matched::Matrix{ComplexF64}, !Matched::Matrix{Float64}, !Matched::Matrix{ComplexF64}, !Matched::Matrix{ComplexF64}, !Matched::ComplexF64, !Matched::ComplexF64, !Matched::Float64) where F got unsupported keyword arguments "vmin", "vmax", "step", "tail_c0", "tail_c1", "leading_primitive"
+     @ Main.P4IncomingParticular /liuyutian/BH_TI/repo/src/jl/p4_incoming_particular.jl:12
+  
+  Stacktrace:
+   [1] kwerr(::@NamedTuple{vmin::Float64, vmax::Float64, step::Float64, tail_c0::Matrix{ComplexF64}, tail_c1::Matrix{ComplexF64}, leading_primitive::var"#primitive#primitive##0"}, ::Type, ::Function, ::Int64, ::Int64)
+     @ Base ./error.jl:175
+   [2] top-level scope
+     @ /liuyutian/BH_TI/repo/tests/p4_incoming_leading_primitive.jl:5
+   [3] macro expansion
+     @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ /liuyutian/BH_TI/repo/tests/p4_incoming_leading_primitive.jl:8 [inlined]
+   [5] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [6] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [7] _start()
+     @ Base ./client.jl:550
+Test Summary:                                             | Error  Total  Time
+source-derived leading primitive at every RK/sample stage |     1      1  1.8s
+RNG of the outermost testset: Random.Xoshiro(0xfa37fafaccd4bbf0, 0xbb91c520b2726231, 0x15ade8b09f2be42a, 0xc6bfd3d7e8533d79, 0x0891a0b75a4e05a4)

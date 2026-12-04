@@ -1,0 +1,25 @@
+/liuyutian/BH_TI/repo/src/p4_incoming_memory_analysis.py:25: ResourceWarning: unclosed file <_io.TextIOWrapper name='/liuyutian/BH_TI/repo/data/raw/p4/incoming_memory_v1_i3_medium_result.csv' mode='r' encoding='UTF-8'>
+  def rows(path):return list(csv.DictReader(Path(path).open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/liuyutian/BH_TI/repo/src/p4_incoming_memory_analysis.py:25: ResourceWarning: unclosed file <_io.TextIOWrapper name='/liuyutian/BH_TI/repo/data/raw/p4/incoming_memory_source_versions/041fd8175fb50905369f895b614c81b363ac099e59b30463db77c454a9266614.csv' mode='r' encoding='UTF-8'>
+  def rows(path):return list(csv.DictReader(Path(path).open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/liuyutian/BH_TI/repo/src/p4_incoming_memory_analysis.py:25: ResourceWarning: unclosed file <_io.TextIOWrapper name='/liuyutian/BH_TI/repo/data/raw/p4/incoming_memory_source_versions/3214cea53a085ea106e1e087703bfed0ca118e6ccedfc795350cf8f7ff241cd7.csv' mode='r' encoding='UTF-8'>
+  def rows(path):return list(csv.DictReader(Path(path).open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+E..
+======================================================================
+ERROR: test_actual_registered_attempt (__main__.IncomingMemoryEvidence.test_actual_registered_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_incoming_memory_analysis.py", line 8, in test_actual_registered_attempt
+    x=analyze(3,'medium');self.assertTrue(x['native_moment_resolved']);self.assertFalse(x['quadratic_packet_gate_pass']);self.assertLess(x['absolute_native_error'],1e-27)
+  File "/liuyutian/BH_TI/repo/src/p4_incoming_memory_analysis.py", line 47, in analyze
+    if abs(mp.mpf(z[field])-value)>mp.mpf('1e-80')*max(abs(value),mp.mpf('1e-80')):raise ValueError('initial saved arithmetic does not match actual binary64 value')
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: initial saved arithmetic does not match actual binary64 value
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.522s
+
+FAILED (errors=1)

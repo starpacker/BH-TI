@@ -1,0 +1,18 @@
+ERROR: LoadError: Some tests did not pass: 13 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_incoming_leading_primitive.jl:4
+source-derived leading primitive at every RK/sample stage: Test Failed at /liuyutian/BH_TI/repo/tests/p4_incoming_leading_primitive.jl:18
+  Expression: abs(coarse.values[end, 1] - expected) / abs(fine.values[end, 1] - expected) > 12
+   Evaluated: NaN > 12
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_incoming_leading_primitive.jl:5
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_incoming_leading_primitive.jl:18 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                             | Pass  Fail  Total  Time
+source-derived leading primitive at every RK/sample stage |   13     1     14  5.5s
+RNG of the outermost testset: Random.Xoshiro(0x47db8f3ce7c94266, 0x9f9d95a0c7b7d5a4, 0xc6cafa8d12d812c2, 0x4d26de2e676ed4b5, 0x24bb48257130f20f)
