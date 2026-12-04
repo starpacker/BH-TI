@@ -42,3 +42,18 @@ complex:
   direct_A: full cyclic kernel integration, never inferred from target identity
   direct_B: independent source overlap divided by selected Jost derivative and independent physical factors
   real_data: pole-cleared analytic continuation with independent declared norm prior
+benchmark_runs_v1:
+  preregistered_reference: external/BlackHoleNonlinearities.jl/figures/data/parity_plane/sectors_22x22_to44.dat
+  fixed_parent_frequency: 0.404589188766
+  angular_labels: [[2, 2], [2, 2], [4, 4]]
+  cases:
+    - {id: parity_eee, sector: eee, reference: [0.12451563722191160, 0.021659655913809309], identical_parent: true}
+    - {id: parity_eoo, sector: eoo, reference: [-0.092602860074800147, -0.0063639487596127949], identical_parent: false}
+    - {id: parity_ooe, sector: ooe, reference: [0.065806413505649294, -0.00082501025604178699], identical_parent: true}
+  mixed_reference_convention: Published polarization coefficient b includes a conventional half of the exchange-summed mixed-parent kernel; compute symmetry_factor=true and compare the kernel/2 to b, recording both.
+  hierarchy:
+    - {name: coarse, radius: 1000, tolerance: 1.e-9, order: 6, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
+    - {name: medium, radius: 2000, tolerance: 1.e-10, order: 8, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
+    - {name: fine, radius: 4000, tolerance: 1.e-11, order: 12, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
+    - {name: boundary, radius: 8000, tolerance: 1.e-11, order: 12, horizon_exponent: 5, source_horizon_exponent: 3, c1m2: 0}
+    - {name: horizon_regulator, radius: 4000, tolerance: 1.e-11, order: 12, horizon_exponent: 6, source_horizon_exponent: 4, c1m2: 1}

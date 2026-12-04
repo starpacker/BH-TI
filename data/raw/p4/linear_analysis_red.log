@@ -1,0 +1,32 @@
+FFF
+======================================================================
+FAIL: test_missing_grid_is_not_pass (__main__.LinearEvidence.test_missing_grid_is_not_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_analysis.py", line 9, in setUp
+    self.assertTrue(P.exists(),'Phase4 linear evidence analyzer missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Phase4 linear evidence analyzer missing
+
+======================================================================
+FAIL: test_valid_fixed_stf_phase_and_flux (__main__.LinearEvidence.test_valid_fixed_stf_phase_and_flux)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_analysis.py", line 9, in setUp
+    self.assertTrue(P.exists(),'Phase4 linear evidence analyzer missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Phase4 linear evidence analyzer missing
+
+======================================================================
+FAIL: test_wrong_axial_phase_detected (__main__.LinearEvidence.test_wrong_axial_phase_detected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_linear_analysis.py", line 9, in setUp
+    self.assertTrue(P.exists(),'Phase4 linear evidence analyzer missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Phase4 linear evidence analyzer missing
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.005s
+
+FAILED (failures=3)
