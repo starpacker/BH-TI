@@ -1,0 +1,38 @@
+# Phase 2 Preregistration (Gate P2.1)
+protocol_version: "1.1"
+phase: 2
+channel: "(2,2) + (2,2) <-> (4,4)"
+parity_primary: "EEE"
+parity_control: "BBB"
+mass_M: 1.0
+triads:
+  - id: "T1"
+    omega1: 0.15
+    omega2: 0.25
+    omega3: -0.40
+    parity: "EEE"
+  - id: "T2"
+    omega1: 0.25
+    omega2: 0.35
+    omega3: -0.60
+    parity: "EEE"
+  - id: "T3"
+    omega1: 0.35
+    omega2: 0.45
+    omega3: -0.80
+    parity: "EEE"
+  - id: "T4"
+    omega1: 0.20
+    omega2: 0.50
+    omega3: -0.70
+    parity: "EEE"
+  - id: "T_BBB_ctrl"
+    omega1: 0.25
+    omega2: 0.35
+    omega3: -0.60
+    parity: "BBB"
+numerical:
+  r_min_tortoise: -40.0
+  r_max_tortoise: 120.0
+  grid_levels: [4000, 8000]
+  flux_tol: 1.0e-6
