@@ -67,3 +67,14 @@ phase_sensitive_td_benchmark_v1:
   tolerance: 1.e-11
   quadrature_order: 12
   evidence_scope: Independent published monochromatic TD complex reference; not two finite-packet evolution cases and not P4.5.
+cyclic_and_reality_v1:
+  full_cyclic: {name: T2_development, modes: [[E, 2, 2, 0.25], [E, 2, 2, 0.35], [E, 4, -4, -0.60]]}
+  reality_controls:
+    - {sector: eoo, modes: [[E, 2, 2, 0.25], [B, 4, -4, -0.60]], output: [B, 2, -2]}
+    - {sector: eoe, modes: [[E, 2, 2, 0.25], [B, 2, -2, 0.35]], output: [E, 3, 0]}
+  radius: 2000
+  tolerance: 1.e-10
+  order: 8
+  signed_reality_absolute: 1.e-5
+  signed_reality_scale: max(1,abs(B_positive))
+  forbidden_BBB: analytic parity proof and domain rejection only; no numerical zero claim
