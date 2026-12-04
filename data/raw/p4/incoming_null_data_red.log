@@ -1,0 +1,17 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_incoming_null_data.jl:3
+causal incoming null data and nonzero soft primitives: Test Failed at /liuyutian/BH_TI/repo/tests/p4_incoming_null_data.jl:4
+  Expression: isfile(target)
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_incoming_null_data.jl:4
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_incoming_null_data.jl:4 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                         | Fail  Total  Time
+causal incoming null data and nonzero soft primitives |    1      1  1.4s
+RNG of the outermost testset: Random.Xoshiro(0xa1e194f2c09a9b38, 0xe83eb25f9f98b5cc, 0xce476fa66a30ada1, 0x8a0633be10b154e9, 0x282e448427317320)

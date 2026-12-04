@@ -1,0 +1,32 @@
+FFF
+======================================================================
+FAIL: test_actual_registered_resource_is_admitted (__main__.MatchedAdmission.test_actual_registered_resource_is_admitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_matched_admission.py", line 13, in test_actual_registered_resource_is_admitted
+    self.assertTrue(P.is_file(),'matched physical-data analysis missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : matched physical-data analysis missing
+
+======================================================================
+FAIL: test_empty_source_map_is_rejected (__main__.MatchedAdmission.test_empty_source_map_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_matched_admission.py", line 16, in test_empty_source_map_is_rejected
+    self.assertTrue(P.is_file(),'matched physical-data analysis missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : matched physical-data analysis missing
+
+======================================================================
+FAIL: test_wrong_command_is_rejected (__main__.MatchedAdmission.test_wrong_command_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_matched_admission.py", line 20, in test_wrong_command_is_rejected
+    self.assertTrue(P.is_file(),'matched physical-data analysis missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : matched physical-data analysis missing
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.004s
+
+FAILED (failures=3)

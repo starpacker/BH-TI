@@ -2,3 +2,8 @@
 # Preserve exact hashed worker inputs, including the original CSV CRLF bytes.
 data/raw/p4/linear_packet_source_versions/* -text
 data/raw/p4/linear_packet_source_versions/*.csv whitespace=cr-at-eol
+data/raw/p4/matched_packet_source_versions/* -text
+data/raw/p4/matched_packet_source_versions/*.csv whitespace=cr-at-eol
+
+# Retain the exact diagnostic whitespace in this preserved failed-test log.
+data/raw/p4/characteristic_exterior_red.log -whitespace

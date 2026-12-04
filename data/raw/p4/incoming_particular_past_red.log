@@ -1,0 +1,18 @@
+ERROR: LoadError: Some tests did not pass: 28 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_incoming_particular.jl:4
+causal incoming particular hierarchy with physical soft tail: Test Failed at /liuyutian/BH_TI/repo/tests/p4_incoming_particular.jl:44
+  Expression: (IP.field(bad, -1.0e6, 0.001, 0.005)).regular_W == 0
+   Evaluated: -124996.88747189591 + 0.0im == 0
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_incoming_particular.jl:7
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_incoming_particular.jl:44 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                                | Pass  Fail  Total  Time
+causal incoming particular hierarchy with physical soft tail |   28     1     29  5.5s
+RNG of the outermost testset: Random.Xoshiro(0x03986289c9ab3d65, 0x5f3845ab9f342b85, 0xac3e5bb2242ede3b, 0x2b67b437e4eb604b, 0xae4eeb8e9ea1b928)

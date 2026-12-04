@@ -1,0 +1,23 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_incoming_initial_source.jl:4
+actual complete-source incoming initializer: Error During Test at /liuyutian/BH_TI/repo/tests/p4_incoming_initial_source.jl:4
+  Got exception outside of a @test
+  ArgumentError: complete incoming source header mismatch
+  Stacktrace:
+   [1] load_terms(path::String, N::Int64; expected_sha256::String)
+     @ Main.P4IncomingInitialSource /liuyutian/BH_TI/repo/src/jl/p4_incoming_initial_source.jl:26
+   [2] top-level scope
+     @ /liuyutian/BH_TI/repo/tests/p4_incoming_initial_source.jl:5
+   [3] macro expansion
+     @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ /liuyutian/BH_TI/repo/tests/p4_incoming_initial_source.jl:10 [inlined]
+   [5] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [6] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [7] _start()
+     @ Base ./client.jl:550
+Test Summary:                               | Error  Total  Time
+actual complete-source incoming initializer |     1      1  2.6s
+RNG of the outermost testset: Random.Xoshiro(0x0f634911493a664f, 0x8fbaad448f426ac6, 0x8960f3ca86eba46c, 0x61e303eed7f94436, 0x1aad2f5b816cba37)

@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+    "--startup-file=no",
+    "src/jl/p4_matched_packet_run.jl",
+    "packet_T2_generic",
+    "initial_order6",
+    "3"
+  ],
+  "started_UTC": "2026-12-04T21:52:37.892547+00:00",
+  "returncode": 0,
+  "wall_seconds": 72.62149486225098,
+  "child_maxrss_KiB": 469872,
+  "child_user_seconds": 70.868295,
+  "input_sha256": {
+    "src/jl/p4_matched_evolution.jl": "5097ef9dbfa51f42e58a34077a4b597149123215ff3fd3a80e0721d4451f8591",
+    "src/jl/p4_matched_packet_run.jl": "1f2440ae80e328603a60d0ba92262790d823b1558f15ced3e875ae9caecad8d3",
+    "src/jl/p4_incoming_null_data.jl": "099e872fe290878c0688ecd453053443f0b95d29089c3f47549ab8985dec3498",
+    "src/jl/p4_characteristic_exterior.jl": "11ba9398a06f0ddd971802e5c3208245239072cd091b39522f950202af25416a",
+    "src/jl/p4_causal_ring.jl": "66017ed9b2e79e564cb1e0cc89e7a65d8bfe6f1651ef8cd713bdf205c0c70629",
+    "src/jl/p4_ks_evolution.jl": "da5aadfaa52a694589d3ef726f5a2496600e029d3cb344a512b7aa5be6b763e7",
+    "src/jl/p4_time_boundary.jl": "12be58457d7e463a910c98b063f108b7b410a25ff6cdbacc4e04e57455930428",
+    "src/jl/p4_packet_profile.jl": "2524563cdd2fe459d33b025357fd6564ea1e91bce7280380b1ec48a83e556193",
+    "configs/validation.yaml": "b82a16bd7b9b0e4ffd727727a2376a26373a158d09e629a48c063f774be8b525",
+    "data/processed/p4/packet_input_parameters.csv": "60f8c834c6aafb198c0a011d6757f3f27bad5ddc3097909f9fac5658f6766e7e"
+  },
+  "archived_inputs": {
+    "src/jl/p4_matched_evolution.jl": "data/raw/p4/matched_packet_source_versions/5097ef9dbfa51f42e58a34077a4b597149123215ff3fd3a80e0721d4451f8591.jl",
+    "src/jl/p4_matched_packet_run.jl": "data/raw/p4/matched_packet_source_versions/1f2440ae80e328603a60d0ba92262790d823b1558f15ced3e875ae9caecad8d3.jl",
+    "src/jl/p4_incoming_null_data.jl": "data/raw/p4/matched_packet_source_versions/099e872fe290878c0688ecd453053443f0b95d29089c3f47549ab8985dec3498.jl",
+    "src/jl/p4_characteristic_exterior.jl": "data/raw/p4/matched_packet_source_versions/11ba9398a06f0ddd971802e5c3208245239072cd091b39522f950202af25416a.jl",
+    "src/jl/p4_causal_ring.jl": "data/raw/p4/matched_packet_source_versions/66017ed9b2e79e564cb1e0cc89e7a65d8bfe6f1651ef8cd713bdf205c0c70629.jl",
+    "src/jl/p4_ks_evolution.jl": "data/raw/p4/matched_packet_source_versions/da5aadfaa52a694589d3ef726f5a2496600e029d3cb344a512b7aa5be6b763e7.jl",
+    "src/jl/p4_time_boundary.jl": "data/raw/p4/matched_packet_source_versions/12be58457d7e463a910c98b063f108b7b410a25ff6cdbacc4e04e57455930428.jl",
+    "src/jl/p4_packet_profile.jl": "data/raw/p4/matched_packet_source_versions/2524563cdd2fe459d33b025357fd6564ea1e91bce7280380b1ec48a83e556193.jl",
+    "configs/validation.yaml": "data/raw/p4/matched_packet_source_versions/b82a16bd7b9b0e4ffd727727a2376a26373a158d09e629a48c063f774be8b525.yaml",
+    "data/processed/p4/packet_input_parameters.csv": "data/raw/p4/matched_packet_source_versions/60f8c834c6aafb198c0a011d6757f3f27bad5ddc3097909f9fac5658f6766e7e.csv"
+  },
+  "scope": "matched actual linear PDE; no complete quadratic GR packet"
+}

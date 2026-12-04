@@ -33,3 +33,6 @@ remaining primitive/boundary obligations. This is not a PDE evolution and
 does not promote P4.5.
 
 If these requirements cannot be executed, the handoff must mark P4.5 BLOCKED. Current task state is uncompleted implementation, not evidence that independent time evolution is impossible. No external messages to authors have been sent or authorized.
+
+
+Matched-exterior / incoming-initial progress (2026-12-04):16 registered physical LINEAR matched evolutions completed. High-carrier fine R discrepancy9.103e-5; initial-slice sensitivity5.228e-5 absolute. Finite second-order INITIAL hierarchy is implemented and tested, but12 probes expose tiny source memories unresolved at Float64 (maxerror1.371e-17). Complete quadratic GR packet/P4.5 remains NOT_RUN. See MATCHED_LINEAR_PACKET_VALIDATION.md and INCOMING_PARTICULAR_INITIAL_DATA.md; no original gate, physical class or frozen target changed.

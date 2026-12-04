@@ -1,0 +1,134 @@
+{
+  "status": "EXACT_FINITE_INITIAL_REVIEW_CHECKS_PASS",
+  "descriptors": "exact fixed-t derivative expansion throughq3",
+  "field": "analytic leading and lower-term derivatives; finite regular-W limit verified",
+  "inventories": [
+    {
+      "angles": [
+        2,
+        2,
+        4
+      ],
+      "terms": 548,
+      "sha256": "64b550fc3ab97dbd8ad904ca8fbd22013a6b17950b9c6149fcc953838ca5744a"
+    },
+    {
+      "angles": [
+        2,
+        4,
+        2
+      ],
+      "terms": 693,
+      "sha256": "d8b264af8294ae4f7ec90a9e7cf07de5085c6a269cf256f8e14db9dc4a75f8bd"
+    },
+    {
+      "angles": [
+        4,
+        2,
+        2
+      ],
+      "terms": 693,
+      "sha256": "7def4824892d1f59e6e09247d2e425154161edb845fb34ff6ebe1ccfa96d3863"
+    }
+  ],
+  "probe_count": 12,
+  "probe_records": [
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "step": 0.1,
+      "absolute_memory_error": "3.34822800724612577310866125697e-18",
+      "relative_memory_error": "0.00420151821546272289083823871613",
+      "initial_constraint": 4.3892536444299695e-12
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "step": 0.05,
+      "absolute_memory_error": "3.73875359384496178548451136699e-18",
+      "relative_memory_error": "0.00469156858304471191115441437094",
+      "initial_constraint": 4.385122661058034e-12
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "step": 0.1,
+      "absolute_memory_error": "2.08084785538592827956491838739e-18",
+      "relative_memory_error": "0.00350216383688062736731259299037",
+      "initial_constraint": 2.33991251885703e-11
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "step": 0.05,
+      "absolute_memory_error": "4.11936090715904835659706853795e-18",
+      "relative_memory_error": "0.00693307622792850677907659443342",
+      "initial_constraint": 2.337756584294412e-11
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "step": 0.1,
+      "absolute_memory_error": "1.37061985959761687439553662368e-17",
+      "relative_memory_error": "8.08466461164494507344894797553",
+      "initial_constraint": 1.605626598307085e-09
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "step": 0.05,
+      "absolute_memory_error": "8.02469682174874277004799671996e-18",
+      "relative_memory_error": "4.73340452202539554264785195844",
+      "initial_constraint": 1.6057983710145792e-09
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "step": 0.1,
+      "absolute_memory_error": "6.26731589659335381693125440874e-18",
+      "relative_memory_error": "0.00000104839134594224665291274347294",
+      "initial_constraint": 6.582487285850008e-13
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "step": 0.05,
+      "absolute_memory_error": "5.9327849133207893035775934119e-19",
+      "relative_memory_error": "0.0000000992431283676493742075711228612",
+      "initial_constraint": 6.602352383737992e-13
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 2,
+      "step": 0.1,
+      "absolute_memory_error": "3.6458152148687881931088796445e-18",
+      "relative_memory_error": "0.00289720986569933120549052981948",
+      "initial_constraint": 4.3124027778080206e-12
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 2,
+      "step": 0.05,
+      "absolute_memory_error": "6.79598280730509812850418407133e-18",
+      "relative_memory_error": "0.00540054480988169951847710113108",
+      "initial_constraint": 4.320651049284224e-12
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "step": 0.1,
+      "absolute_memory_error": "8.02918693434717264217048274112e-18",
+      "relative_memory_error": "1.26350547433775973420328607463",
+      "initial_constraint": 3.233838754641795e-10
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "step": 0.05,
+      "absolute_memory_error": "1.25106022220731098823718635662e-17",
+      "relative_memory_error": "1.96871918963943631145653242843",
+      "initial_constraint": 3.2343073732859646e-10
+    }
+  ],
+  "limitations": "Source inventory/compiler replay is not a new Einstein-source derivation; coefficient canonicalization is not an interval field-error bound; tiny source moments remain unresolved."
+}

@@ -1,0 +1,34 @@
+ERROR: LoadError: Some tests did not pass: 3 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_characteristic_exterior.jl:3
+characteristic exterior manufacture, not GR packet: Error During Test at /liuyutian/BH_TI/repo/tests/p4_characteristic_exterior.jl:3
+  Got exception outside of a @test
+  MethodError: no method matching similar(::Dict{NTuple{6, Int64}, Vector{Float64}})
+  The function `similar` exists, but no method is defined for this combination of argument types.
+  
+  Closest candidates are:
+    similar(!Matched::Type{<:Base.CodeUnits{T}}, !Matched::NTuple{N, Int64} where N) where T
+     @ Base strings/basic.jl:813
+    similar(!Matched::Type{T}, !Matched::NTuple{N, Int64} where N) where T<:AbstractArray
+     @ Base abstractarray.jl:867
+    similar(!Matched::Type{T}, !Matched::Tuple{Union{Integer, Base.OneTo}, Vararg{Union{Integer, Base.OneTo}}}) where T<:AbstractArray
+     @ Base abstractarray.jl:866
+    ...
+  
+  Stacktrace:
+   [1] Main.P4CharacteristicExterior.ExteriorGrid(qmax::Float64, intervals::Int64, ell::Int64)
+     @ Main.P4CharacteristicExterior /liuyutian/BH_TI/repo/src/jl/p4_characteristic_exterior.jl:38
+   [2] top-level scope
+     @ /liuyutian/BH_TI/repo/tests/p4_characteristic_exterior.jl:4
+   [3] macro expansion
+     @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ /liuyutian/BH_TI/repo/tests/p4_characteristic_exterior.jl:20 [inlined]
+   [5] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [6] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [7] _start()
+     @ Base ./client.jl:550
+Test Summary:                                      | Pass  Error  Total  Time
+characteristic exterior manufacture, not GR packet |    3      1      4  2.0s
+RNG of the outermost testset: Random.Xoshiro(0xa87210730240eb96, 0xeaf0560bd6863d36, 0x8fbc614f7a1f72df, 0xf2d3921a941e0a2f, 0xdbb9f7ddf54328dc)

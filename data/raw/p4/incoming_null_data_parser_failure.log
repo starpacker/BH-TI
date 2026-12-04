@@ -1,0 +1,30 @@
+ERROR: LoadError: Some tests did not pass: 1 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_incoming_null_data.jl:3
+causal incoming null data and nonzero soft primitives: Error During Test at /liuyutian/BH_TI/repo/tests/p4_incoming_null_data.jl:3
+  Got exception outside of a @test
+  LoadError: ParseError:
+  # Error @ /liuyutian/BH_TI/repo/src/jl/p4_incoming_null_data.jl:23:13
+      for n in 1:order
+          W0+=2.^(n-1)*power[n+1]/factorial(n-1)
+  #           └┘ ── ambiguous `.` syntax; add whitespace to clarify (eg `1.+2` might be `1.0+2` or `1 .+ 2`)
+  Stacktrace:
+   [1] top-level scope
+     @ /liuyutian/BH_TI/repo/src/jl/p4_incoming_null_data.jl:23
+   [2] include(mapexpr::Function, mod::Module, _path::String)
+     @ Base ./Base.jl:307
+   [3] top-level scope
+     @ /liuyutian/BH_TI/repo/tests/p4_incoming_null_data.jl:4
+   [4] macro expansion
+     @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [5] macro expansion
+     @ /liuyutian/BH_TI/repo/tests/p4_incoming_null_data.jl:6 [inlined]
+   [6] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [7] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [8] _start()
+     @ Base ./client.jl:550
+  in expression starting at /liuyutian/BH_TI/repo/src/jl/p4_incoming_null_data.jl:23
+Test Summary:                                         | Pass  Error  Total  Time
+causal incoming null data and nonzero soft primitives |    1      1      2  1.7s
+RNG of the outermost testset: Random.Xoshiro(0xeceb67b31d1f4f8f, 0xef3a6db7d3ba6346, 0x5bbed7b831381796, 0x5aa06ec3da53d874, 0xffb7eece86b1da7b)

@@ -125,3 +125,6 @@ separately varied for this PDE; roundoff is not assigned a proved zero.
 This ledger does not bound whole-band waveform or nonlinear source errors.
 Physical quadratic waveforms, mixed exterior, extraction/causal primitive
 constraints and cubic energy errors remain mandatory and unexecuted.
+
+
+Matched-exterior / incoming-initial progress (2026-12-04):16 registered physical LINEAR matched evolutions completed. High-carrier fine R discrepancy9.103e-5; initial-slice sensitivity5.228e-5 absolute. Finite second-order INITIAL hierarchy is implemented and tested, but12 probes expose tiny source memories unresolved at Float64 (maxerror1.371e-17). Complete quadratic GR packet/P4.5 remains NOT_RUN. See MATCHED_LINEAR_PACKET_VALIDATION.md and INCOMING_PARTICULAR_INITIAL_DATA.md; no original gate, physical class or frozen target changed.

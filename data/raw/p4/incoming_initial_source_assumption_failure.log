@@ -1,0 +1,18 @@
+ERROR: LoadError: Some tests did not pass: 17 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_incoming_initial_source.jl:4
+actual complete-source incoming initializer: Test Failed at /liuyutian/BH_TI/repo/tests/p4_incoming_initial_source.jl:19
+  Expression: norm(tail0) + norm(tail1) > 0
+   Evaluated: 0.0 > 0
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_incoming_initial_source.jl:5
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_incoming_initial_source.jl:19 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                               | Pass  Fail  Total  Time
+actual complete-source incoming initializer |   17     1     18  6.0s
+RNG of the outermost testset: Random.Xoshiro(0xe3045837ebf6c88e, 0x4fd63a271eab4373, 0x6ac66924d13cc3a1, 0x43eb1d43cc20bfaf, 0xc3d4e13ff30da2d5)

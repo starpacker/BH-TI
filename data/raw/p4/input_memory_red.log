@@ -1,0 +1,23 @@
+FF
+======================================================================
+FAIL: test_analytic_second_derivative_matches_independent_differentiation (__main__.InputMemory.test_analytic_second_derivative_matches_independent_differentiation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_input_memory.py", line 12, in test_analytic_second_derivative_matches_independent_differentiation
+    self.assertTrue(P.is_file(),'high-precision compact input derivative missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : high-precision compact input derivative missing
+
+======================================================================
+FAIL: test_compact_support_is_retained (__main__.InputMemory.test_compact_support_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_input_memory.py", line 24, in test_compact_support_is_retained
+    self.assertTrue(P.is_file(),'high-precision compact input derivative missing')
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : high-precision compact input derivative missing
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.008s
+
+FAILED (failures=2)

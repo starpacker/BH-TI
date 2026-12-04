@@ -1,0 +1,7 @@
+# Response to the scoped matched-exterior review
+
+The independent report evaluated the equations, matching/history scheme and manufactured scope, not a physical second-order GR packet. Its140 assertions passed. No Critical/Important issue was identified in that scope.
+
+The minor stored-variable naming issue was fixed: initial_regular_W, regular_W and exterior_regular_W now identify the finite remainder Z; returned log_coefficient/static_log_coefficient and worldtube_q state how to recover physical W. The nonzero-counter API test failed before this change and passes afterward (8 assertions); the matched manufacture passes19. Exact pre-fix files were recovered and archived at data/raw/p4/matched_exterior_independent_review/pre_api_fix; both byte hashes match reviewed_inputs.json. Thus the original review is reproducible without relabeling it as a post-fix review.
+
+The physical limitation stands. A regular scaled source does not imply bounded physical W. The exact full-source incoming-memory identity and finite Legendre leading hierarchy require the static analytic logarithm. They do not certify the full retarded corner or eliminate precursor/remainder errors. The16 subsequently executed physical LINEAR probes have their own qualification report; they are not nonlinear/P4.5 evidence. A separate new finite-particular component and its roundoff limitation are documented independently.

@@ -239,3 +239,17 @@ current corrected behavior in its REPLAY.md and author response.
 
 The last two commands only verify candidate exterior coordinates and all
 complete source coefficients; they do not evolve a nonlinear packet.
+
+
+# Phase4 matched exterior and finite incoming particular progress
+
+These commands verify components/initial data, not complete P4.5:
+
+```bash
+PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 src/p4_matched_packet_analysis.py
+PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 src/p4_incoming_initial_inventory.py --order 4
+OPENBLAS_NUM_THREADS=1 /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no tests/p4_incoming_particular.jl
+OPENBLAS_NUM_THREADS=1 /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no tests/p4_incoming_initial_source.jl
+```
+
+The registered matched jobs retain their exact source versions and terminal resource records. Incoming-particular probe replay instructions and unresolved Float64 moments are stated in reports/phase_04/INCOMING_PARTICULAR_INITIAL_DATA.md. Preserve the original twelve outputs; neither those probes nor the independent operator manufacture constitute evolved quadratic GR evidence.

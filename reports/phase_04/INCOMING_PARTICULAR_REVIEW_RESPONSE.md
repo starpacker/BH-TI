@@ -1,0 +1,7 @@
+# Response to the finite-incoming-particular scoped review
+
+The independent reviewer found no Critical or additional Important implementation defect in the finite INITIAL hierarchy. Its52 fresh component checks and exact inventory/derivative/probe audits are preserved. This is not physical initialization or P4.5 approval.
+
+The Important readiness limitation is accepted: actual Float64 soft moments are unresolved, so the initializer is not admitted to quadratic physical production. The largest error over twelve probes is1.37062e-17; the .05 maximum is1.25106e-17, with relative errors4.73 and1.97 at two small-moment cases. Original failed values remain unchanged. The next numerical representation uses the exact source-derived flux-plus-local primitive identity, independently verified for all three angular orderings (10/17/17 local monomials). High-precision causal flux integration and propagated/corner errors still require implementation and qualification. No claim of resolution is made from this identity alone.
+
+Minor diagnostic distinction is explicitly retained: sample() evaluates the original late_delta polynomial, whereas the late field() branch uses the canonical absolute_Q/Legendre representation. leading_roundoff_defect measures coefficient correction, not an output-field error enclosure. Consumers must not substitute that number for a propagated field bound. API unification is deferred until the high-precision initializer is qualified; it has no current physical-production acceptance.

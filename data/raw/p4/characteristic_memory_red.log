@@ -1,0 +1,17 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_characteristic_memory.jl:4
+exact static memory logarithm, never reset to zero: Test Failed at /liuyutian/BH_TI/repo/tests/p4_characteristic_memory.jl:5
+  Expression: isdefined(C, :counter_profile)
+
+Stacktrace:
+ [1] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_characteristic_memory.jl:5
+ [2] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_characteristic_memory.jl:5 [inlined]
+ [4] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+Test Summary:                                      | Fail  Total  Time
+exact static memory logarithm, never reset to zero |    1      1  1.6s
+RNG of the outermost testset: Random.Xoshiro(0xa76604951e5ebc31, 0x17258e4d8ad9b982, 0xaea591322344b9b8, 0xc28a9974cc2aa3f1, 0xa7dcb7aa046e04e6)

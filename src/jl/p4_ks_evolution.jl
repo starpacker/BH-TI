@@ -29,6 +29,29 @@ function parent_G(phi,Y,Yr,r::Real,ell::Integer)
     (1+c)*Yr-(r+4)/(2*(r+2))*Y+(regular_c(r,ell)+U/(1+2/r))*phi
 end
 
+"""Shared interior differential operator; caller supplies all current ghosts.
+
+The source argument is S_K=S_full/f. Boundary projection is the matching
+caller's responsibility. Optional Yr returns the actual stencil derivative.
+"""
+function grid_rhs!(out,state,r,dr,ell,px,py;source=nothing,Yr=nothing)
+    N=length(r)
+    size(state)==size(out)==(N,3) && length(px)==length(py)==N+6 || throw(ArgumentError("KS differential shape mismatch"))
+    source===nothing || length(source)==N || throw(ArgumentError("KS source shape mismatch"))
+    Yr===nothing || length(Yr)==N || throw(ArgumentError("KS derivative shape mismatch"))
+    @inbounds for j in 1:N
+        a=j+3
+        xp=(3px[a-2]-30px[a-1]-20px[a]+60px[a+1]-15px[a+2]+2px[a+3])/(60dr)
+        ym=(-2py[a-3]+15py[a-2]-60py[a-1]+20py[a]+30py[a+1]-3py[a+2])/(60dr)
+        yp=(3py[a-2]-30py[a-1]-20py[a]+60py[a+1]-15py[a+2]+2py[a+3])/(60dr)
+        yr=r[j]>=2 ? ym : yp
+        Yr===nothing || (Yr[j]=yr)
+        values=local_rhs(state[j,1],state[j,2],state[j,3],xp,yr,r[j],ell,source===nothing ? zero(state[j,1]) : source[j])
+        for n in 1:3;out[j,n]=values[n];end
+    end
+    out
+end
+
 function evolve_manufactured(exact,source,boundaryX,ell::Integer;
                             inner,outer,dr,dt,tspan)
     inner<2<outer && dr>0 && 0<dt<=.2dr || throw(ArgumentError("invalid KS manufactured grid"))

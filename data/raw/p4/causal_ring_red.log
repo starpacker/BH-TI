@@ -1,0 +1,17 @@
+ERROR: LoadError: Some tests did not pass: 0 passed, 1 failed, 0 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_causal_ring.jl:3
+accepted causal ghost history with explicit past support: Test Failed at /liuyutian/BH_TI/repo/tests/p4_causal_ring.jl:4
+  Expression: isfile(target)
+
+Stacktrace:
+ [1] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:680 [inlined]
+ [2] macro expansion
+   @ /liuyutian/BH_TI/repo/tests/p4_causal_ring.jl:4 [inlined]
+ [3] macro expansion
+   @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+ [4] top-level scope
+   @ /liuyutian/BH_TI/repo/tests/p4_causal_ring.jl:4
+Test Summary:                                            | Fail  Total  Time
+accepted causal ghost history with explicit past support |    1      1  1.6s
+RNG of the outermost testset: Random.Xoshiro(0x95ec6b31cb837bea, 0xcb0a4d6f69088fc1, 0x7ec26ef858904bf5, 0xe7d9a812ff67cbb1, 0xc7cb16debd4538cd)

@@ -1,0 +1,47 @@
+{
+  "records": 16,
+  "fine": [
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "relative_complex_discrepancy": 9.102950177632187e-05
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "relative_complex_discrepancy": 2.026631035954244e-08
+    }
+  ],
+  "comparisons": [
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "absolute_carrier_changes": {
+        "coarse": 0.08273496816484578,
+        "medium": 0.002781558832714534,
+        "initial_order5": 1.9673570144813386e-10,
+        "initial_order6": 1.970993803561958e-10,
+        "initial_margin60": 5.228196434351326e-05,
+        "primitive_half": 3.159505839796192e-11,
+        "time_extended": 9.725249583638889e-12
+      },
+      "medium_fine_relative_change": 0.002782688625515917,
+      "scope": "empirical variations; no certified bound or global gate"
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "absolute_carrier_changes": {
+        "coarse": 2.2237961365674236e-05,
+        "medium": 6.764041698040142e-07,
+        "initial_order5": 1.0702274431173016e-09,
+        "initial_order6": 1.0685776294519373e-09,
+        "initial_margin60": 1.3173066166274663e-08,
+        "primitive_half": 5.985070740267751e-13,
+        "time_extended": 2.2076881473503763e-11
+      },
+      "medium_fine_relative_change": 6.764278624718843e-07,
+      "scope": "empirical variations; no certified bound or global gate"
+    }
+  ]
+}
