@@ -3,6 +3,7 @@ from pathlib import Path
 import json,csv,hashlib,subprocess
 import numpy as np
 R=Path(__file__).resolve().parents[1]
+H=R/'reports/phase_03/history/v8_final'
 base='c6442b78dbf3400ad05a548061a1769d797e2ee5'
 for name in ['PROJECT.md','theory/BLINDNESS.tex','results/p2_triads.csv','src/jl/bhti_qfactor.jl']:
  assert subprocess.check_output(['git','-C',str(R),'show',f'{base}:{name}'])==(R/name).read_bytes(),name
@@ -32,14 +33,14 @@ for r in p2:
 assert max(float(r['flux_error']) for r in rows)<1e-7
 c=json.load(open(R/'data/processed/p3/v8/causality_audit.json'))
 assert c['Gaussian_filter_causality']=='REFUTED' and c['RouteO']=='BLOCKED'
-g=json.load(open(R/'reports/phase_03/gates.json'))
+g=json.load(open(H/'gates.json'))
 expected={'P3.1':'BLOCKED','P3.2':'BLOCKED','P3.3':'PASS','P3.4':'PASS','P3.5':'BLOCKED'}
 assert {k:g['gates'][k]['status'] for k in expected}==expected
 assert g['gates']['P3.GH']['status'] in {'BLOCKED','PASS'}
 assert g['target']=='NOT_MET' and g['routes']=={'R':'CONDITIONAL_CANDIDATE_NOT_PROVED','O':'BLOCKED'}
-assert '目标未达到' in (R/'reports/phase_03/EXECUTIVE_SUMMARY_ZH.md').read_text()
-assert 'P3.2 BLOCKED' in (R/'STATUS.md').read_text()
-assert 'BLOCKED' in (R/'reports/phase_03/ARTIFACTS.md').read_text()
-assert 'WITHDRAWN_NO_PHYSICAL_REPLACEMENT' in (R/'configs/frozen_predictions.yaml').read_text()
-print('PASS: accepted proof/PROJECT/Phase2 source/data unchanged; actual Schwarzschild R; independent time/angular/frequency checks; bounded FD errors; Gaussian rejection; P3.2 remains BLOCKED.')
+assert '目标未达到' in (H/'EXECUTIVE_SUMMARY_ZH.md').read_text()
+assert 'P3.2 BLOCKED' in (H/'STATUS.md').read_text()
+assert 'BLOCKED' in (H/'ARTIFACTS.md').read_text()
+assert 'WITHDRAWN_NO_PHYSICAL_REPLACEMENT' in (H/'frozen_predictions.yaml').read_text()
+print('PASS: accepted proof/PROJECT/Phase2 source/data unchanged; actual Schwarzschild R; independent time/angular/frequency checks; Gaussian rejection and historical v8 BLOCKED record preserved.')
 print('This evidence does not establish either physical information loss or physical uniqueness.')

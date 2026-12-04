@@ -1,0 +1,20 @@
+# Historical v7 prediction preserved verbatim in reports/phase_03/history/v7/frozen_predictions.yaml.
+protocol_version: "1.1"
+phase_frozen: 3
+revision: 8
+status: "WITHDRAWN_NO_PHYSICAL_REPLACEMENT"
+gate_P3_5: "BLOCKED"
+reason: "Gaussian strict causal/source membership failed; neither physical Route R nor Route O theorem proved. No theorem-derived physical Phase5 prediction exists."
+production_authorized: false
+historical_prediction:
+  checkpoint: "phase-03-review-v7"
+  commit: "c6442b78dbf3400ad05a548061a1769d797e2ee5"
+  path: "reports/phase_03/history/v7/frozen_predictions.yaml"
+  disposition: "INVALID_PHYSICAL_MEMBERSHIP; algebraic cancellation remains RESPONSE_LEVEL_NOT_GR"
+accepted_mathematical_identity:
+  reference: "theory/BLINDNESS.tex"
+  scope: "RESPONSE_LEVEL_NOT_GR; not a replacement physical prediction"
+  statement: "deltaB = lambda M partial_u Q(RJ,RJ) has zero full cubic contraction on the stated decaying domain"
+validation_only:
+  config: "configs/p3_v8_validation.json"
+  note: "Frozen before v8 mathematical validation, uses actual linear Schwarzschild R; cannot pass P3.2/P3.5 or authorize Phase4/5."

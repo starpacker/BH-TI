@@ -1,0 +1,11 @@
+PASS [P1.3]: Kerr endpoint S2, S3, S4 verified symbolically.
+PASS [P1.6]: Derivative blindness identity verified symbolically.
+Fixture [P1.5]: gamma_A = -1.287066331960e-02, gamma_B = -1.287066331960e-02, gamma_C = -1.287066331960e-02
+Fixture [P1.5]: |A-B| = 1.735e-18, |A-C| = 1.214e-17 (tol = 1.0e-10)
+PASS [P1.5, N=512]: Negative controls detected: |drop_C1 - A| = 4.533e-03, |flip_conj - A| = 3.070e-03
+Fixture [P1.5]: gamma_A = -1.287066331960e-02, gamma_B = -1.287066331960e-02, gamma_C = -1.287066331960e-02
+Fixture [P1.5]: |A-B| = 1.735e-18, |A-C| = 1.214e-17 (tol = 1.0e-10)
+PASS [P1.5, N=1024]: Negative controls detected: |drop_C1 - A| = 4.533e-03, |flip_conj - A| = 3.070e-03
+PASS [P1.5]: Grid convergence |gamma(1024) - gamma(512)| = 0.000e+00
+Odd-m Fixture [P1.5]: gamma_A = -6.130406106446e-04, |A-B| = 1.084e-19, |A-C| = 2.570e-17
+PASS [P1.5 odd-m]: Negative control (drop (-1)^m) detected: |bad - A| = 6.130e-04

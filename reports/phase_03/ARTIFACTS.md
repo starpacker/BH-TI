@@ -1,36 +1,68 @@
-# Phase3 v8 artifact manifest
+# Phase3 revision9 artifact index
 
-Scientific verdict: NOT_MET. RouteR CONDITIONAL_CANDIDATE_NOT_PROVED; RouteO BLOCKED. Publication is independent of scientific success.
+Scientific gates P3.1–P3.5 pass for the selected-residue Route R under the
+original Phase1 hypotheses. Publication state is separately in gates.json.
+Earlier v7/v8 reports/predictions and all immutable tags are preserved.
 
-| Gate | Verdict / evidence |
+| Deliverable | Evidence |
 |---|---|
-| P3.1 | BLOCKED: theory/IDENTIFIABILITY.tex, CAUSAL_ADMISSIBILITY.tex, ANALYTIC_STRUCTURE.md — explicit strict obligations; full Bondi class/nontriviality unproved |
-| P3.2 | BLOCKED: IDENTIFIABILITY.tex, PROOF_DEPENDENCIES.md, CAUSAL_ADMISSIBILITY.tex — conditional R, rejected Gaussian and no physical O replacement |
-| P3.3 | PASS: accepted theory/BLINDNESS.tex unchanged; BLINDNESS_DOMAIN_V8.md; actual-R independent validation source, data and logs |
-| P3.4 | PASS: theory/COUNTEREXAMPLES.md; reports/phase_03/REFEREE_SELF_REVIEW.md; literature/phase3_novelty_audit.md; symbolic causality falsifiers |
-| P3.5 | BLOCKED: configs/frozen_predictions.yaml explicitly WITHDRAWN_NO_PHYSICAL_REPLACEMENT; historical prediction preserved in history/v7 |
-| P3.GH | PASS after remote clone/replay and final branch/tag/pinned-file verification at handoff; scientific block is not compensated |
+| Main theorem / inverse problem | theory/IDENTIFIABILITY.tex |
+| Complete forward proof | theory/research_v9/ROUTE_R_FORWARD_THEOREM.md |
+| Physical source class | theory/research_v9/PHYSICAL_CLASS_NOTE.md |
+| GR graph/causal membership | theory/research_v9/GRAPH_MEMBERSHIP_PROOF.md |
+| Data / packets / stability | theory/research_v9/DATA_TO_RESIDUE.md |
+| Actual source / physical sheet | theory/ANALYTIC_STRUCTURE.md; research_v9/SOURCE_CONTINUATION_NOTE.md, SOURCE_INFINITY_PROOF.md, SOURCE_HORIZON_PROOF.md, SOURCE_EXCHANGE_PROOF.md |
+| Lemma ledger / falsifiers | theory/PROOF_DEPENDENCIES.md; COUNTEREXAMPLES.md |
+| Preserved accepted blindness | theory/BLINDNESS.tex, BLINDNESS_DOMAIN_V8.md; v8 source/data/logs |
+| Frozen physical prediction | configs/frozen_predictions.yaml; frozen_prediction_v9.sha256 |
+| Literature / limitations | literature/phase3_novelty_audit.md; research_v9/NOVELTY_AUDIT_ADDITIONS.md |
+| Independent referee | theory/research_v9/INDEPENDENT_REVIEW.md; data/raw/p3/v9/independent_review/ |
 
-## Mathematical proofs and physical limitations
+## Executable mathematical certificates
 
-- theory/CAUSAL_ADMISSIBILITY.tex: conditional finite-boundary support/tube bounds; exact Gaussian rejection; common symmetric filter support lemma; restricted regular causal-kernel injectivity; strict membership limitations.
-- theory/IDENTIFIABILITY.tex: inverse data and restricted-test equivalence, explicit three cyclic denominators, conditional residue implication, paired-Jost identity and unresolved physical premises.
-- theory/BLINDNESS.tex preserved exactly; companion BLINDNESS_DOMAIN_V8.md supplies domain clarifications only.
+- src/p3_v9_jost_certificate.py: actual l4 paired-sheet determinant,
+  convergent Frobenius majorant, finite outgoing residual Volterra tail,
+  validated Taylor propagation, derivative and Rouché certificate.
+- src/p3_v9_parent_certificate.py and --five: actual l2 exclusion at
+  every specified a; separate T80/T100 test. src/p3_v9_local_domain.py:
+  larger common disk, contour and divisor conditioning arithmetic.
+- src/p3_v9_source.py: complete immutable Julia expression evaluator with
+  exact angular radicals; independent Julia fixture in
+  src/jl/p3_v9_source_fixture.jl and data/raw/p3/v9/source_fixture.csv.
+- src/p3_v9_source_structure.py: every source divisor/free-regulator
+  dependency. src/p3_v9_tail_identity.py: twelve sign tails, twelve raw
+  infinity bases, three horizon matrices and two regulator-exchange
+  comparisons; src/p3_v9_bare_exchange.py: eight literal bare exchanges.
+- src/p3_v9_overlap.py: validated finite contour, convergent horizon tail
+  and full nonzero combination. src/p3_v9_tail_bound.py: actual-field
+  absolute infinity bound with rational jets/Cauchy remainders.
+- tests/test_p3_v9_*.py: source/fixture, interval denominator, Jost,
+  parent, Frobenius, canonical Wronskian, Laurent and exact-algebra checks.
 
-## Executable validation and actual data
+Raw source identity JSONLs/logs are under theory/research_v9; raw ball
+certificates and actual logs are under data/raw/p3/v9. Count unique
+angular/sign/basis cases because exact replay records append. Optional
+/tmp exact coefficient caches are not proof inputs and regenerate from
+the pinned source. requirements-phase3-v9.txt pins the extra runtime.
 
-- src/jl/p3_linear_data.jl and p3_linear_fine.jl reuse the immutable Phase2 linear Schwarzschild solver. Raw complex reflection/amplitudes: data/raw/p3/v8/linear*.csv, signed checks and logs. No toy reflection in physical-linear examples.
-- src/p3_v8_validation.py: independent physical STF-sphere/time derivative vs analytic-Gaunt/noncircular-frequency/cyclic paths. Raw fields: data/processed/p3/v8/fields_*.npz; summary blindness_validation.json. All examples RESPONSE_LEVEL_NOT_GR.
-- tests/test_p3_v8_validation.py, verify_phase3_causality.py, verify_phase3_v8_evidence.py: meaningful angular/convolution regressions, exact/symbolic causality falsifiers and gate/evidence integrity. Raw logs in data/raw/p3/v8/.
-- src/jl/p3_replay.jl: minimal actual-linear-data replay, no nonlinear production solver.
-- configs/p3_v8_validation.json records initial mathematical validation. configs/p3_v8_refinements.json distinguishes later refinements and verification cutoffs from any preregistered physical prediction.
+The exact upstream SourceEEE.jl SHA is
+f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327.
+All approved Phase2 source/data and PROJECT.md remain unchanged.
 
-## Preservation, dependency and reproducibility
+## Independent evidence and reproduction
 
-Reviewed v7 proof/report/prediction/code/log snapshots are under reports/phase_03/history/v7 and the immutable v7 tag. Original failed source remains historical; no earlier tag is moved/deleted. Newly generated failed Gaussian regression and coarse derivative residuals remain under data/raw/p3/v8. Historical v8 numerical snapshots are separate from v7.
+The independent_review directory contains fresh full finite/endpoints,
+root and parent/source results, real logs, argv/environment, software
+versions, input hashes and reproduce.py. The reviewer re-executed the
+published validated algorithms; the result is not falsely presented as
+an independent mathematical integrator implementation. The complete
+nonzero lower modulus is .554819282399175794 after all endpoint errors.
 
-The complete129-file upstream solver, licence and exact immutable Phase2 hashes remain unchanged in external/BlackHoleNonlinearities.jl and literature/external_sha256.json. Julia1.12.4 and the depot are external runtime dependencies; Python uses numpy/scipy/sympy. This checkpoint adds only limited Phase3 falsification/identity validation, not Phase4/5 production.
-
-Final source/data/report checksums are recorded in evidence_sha256.json; this manifest and the checksum file do not recursively hash themselves. REPRODUCE.md provides exact commands, required dependencies and clean-checkout replay. Pinned links and full final SHA are given at handoff, since a commit cannot embed its own hash.
-
-Clean remote replay: data/raw/p3/v8/clean_checkout_replay.log and clean_checkout_resources.json, computational commitf721b0c97bde8a24b1ff887bb7cdf875f5f20ed5. Final calculation/proof sources are identical; the reporting commit adds this verification record.
+REPRODUCE.md and theory/research_v9/SOURCE_REPRODUCTION.md give commands.
+Historical Phase2 production commands are not part of the Phase3 replay.
+The current replay uses only limited mathematical certificates and tests.
+Final local/clean-remote logs, hashes and the immutable branch/tag check
+are recorded before handoff. evidence_sha256.json indexes all proof,
+code/config and raw evidence except itself and its explanatory manifest;
+it avoids recursive self-hashes. The final full SHA is supplied outside
+the commit, because a commit cannot contain its own hash.

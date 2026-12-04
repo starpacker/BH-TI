@@ -1,69 +1,139 @@
-# Phase3 v8 — causal physical-admissibility revision
+# Phase3 revision9 technical report
 
-## Verdict
+The scientific target is met by **Route R for one selected Schwarzschild
+EEE QNM residue**, under the original Phase1 perturbative existence,
+physical-boundary, decay and charge assumptions. P3.1–P3.5 pass. Immutable
+GitHub publication/replay is the remaining administrative check recorded
+in gates.json. No Phase4/5 production is authorized or performed.
 
-**PHASE3_TARGET_NOT_MET. P3.2 BLOCKED.** RouteR remains CONDITIONAL_CANDIDATE_NOT_PROVED; RouteO remains BLOCKED. The strict causal, source, soft and high-frequency requirements have not been weakened to manufacture information loss. Conversely no proof shows those constraints remove every physical ambiguity. The principal research question remains unresolved.
+## The result
 
-Reviewed baseline: c6442b78dbf3400ad05a548061a1769d797e2ee5, phase-03-review-v7, independently matched against remote research/phase-03 and the annotated tag. Authoritative instructions are archived as PI_GOAL_V8.md and PI_REVISION_V8.md. PROJECT.md, accepted BLINDNESS.tex, approved Phase2 solver and canonical physical data are preserved exactly. No Phase4/5 production work was executed.
+For a=.21,.23,.25,.27,.29, let s vary with incoming frequencies
+(a,s−a,−s), including both physical difference-frequency feedbacks.
+For the actual complete source and a nontrivial source-realized continuum
+class,
 
-## 1. Corrections to rejected claims
+    Res_q K = Res_q C3,
+    Res_q B3 = −Res_q K/R4(−q).
 
-The v7 Gaussian multiplier's inverse two-input kernel is positive on all real lags; the frequency multiplier grows as exp(6M²y²) along the upper tube z1=z2=iy. Entirety and lack of new poles do not establish causal tempered response. Its claimed strict physical membership and resulting RouteO theorem are withdrawn. The old code's toy reflection is retained as an algebra fixture, with its printed PASS label corrected to ALGEBRA_ONLY. Original files, reports, frozen prediction and logs remain byte-preserved under history/v7 and immutable v7.
+q is the uniquely certified simple l4 pole near
+.80917837753223914−.09416396098892325i. It is not claimed globally
+fundamental. Both feedbacks are holomorphic on the explicit common disk
+|s−zc|<8e−25, and the reflection factor has modulus>1e−19 there.
+The contour |s−zc|=5e−25 removes all regular feedback exactly.
 
-The original scalar-Gaunt STF derivative theorem and negative Cayley–Hamilton result remain accepted as RESPONSE_LEVEL_NOT_GR, not as proof of physical class membership. BLINDNESS.tex is unchanged. BLINDNESS_DOMAIN_V8.md clarifies its existence/nonzero wording and a zero-DC input domain without redesigning the accepted proof.
+At the GR anchor a=.25 the complete Einstein-source overlap satisfies
+modulus>.55481928239917, establishing a nonremovable physical pole.
+The actual normalized news residue is nonzero because the simple output
+derivative, parent factors, angular/strain conversion and target Jost
+connection are all proved finite/nonzero. This is stronger than a
+nonzero Gaunt coefficient or real-frequency forward response.
 
-## 2. Strict causal/source class audit
+The recovered object is one resonant functional. Neither full B recovery
+nor a physically admissible information-loss direction is claimed.
 
-CAUSAL_ADMISSIBILITY.tex gives explicit retarded Volterra support, Fourier–Laplace tube growth and a conditional finite-boundary membership proof from local constrained hyperbolic propagation. It does not promote a finite-boundary proof to the full Bondi scattering limit. In the chosen asymptotic labels a local event at x=r* has u−v=−2x; a uniform lag bound cannot be assumed solely from spacetime causality. Joint source/tail/extraction estimates, prompt/contact terms, threshold branches, parent/output Jost structure and source-derived joint high-frequency/soft behavior remain required.
+## Complete proof chain
 
-A nontrivial strictly physical source family containing both GR and a distinct candidate is not established. Arbitrarily declaring holomorphic source-overlap freedom, or engineering a forced scalar-wave source, does not prove locality, Einstein constraints, gauge compatibility or physical news extraction. Holding the exact GR source fixed only gives its unique forward response, not a nontrivial inverse theorem. P3.1 is therefore BLOCKED on the strict membership/nontriviality requirement, while priors, unknowns, data and equivalence are explicitly defined.
+1. The pinned complete generated Einstein source is parsed without
+   approximation. Exact audits identify every frequency denominator.
+2. Twelve sign-tail and twelve independent raw-matrix exact certificates
+   prove source coefficients O(r^−2) for all cyclic angular orderings.
+3. Three exact EF horizon matrices, first Frobenius constraints and the
+   full regulator product rule prove S=f e^(−iwx)A with analytic A.
+4. Canonical paired Jost Volterra constructions and separate total-phase
+   rays prove actual-source continuation and real-germ matching.
+5. Executed ball certificates establish the selected simple q, a larger
+   isolated disk, and all five lower-plane parent exclusions. Flux and
+   positive-energy arguments treat real/mirrored factors.
+6. Literal bare/source-regulator exchange and actual Green boundary
+   pairings preserve physical incoming/news normalization. A local
+   counterterm is not assumed harmless when it could add incoming data.
+7. The full overlap is enclosed: finite integral, convergent horizon tail
+   and absolute infinity bound. The nonzero margin survives all errors.
+8. The Wronskian connection identity plus explicit bounds gives finite
+   nonzero R4(−q) and inverse amplification<1e19.
+9. The infinite-dimensional covariant annular curvature-source class has
+   the same Schwarzschild background/R, constraints, retarded support,
+   leading memory/charges and admissible growth. It contains genuinely
+   distinct operators and varying resonant functionals.
+10. The actual Einstein/charge/Bondi solution relation gives a Borel graph;
+    unique physical output, Souslin and Baire derive tempered continuity.
+    Actual full-field finite-radius traces give Volterra support, without
+    a fictitious uniform Bondi-label advance.
+11. Polarization and physical compact-time packet approximation determine
+    complete K on real nonsoft bands. A full known divisor clears all
+    linear poles on an explicit rectangle; analytic uniqueness identifies
+    the residue and harmonic measure gives conditional stability.
 
-The causal-support audit also proves two limited general facts. A fully three-time-symmetric causal common smoothing filter is supported on the total time diagonal, hence is polynomial/contact rather than a nonzero smooth memory filter. For arbitrary test histories and an ordinary locally integrable causal response kernel, exact cubic invisibility forces the regular kernel to vanish almost everywhere by isolating the latest output time. Contact distributions and transformations through a possibly noncausal/unbounded R inverse are outside that proposition. These results show why physical constraints can matter; they are not new Schwarzschild inverse theorems or a proof of physical injectivity here.
+The independently readable proof bundle starts at
+theory/IDENTIFIABILITY.tex and theory/research_v9/ROUTE_R_FORWARD_THEOREM.md.
+PROOF_DEPENDENCIES.md maps every lemma to its proof/raw certificate.
 
-The local derivative candidate is causal relative to X=RJ, but incident-to-Bondi support, required high-frequency/soft data and a strict source realization remain unproved. A common symmetric rational repair has an explicit prohibited upper-tube pole. The nine required properties are tabulated without assuming any missing one. No replacement passes all nine.
+## Quantitative evidence and validation
 
-## 3. RouteR audit
+| Quantity | Rigorous result |
+|---|---|
+| Selected zero enclosure | radius1e−25 about exact binary center; one simple zero |
+| Common linear/source disk | radius8e−25 about that center |
+| Full finite overlap norm | >1.20045244645 |
+| Horizon correction | near−.00184968085−.00484973302i; Cauchy remainder<2.11e−60 |
+| Absolute infinity tail | <.650524984149 |
+| Complete overlap modulus | >.55481928239917, conservative>.54 |
+| Reflection modulus | >1e−19 on the common disk |
+| Full-divisor derivative | modulus>3 at q for every specified a |
 
-The explicit Jost factors retain all three cyclic legs, including the shared A4(−s) factor. Complete asymptotic source phases are 0,±2a,±2(s−a),±2s; splitting/rotating only the output wave does not control all terms. L2 feedback holomorphy and L3 complete-source continuation remain OPEN. L4 target residue nonvanishing remains OPEN: an allowed angular channel or nonzero real-frequency response can have a removable output pole.
+The referee independently replayed the complete finite calculation,
+endpoint arithmetic and root/parent checks; raw fresh results, real logs,
+software versions and input hashes are committed under
+data/raw/p3/v9/independent_review. This is independent re-execution of
+the published validated algorithms, not a second mathematical integrator
+implementation. A separate Julia fixture checks the full-source evaluator;
+raw-basis exact identities independently check sign/Jost-derived tails.
+The executable tests and final local/remote logs are listed in ARTIFACTS.
 
-A Wronskian identity gives a conditional relation a_in(z)a_in(−z)−a_out(z)a_out(−z)=1 with explicit paired-Jost continuation/finiteness hypotheses, including exchange of the two infinity bases on one common continuation sheet. This avoids the invalid inference that absence of bound states excludes reflection zeros, but it does not establish those physical continuation hypotheses or a quantitative conditioning constant at q4. L5 remains conditional/open at the physical level. Approximate fundamental QNM arithmetic is not a proof of a complete isolated simple-pole disk.
+All old approximate-source results remain historical only. PROJECT.md,
+accepted BLINDNESS.tex and approved Phase2 source/data are preserved.
 
-IDENTIFIABILITY.tex proves only the conditional meromorphic residue implication and contamination inequality once all these premises are supplied. It is labelled generic and conditional. No real-band stability, physical finite-bandwidth residue recovery or nonzero physical overlap is inferred from it.
+## Physical class, data and limits
 
-## 4. Independent mathematical validation with actual Schwarzschild R
+The class permits unknown real smooth χ(Q)T³ couplings in a fixed exterior
+annulus. They are distinct covariant perturbative theories with the same
+background and linear problem, not two vacuum Einstein solutions for
+identical incident data. The complete Einstein source is the χ=0 base;
+it is not held fixed as the sole inverse-problem member. The actual
+compact increment estimates prove zero added memory and bounded hard
+frequency; no bound is enlarged to manufacture loss.
 
-Task5 now uses actual complex linear Schwarzschild reflection data produced by the pinned Phase2 solver, at outer radii2000/4000/8000, plus an independent finer frequency grid. Direct positive/negative solves check reality. This is limited Phase3 validation of the accepted mathematical identity, not a production nonlinear solver.
+Strict physical inputs are compact-time smooth zero-DC STF news with the
+fixed charge/matching data. Schwartz is only an exterior continuous
+extension; physical approximation includes a time cutoff and exact DC
+correction. Its leakage and finite-bandwidth errors are retained.
 
-PathA constructs physical STF tensor harmonics on spherical quadrature grids, recovers mode coefficients through tensor contractions, forms/lifts the scalar product and takes a fourth-order finite-difference time derivative. PathB uses independent analytic Gaunt coefficients, noncircular signed-frequency convolution and separately assembled cyclic contributions. PathC checks the STF Gram, scalar Gaunt projection and angular refinement. The field change is computed independently of its cubic contraction, not by subtracting a measured projection or imposing a zero.
+For H=P_aK, the explicit rectangle is
+G={.78<Re s<.84,−.115<Ims<.02}; real data interval I=[.800,.818].
+Conditional stability requires an independently justified analytic norm
+bound M. The harmonic-measure error is proportional to
+(2M)^(1−theta)(C_I epsilon)^theta, with inverse divisor/reflection bound
+1e19/3. Exact uniqueness does not provide a stable practical algorithm.
+The tiny certified disk and weak reflection bound are rigorous existence
+and conditioning constants, not a precision feasibility claim.
 
-The incident continuum packets are C-infinity compact-frequency envelopes away from zero with signed reality partners, hence finite-energy Schwartz histories with zero linear memory. Discrete Fourier sums approximate these packets; frequency-step/window and time-step refinements expose periodization and differentiation errors rather than claiming an infinite periodic series has finite energy.
+The original perturbative existence/physical regularity assumptions remain
+explicit assumptions. Global nonlinear GR or higher-derivative stability
+is not newly proved. Soft test-space annihilators are not reconstructed;
+the theorem uses nonsoft data. No low-frequency T1 law is inferred.
 
-At the finest independent time grid N=8192,dw=0.002, the nonzero field norm is about4.07765e−4, versus spectral norm4.07772e−4. The direct time cubic change is−8.01438e−12, within the independently calculated derivative contraction error bound4.74536e−11. The frequency contraction is about1.76e−22 and the full sampled cyclic relative defect about2.62e−16, with individually nonzero cyclic integrals. Time residuals decrease by factors≈15.1 and15.8 under halving dt, consistent with the derivative discretization; no finite residual is relabelled exact zero. STF normalization/projector errors are around1e−15, the finest edge amplitude ratio≈1.04e−6 and the periodic derivative sum around1e−19 (a discrete consistency check only). Nonperiodic window integrals and Q endpoints are separately recorded; the continuum memory claim follows from the decaying-endpoint proof. Raw fields, complex amplitudes and all coarse residuals are retained.
+## Prediction and preserved failure history
 
-These are actual-Schwarzschild-linear examples of a generic accepted response-level identity. They do not validate a new vacuum-GR waveform, causal incident-to-output deformation or RouteO membership. Gaussian causal failure and local-relative-X support are independently tested; full physical causal membership remains an analytical obligation.
+configs/frozen_predictions.yaml freezes the exact physical residue
+discriminant, five a values and three held-out values, domains, bounds,
+physical packet requirements, independent comparison and failure rules.
+Its SHA is recorded before nonlinear held-out production. Later numerical
+inability to resolve it is inconclusive, not permission to move the target.
 
-## 5. Literature, predictions and gate discipline
-
-literature/phase3_novelty_audit.md distinguishes published forward GR scattering, scalar radiation-field/scattering theorems, nonlinear inverse problems with rich source-to-solution observations, and the much smaller cubic absorption datum. None is used as an analogy to supply a missing nonlinear gravitational lemma. The generic support/projection identities do not meet the black-hole-specific novelty target.
-
-The Gaussian frozen prediction is withdrawn, preserved verbatim in history/v7. configs/frozen_predictions.yaml explicitly states WITHDRAWN_NO_PHYSICAL_REPLACEMENT, P3.5 BLOCKED and no production authorization. configs/p3_v8_validation.json records only the initial settings frozen before the independent mathematical checks and is not a replacement physical Phase5 prediction. Additional .002 frequency-step, larger-time-grid, finer-angle/radius and nonperiodic-memory checks are explicitly listed as refinements in configs/p3_v8_refinements.json; later verification tolerances are not preregistered predictions. No T1 low-frequency scaling is fitted or asserted; full matched Einstein-source asymptotics remain necessary.
-
-Current scientific gates: P3.1 BLOCKED; P3.2 BLOCKED; P3.3 PASS (accepted mathematical theorem with explicit limitations); P3.4 PASS (audited counterexamples and proof dependencies); P3.5 BLOCKED. P3.GH records publication integrity only and cannot compensate for P3.2. Actual tests passing cannot turn the phase target into PASS.
-
-## 6. Handoff and PI decision
-
-Deliver complete proofs of the limited valid statements, executable independent tests, raw data/logs, current proof ledger and the preserved invalidated constructions. Final publication is on research/phase-03 with a fresh phase-03-review-v8 tag; earlier tags remain immutable. Full final SHA, pinned proof/report/gate/prediction links and remote/clean-checkout verification are supplied at handoff.
-
-A PI decision is needed on the next research direction: prioritize a rigorous constrained source-class/causal-limit theorem or the full complex Einstein-source continuation/residue proof, or explicitly approve a separately versioned objective. No option is treated as permission to weaken physical constraints, claim information loss or enter Phase4. **STOPPED — awaiting PI re-review.**
-
-## Verification/resource record
-
-The combined local replay passed four Python regressions, the symbolic causality audit, the evidence/gate audit and eight independently recomputed physical-linear coefficients. Measured replay cost:21.8846s wall,20.8635s CPU, peakRSS1,253,140KiB, no GPU. These are measured limited-replay resources, not retrospective whole-campaign costs. Raw data/source regeneration is reproducible with REPRODUCE.md; no paid computation or Phase4 nonlinear production was used.
-
-The fresh-context reviewer independently recomputed the seven saved time contractions and identified proof/reporting qualifications, all addressed as recorded in REFEREE_SELF_REVIEW.md. Generic limited propositions remain generic; no missing physical lemma is promoted to PROVED. Final publication/source/hash and clean-checkout evidence is recorded in the checkpoint handoff.
-
-## Clean remote replay and publication integrity
-
-Computational evidence commitf721b0c97bde8a24b1ff887bb7cdf875f5f20ed5 was pushed, independently matched by git ls-remote and fetched at its exact SHA through the GitHub connector. A fresh clone from GitHub passed Python4/4, the causal/evidence audits and actual-Schwarzschild-linear Julia8/8; its working tree remained clean and all computation source hashes matched. Measured replay wall time20.4444s; logs/resources are in data/raw/p3/v8/clean_checkout_replay.log and clean_checkout_resources.json.
-
-The final reporting commit contains identical computation/proof sources. P3.GH is PASS once final research/phase-03 and annotated phase-03-review-v8 resolve to that commit and pinned files are verified at handoff. The full final SHA cannot be embedded inside itself; it is supplied in the final Chinese handoff with immutable links. Scientific P3.1/P3.2/P3.5 remain BLOCKED, P3.3/P3.4 PASS. **PHASE3_TARGET_NOT_MET. No Phase4 authorization or execution.**
+Gaussian causal membership remains refuted. Accepted scalar-Gaunt
+blindness remains RESPONSE_LEVEL_NOT_GR. Route O is blocked; the positive
+Route R result does not prove the regular background inaccessible.
+All previous tags, v7/v8 evidence, failed attempts and withdrawn
+predictions are preserved. The dedicated independent mathematical review
+is theory/research_v9/INDEPENDENT_REVIEW.md.

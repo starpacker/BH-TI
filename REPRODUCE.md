@@ -1,4 +1,45 @@
-# Reproducibility Instructions (Phase 1)
+# Current Phase3 revision9 reproduction
+
+From the repository root, install requirements-phase3-v9.txt in an isolated
+Python environment. In the prepared workspace python-flint is installed in
+/tmp/bhti-v9-python, so commands below use that PYTHONPATH; in a virtualenv
+use PYTHONPATH=src instead. Python/platform and exact FLINT versions are
+recorded in data/raw/p3/v9/independent_review/software.json.
+
+```bash
+PYTHONPATH=/tmp/bhti-v9-python:src python3 -m unittest discover -s tests -p 'test_p3_v9_*.py' -v
+PYTHONPATH=/tmp/bhti-v9-python:src python3 tests/verify_phase3_v9_evidence.py
+PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p3_v9_jost_certificate.py --center data/raw/p3/v9/jost_certificate_final.json --out /tmp/replayed_q4.json
+PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p3_v9_parent_certificate.py --five
+PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p3_v9_local_domain.py
+PYTHONPATH=/tmp/bhti-v9-python:src python3 src/p3_v9_tail_bound.py
+PYTHONPATH=/tmp/bhti-v9-python:src python3 data/raw/p3/v9/independent_review/reproduce.py
+```
+
+The last command takes several minutes and captures actual command logs,
+software/input hashes and a fresh complete finite/horizon/infinity replay.
+It re-executes the published validated algorithms, not a second integrator
+implementation. The helper writes replay outputs in independent_review;
+use a disposable checkout to keep historical evidence bytes untouched.
+The expected full-overlap lower modulus is greater than .54.
+
+The complete exact-source symbolic commands and expected distinct cases
+are in theory/research_v9/SOURCE_REPRODUCTION.md. Optional exact scalar
+coefficient caches in /tmp are not required and regenerate from source.
+The full-source Julia cross-check is:
+
+```bash
+OPENBLAS_NUM_THREADS=1 julia --project=external/BlackHoleNonlinearities.jl src/jl/p3_v9_source_fixture.jl
+```
+
+Preserved regression/audit checks (numpy/scipy are the existing Phase2/v8
+dependencies) are tests/verify_phase1_algebra.py,
+tests/verify_phase2_evidence.py, tests/verify_phase3_causality.py and
+tests/verify_phase3_v8_evidence.py. The latter now explicitly checks the
+archived v8 BLOCKED ledger, not the new v9 target. No Phase4/5 production
+command belongs to this Phase3 replay.
+
+# Historical Phase1 reproducibility instructions
 
 ## Environment
 - Python 3.13.18 (`sympy 1.14.0`, `numpy 2.3.5`, `mpmath 1.3.0`)

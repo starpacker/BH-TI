@@ -1,33 +1,84 @@
-# Phase3 v8 analytic structure — audited, not a completed RouteR proof
+# Phase3 v9: actual Schwarzschild source and the selected pole sheet
 
-Status: RouteR CONDITIONAL_CANDIDATE_NOT_PROVED; RouteO BLOCKED. No claim that an analytic/pole list alone defines the physically admissible class.
+Route R is proved for the selected QNM residue under the original Phase1
+perturbative existence/regularity assumptions. Route O remains blocked;
+no physical information-loss theorem is inferred. The complete proof is
+[IDENTIFIABILITY.tex](IDENTIFIABILITY.tex), with the independently readable
+[forward proof](research_v9/ROUTE_R_FORWARD_THEOREM.md),
+[physical graph/class proof](research_v9/GRAPH_MEMBERSHIP_PROOF.md) and
+[measurement proof](research_v9/DATA_TO_RESIDUE.md).
 
-## Fixed structure
+Use M=1, x=r+2log(r/2−1), Fourier e^(−iωt). The actual potentials are
+U4=V4/f=126/(3r+1)^2+6/r^2+2/r^3 and
+U2=56/[3(2r+3)^2]+4/(3r^2)+2/r^3. Horizon and paired infinity Jost
+solutions continue from physical signed real bases on the declared
+right-half-plane contours. Their horizon frequency lattice is z=−in/4;
+the selected nonsoft domain avoids it. Their spatial poles are outside
+the right exterior sectors. Complex conjugation is not a continuation rule.
 
-Use the actual Phase2 Schwarzschild RW/Zerilli linear operator, r*=r+2Mlog(r/2M−1), exp(−iωt), full published Einstein source and corrected metric-to-news map. The homogeneous horizon solution is h=a_in e_in+a_out e_out at infinity. The retarded output Wronskian is 2iω a_in. The parent unit-incoming normalizations and output Green denominator therefore differ; all must be retained. Complete physical products and the two genuine difference-frequency channels are as in IDENTIFIABILITY.tex.
+All60624 actual-source assignments and4029 division nodes have been
+audited. Only u,v,u+v occur as frequency denominators for224,242,422.
+The complete source has no explicit log(r) despite its clog coefficient
+names. Exact bare EF matrices and full regulator product rules prove
+S=f e^(−iwx)A with A analytic at r=2, so the horizon overlap is locally
+uniformly integrable when Imw>−1/4. At infinity each raw bilinear
+coefficient is O(r^−2), proved directly and independently through all
+four Jost signs. The zero total phases are integrable; phases
+±2u,±2v,±2w use separately damped rays of the same canonical Jost
+functions. Exact Volterra/residual bounds control actual remainders.
+This establishes source holomorphy and physical-real-germ matching,
+not just a formal expansion or fitted1/R convergence.
 
-Schwarzschild has an exponential near-horizon potential and an inverse-power/logarithmic far tail. Local retarded Green functions have physical-sheet upper-half-plane analyticity, threshold branch structure and a continued QNM structure under the stated function-space and sheet conditions. A radiation scattering coefficient with both incoming and outgoing asymptotic bases is not identified automatically with a fixed-radius retarded resolvent. Its correct tube support/bounds after converting between u and v require a separate argument. Scalar-field scattering theorems are cited as structural antecedents, not proofs of second-order gravitational source membership.
+The selected q is certified simple within10^−25 of the exact binary
+center zc near .80917837753223914−.09416396098892325i. A fresh Rouché
+comparison isolates it throughout U:|s−zc|<8e−25. Five actual l2 parent
+exclusions cover a=.21,.23,.25,.27,.29 on much larger1e−22 boxes.
+No global fundamental ordering is claimed.
 
-## Joint complex frequencies and causal limits
+For (u,v,w)=(a,s−a,s), the explicit cyclic denominators are
 
-At a finite causal boundary the retarded source composition yields a two-variable Fourier–Laplace tube Im z1, Im z2>0 and only polynomial frequency/inverse-height growth (under the explicit boundary/source regularity hypotheses proved in CAUSAL_ADMISSIBILITY.tex). The output resolvent is at z1+z2. A finite input/output time-origin shift allows exponential-type factors, not exp(c Im(z)^2). Passing to null infinity requires uniform source/tail/extraction estimates. A local event at tortoise radius x has u−v=−2x; no common finite lower bound follows solely from geometric causality as x→∞. This is a warning about the limit, not a constructed GR precursor or a relaxation of causality.
+| Term | Full denominator factors |
+|---|---|
+| C3 | A2(a)A2(s−a)A4(s)A4(−s) |
+| C1 | A2(s−a)A4(−s)A2(−a)A2(a) |
+| C2 | A2(a)A4(−s)A2(a−s)A2(s−a) |
 
-## Source continuation that v7 did not prove
+Real flux, upper-plane positive-energy exclusion and the executed lower
+parent certificates prove all feedback factors nonzero on U. Complete
+source continuation excludes hidden coincident numerator singularities.
+The actual-source overlap at a=.25 satisfies |Iplus|>.55481928, so the
+GR target pole is nonremovable. The paired Wronskian identity, with
+explicit Volterra/Cauchy bounds, proves R4(−s) holomorphic and modulus
+>1e−19 on U. It is not inferred from absence of bound states alone.
 
-For a real nonzero a and s near q4, asymptotic source × homogeneous-output phases have all combinations σ0s+σ1a+σ2(s−a), hence 0,±2a,±2(s−a),±2s. Output-only contour rotation omits the parent factors. Each nonzero phase needs a common justified continuation or an equivalent analytic subtraction. Zero-phase terms need uniform algebraic bounds, not an exponential-decay claim. The inverse r(r*) branches, rational potential/source poles, horizon Frobenius domain, regulator boundary terms and gauge/news extraction must be treated on the same sheet. Numerical real-axis 1/R convergence does not supply these lemmas.
+The known divisor P_a=A2(a)A2(−a)A2(s−a)A2(a−s)A4(s)A4(−s)
+clears all normalization factors. H_a=P_aK is holomorphic on
+G={.78<Re s<.84,−.115<Ims<.02}, even at other Jost zeros.
+The source proof is uniform here for all five a, with exterior start32
+and total-phase damping>.29. Thus no global spectral catalogue is
+needed for real-data analytic uniqueness/conditional stability.
 
-The fundamental approximate q2,q4 values supplied historically are numerical spectral information. Separation from those two numbers at five points is not proof of simplicity, complete-spectrum exclusion, overlap nonvanishing or a common continued disk.
+The physical source class permits an unknown smooth compact covariant
+curvature profile on a fixed annulus. It preserves the fixed linear
+problem, constraints, leading memory/charges and causal support. Its
+increment has no new radial endpoint singularity. Higher regular/soft
+coefficients remain unknown; no arbitrary numerator is admitted.
 
-## Reflection zeros and residues
+Actual fixed-radius full-solution traces have retarded Volterra support
+in the common advanced clock and tempered Fourier–Laplace bounds.
+The Bondi-label advance2x_R is not uniform at infinity. Physical null
+extraction, graph measurability/continuity and the nonsoft source
+limit are separately proved. A whole-Bondi finite-advance upper tube is
+not asserted. Soft branches at0 remain part of the physical problem;
+the theorem avoids them and does not reconstruct annihilator-supported
+threshold distributions.
 
-No-bound-state/mode-stability information constrains a_in in the physical half-plane; it does not by itself exclude zeros of a_out or R. With paired finite Jost continuations, a separately derived Wronskian identity gives a_in(z)a_in(−z)−a_out(z)a_out(−z)=1. At an isolated zero of a_in this conditionally excludes a_out(−q)=0. Finiteness, the continuation hypotheses and nonzero a_in(−q) still have to be justified; no conditioning constant has been computed/proved for the physical q4.
+Admissible regulator changes have decaying sectorial coefficients and
+vanishing Green boundary terms; literal bare and regulator-exchange
+certificates exclude a hidden incoming R(s) pole. Physical TT/master
+matching is the published Eq25 prior of the approved complete source.
+Nondecaying arbitrary finite parts are not silently declared admissible.
 
-A nonzero angular coefficient only permits a response. A nonzero real-axis response can still have a removable output pole. Both statements are insufficient for a nonzero target residue.
-
-## High frequency and soft/memory conditions
-
-The strict class must retain the actual joint high-frequency asymptotics, including unequal-frequency and opposite-sign rays, complex-tube growth, contact/prompt terms and correct memory behavior. They are not replaced by an invented generic rapid-decay bound. The published real-frequency results/regularization do not by themselves prove all these joint bounds. The leading zero-output derivative factor gives zero added integrated news memory only when its time endpoints decay; it does not prove every GR soft identity or nonlinear energy positivity.
-
-## Classification
-
-Gaussian filter: noncausal and excessive complex growth, REFUTED as an admissible repair. Fully symmetric smooth causal common filters: restricted to zero by the support lemma. Local polynomial derivative: mathematical null, strict source/high-frequency/memory-class membership not proved. Rational repair: no automatic membership, with the common symmetric example explicitly having a prohibited upper-tube pole. No arbitrary-source realization is counted as an Einstein realization.
+Full artifacts and commands: [SOURCE_REPRODUCTION.md](research_v9/SOURCE_REPRODUCTION.md),
+[NONZERO_OVERLAP.md](research_v9/NONZERO_OVERLAP.md),
+[independent review](research_v9/INDEPENDENT_REVIEW.md).

@@ -1,21 +1,85 @@
-# Phase3 v8 adversarial self-review and fresh-context audit
+# Phase3 v9 adversarial referee assessment
 
-## Author self-review
+**Final scientific decision: P3.1 and the narrow selected-residue P3.2
+Route R pass under the original approved Phase1 assumptions.** The
+dedicated independent assessment and its full objection history are in
+theory/research_v9/INDEPENDENT_REVIEW.md. GitHub publication is separately
+verified before handoff (currently pending in gates.json) and cannot compensate for a mathematical failure.
 
-The requested Schwarzschild-specific theorem is not established. The strongest objection remains missing strict source/asymptotic class membership and the unproved RouteR source-overlap lemmas. The full physical question is unresolved, rather than answered through an artificial response class.
+The theorem's claim is deliberately narrow: recover one oriented EEE
+QNM residue from complete cubic absorption with known complex linear R.
+It neither reconstructs the full response nor proves physical loss.
 
-Checks addressed Gaussian advanced support and excessive Laplace growth; symmetric rational upper-tube poles; common-filter symmetry/support restrictions; locally integrable causal-kernel injectivity with explicit contact/range limitations; parent/output/shared poles; removable target residues; reflection zeros; thresholds/soft memory; regulator/continuation dependence; noisy continuation; source-class nontriviality; generic-vs-Schwarzschild specificity; numerical independence; finite-energy-vs-periodic approximations. No unconstrained scalar forcing construction is counted as an Einstein realization.
+## Assumptions and indispensable evidence
 
-## Independent fresh-context reviewer
+- Original hypotheses: actual perturbative exterior scattering exists
+  with specified physical radiation/charge data, sufficient decay and
+  H1/L3 quadratic news. No new nonlinear stability theorem is claimed.
+- New source/Jost claims are proved, not assumed: complete rational
+  denominator audit, all sign/rawmatrix tails, full EF/regulator horizon
+  identity, paired physical sheet and physical exchange/extraction.
+- Selected root and nonzero source coupling use rigorous enclosures with
+  explicit remainders, not generic angular coefficients or convergence
+  fits. The referee re-executed the full finite calculation and endpoints.
+- Nonsingleton membership uses an infinite-dimensional local covariant
+  annular source family, preserving the background/R, constraints,
+  causal propagation and leading memory/charge structure.
+- Global continuity uses actual Borel Einstein/charge/radiation predicates
+  and physical homogeneous uniqueness. It does not assume a new source
+  cutoff limit or arbitrary analytic numerator.
+- Finite-radius support uses the full actual solution, not a source
+  truncation with broken constraints. Whole Bondi finite advance is not
+  asserted. The stationary extension uses the derivative isomorphism,
+  not a non-equivariant fixed-bump projection.
+- Complete real data connect to the nonsoft germ through polarization,
+  physical packet limits and the independent exact source cutoff theorem.
+  The known full divisor avoids an unproved global spectral corridor.
 
-A separate read-only reviewer inspected proofs, source and raw/processed data against both PI instruction files. It independently recomputed time contractions from all seven saved field archives (agreement within2e−22) and reran the evidence checker. It did not rerun expensive Julia jobs or provide PI approval.
+## Strongest objections, resolutions and limits
 
-Findings and fixes:
+The initial review correctly objected that a compact source increment
+alone does not establish GR base membership. The final actual solution
+graph supplies that missing measurable/tempered dependence under the
+old physical existence assumptions; the separately proved full-source
+real-band limit fixes the physical pole germ. No stronger cutoff theorem
+was silently inserted as an assumption.
 
-1. **Critical reporting integrity:** Chinese summary, old self-review, artifact manifest and statuses were stale and contradicted the BLOCKED scientific verdict. Replaced active files and strengthened the evidence checker to assert every scientific gate/route status. Old documents are preserved verbatim in history/v7.
-2. **Important finite-boundary hypothesis gap:** Local Sobolev continuity does not imply a global tempered kernel. Added an explicit global Schwartz-pairing/tempered-continuity hypothesis and causal/stationary/symmetry-preserving boundary/extraction, with zero past forced data. The support proof and conditional tube-growth inference are separated. The scalar self-adjoint resolvent estimate is an illustration, not an equivalent theorem for the constrained gravitational IBVP.
-3. **Important data-space qualification:** Zero-linear-memory experiments determine K on their allowed test space, modulo its distributional annihilator, not all threshold contact terms. Added an explicit delta(omega1) example and the requirement that physical soft/causal priors, rather than data-invisibility alone, determine admissibility.
-4. **Important Jost qualification:** Wronskian identity now requires the two infinity bases at ±z to be paired continuations from the same real interval, with no unjustified Stokes admixture/sheet exchange. Separate finiteness and leading asymptotics are insufficient. This remains conditional and does not pass RouteR.
-5. **Numerical/interpretation fixes:** Periodic derivative telescoping is labelled discrete consistency only; nonperiodic window integral and Q endpoints are recorded. Refinements absent from the original frozen numerical JSON are explicitly post-initial refinements, not preregistered predictions. Verification thresholds are not held-out physical predictions. Gaussian imaginary growth is attributed to the frequency multiplier, not its decaying time kernel. Reproduction commands are provided.
+The reviewer also challenged a complex-threshold shortcut for a new
+transmission bound. The final proof instead uses physical transmission
+causality in the common advanced clock, L2 flux contraction, Hardy
+multiplier/reproducing kernels and Laplace ODE uniqueness. No unproved
+uniform complex-threshold assertion remains necessary.
 
-No finding turns the generic limited lemmas into a Schwarzschild theorem. P3.2 remains BLOCKED. The fixes are checked by direct analytic re-reading, executable numerical regressions and active-status assertions; no second review or approval is fabricated.
+Literal default regulated source is not pointwise exchange symmetric.
+Exact bare exchange and coefficientwise decaying swapped-regulator
+differences establish physical exchange and exclude a hidden incoming
+R(s) pole. This distinction is essential to the residue's physical
+interpretation.
+
+The reflection factor is proved nonzero by the paired Wronskian
+connection, not just by no-bound-states. Both real and mirrored cyclic
+denominators remain in the ledger. Soft branches are excluded from the
+selected domain, not denied. The full source and its regulator terms
+are retained in the nonzero overlap certificate.
+
+Remaining limitations are part of the valid statement: only a selected
+residue, no least-damped ordering; analytic-prior conditional stability,
+not a practical algorithm; no threshold annihilator recovery; no physical
+dark direction; no full χ-profile or B reconstruction. These do not
+invalidate the completed selected-residue route and are not relabeled
+as inaccessible information.
+
+## Validation assessment
+
+Committed independent raw evidence includes exact argv, environment,
+software versions, input hashes, real stdout/stderr and fresh JSONs for
+root, source/parent tests, full finite quadrature and endpoints. This is
+independent re-execution of the same validated algorithms. The source
+fixture is separately evaluated in Julia; raw-basis certificates avoid
+reusing the Jost recurrence in every tail check. No second integrator
+implementation is falsely claimed.
+
+P3.3 remains the accepted response-level STF theorem, unchanged. P3.4
+passes the documented adversarial search. P3.5 is the new theorem-derived
+physical discriminant frozen before held-out nonlinear production.
+No Phase4 authorization follows from any of these decisions.

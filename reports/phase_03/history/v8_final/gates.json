@@ -1,0 +1,38 @@
+{
+  "phase": 3,
+  "protocol_version": "1.1",
+  "date": "2026-12-04",
+  "gates": {
+    "P3.1": {
+      "status": "BLOCKED",
+      "evidence": "Explicit observables/priors/equivalence and strict class requirements, but full physical Bondi membership and a nontrivial constrained source family remain unproved; finite-boundary support/tube theorem is conditional. theory/IDENTIFIABILITY.tex, CAUSAL_ADMISSIBILITY.tex."
+    },
+    "P3.2": {
+      "status": "BLOCKED",
+      "evidence": "RouteR source continuation, feedback holomorphy, nonzero target overlap and conditioning open. RouteO Gaussian causal membership refuted; no replacement passes strict source/causal/asymptotic requirements. No physical loss or uniqueness theorem established."
+    },
+    "P3.3": {
+      "status": "PASS",
+      "evidence": "PI accepts scalar-Gaunt STF response-level total-derivative identity and Cayley-Hamilton negative result. theorem file preserved unchanged; no strict physical-class membership inferred."
+    },
+    "P3.4": {
+      "status": "PASS",
+      "evidence": "Dedicated Gaussian support/growth, rational UHP pole, common-filter support, regular-causal injectivity, shared poles, source-overlap cancellation, reflection zeros, thresholds/regulators, actual-vs-toy R and class restrictions audited. COUNTEREXAMPLES.md, PROOF_DEPENDENCIES.md and causality_audit.log. Passing this audit does not prove P3.2."
+    },
+    "P3.5": {
+      "status": "BLOCKED",
+      "evidence": "Historical Gaussian prediction archived/withdrawn. configs/frozen_predictions.yaml=WITHDRAWN_NO_PHYSICAL_REPLACEMENT; no physical prediction frozen without a completed strict theorem."
+    },
+    "P3.GH": {
+      "status": "PASS",
+      "evidence": "Computational evidence f721b0c97bde8a24b1ff887bb7cdf875f5f20ed5 independently matched remote research/phase-03 and was fetched through GitHub at the pinned SHA. Fresh remote clone passed Python4/4, causal/evidence audits and actual-Schwarzschild-linear Julia8/8, with identical computation sources and clean tree. Final phase-03-review-v8 branch/tag and pinned files are independently verified at handoff. Earlier tags retained. This does not compensate for scientific P3.2 BLOCKED."
+    }
+  },
+  "reviewed_base": "c6442b78dbf3400ad05a548061a1769d797e2ee5",
+  "revision": 8,
+  "target": "NOT_MET",
+  "routes": {
+    "R": "CONDITIONAL_CANDIDATE_NOT_PROVED",
+    "O": "BLOCKED"
+  }
+}

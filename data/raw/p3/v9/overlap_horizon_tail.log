@@ -1,0 +1,50 @@
+{"stage": "horizon_laurent", "terms": 30, "elapsed": 1.1599750518798828}
+{
+  "status": "CERTIFIED_HORIZON_TAIL",
+  "integral": "[-0.00184968085 +/- 3.66e-12] + [-0.00484973302 +/- 4.43e-12]j",
+  "modulus_upper": "0.005190494155409310988124032409940511456625245045870542526245117187500000000000000000000000000000000000000000000000000",
+  "epsilon": "[0.001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +/- 2.07e-119]",
+  "q_box": "[0.809178377532239140693789 +/- 2.96e-25] + [-0.094163960988923249405800 +/- 3.02e-25]j",
+  "fields_path": "data/raw/p3/v9/overlap_finite_T80_fields.json",
+  "fields_sha256": "7c5ee44e671411c6d7a6a6855c7179d5f23ddcdff5210681e4b5fcd98ae033f1",
+  "terms": 30,
+  "arcs": 64,
+  "cauchy_radius": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "cauchy_boundary_bound": "3834632.582031250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "cauchy_remainder": "[2.107786469800085969653646354888012971147195163988795638452097917886770290853879621726309395871572090053358280675020e-60 +/- 4.93e-175]",
+  "formal_source_precision": 44,
+  "formal_integrand_precision": 43,
+  "exact_identity_artifact": "/liuyutian/BH_TI/repo/theory/research_v9/SOURCE_HORIZON_IDENTITIES.jsonl",
+  "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+  "scope": "Horizon omitted interval only; infinity tail remains separate.",
+  "elapsed": 2.176572561264038
+}
+{
+  "status": "CERTIFIED_NONZERO_ACTUAL_EEE_OVERLAP",
+  "channel": [
+    2,
+    2,
+    4
+  ],
+  "magnetic_labels": [
+    2,
+    2,
+    4
+  ],
+  "a": "1/4",
+  "b": "q4-1/4",
+  "pole": "unique simple zero in jost_certificate_final.json",
+  "q_box": "[0.809178377532239140693789 +/- 2.96e-25] + [-0.094163960988923249405800 +/- 3.02e-25]j",
+  "corrected_finite_center": "[-0.780679545 +/- 3.23e-10] + [-0.918364987 +/- 2.01e-10]j",
+  "infinity_disk_radius": "[0.6505249841484856332654030986934099517255049708498492811111502706659268159602042738960738354236590568235202482111166 +/- 1.79e-116]",
+  "full_modulus_lower": "[0.5548192823991757943478108038387421813369769093381390001388497293340731840397957261039261645763409431764797517888834 +/- 1.79e-116]",
+  "conservative_claim": "|Iplus(1/4,q4)| > 0.54",
+  "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+  "dependencies": [
+    "data/raw/p3/v9/overlap_finite_T80.json",
+    "data/raw/p3/v9/overlap_horizon_tail.json",
+    "data/raw/p3/v9/infinity_tail_certificate.json"
+  ],
+  "normalization": "Unit horizon parents, unit outgoing target Jost. Source is full pinned exchange-summed EEE kernel, projection sign +1, distinct-parent symmetry factor1.",
+  "scope": "A nonzero selected-q4 actual EEE source overlap; no global mode ordering claim."
+}
