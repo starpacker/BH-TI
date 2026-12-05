@@ -63,3 +63,14 @@ class DirectPreparationTests(unittest.TestCase):
         self.assertEqual(a,'0.23');self.assertEqual(s['source_tail_order'],16)
         a,s=prepare(ROOT,'129dd04e8d224dac4bb8b8831b17540f6f5eeb02','.27','horizon1e-9')
         self.assertEqual(s['horizon_start'],'1e-9')
+
+class ComplexProfilesTests(unittest.TestCase):
+    def test_registered_contour_profiles_and_controls(self):
+        from p5_campaign import complex_spec
+        c=yaml.safe_load((ROOT/'configs/p5_preregister.yaml').read_text())
+        self.assertEqual(complex_spec(c,'fine')['nodes'],64)
+        self.assertEqual(complex_spec(c,'precision')['bits'],640)
+        self.assertEqual(complex_spec(c,'precision')['nodes'],1)
+        self.assertEqual(complex_spec(c,'regulator')['c1m2'],1)
+        self.assertTrue(complex_spec(c,'exchange')['exchange'])
+        with self.assertRaises(ValueError):complex_spec(c,'custom_contour')

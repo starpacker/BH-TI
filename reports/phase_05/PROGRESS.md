@@ -17,3 +17,5 @@ Next: finalize reviewed preregistration and commit; bind full preregistration SH
 Task0 complete: preregistration committed as129dd04e8d224dac4bb8b8831b17540f6f5eeb02 before all Phase5 production. Static inventories and all3265 baseline hashes verified. Independent review dispositions recorded.
 
 Task1 in progress:11 actual temporary-git/parameter/output/control tests RED then GREEN; raw logs data/raw/p5/registration/. Direct extension preserves approved integration body, parameterizes actual source-tail/near-horizon controls, and binds all inputs/attempts to registration. Next production action is nonheldout .25 coarse regression against independently archived approved .25 coarse output. Heldout nonlinear values have not yet been computed.
+
+Nonheldout .25 direct/coarse attempt1 completed return0 in29.604s; actual complex residue AND full overlap, finite horizon/vertical/tail, Aout, parent Ain and Dprime exactly match approved Phase4 original decimal outputs. Raw result/resource/input archives preserved. This adapter regression is not a P5 science-gate PASS. Parameter/control guard suite now12 tests PASS.

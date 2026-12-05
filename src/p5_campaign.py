@@ -55,3 +55,18 @@ def direct_spec(config,label):
     elif label in ['horizon'+x for x in controls['horizon_leading_starts']]:s['horizon_start']=label[7:]
     else:raise ValueError('unregistered direct-path variant')
     s['name']=label;return s
+
+
+def complex_spec(config,label):
+    import copy
+    b=config['experiment_B'];profiles=b['path_A_profiles'];control=b['path_A_controls']
+    s=copy.deepcopy(profiles[label] if label in profiles else profiles['fine'])
+    s.update(c1m2=0,exchange=False,scales=[['1','0']]*3)
+    if label in profiles:return s
+    s['nodes']=1
+    if label=='regulator':s['c1m2']=control['regulator_c1m2']
+    elif label=='rescaling':s['scales']=control['scales']
+    elif label=='exchange':s['exchange']=True
+    elif label=='precision':s['bits']=control['precision_bits']
+    else:raise ValueError('unregistered complex profile; contour cannot be changed')
+    return s
