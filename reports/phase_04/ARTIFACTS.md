@@ -16,6 +16,13 @@ The global inventory pins their actual input/helper closure; standalone
 certificate lineage limitations remain disclosed. Refined64 live prefixes
 are excluded until terminal/admitted. No final gate is implied.
 
+Supplemental actual child radius/tolerance comparisons are in
+PACKET_CHILD_BOUNDARY_VALIDATION.md and packet_child_boundary_controls/.
+The clean e46d970 component replay has committed logs/results under
+data/raw/p4/endpoint_clean_replay/. The explicit conservative integration
+protocol is theory/phase4/PACKET_ERROR_AGGREGATION_PROTOCOL.md, committed
+before the live refined64 outcomes are admitted.
+
 | Gate or PI task | Exact current evidence |
 |---|---|
 | PI approval, immutable baseline | PI_AUTHORIZATION.md; approved_baseline_sha256.json; data/raw/p4/preservation_audit.json; previous_remote_tags.txt |

@@ -1,0 +1,113 @@
+{
+  "status": "CLEAN_PROGRESS_REPLAY_PASS_NOT_FINAL_PHASE4_GATE",
+  "commit": "e46d970cdff9053de4e0659fcc835dbb9d224c48",
+  "inventory_files": 2499,
+  "protected_files": 508,
+  "commands": [
+    {
+      "label": "bounded_tests",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "tests/test_p4_bounded_packet.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "endpoint_tests",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "tests/test_p4_packet_endpoint.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "legacy_jobs",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "tests/test_p4_packet_fd_jobs.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "legacy_admission",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "tests/test_p4_packet_reference_analysis.py"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "actual_FD_admissions",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path\nimport json\nfrom p4_packet_reference_analysis import analyze_fd\nrecords=list(Path('data/raw/p4').glob('packet_fd_endpoint_*_analysis.json'))+list(Path('data/raw/p4').glob('packet_fd_bounded_*_analysis.json'))\nassert len(records)==18,len(records)\nfor path in records:\n    prefix=Path(str(path)[:-len('_analysis.json')]);actual=analyze_fd(prefix);saved=json.loads(path.read_text())\n    actual.pop('analysis_sha256');saved.pop('analysis_sha256')\n    assert actual==saved,path\nprint('PASS18 complete physical FD admissions')"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "TD_control_coefficients",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; from unittest.mock import patch; import runpy; original=Path.open; target=Path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/coupled_packet_control_coefficients/coefficients.json'); dest=Path('/liuyutian/BH_TI/phase4-endpoint-clean-replay-20261205/TD_control_coefficients.json'); redirect=lambda self,*a,**k: original(dest if self==target else self,*a,**k);\nwith patch.object(Path,\"open\",redirect): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/coupled_packet_control_coefficients/reproduce.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "packet_data_requirements",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; from unittest.mock import patch; import runpy; original=Path.open; target=Path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/packet_data_requirements/assessment.json'); dest=Path('/liuyutian/BH_TI/phase4-endpoint-clean-replay-20261205/packet_data_requirements.json'); redirect=lambda self,*a,**k: original(dest if self==target else self,*a,**k);\nwith patch.object(Path,\"open\",redirect): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/packet_data_requirements/reproduce.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "derivatives",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "data/raw/p4/input_fourier_envelope/derivative_bounds.py",
+        "--out",
+        "/liuyutian/BH_TI/phase4-endpoint-clean-replay-20261205/derivatives"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "Fourier",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "data/raw/p4/input_fourier_envelope/fourier_envelope.py",
+        "--derivatives",
+        "/liuyutian/BH_TI/phase4-endpoint-clean-replay-20261205/derivatives/derivatives.json",
+        "--out",
+        "/liuyutian/BH_TI/phase4-endpoint-clean-replay-20261205/Fourier"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "Gamma_complement",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "data/raw/p4/input_fourier_envelope/spectral_complement_bound.py",
+        "--out",
+        "/liuyutian/BH_TI/phase4-endpoint-clean-replay-20261205/Gamma"
+      ],
+      "returncode": 0
+    },
+    {
+      "label": "child_complement",
+      "argv": [
+        "/opt/conda/bin/python3",
+        "data/raw/p4/input_fourier_envelope/child_spectral_complement_bound.py",
+        "--out",
+        "/liuyutian/BH_TI/phase4-endpoint-clean-replay-20261205/child"
+      ],
+      "returncode": 0
+    }
+  ],
+  "wall_seconds": 90.69665399566293,
+  "child_maxrss_KiB": 422456,
+  "child_user_seconds": 84.95393,
+  "scope": "18 physicalFD admissions,22 completed TD coefficient sets,4 exact certificate replays,conditional data geometry and18 Python tests; no live refined64 inputs, new GR source run, second independent interval algorithm or full Phase4 completion."
+}

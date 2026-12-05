@@ -1,0 +1,54 @@
+[
+  {
+    "command": [
+      "/opt/conda/bin/python3",
+      "src/p4_packet_fd_jobs.py",
+      "packet_T2_generic",
+      "boundary",
+      "--children",
+      "--out",
+      "/liuyutian/BH_TI/repo/data/raw/p4/packet_fd_children_T2_boundary_attempt1"
+    ],
+    "returncode": 0,
+    "wall_seconds": 132.00276946183294
+  },
+  {
+    "command": [
+      "/opt/conda/bin/python3",
+      "src/p4_packet_fd_jobs.py",
+      "packet_T1_cancellation",
+      "boundary",
+      "--children",
+      "--out",
+      "/liuyutian/BH_TI/repo/data/raw/p4/packet_fd_children_T1_boundary_attempt1"
+    ],
+    "returncode": 0,
+    "wall_seconds": 112.09430069755763
+  },
+  {
+    "command": [
+      "/opt/conda/bin/python3",
+      "src/p4_packet_fd_jobs.py",
+      "packet_T2_generic",
+      "precision",
+      "--children",
+      "--out",
+      "/liuyutian/BH_TI/repo/data/raw/p4/packet_fd_children_T2_precision_attempt1"
+    ],
+    "returncode": 0,
+    "wall_seconds": 116.41653495840728
+  },
+  {
+    "command": [
+      "/opt/conda/bin/python3",
+      "src/p4_packet_fd_jobs.py",
+      "packet_T1_cancellation",
+      "precision",
+      "--children",
+      "--out",
+      "/liuyutian/BH_TI/repo/data/raw/p4/packet_fd_children_T1_precision_attempt1"
+    ],
+    "returncode": 0,
+    "wall_seconds": 94.32663119025528
+  }
+]
