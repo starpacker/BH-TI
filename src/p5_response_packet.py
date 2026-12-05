@@ -124,14 +124,20 @@ def cyclic_integrals(omega,X,packet):
 
 def run(label,outdir):
     start=time.monotonic();c=load_registration(ROOT,'129dd04e8d224dac4bb8b8831b17540f6f5eeb02')
-    settings={'coarse':(1.,.001,.1,12,32,512),'medium':(1.25,.0005,.05,18,48,1024),'fine':(1.5,.00025,.025,24,64,2048)}
+    settings={'coarse':(1.,.001,.1,12,32,512),'medium':(1.25,.0005,.05,18,48,1024),'fine':(1.5,.00025,.025,24,64,2048),
+              'boundary':(1.5,.00025,.025,24,64,2048),'horizon_regulator':(1.5,.00025,.025,24,64,2048),
+              'midpoint':(1.5,.00025,.025,24,64,2048),'extension':(1.5,.000125,.05,24,64,2048),
+              'input_quadrature':(1.5,.00025,.025,24,64,1024)}
     if label not in settings:raise ValueError('registered central profile required')
-    B,dw,dt,nt,nphi,order=settings[label];reflection,lineage=load_reflection(label)
+    B,dw,dt,nt,nphi,order=settings[label]
+    reflection_label='fine' if label in ['extension','input_quadrature'] else label
+    reflection,lineage=load_reflection(reflection_label)
     outdir=Path(outdir);claim_attempt(outdir,dict(scope='RESPONSE_LEVEL_NOT_GR',profile=label,reflection_lineage=lineage,script_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),status='RUNNING_NO_GATE'))
     n=int(round(B/dw));omega=np.arange(-n,n+1)*dw
     packets=c['experiment_C']['packets'];J=np.stack([signed_packet(p,omega,order) for p in packets],axis=1)
     Xf=np.stack([reflected_spectrum(omega,J[:,h],reflection)[0] for h in range(len(packets))],axis=1)
-    times=np.arange(int(round(4096/dt))+1)*dt-2048
+    timehalf=4096 if label=='extension' else 2048
+    times=np.arange(int(round(2*timehalf/dt))+1)*dt-timehalf
     X=np.empty((len(times),len(packets),len(MODES)),complex);Xd=np.empty_like(X)
     flat=Xf.reshape(len(omega),-1);active=np.flatnonzero(np.max(abs(flat),axis=0)>0)
     for first in range(0,len(times),256):
@@ -160,7 +166,7 @@ def run(label,outdir):
         results.append(row)
         np.savez_compressed(outdir/(p['id']+'_fields.npz'),omega=omega,input_spectrum=J[:,h],reflected_spectrum=Xf[:,h],output_omega=of,delta_news_spectrum=Df,time=times,reflected_news=X[:,h],delta_news=D,modes=np.array(MODES))
         print(json.dumps(row),flush=True)
-    result=dict(scope='RESPONSE_LEVEL_NOT_GR',profile=label,settings=dict(max_frequency=B,dw=dw,dt=dt,angular=[nt,nphi],input_Fourier_order=order,time_interval=[-2048,2048]),rows=results,reflection_lineage=lineage,wall_seconds=time.monotonic()-start,error_status='Actual central evaluations only: R interpolation, hierarchy, soft/hard tails, input quadrature, time extension and rounding ledger pending; no P5.5 PASS')
+    result=dict(scope='RESPONSE_LEVEL_NOT_GR',profile=label,settings=dict(max_frequency=B,dw=dw,dt=dt,angular=[nt,nphi],input_Fourier_order=order,time_interval=[-timehalf,timehalf]),rows=results,reflection_lineage=lineage,wall_seconds=time.monotonic()-start,error_status='Actual evaluations only: R interpolation, hierarchy, soft/hard tails, input quadrature, time extension and rounding ledger pending; no P5.5 PASS')
     with (outdir/'evaluated.json').open('x') as f:json.dump(result,f,indent=2);f.write('\n')
     return result
 
