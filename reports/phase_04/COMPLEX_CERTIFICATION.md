@@ -1,24 +1,13 @@
-# Complex-frequency certification — current scope
+# Complex-frequency certification and numerical validation scope
 
-Latest numerical update: all16/32/64 complete cyclic contours are executed.
-Fine reconstruction differs from independent DOP853 by7.24506e-9 relative;
-medium/fine change is5.22103e-12, and the fine numerical point lies in the
-separate certified direct interval. This is not a certified PathA enclosure.
-The original fine process stopped after40 complete nodes; all files/code
-were preserved and the remaining24 were executed in disjoint8-node chunks.
-The assembler validates original hashes, identical integration body, source
-versions, terminal resource records and all192 channels/47616 tail rows.
-All64 boundary nodes at R100/T200 are now executed. Their residue differs from fine R80/T160 by9.35214e-15 relative. Single-node complete-source regulator, arbitrary complex homogeneous-scale and parent-exchange controls are also executed; see complex_controls_comparison.json. These empirical comparisons are not interval enclosures.
+The approved selected-pole certificate is replayed on its exact binary center; the radius1e-25 pole disk and frozen5e-25 contour are unchanged. Actual inverse R4(-q)<5.03977296949 and determinant derivative modulus11.8578090187–11.8578090503 are rigorously enclosed. Approved source/endpoint/common-sheet and parent certificates remain byte-preserved. This is a selected pole, not a new global QNM-ordering assertion.
 
-PASS for the specifically listed linear calculations; NOT_COMPLETE for production nonlinear continuation.
+The full actual source overlap has a reviewed refined infinity residual bound, with approved finite/horizon intervals. Direct physical residue rectangle relative radius<1.588e-8 includes independent STF/news and parent/output normalization. A separate DOP853 source/field path, three refinements and independent boundary/regulator/scales agree under their explicit errors. It is not computed by subtracting feedbacks or rearranging the target identity.
 
-1. Selected simple l4 pole reproduced at the exact approved binary center with radius1e-25,512-bit validated propagation and strict Rouché. Raw: data/raw/p4/jost_certificate_replay.json.
-2. All approved source identities, five linear-parent certificates, local radius8e-25 domain, source and endpoint proofs are byte-preserved, not reinterpreted as fresh production residue runs. Baseline inventory reports/phase_04/approved_baseline_sha256.json.
-3. Actual R4(-q), incoming/outgoing amplitudes, infinity-basis Wronskian and D4'(q) enclosed directly. Raw: data/raw/p4/actual_conditioning.json. Extension proof theory/phase4/COMPLEX_LINEAR_EXTENSION.md.
-4. Initial independent review reruns the Jost and conditioning calculations, checks the tensor/news crosswalk, coefficient extraction and chamber bounds; exact evidence paths appear in INITIAL_INDEPENDENT_REVIEW.md when finalized. This is a separately executed replay of the validated algorithm, not a second numerical integrator or an independent nonlinear residue path.
+Complete thermodynamic PathA executes16/32/64 prescribed contour nodes and an independent64-node R100/T200 boundary. The interrupted fine run and disjoint remaining chunks are preserved; all192 channel and47616 tail rows pass assembly checks. Both feedbacks and all eight exterior sectors are actually evaluated. Actual node0 regulator, exchange and complex rescaling controls change raw integrals/normalizations before agreeing after physical extraction.
 
-New completed endpoint/direct-reference evidence: src/p4_overlap_tail.py rigorously encloses the entire actual source overlap with relative rectangle radius<1.71e-10. src/p4_direct_certificate.py supplies the independently normalized physical residue with relative rectangle radius<1.588e-8. Separate complex DOP853 fields/source integration at3 refinements plus T80/120, regulator and complex homogeneous-scale controls agree with that reference under stated estimated errors. See TAIL_INDEPENDENT_REVIEW.md and DIRECT_RESIDUE_INDEPENDENT_REVIEW.md.
+RESIDUE_ERROR_LEDGER.md reports the complete positive empirical integration, including both hierarchy differences, independent boundary, transferred point sensitivities, discrete contour and separately certified reflection division. Estimated absolute PathA residue uncertainty8.31717e-8; independent A/B discrepancy2.64274e-10 with certificate-midpoint reflection convention. Source finite/sector cancellation amplification reaches about95326. The finest-two matched channels and residue satisfy1%.
 
-Complete cyclic PathA is now implemented and executed on the frozen16-node coarse contour, including actual parent/output fields, both feedbacks and all8 exterior sectors. Real T2 regression passes approved uncertainties. Its coarse reconstruction differs from the separate DOP853 direct reference by1.87962e-6 relative; this is not a hierarchy or interval PASS. Details and preserved failures are in theory/phase4/COMPLEX_CYCLIC_IMPLEMENTATION.md. The32/64-node hierarchy is complete; the independent boundary calculation is also complete.
+PathA remains NOT_INTERVAL_CERTIFIED. Sampled maxima and point controls do not prove uniform contour bounds. Tiny feedback numerical integrals do not prove holomorphy; the separate approved actual-source theorem supplies that proof. The distinct independent residue-ledger review found no Critical/Important/Minor issue and replayed raw-factor, contour and conditioning calculations. This numerical/interval scope is not expanded to a global nonlinear stability theorem or prior-free real-data recovery.
 
-Pending: a full absolute uncertainty ledger and final scoped independent review of the completed controls; the hierarchy and boundary/control executions are complete. The approved holomorphy theorem cannot substitute for executing these calculations. Reflection nonvanishing alone cannot satisfy production readiness.
+The actual real-data continuation is implemented but unresolved at current noise and declared priors; CONDITIONING.md and PACKET_DATA_REQUIREMENTS.md quantify the limitation. No held-out nonlinear residue or changed contour is used. Final clean whole-framework replay remains pending.

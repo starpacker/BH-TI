@@ -1,17 +1,8 @@
 # Project status
 
-- Protocol1.1; PROJECT.md unchanged. Authorized work: Phase4 only.
-- Phase3 approved by PI at phase-03-review-v9,42f5940d966c18c761675c114a25a98363b44634; original perturbative assumptions and final Phase6 certification retained.
-- Current branch research/phase-04 starts at that exact approved SHA.
-- Phase2 physical datasets, Phase3 exact identities/certificates and frozen prediction are preserved. Baseline SHA256 inventory: reports/phase_04/approved_baseline_sha256.json.
-- Phase4 IN_PROGRESS. No P4 scientific PASS claimed until required physical evidence exists. Plan: docs/superpowers/plans/2026-12-04-phase4-production.md.
-- P4.2/P4.3 PASS:480 linear complex rows and3 allowed-parity published source benchmarks plus2 independent monochromatic TD phase references. All approved thresholds unchanged.
-- Physical axial news map and actual complex R4(-q), D4 derivative bounds derived, executed and independently reviewed; full real T2 cyclic regression and mixed signed reality pass.
-- Direct gravitational PathB now has a sharp source-overlap/physical-residue interval and separate DOP853 integration,3 refinements, independent boundary, regulator and complex-scale controls.
-- Actual17-node complete real kernels and bounded-analytic continuation executed; practical recovery remains unresolved under declared priors/data. No uniform GR analytic-norm prior silently assumed.
-- Complete complex-contour PathA now executes the full source/all3 cyclic terms/all8 exterior sectors; real T2 regression and frozen16/32/64-node contours pass execution checks. Fine reconstructed residue differs from independent DOP853 by7.24506e-9 relative, medium/fine change5.22103e-12, and the numerical point lies inside the separate direct interval. Independent64-node R100/T200 boundary and point controls completed; packet controls and full error ledger remain required. No interval or full convergence PASS claimed.
-- Actual independent full-source coupled quadratic packets complete at coarse/medium/fine for both cases, plus all original initial, inner/outer and time controls:22 completed profiles. Nine complex child coefficients per case agree with independent full-source FD references; medium/fine child changes<=0.3461%. Generic T2 Gamma medium/fine change1.4661% exceeds1%; refined64 both live. T1 cubic remains unresolved under the broad full-source complement and uses the original absolute scale, with its relative cancellation sensitivity retained.
-- Six bounded24/32/48 full-compact-input cyclic references and twelve isolated source/linear-horizon controls complete and admitted. Reviewed real homogeneous/auxiliary and compact-input Fourier bounds yield actual-source spectral-complement bounds under original physical hypotheses. They do not certify finite-core or PDE error, change the inverse class, or supply a uniform analytic norm prior. Final combined error ledger and clean handoff remain incomplete: Phase4 target NOT_MET, no final review tag.
-- Current full Python regression131/131 passes; new endpoint native9 and independent forwarding40 assertions pass. New scoped reviews found no Critical/Important defect. Deferred Minor limitations are recorded explicitly; no original threshold or physical hypothesis was relaxed.
-- Route O remains BLOCKED. Accepted derivative blindness remains RESPONSE_LEVEL_NOT_GR. No physical nonresonant information-loss claim.
-- Held-out a=.23,.27,.29 nonlinear targets not evaluated; no Phase5 execution.
+- Authorized: Phase4 only, approved Phase3 v9 baseline42f5940d966c18c761675c114a25a98363b44634. PROJECT/frozen prediction/heldout labels and508 protected bindings unchanged.
+- Physical numerical gates P4.1–P4.6 PASS. Both independent complete-source packets finish4levels/allcontrols:24 profiles; actual-data independent review and positive error ledgers complete.
+- T2 Gamma finest-two0.0471561%, independent nominal discrepancy0.00152891%; nine resolved child refinements<=0.0109082%. T1 cubic UNRESOLVED on original absolute scale1; >1% relative diagnostic retained.
+- Complete complex contours/direct gravitational references and separately scoped interval factors pass their physical comparisons. Estimated PathA uncertainty is not an interval total.
+- Real-data continuation remains practically UNRESOLVED; quantitative noise/bandwidth/prior limitations retained. No physical information-loss claim; RouteO BLOCKED.
+- Final clean one-command production replay and immutable phase-04-review-v1 still pending. Phase4 goal NOT_MET until those complete. No Phase5 or heldout nonlinear target execution.

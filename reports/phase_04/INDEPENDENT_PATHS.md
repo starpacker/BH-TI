@@ -1,6 +1,6 @@
 # Independent residue calculation paths
 
-Phase4 remains IN_PROGRESS. Direct gravitational PathB is checked at a=1/4. Complex PathA executes the complete16/32-node frozen contours; its64-node fine and separate boundary are executed; the two finite-packet PDE cases have coarse/medium quadratic candidates, while final physical comparisons and error qualification remain incomplete.
+Phase4 physical numerical validation is complete at the authorized development anchor/cases; final clean replay and immutable handoff remain pending. Direct PathB and complete16/32/64 complex PathA plus64-node boundary and absolute error ledgers are independently checked. Both finite-packet PDE cases now finish4levels andallcontrols, with final actual-data reviews and original thresholds passing.
 
 | Path | Current implementation | Actual evidence and limit |
 |---|---|---|

@@ -1,3 +1,9 @@
+# Final physical packet refinement
+
+Both actual refined64 records are complete, bringing the total to24 independently evolved profiles. Final numbers, full budgets and actual-data review are in TIME_DOMAIN.md, results/benchmarks/packet_validation.json, and PACKET_ERROR_LEDGER_INDEPENDENT_REVIEW.md. T2 Gamma fine/refined change0.0471561% passes1%; largest child changes0.00940868%/0.0109082% pass1%. T1 Gamma remains unresolved on frozen absolute scale1, retaining its1.000919% relative diagnostic without a relative-PASS or physical-nonzero claim. Final clean reproduction remains pending.
+
+The completed-control table below is the earlier22-profile history. Its old running/pending notes are historical and superseded by the final data above.
+
 # Completed independent packet controls and remaining refinement
 
 Phase4 IN_PROGRESS, target NOT_MET. This report supersedes the prior initial-only progress table, preserved under history/progress_2e49/. All rows below are complete and admitted; no refined64 partial data is included.
