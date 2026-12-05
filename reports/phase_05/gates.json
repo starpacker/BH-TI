@@ -14,7 +14,7 @@
     },
     "P5.3": {
       "status": "PENDING",
-      "evidence_status": "All stationary scans complete. Independent full-history A07 PDE coarse and medium terminal0, analyzed; A3=0.0001379205432 and0.0001399723080. Matching FD-core relative discrepancies1.48664percent and0.0401218percent. Fine PDE running, full-spectrum/control/combined-error proof pending."
+      "evidence_status": "All stationary scans complete. Independent A07 full-history PDE coarse/medium/fine terminal0 and analyzed; fine A3=0.00014003833115994557. Full-spectrum/control/combined-error gate review remains pending."
     },
     "P5.4": {
       "status": "PENDING",
@@ -31,7 +31,7 @@
     },
     "P5.7": {
       "status": "PENDING",
-      "evidence_status": "Exact A2/input non-isometry and phase inventory proved. Independently reviewed angular transfer f2=G_AH2/sqrt7, discrete regular-grid identity, quantitative finite-step IFT conditions and exact second-order output phase support supplied. Actual continuum coefficient bounds, certified grid selection, frozen equal-A3 pair and resolved GR waveform difference still pending."
+      "evidence_status": "All four full-continuum D2 complex coefficient disks certified from full published GR source and complete real spectra; both main coefficients strictly nonzero. All674 main complex cells completed0fail, corrections/cross/complements included. First grid(0,0) and a sufficient pi/2048 finite-step IFT rectangle certified. Exact physical history freeze and independent resolved outgoing-news difference remain pending; no P5.7 award."
     },
     "P5.8": {
       "status": "PENDING",
@@ -39,5 +39,13 @@
     }
   },
   "phase6_authorized": false,
-  "Route_O": "BLOCKED"
+  "Route_O": "BLOCKED",
+  "completed_subtargets": {
+    "strict_spectral_tails_and_D2_coefficients": {
+      "status": "CERTIFIED_FULL_CONTINUUM_ENCLOSURES",
+      "evidence": "data/raw/p5/D2_complete_coefficients_v1/certificate.json",
+      "report": "reports/phase_05/D2_COEFFICIENTS_AND_SPECTRAL_TAILS.md",
+      "whole_Phase5_completed": false
+    }
+  }
 }

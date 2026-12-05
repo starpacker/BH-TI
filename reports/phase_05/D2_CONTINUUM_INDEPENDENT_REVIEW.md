@@ -35,3 +35,19 @@ The final numerical disks must still be assembled from the terminal actual
 cell inventory before any coefficient-completion statement. This review
 alone proves no nonzero packet coefficient and no physical equal-absorption
 waveform witness.
+
+## Terminal artifact audit
+
+The final independent audit checked all674 actual cell hashes and lineages,
+complete parent/cell inventories,132 distinct selected-profile file hashes,
+implementation snapshots, evidence/upstream archives, published source and
+preregistration. Independent complex core sums, positive remainder sums,
+both final disk radii and modulus endpoints agree with the certificate.
+All3 final aggregator tests passed. The endpoint audit correction verifies
+domination by the frozen larger bound; interval overlap is not required
+for an upper bound. It changes no physical calculation or threshold.
+
+The actual-coefficient regular-point check was separately replayed: the
+first grid point(0,0) excludes zero in Fy, and all9 tried sufficient step
+checks match, with pi/2048 the first passing bound. The torus lift is valid.
+History freeze, independent waveform evidence and the full gate stay pending.

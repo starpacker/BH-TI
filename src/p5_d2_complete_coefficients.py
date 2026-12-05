@@ -12,6 +12,14 @@ def digest(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 def upper(value):return arb(value).upper()
 
 
+def verify_positive_resum(value,recorded):
+    # A saved outward upper endpoint need not overlap the interval sum
+    # it bounds. Verify domination and keep the frozen larger bound.
+    bound=upper(recorded)
+    if not value.upper()<=bound:raise ValueError('uncomputed positive norm exceeds its frozen upper bound')
+    return bound
+
+
 def verify_lineage(kernel,row):
     records=kernel['profile_lineage']
     if [r['path'] for r in records]!=row['paths'] or [r['sha256'] for r in records]!=row['kernel']['profile_sha256']:
@@ -99,7 +107,7 @@ def certify(selection,cells,corrections,cross,outdir):
             core+=acb(arb(result['real']),arb(result['imag']))
         if selected!=c['selected_cells']:raise ValueError('incomplete selected parent integral')
         expected_count+=selected
-        if not unselected.overlaps(arb(c['uncomputed_parent_Gamma_modulus_upper'])):raise ValueError('uncomputed positive norm audit disagrees')
+        unselected=verify_positive_resum(unselected,c['uncomputed_parent_Gamma_modulus_upper'])
         repeated=[upper(corrections_data['cases'][2*ci+k]['Gamma_complex_phase_modulus_upper']) for k in [0,1]]
         nonparent=upper(corrections_data['cases'][4+ci]['Gamma_complex_phase_modulus_upper'])
         divisor=arb(2) if ci==0 else arb(7).sqrt()

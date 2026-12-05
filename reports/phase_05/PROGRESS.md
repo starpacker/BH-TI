@@ -127,3 +127,14 @@ bounds remain preserved. A frozen652profile campaign targets all selected
 cross-coefficient cells while charging every other cell and the entire
 spectral tail. Four useful exact D2 coefficient enclosures remain pending;
 no Phase5 gate is awarded and Route O remains BLOCKED.
+
+
+## Strict spectral-tail and D2 coefficient subtarget completed
+
+All674 main complex parent cells completed with zero failures. Full-continuum
+f1/f2 disks exclude zero, and both cross disks include all leakage. Complete
+corrections, uncomputed cells and source/radial/frequency errors are retained.
+The registered grid first point and a sufficient finite-step IFT rectangle
+are certified. See D2_COEFFICIENTS_AND_SPECTRAL_TAILS.md and
+results/phase05/D2_complete_coefficients_v1.json. P5.7 and the whole Phase5
+remain pending the physical history freeze and independent waveform evidence.

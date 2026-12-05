@@ -2,6 +2,13 @@ import unittest
 from flint import acb,arb,ctx
 
 class CompleteCoefficientTests(unittest.TestCase):
+    def test_positive_resum_is_dominated_by_recorded_upper_not_required_to_overlap(self):
+        from p5_d2_complete_coefficients import verify_positive_resum
+        ctx.prec=384
+        value=arb(1,arb('1e-30'))
+        self.assertEqual(verify_positive_resum(value,'2'),arb(2))
+        with self.assertRaises(ValueError):verify_positive_resum(value,'.5')
+
     def test_complete_disk_keeps_repeats_parent_complement_and_arithmetic(self):
         from p5_d2_complete_coefficients import combine_main_disk
         ctx.prec=384
