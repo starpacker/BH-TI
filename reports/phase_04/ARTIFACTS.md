@@ -74,3 +74,16 @@ Current progress inventory: **1045 exact SHA256/byte entries** in evidence_sha25
 High-precision finite INITIAL progress: HIGH_PRECISION_INCOMING_MEMORY.md, independent review/response; exact primitive CSV/identity generators; highprecision_input_flux_fixture and highprecision_native_memory independent references; incoming_memory_v1_i{1..6}_{nine_profiles} initial/polynomial/result/metadata/resource/claim/log files; immutable source_versions; qualification JSON and shared-node comparison RED/GREEN. All54 native arithmetic targets pass; no complete quadratic GR packet or P4.5 acceptance.
 
 Latest high-precision progress inventory: **1552 exact SHA256/byte entries**. All508 approved baseline files unchanged; Python100 tests and Julia950 component assertions passed. Input-memory arithmetic is resolved; mandatory evolved quadratic packets remain outstanding.
+
+
+## Fine coupled packets, independent complex coefficients and initial controls
+
+Current progress is detailed in COUPLED_PACKET_REFINEMENT_PROGRESS.md. Both fine native runs and all eight initial controls are complete with terminal0 resources, immutable42-file source maps, full wave/initial CSVs, terminal state binaries and authenticated analyses. Raw prefixes are coupled_packet_{T1,T2}_{fine,initial_order4,initial_order5,initial_margin60,primitive_half}_attempt1. The14-row coupled_packet_initial_controls_summary.json includes six hierarchy rows plus eight controls. Live refined/boundary/time prefixes are excluded from the immutable publication selection.
+
+- Optional field parallelism: separate preregistered profile atf1fc295; p4_coupled_parallel.jl;4/6-thread tests and fresh2-thread regression; COUPLED_PARALLEL_REVIEW.md and coupled_parallel_independent_review/*. Full physical threaded-medium output matches serial bits; no speedup demonstrated.
+- Direct child references: all six packet_fd_children_{T1,T2}_{coarse,medium,fine}_attempt1 jobs,54 saved physical coefficients/486 source nodes; src/p4_packet_reference_analysis.py; both packet_{T1,T2}_fine_complex_comparison.json/log. Child grids frozen at0754b7d before source evaluation.
+- PACKET_CHILD_REFERENCE_REVIEW.md/REVIEW_RESPONSE.md; packet_child_reference_independent_review/* independently checks genuine raw normalization and signed numerical FT. One redundant raw overlap/Ain admission join remains a documented deferred Minor.
+- parallel_child_full_python_suite.log/resources.json:123/123 pass. parallel_child_julia_regression/*:383/383 fresh assertions, scoped2-thread/operator/source/initial checks, not physical accuracy gates.
+- radial_coefficient_integrability/reproduce.py,attempt1/certificate.json/summary.json/log and theory/phase4/RADIAL_COEFFICIENT_INTEGRABILITY.md:345 exact radial coefficient bounds, explicitly no full frequency/packet-tail bound.
+
+All508 approved baseline files and frozen prediction remain unchanged. No final phase-04-review-v1 or Phase5 result is part of this progress snapshot.

@@ -1,0 +1,29 @@
+ERROR: LoadError: Some tests did not pass: 1 passed, 0 failed, 1 errored, 0 broken.
+in expression starting at /liuyutian/BH_TI/repo/tests/p4_coupled_parallel.jl:4
+parallel full-source operator matches serial, not a GR packet: Error During Test at /liuyutian/BH_TI/repo/tests/p4_coupled_parallel.jl:4
+  Got exception outside of a @test
+  MethodError: no method matching evolve(::var"#initial#initial##0", ::var"#10#11", ::var"#12#13", ::Vector{Int64}; inner::Float64, outer::Float64, dr::Float64, exterior_intervals::Int64, dt::Float64, tspan::Tuple{Float64, Float64}, tables_K::Vector{Main.P4CoupledTimeEvolution.P4CompleteTimeSource.SourceTable}, tables_E::Vector{Main.P4CoupledTimeEvolution.P4CompleteTimeSource.SourceTable}, parallel::Bool)
+  This method does not support all of the given keyword arguments (and may not support any).
+  
+  Closest candidates are:
+    evolve(::Any, ::Any, ::Any, ::Any; inner, outer, dr, exterior_intervals, dt, tspan, log_coefficients, initial_memory_exterior, tables_K, tables_E, physical_sources, forcing_KS, forcing_exterior, on_sample) got unsupported keyword argument "parallel"
+     @ Main.P4CoupledTimeEvolution /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:33
+  
+  Stacktrace:
+   [1] kwerr(::@NamedTuple{inner::Float64, outer::Float64, dr::Float64, exterior_intervals::Int64, dt::Float64, tspan::Tuple{Float64, Float64}, tables_K::Vector{Main.P4CoupledTimeEvolution.P4CompleteTimeSource.SourceTable}, tables_E::Vector{Main.P4CoupledTimeEvolution.P4CompleteTimeSource.SourceTable}, parallel::Bool}, ::Function, ::Function, ::Function, ::Function, ::Vector{Int64})
+     @ Base ./error.jl:175
+   [2] top-level scope
+     @ /liuyutian/BH_TI/repo/tests/p4_coupled_parallel.jl:5
+   [3] macro expansion
+     @ /liuyutian/BH_TI/tools/julia-1.12.4/share/julia/stdlib/v1.12/Test/src/Test.jl:1776 [inlined]
+   [4] macro expansion
+     @ /liuyutian/BH_TI/repo/tests/p4_coupled_parallel.jl:25 [inlined]
+   [5] include(mod::Module, _path::String)
+     @ Base ./Base.jl:306
+   [6] exec_options(opts::Base.JLOptions)
+     @ Base ./client.jl:317
+   [7] _start()
+     @ Base ./client.jl:550
+Test Summary:                                                 | Pass  Error  Total  Time
+parallel full-source operator matches serial, not a GR packet |    1      1      2  5.3s
+RNG of the outermost testset: Random.Xoshiro(0x11bedc3843e54901, 0xf835a7220d404bd9, 0xe16a1fdd327c88b1, 0x73233559060a5620, 0x8768e65f925d32e1)

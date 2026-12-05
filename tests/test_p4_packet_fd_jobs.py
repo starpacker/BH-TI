@@ -5,6 +5,15 @@ from pathlib import Path
 from p4_packet_fd_jobs import plan,inputs,preregistered_inputs,runtime_environment,publish_input,ROOT
 
 class PacketFDJobsTests(unittest.TestCase):
+    def test_child_comparisons_use_frozen_1d_input_grids(self):
+        with tempfile.TemporaryDirectory() as d:
+            prefix=Path(d)/'children'
+            job=plan('packet_T2_generic','fine',prefix,children=True)
+            self.assertEqual(job['grid'],'data/raw/p4/fd_child_grid_packet_T2_generic_n13.csv')
+            preregistered_inputs(job)
+            Path(str(prefix)+'_coefficients.csv').write_text('partial')
+            with self.assertRaises(FileExistsError):plan('packet_T2_generic','fine',prefix,children=True)
+
     def test_ambient_vendor_override_cannot_change_runtime_source(self):
         with patch.dict(os.environ,{'BHN_ROOT':'/tmp/unauthenticated_vendor'}):
             env=runtime_environment()

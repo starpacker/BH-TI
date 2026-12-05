@@ -1,0 +1,46 @@
+[
+  {
+    "name": "p4_coupled_parallel",
+    "command": [
+      "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+      "--startup-file=no",
+      "tests/p4_coupled_parallel.jl"
+    ],
+    "returncode": 0,
+    "wall_seconds": 12.221839650534093,
+    "threads": 2
+  },
+  {
+    "name": "p4_coupled_time_evolution",
+    "command": [
+      "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+      "--startup-file=no",
+      "tests/p4_coupled_time_evolution.jl"
+    ],
+    "returncode": 0,
+    "wall_seconds": 11.029652957804501,
+    "threads": 2
+  },
+  {
+    "name": "p4_complete_time_source",
+    "command": [
+      "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+      "--startup-file=no",
+      "tests/p4_complete_time_source.jl"
+    ],
+    "returncode": 0,
+    "wall_seconds": 4.229592103511095,
+    "threads": 2
+  },
+  {
+    "name": "p4_coupled_initial_data",
+    "command": [
+      "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+      "--startup-file=no",
+      "tests/p4_coupled_initial_data.jl"
+    ],
+    "returncode": 0,
+    "wall_seconds": 24.827045375481248,
+    "threads": 2
+  }
+]

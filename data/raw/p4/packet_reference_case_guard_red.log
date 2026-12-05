@@ -1,0 +1,18 @@
+test_actual_pinned_cyclic_and_child_records (test_p4_packet_reference_analysis.PacketReferenceAnalysisTests.test_actual_pinned_cyclic_and_child_records) ... ok
+test_different_physical_cases_cannot_be_compared_as_matched (test_p4_packet_reference_analysis.PacketReferenceAnalysisTests.test_different_physical_cases_cannot_be_compared_as_matched) ... FAIL
+test_signed_fourier_measure_and_absolute_clock_phase (test_p4_packet_reference_analysis.PacketReferenceAnalysisTests.test_signed_fourier_measure_and_absolute_clock_phase) ... ok
+test_truncation_grid_nan_and_kernel_corruption_rejected (test_p4_packet_reference_analysis.PacketReferenceAnalysisTests.test_truncation_grid_nan_and_kernel_corruption_rejected) ... ok
+
+======================================================================
+FAIL: test_different_physical_cases_cannot_be_compared_as_matched (test_p4_packet_reference_analysis.PacketReferenceAnalysisTests.test_different_physical_cases_cannot_be_compared_as_matched)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_reference_analysis.py", line 25, in test_different_physical_cases_cannot_be_compared_as_matched
+    with self.assertRaisesRegex(ValueError,'matched'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 3.065s
+
+FAILED (failures=1)

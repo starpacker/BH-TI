@@ -39,5 +39,53 @@ function run(case,label,prefix)
     end
     println("completed FD ",case," ",label," Gamma3=",real(sum(cs))/(4pi));flush(stdout)
 end
-length(ARGS)==3 || error("usage: case profile output_prefix")
-run(ARGS...)
+function run_children(case,label,prefix)
+    case in ("packet_T2_generic","packet_T1_cancellation") || error("unregistered FD child packet")
+    any(ispath(prefix*s) for s in ("_nodes.csv","_coefficients.csv","_metadata.txt")) && error("preserve partial child output")
+    p=only(filter(x->x["label"]==label,csvrows("configs/p4_packet_fd_profiles.csv")))
+    n=parse(Int,p["order"]);grid="data/raw/p4/fd_child_grid_$(case)_n$(n).csv";rows=csvrows(grid)
+    length(rows)==9n && all(x->x["case"]==case && parse(Int,x["order"])==n,rows) || error("registered child input grid mismatch")
+    coefficients=Dict{Tuple{Int,Float64},ComplexF64}();counts=Dict{Tuple{Int,Float64},Int}();frequencies=Dict{Tuple{Int,Float64},Float64}()
+    started=time();println("full-source FD children case=",case," profile=",label," nodes=",9n);flush(stdout)
+    maxW=0.;io=open(prefix*"_nodes.csv","w")
+    println(io,"case,profile,order,reference_slot,offset,node,omega1,omega2,output_frequency,weight_re,weight_im,B_re,B_im,contribution_re,contribution_im,Qin_re,Qin_im,ain1_re,ain1_im,ain2_re,ain2_im,ain_output_re,ain_output_im,overlap_re,overlap_im,overlap_raw_re,overlap_raw_im,W_error,panels")
+    try
+        for (index,r) in enumerate(rows)
+            k=parse(Int,r["reference_slot"]);offset=parse(Float64,r["offset"]);key=(k,offset)
+            k in 1:3 && offset in (-1/64,0.,1/64) || error("unregistered child output coefficient")
+            w1=parse(Float64,r["omega1"]);w2=parse(Float64,r["omega2"]);s=parse(Float64,r["output_frequency"])
+            abs(w1+w2-s)<1e-14 || error("child frequency closure failed")
+            l1,m1,l2,m2,L=parse.(Int,[r["ell1"],r["m1"],r["ell2"],r["m2"],r["ell_output"]])
+            L==(2,2,4)[k] && m1+m2==-((2,2,-4)[k]) || error("child angular closure failed")
+            z=p4_scatter(('E',l1,m1,w1),('E',l2,m2,w2),L,'E';rmax=parse(Float64,p["rmax"]),rtol=parse(Float64,p["rtol"]),atol=parse(Float64,p["atol"]),quad_rtol=parse(Float64,p["quad_rtol"]),oo=parse(Int,p["asymptotic_order"]))
+            weight=complex(parse(Float64,r["weight_re"]),parse(Float64,r["weight_im"]));value=2weight*z.B
+            coefficients[key]=get(coefficients,key,0im)+value;counts[key]=get(counts,key,0)+1;frequencies[key]=s
+            raw=z.raw;maxW=max(maxW,raw.wronskian_error)
+            values=Any[case,label,n,k,offset,parse(Int,r["node"]),w1,w2,s,real(weight),imag(weight)]
+            for v in (z.B,value,raw.Qin,raw.ain1,raw.ain2,raw.ain_hom,raw.total,raw.total_raw);push!(values,real(v),imag(v));end
+            push!(values,raw.wronskian_error,raw.npanel);println(io,join(values,','));flush(io)
+            println("child_node=",index,"/",9n," elapsed=",time()-started);flush(stdout)
+        end
+    finally;close(io);end
+    length(coefficients)==9 && all(==(n),Base.values(counts)) || error("incomplete child quadrature")
+    open(prefix*"_coefficients.csv","w") do f
+        println(f,"case,profile,order,reference_slot,offset,output_frequency,n2_hat_re,n2_hat_im")
+        for key in sort(collect(keys(coefficients)))
+            v=coefficients[key];println(f,join((case,label,n,key...,frequencies[key],real(v),imag(v)),','))
+        end
+    end
+    open(prefix*"_metadata.txt","w") do f
+        println(f,"scope=INDEPENDENT_FULL_SOURCE_FD_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE case=",case," profile=",label)
+        println(f,"nodes=",9n," coefficients=9 max_W_error=",maxW," elapsed_seconds=",time()-started," Julia=",VERSION)
+        println(f,"grid_sha256=",bytes2hex(sha256(read(joinpath(ROOT,grid)))))
+        println(f,"mixed_news_equals_2B=true full_compact_input_spectra=true unsampled_remainder_bound=NOT_ESTABLISHED")
+    end
+    println("completed FD children ",case," ",label);flush(stdout)
+end
+length(ARGS) in (3,4) || error("usage: case profile output_prefix [children]")
+if length(ARGS)==3
+    run(ARGS...)
+else
+    ARGS[4]=="children" || error("unknown FD comparison operation")
+    run_children(ARGS[1:3]...)
+end

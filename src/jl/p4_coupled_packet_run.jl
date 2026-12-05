@@ -9,12 +9,15 @@ function exclusive(f::Function,path)
     io=exclusive(path)
     try;f(io);finally;close(io);end
 end
-function run(case,label,prefix)
+function run(case,label,prefix,profile_file="configs/p4_coupled_packet_profiles.csv")
     case in ("packet_T2_generic","packet_T1_cancellation") || error("unregistered physical packet")
     suffixes=("_claim.json",".log","_wave.csv","_initial.csv","_final.bin","_metadata.txt","_resources.json")
     # The authenticated launcher owns claim/log; protect every native output too.
     any(ispath(prefix*s) for s in suffixes[3:6]) && error("refusing existing or partial native attempt")
-    rows=I.rows("configs/p4_coupled_packet_profiles.csv");p=only(filter(r->r["label"]==label,rows))
+    profile_file in ("configs/p4_coupled_packet_profiles.csv","configs/p4_coupled_parallel_profiles.csv") || error("unregistered profile inventory")
+    parallel=profile_file=="configs/p4_coupled_parallel_profiles.csv"
+    rows=I.rows(profile_file);p=only(filter(r->r["label"]==label,rows))
+    parallel && Threads.nthreads()!=parse(Int,p["threads"]) && error("native thread count differs from registered profile")
     number(n)=parse(Float64,p[n]);integer(n)=parse(Int,p[n])
     inner=number("inner");R=number("outer");dr=number("dr");Ne=integer("exterior_intervals");dt=number("dt")
     started=time();println("initializing case=",case," profile=",label);flush(stdout)
@@ -63,13 +66,14 @@ function run(case,label,prefix)
     result=try
         C.evolve((T,r,f)->(0im,0im,0im),(u,q,f)->Z[round(Int,q/grid.dq)+1,f],(u,r,f)->(0im,0im,0im),data.ells;
             inner,outer=R,dr,exterior_intervals=Ne,dt,tspan=(t0,stop),log_coefficients=data.log_coefficients,
-            initial_memory_exterior=(u,q,k)->mem[round(Int,q/grid.dq)+1,k],tables_K=tk,tables_E=te,on_sample=sample)
+            initial_memory_exterior=(u,q,k)->mem[round(Int,q/grid.dq)+1,k],tables_K=tk,tables_E=te,on_sample=sample,parallel)
     finally
         close(waveio)
     end
     exclusive(prefix*"_final.bin") do io;serialize(io,result);end
     exclusive(prefix*"_metadata.txt") do io
         println(io,"scope=",result.scope," case=",case," profile=",label)
+        println(io,"Threads=",Threads.nthreads()," parallel_fields=",parallel)
         println(io,"steps=",result.steps," elapsed_seconds=",time()-started," Julia=",VERSION," MPFR=",Base.MPFR.version())
         println(io,"initial_constraint=",initial_constraint," log_coefficients=",data.log_coefficients)
         for key in propertynames(result.diagnostics);println(io,key,"=",getproperty(result.diagnostics,key));end
@@ -77,5 +81,5 @@ function run(case,label,prefix)
     end
     println("completed ",case," ",label," steps=",result.steps," elapsed=",time()-started);flush(stdout)
 end
-length(ARGS)==3 || error("usage: case profile output_prefix")
+length(ARGS) in (3,4) || error("usage: case profile output_prefix [registered_profile_inventory]")
 run(ARGS...)

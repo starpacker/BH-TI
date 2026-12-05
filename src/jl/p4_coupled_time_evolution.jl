@@ -24,6 +24,16 @@ struct State
 end
 arrays(s::State)=(s.wave,s.exterior,s.filter,s.zeta,s.memory_K,s.memory_E)
 blank(s::State)=State((similar(a) for a in arrays(s))...)
+function foreach_field(fn,indices,parallel)
+    if parallel && Threads.nthreads()>1
+        Threads.@threads for k in eachindex(indices)
+            fn(indices[k])
+        end
+    else
+        for k in indices;fn(k);end
+    end
+    nothing
+end
 function stage!(out,base,k,h)
     for (d,a,b) in zip(arrays(out),arrays(base),arrays(k));@. d=a+h*b;end
 end
@@ -33,11 +43,15 @@ end
 function evolve(initial_wave,initial_exterior,history_value,parent_ells;
                 inner,outer,dr,exterior_intervals,dt,tspan,log_coefficients=zeros(ComplexF64,24),
                 initial_memory_exterior=(u,q,k)->0im,tables_K=nothing,tables_E=nothing,
-                physical_sources=true,forcing_KS=nothing,forcing_exterior=nothing,on_sample=nothing)
+                physical_sources=true,forcing_KS=nothing,forcing_exterior=nothing,on_sample=nothing,parallel=false)
     length(parent_ells)==3 && all(l->l in (2,4),parent_ells) || throw(ArgumentError("three audited parent multipoles required"))
     length(log_coefficients)==24 && all(isfinite,log_coefficients) || throw(ArgumentError("all static source-derived counters required"))
     inner<2<outer && dr>0 && 0<dt<=.2dr || throw(ArgumentError("invalid coupled interior grid"))
     physical_sources && (!all(iszero,log_coefficients[1:21]) || forcing_KS!==nothing || forcing_exterior!==nothing) && throw(ArgumentError("physical parents have no free log/forcing data"))
+    parallel isa Bool || throw(ArgumentError("parallel field execution must be explicitly boolean"))
+    # Manufactured callbacks share scratch forcing arrays. Keep that branch
+    # serial; the complete physical branch uses disjoint output columns.
+    parallel=parallel && physical_sources
     N=round(Int,(outer-inner)/dr)+1;N>=8 && abs((N-1)*dr-(outer-inner))<1e-10 || throw(ArgumentError("inexact coupled endpoints"))
     t,stop=Float64.(tspan);stop>t || throw(ArgumentError("invalid coupled interval"))
     r=collect(range(Float64(inner),Float64(outer);length=N));g2=CE.ExteriorGrid(1/outer,exterior_intervals,2);g4=CE.ExteriorGrid(1/outer,exterior_intervals,4)
@@ -91,7 +105,7 @@ function evolve(initial_wave,initial_exterior,history_value,parent_ells;
         end
     end
     function exterior_rhs!(dw,s,time)
-        for f in 1:21
+        foreach_field(1:21,parallel) do f
             source=zeroE
             if forcing_exterior!==nothing
                 for j in 1:Q;forceE[j]=forcing_exterior(time+off,q[j],f);end
@@ -101,11 +115,11 @@ function evolve(initial_wave,initial_exterior,history_value,parent_ells;
         end
         if physical_sources
             fill_exterior_parents!(s)
-            for k in 1:3
+            foreach_field(1:3,parallel) do k
                 i,j=PAIRS[k];CS.evaluate!(view(C0E,:,k),view(C1E,:,k),tables_E[k],parent_E[i],parent_E[j])
             end
         else;fill!(C0E,0);fill!(C1E,0);end
-        for k in 1:3
+        foreach_field(1:3,parallel) do k
             f=21+k;@views @. SE[:,k]=C0E[:,k]+s.memory_E[:,k]
             if forcing_exterior!==nothing
                 for j in 1:Q;SE[j,k]+=forcing_exterior(time+off,q[j],f);end
@@ -115,7 +129,7 @@ function evolve(initial_wave,initial_exterior,history_value,parent_ells;
     end
     function rhs!(out,s,time,measure=false)
         project!(s);pad!(s,time)
-        for f in 1:21
+        foreach_field(1:21,parallel) do f
             source=nothing
             if forcing_KS!==nothing
                 for j in 1:N;forceK[j]=forcing_KS(time,r[j],f);end
@@ -137,11 +151,11 @@ function evolve(initial_wave,initial_exterior,history_value,parent_ells;
                     parent_K[p][j,CS.slot(1,k)]=s.zeta[j,f]
                 end
             end
-            for k in 1:3
+            foreach_field(1:3,parallel) do k
                 i,j=PAIRS[k];CS.evaluate!(view(C0K,:,k),view(C1K,:,k),tables_K[k],parent_K[i],parent_K[j])
             end
         else;fill!(C0K,0);fill!(C1K,0);end
-        for k in 1:3
+        foreach_field(1:3,parallel) do k
             f=21+k;@views @. SK[:,k]=C0K[:,k]+s.memory_K[:,k]
             if forcing_KS!==nothing
                 for j in 1:N;SK[j,k]+=forcing_KS(time,r[j],f);end
@@ -170,11 +184,11 @@ function evolve(initial_wave,initial_exterior,history_value,parent_ells;
     end
     function accepted_fields!(s,time)
         project!(s);exterior_rhs!(accepted_dw,s,time)
-        for f in 1:24
+        foreach_field(1:24,parallel) do f
             piR=(s.wave[end,2,f]+cR*s.wave[end,3,f])/(1+cR)
             CE.recover!(view(Pi,:,f),view(accepted_dw,:,f),grids[f],piR)
             for a in 1:3
-                first=starts[a];phi=sum(weights[a,k]*Phi[first+k-1,f] for k in 1:6);pi=sum(weights[a,k]*Pi[first+k-1,f] for k in 1:6);Z=sum(weights[a,k]*s.exterior[first+k-1,f] for k in 1:6)
+                first_index=starts[a];phi=sum(weights[a,k]*Phi[first_index+k-1,f] for k in 1:6);pi=sum(weights[a,k]*Pi[first_index+k-1,f] for k in 1:6);Z=sum(weights[a,k]*s.exterior[first_index+k-1,f] for k in 1:6)
                 c=(rg[a]-2)/(rg[a]+2);q2W=CE.physical_q2W(qg[a],1/outer,Z,A[f]);pos=9(f-1)+3a
                 record[pos-2]=phi;record[pos-1]=-c*q2W;record[pos]=(1+1/c)*pi+q2W
             end

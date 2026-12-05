@@ -275,3 +275,16 @@ All54 original attempts already exist and must not be overwritten. For a fresh d
 ## Coupled quadratic packet candidate (2026-12-05 progress)
 
 Use reports/phase_04/COUPLED_TIME_COMPONENT.md for current native launch, complete-clock admission and independent FD reference commands. Profiles were committed before execution at5461d8d7af89e2574d926060d83e8a18bc9e0a0c andde98fb7e379e32d4083805509981221a07c25654. Complete raw candidate runs are not a P4.5 PASS. Preserve every partial output and choose an unused prefix. No held-out nonlinear residue is authorized.
+
+
+## Current complete-source packet refinements and complex child references
+
+The full update and limitations are in reports/phase_04/COUPLED_PACKET_REFINEMENT_PROGRESS.md. Existing raw prefixes are immutable; use new output paths for any reproduction. These commands only reanalyze completed actual data:
+
+```bash
+PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 src/p4_coupled_packet_analysis.py data/raw/p4/coupled_packet_T2_fine_attempt1 --out /tmp/bhti-fresh-T2-fine-analysis.json
+PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 src/p4_packet_reference_analysis.py data/raw/p4/packet_fd_children_T2_fine_attempt1 --td data/raw/p4/coupled_packet_T2_fine_attempt1 --cyclic data/raw/p4/packet_fd_T2_fine_attempt2 --out /tmp/bhti-fresh-T2-fine-comparison.json
+python3 data/raw/p4/radial_coefficient_integrability/reproduce.py --out /tmp/bhti-fresh-radial-coefficients
+```
+
+Replace T2 by T1 for the second original case. Actual child source production uses p4_packet_fd_jobs.py with --children and an unused prefix; its source grids were committed before source evaluation at0754b7d. Optional field-parallel profiles were preregistered separately atf1fc295; the original5461d8d serial profile remains unchanged. Execution-mode equivalence is bitwise at the completed threaded-medium case; no speedup or refinement gate is inferred. The child-reference review's redundant raw overlap/Ain admission join is a documented deferred Minor; all genuine saved nodes pass that stronger relation independently. No new final Phase4 checkpoint is claimed by this progress documentation.

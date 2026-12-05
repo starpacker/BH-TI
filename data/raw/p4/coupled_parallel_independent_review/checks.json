@@ -1,0 +1,57 @@
+{
+  "status": "PARALLEL_PROFILE_AND_BACKWARD_ADMISSION_CHECKS_PASS",
+  "legacy_records": [
+    {
+      "prefix": "coupled_packet_T1_coarse_attempt1",
+      "gamma3": -3.390150638885079e-05,
+      "rows": 12225,
+      "accepted": true
+    },
+    {
+      "prefix": "coupled_packet_T1_medium_attempt1",
+      "gamma3": 2.471636731424194e-06,
+      "rows": 24449,
+      "accepted": true
+    },
+    {
+      "prefix": "coupled_packet_T2_coarse_attempt1",
+      "gamma3": 8.372594338304376e-05,
+      "rows": 12225,
+      "accepted": true
+    },
+    {
+      "prefix": "coupled_packet_T2_medium_attempt1",
+      "gamma3": 0.0001378382568434155,
+      "rows": 24449,
+      "accepted": true
+    }
+  ],
+  "unchanged_original_profiles": true,
+  "threaded_medium_geometry_matches_legacy": true,
+  "original_control_geometries_preserved": true,
+  "refined64": "dr/dt halves, exterior intervals doubles relative to serialfine",
+  "actual_parallel_claim_archive_inputs": 43,
+  "synthetic_rejections": [
+    {
+      "fixture": "missing_extra_map",
+      "rejected": true,
+      "reason": "complete scientific input map required"
+    },
+    {
+      "fixture": "wrong_profile_argument",
+      "rejected": true,
+      "reason": "complete scientific input map required"
+    },
+    {
+      "fixture": "wrong_recorded_threads",
+      "rejected": true,
+      "reason": "registered parallel runtime environment mismatch"
+    },
+    {
+      "fixture": "wrong_native_threads",
+      "rejected": true,
+      "reason": "native parallel execution metadata missing"
+    }
+  ],
+  "scope": "No physical parallel result inferred before terminal completion"
+}

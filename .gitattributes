@@ -25,3 +25,8 @@ data/raw/p4/packet_fd_source_versions/*.csv whitespace=cr-at-eol
 data/raw/p4/coupled_initial_data_constructor_failure.log -whitespace
 data/raw/p4/coupled_time_component_review/**/*.log -whitespace
 data/raw/p4/packet_fd_component_review/**/*.log -whitespace
+
+# Preserve new scoped review and expected concurrency diagnostics verbatim.
+data/raw/p4/coupled_parallel*.log -whitespace
+data/raw/p4/coupled_parallel_independent_review/**/*.log -whitespace
+data/raw/p4/packet_child_reference_independent_review/**/*.log -whitespace

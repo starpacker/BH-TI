@@ -1,5 +1,7 @@
 # Current Phase4 progress — 2026-12-05
 
+Current refinement update: both independent complete-source packets now finish coarse/medium/fine, plus all eight initial controls. Nine complex child coefficients per case have direct full-source FD references. Medium/fine Gamma changes still fail the original1% criterion; refined64 and boundary/time controls remain live. See COUPLED_PACKET_REFINEMENT_PROGRESS.md. Phase4 remains NOT_MET; no physical gate is promoted.
+
 Complete-source coupled quadratic time evolution is executed for T2/T1 at coarse and medium. T2 medium Gamma3=1.378382568e-4 versus independent FD coarse1.399529856e-4; T1 medium2.471636731e-6 versus3.681458219e-6. These preliminary comparisons do not close P4.5. Fine/controls, complex child coefficients and full error budgets remain open. See COUPLED_TIME_COMPONENT.md and the two new scoped reviews/responses. P4.2/P4.3 remain PASS; Phase4 target NOT_MET, no final tag or Phase5.
 
 The dated preparation narrative below is retained as history; current gate status is gates.json and the component report.

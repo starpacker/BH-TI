@@ -1,0 +1,1497 @@
+FUNCTION #evolve#3
+CodeInfo(
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:47 within `unknown scope`
+1 ───         nothing
+│             parallel@_124 = parallel@_16
+│             Core.NewvarNode(:(@_22))
+│             Core.NewvarNode(:(#11))
+│             Core.NewvarNode(:(#10))
+│             Core.NewvarNode(:(#7))
+│             Core.NewvarNode(:(@_26))
+│             Core.NewvarNode(:(#6))
+│             Core.NewvarNode(:(@_28))
+│             Core.NewvarNode(:(@_29))
+│             Core.NewvarNode(:(@_30))
+│             Core.NewvarNode(:(@_31))
+│             Core.NewvarNode(:(#5))
+│             Core.NewvarNode(:(@_33))
+│             Core.NewvarNode(:(#4))
+│             Core.NewvarNode(:(scope))
+│             Core.NewvarNode(:(steps))
+│             Core.NewvarNode(:(k4))
+│             Core.NewvarNode(:(k3))
+│             Core.NewvarNode(:(k2))
+│             Core.NewvarNode(:(k1))
+│             Core.NewvarNode(:(stage))
+│             Core.NewvarNode(:(parent_PiChi0))
+│             Core.NewvarNode(:(child_Phi))
+│             Core.NewvarNode(:(child_news))
+│             Core.NewvarNode(:(parent_news))
+│             Core.NewvarNode(:(times))
+│             Core.NewvarNode(:(first))
+│             Core.NewvarNode(:(accepted_fields!))
+│             Core.NewvarNode(:(rhs!))
+│             Core.NewvarNode(:(exterior_rhs!))
+│             Core.NewvarNode(:(fill_exterior_parents!))
+│             Core.NewvarNode(:(pad!))
+│             Core.NewvarNode(:(project!))
+│             Core.NewvarNode(:(diagnostics))
+│             Core.NewvarNode(:(forceE))
+│             Core.NewvarNode(:(forceK))
+│             Core.NewvarNode(:(zeroE))
+│             Core.NewvarNode(:(SE))
+│             Core.NewvarNode(:(SK))
+│             Core.NewvarNode(:(C1E))
+│             Core.NewvarNode(:(C0E))
+│             Core.NewvarNode(:(C1K))
+│             Core.NewvarNode(:(C0K))
+│             Core.NewvarNode(:(parent_E))
+│             Core.NewvarNode(:(parent_K))
+│             Core.NewvarNode(:(accepted_dw))
+│             Core.NewvarNode(:(Pi))
+│             Core.NewvarNode(:(Phi))
+│             Core.NewvarNode(:(E))
+│             Core.NewvarNode(:(Yr))
+│             Core.NewvarNode(:(py))
+│             Core.NewvarNode(:(px))
+│             Core.NewvarNode(:(query))
+│             Core.NewvarNode(:(record))
+│             Core.NewvarNode(:(history))
+│             Core.NewvarNode(:(capacity))
+│             Core.NewvarNode(:(weights))
+│             Core.NewvarNode(:(starts))
+│             Core.NewvarNode(:(delays))
+│             Core.NewvarNode(:(qg))
+│             Core.NewvarNode(:(rg))
+│             Core.NewvarNode(:(state))
+│             Core.NewvarNode(:(u0))
+│             Core.NewvarNode(:(off))
+│             Core.NewvarNode(:(cR))
+│             Core.NewvarNode(:(A))
+│             Core.NewvarNode(:(grids))
+│             Core.NewvarNode(:(ells))
+│             Core.NewvarNode(:(Q))
+│             Core.NewvarNode(:(q))
+│             Core.NewvarNode(:(g4))
+│             Core.NewvarNode(:(g2))
+│             Core.NewvarNode(:(r))
+│             Core.NewvarNode(:(stop))
+│             Core.NewvarNode(:(t))
+│             Core.NewvarNode(:(N))
+│     %78   = Main.P4CoupledTimeEvolution.:(==)
+│     %79   = Main.P4CoupledTimeEvolution.length
+│     %80   =   dynamic (%79)(parent_ells)
+│     %81   =   dynamic (%78)(%80, 3)
+└────         goto #3 if not %81
+2 ─── %83   = Main.P4CoupledTimeEvolution.all
+│     %84   = Main.P4CoupledTimeEvolution.:(var"#31#32")
+│             #4 = %new(%84)
+│     %86   = #4
+│             @_125 = (%83)(%86, parent_ells)
+└────         goto #4
+3 ───         @_125 = false
+4 ┄── %90   = @_125
+└────         goto #6 if not %90
+5 ───         goto #7
+6 ─── %93   = Main.P4CoupledTimeEvolution.throw
+│     %94   = Main.P4CoupledTimeEvolution.ArgumentError
+│     %95   =   dynamic (%94)("three audited parent multipoles required")
+└────           dynamic (%93)(%95)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:48 within `unknown scope`
+7 ┄── %97   = Main.P4CoupledTimeEvolution.:(==)
+│     %98   = Main.P4CoupledTimeEvolution.length
+│     %99   =   dynamic (%98)(log_coefficients)
+│     %100  =   dynamic (%97)(%99, 24)
+└────         goto #9 if not %100
+8 ─── %102  = Main.P4CoupledTimeEvolution.all
+│     %103  = Main.P4CoupledTimeEvolution.isfinite
+│             @_126 = (%102)(%103, log_coefficients)
+└────         goto #10
+9 ───         @_126 = false
+10 ┄─ %107  = @_126
+└────         goto #12 if not %107
+11 ──         goto #13
+12 ── %110  = Main.P4CoupledTimeEvolution.throw
+│     %111  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %112  =   dynamic (%111)("all static source-derived counters required")
+└────           dynamic (%110)(%112)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:49 within `unknown scope`
+13 ┄─ %114  = Main.P4CoupledTimeEvolution.:<
+│     %115  =   dynamic (%114)(inner, 2)
+└────         goto #15 if not %115
+14 ── %117  = Main.P4CoupledTimeEvolution.:<
+│             @_127 = (%117)(2, outer)
+└────         goto #16
+15 ──         @_127 = false
+16 ┄─ %121  = @_127
+└────         goto #24 if not %121
+17 ── %123  = Main.P4CoupledTimeEvolution.:>
+│     %124  =   dynamic (%123)(dr, 0)
+└────         goto #22 if not %124
+18 ── %126  = Main.P4CoupledTimeEvolution.:<
+│     %127  =   dynamic (%126)(0, dt)
+└────         goto #20 if not %127
+19 ── %129  = Main.P4CoupledTimeEvolution.:<=
+│     %130  = Main.P4CoupledTimeEvolution.:*
+│     %131  =   dynamic (%130)(0.2, dr)
+│             @_130 = (%129)(dt, %131)
+└────         goto #21
+20 ──         @_130 = false
+21 ┄─ %135  = @_130
+│             @_129 = %135
+└────         goto #23
+22 ──         @_129 = false
+23 ┄─ %139  = @_129
+│             @_128 = %139
+└────         goto #25
+24 ──         @_128 = false
+25 ┄─ %143  = @_128
+└────         goto #27 if not %143
+26 ──         goto #28
+27 ── %146  = Main.P4CoupledTimeEvolution.throw
+│     %147  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %148  =   dynamic (%147)("invalid coupled interior grid")
+└────           dynamic (%146)(%148)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:50 within `unknown scope`
+28 ┄─         goto #36 if not physical_sources
+29 ── %151  = Main.P4CoupledTimeEvolution.:!
+│     %152  = Main.P4CoupledTimeEvolution.all
+│     %153  = Main.P4CoupledTimeEvolution.iszero
+│     %154  = Main.P4CoupledTimeEvolution.:(:)
+│     %155  =   dynamic (%154)(1, 21)
+│     %156  =   dynamic Base.getindex(log_coefficients, %155)
+│     %157  =   dynamic (%152)(%153, %156)
+│     %158  =   dynamic (%151)(%157)
+└────         goto #31 if not %158
+30 ──         goto #34
+31 ── %161  = Main.P4CoupledTimeEvolution.:!==
+│     %162  = Main.P4CoupledTimeEvolution.nothing
+│     %163  =   dynamic (%161)(forcing_KS, %162)
+└────         goto #33 if not %163
+32 ──         goto #34
+33 ── %166  = Main.P4CoupledTimeEvolution.:!==
+│     %167  = Main.P4CoupledTimeEvolution.nothing
+│     %168  =   dynamic (%166)(forcing_exterior, %167)
+└────         goto #35 if not %168
+34 ┄─ %170  = Main.P4CoupledTimeEvolution.throw
+│     %171  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %172  =   dynamic (%171)("physical parents have no free log/forcing data")
+│               dynamic (%170)(%172)
+└────         goto #35
+35 ┄─         goto #36
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:51 within `unknown scope`
+36 ┄─ %176  = Main.P4CoupledTimeEvolution.isa
+│     %177  = parallel@_124
+│     %178  = Main.P4CoupledTimeEvolution.Bool
+│     %179  =   dynamic (%176)(%177, %178)
+└────         goto #38 if not %179
+37 ──         goto #39
+38 ── %182  = Main.P4CoupledTimeEvolution.throw
+│     %183  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %184  =   dynamic (%183)("parallel field execution must be explicitly boolean")
+└────           dynamic (%182)(%184)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:54 within `unknown scope`
+39 ┄─ %186  = parallel@_124
+└────         goto #41 if not %186
+40 ── %188  = physical_sources
+│             @_131 = %188
+└────         goto #42
+41 ──         @_131 = false
+42 ┄─ %192  = @_131
+│             parallel@_124 = %192
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:55 within `unknown scope`
+│     %194  = Main.P4CoupledTimeEvolution.:+
+│     %195  = Main.P4CoupledTimeEvolution.round
+│     %196  = Main.P4CoupledTimeEvolution.Int
+│     %197  = Main.P4CoupledTimeEvolution.:/
+│     %198  = Main.P4CoupledTimeEvolution.:-
+│     %199  =   dynamic (%198)(outer, inner)
+│     %200  =   dynamic (%197)(%199, dr)
+│     %201  =   dynamic (%195)(%196, %200)
+│             N = (%194)(%201, 1)
+│     %203  = Main.P4CoupledTimeEvolution.:>=
+│     %204  = N
+│     %205  =   dynamic (%203)(%204, 8)
+└────         goto #44 if not %205
+43 ── %207  = Main.P4CoupledTimeEvolution.:<
+│     %208  = Main.P4CoupledTimeEvolution.abs
+│     %209  = Main.P4CoupledTimeEvolution.:-
+│     %210  = Main.P4CoupledTimeEvolution.:*
+│     %211  = Main.P4CoupledTimeEvolution.:-
+│     %212  = N
+│     %213  =   dynamic (%211)(%212, 1)
+│     %214  =   dynamic (%210)(%213, dr)
+│     %215  = Main.P4CoupledTimeEvolution.:-
+│     %216  =   dynamic (%215)(outer, inner)
+│     %217  =   dynamic (%209)(%214, %216)
+│     %218  =   dynamic (%208)(%217)
+│             @_132 = (%207)(%218, 1.0e-10)
+└────         goto #45
+44 ──         @_132 = false
+45 ┄─ %222  = @_132
+└────         goto #47 if not %222
+46 ──         goto #48
+47 ── %225  = Main.P4CoupledTimeEvolution.throw
+│     %226  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %227  =   dynamic (%226)("inexact coupled endpoints")
+└────           dynamic (%225)(%227)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:56 within `unknown scope`
+48 ┄─ %229  = Main.P4CoupledTimeEvolution.Float64
+│     %230  =   dynamic Base.broadcasted(%229, tspan)
+│     %231  =   dynamic Base.materialize(%230)
+│     %232  =   dynamic Base.indexed_iterate(%231, 1)
+│             t = Core.getfield(%232, 1)
+│             @_33 = Core.getfield(%232, 2)
+│     %235  = @_33
+│     %236  =   dynamic Base.indexed_iterate(%231, 2, %235)
+│             stop = Core.getfield(%236, 1)
+│     %238  = Main.P4CoupledTimeEvolution.:>
+│     %239  = stop
+│     %240  = t
+│     %241  =   dynamic (%238)(%239, %240)
+└────         goto #50 if not %241
+49 ──         goto #51
+50 ── %244  = Main.P4CoupledTimeEvolution.throw
+│     %245  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %246  =   dynamic (%245)("invalid coupled interval")
+└────           dynamic (%244)(%246)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:57 within `unknown scope`
+51 ┄─ %248  = Main.P4CoupledTimeEvolution.collect
+│     %249  = Main.P4CoupledTimeEvolution.Float64
+│     %250  =   dynamic (%249)(inner)
+│     %251  = Main.P4CoupledTimeEvolution.Float64
+│     %252  =   dynamic (%251)(outer)
+│     %253  = (:length,)
+│     %254  =   builtin Core.apply_type(Core.NamedTuple, %253)
+│     %255  = N
+│     %256  =   builtin Core.tuple(%255)
+│     %257  =   dynamic (%254)(%256)
+│     %258  = Main.P4CoupledTimeEvolution.range
+│     %259  =   dynamic Core.kwcall(%257, %258, %250, %252)
+│             r = (%248)(%259)
+│     %261  = Main.P4CoupledTimeEvolution.CE
+│     %262  =   dynamic Base.getproperty(%261, :ExteriorGrid)
+│     %263  = Main.P4CoupledTimeEvolution.:/
+│     %264  =   dynamic (%263)(1, outer)
+│             g2 = (%262)(%264, exterior_intervals, 2)
+│     %266  = Main.P4CoupledTimeEvolution.CE
+│     %267  =   dynamic Base.getproperty(%266, :ExteriorGrid)
+│     %268  = Main.P4CoupledTimeEvolution.:/
+│     %269  =   dynamic (%268)(1, outer)
+│             g4 = (%267)(%269, exterior_intervals, 4)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:58 within `unknown scope`
+│     %271  = g2
+│             q = Base.getproperty(%271, :q)
+│     %273  = Main.P4CoupledTimeEvolution.length
+│     %274  = q
+│             Q = (%273)(%274)
+│     %276  = Main.P4CoupledTimeEvolution.vcat
+│     %277  = (:inner,)
+│     %278  =   builtin Core.apply_type(Core.NamedTuple, %277)
+│     %279  =   builtin Core.tuple(7)
+│     %280  =   dynamic (%278)(%279)
+│     %281  = Main.P4CoupledTimeEvolution.repeat
+│     %282  = Main.P4CoupledTimeEvolution.Int
+│     %283  =   dynamic Base.broadcasted(%282, parent_ells)
+│     %284  =   dynamic Base.materialize(%283)
+│     %285  =   dynamic Core.kwcall(%280, %281, %284)
+│     %286  = Main.P4CoupledTimeEvolution.Int
+│     %287  =   dynamic Base.broadcasted(%286, parent_ells)
+│     %288  =   dynamic Base.materialize(%287)
+│             ells = (%276)(%285, %288)
+│     %290  = Main.P4CoupledTimeEvolution.:(var"#33#34")
+│     %291  = g4
+│     %292  =   dynamic Core._typeof_captured_variable(%291)
+│     %293  = g2
+│     %294  =   dynamic Core._typeof_captured_variable(%293)
+│     %295  =   builtin Core.apply_type(%290, %292, %294)
+│     %296  = g4
+│     %297  = g2
+│             #5 = %new(%295, %296, %297)
+│     %299  = #5
+│     %300  = ells
+│     %301  =   dynamic Base.Generator(%299, %300)
+│             grids = Base.collect(%301)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:59 within `unknown scope`
+│     %303  = Main.P4CoupledTimeEvolution.:<=
+│     %304  = Main.P4CoupledTimeEvolution.:/
+│     %305  = Main.P4CoupledTimeEvolution.:*
+│     %306  = Main.P4CoupledTimeEvolution.maximum
+│     %307  = Main.P4CoupledTimeEvolution.:/
+│     %308  = Main.P4CoupledTimeEvolution.:*
+│     %309  = Main.P4CoupledTimeEvolution.:-
+│     %310  = Main.P4CoupledTimeEvolution.:*
+│     %311  = q
+│     %312  =   dynamic (%310)(2, %311)
+│     %313  =   dynamic Base.broadcasted(%309, 1, %312)
+│     %314  = Main.P4CoupledTimeEvolution.:^
+│     %315  = q
+│     %316  =   builtin Core.apply_type(Base.Val, 2)
+│     %317  =   dynamic (%316)()
+│     %318  =   dynamic Base.broadcasted(Base.literal_pow, %314, %315, %317)
+│     %319  =   dynamic Base.broadcasted(%308, %313, %318)
+│     %320  =   dynamic Base.materialize(%319)
+│     %321  =   dynamic (%307)(%320, 2)
+│     %322  =   dynamic (%306)(%321)
+│     %323  =   dynamic (%305)(dt, %322)
+│     %324  = g2
+│     %325  =   dynamic Base.getproperty(%324, :dq)
+│     %326  =   dynamic (%304)(%323, %325)
+│     %327  =   dynamic (%303)(%326, 0.5)
+└────         goto #53 if not %327
+52 ──         goto #54
+53 ── %330  = Main.P4CoupledTimeEvolution.throw
+│     %331  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %332  =   dynamic (%331)("coupled exterior CFL exceeds validated domain")
+└────           dynamic (%330)(%332)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:60 within `unknown scope`
+54 ┄─ %334  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %335  =   dynamic Base.broadcasted(%334, log_coefficients)
+│             A = Base.materialize(%335)
+│     %337  = Main.P4CoupledTimeEvolution.:/
+│     %338  = Main.P4CoupledTimeEvolution.:-
+│     %339  =   dynamic (%338)(outer, 2)
+│     %340  = Main.P4CoupledTimeEvolution.:+
+│     %341  =   dynamic (%340)(outer, 2)
+│             cR = (%337)(%339, %341)
+│     %343  = Main.P4CoupledTimeEvolution.M
+│     %344  =   dynamic Base.getproperty(%343, :offset)
+│             off = (%344)(outer)
+│     %346  = Main.P4CoupledTimeEvolution.:+
+│     %347  = t
+│     %348  = off
+│             u0 = (%346)(%347, %348)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:61 within `unknown scope`
+└────         goto #91 if not physical_sources
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:62 within `unknown scope`
+55 ── %351  = Main.P4CoupledTimeEvolution.:!==
+│     %352  = Main.P4CoupledTimeEvolution.nothing
+│     %353  =   dynamic (%351)(tables_K, %352)
+└────         goto #63 if not %353
+56 ── %355  = Main.P4CoupledTimeEvolution.:!==
+│     %356  = Main.P4CoupledTimeEvolution.nothing
+│     %357  =   dynamic (%355)(tables_E, %356)
+└────         goto #61 if not %357
+57 ── %359  = Main.P4CoupledTimeEvolution.length
+│     %360  =   dynamic (%359)(tables_E)
+│     %361  = Main.P4CoupledTimeEvolution.:(==)
+│     %362  = Main.P4CoupledTimeEvolution.length
+│     %363  =   dynamic (%362)(tables_K)
+│     %364  =   dynamic (%361)(%363, %360)
+└────         goto #59 if not %364
+58 ── %366  = Main.P4CoupledTimeEvolution.:(==)
+│             @_135 = (%366)(%360, 3)
+└────         goto #60
+59 ──         @_135 = false
+60 ┄─ %370  = @_135
+│             @_134 = %370
+└────         goto #62
+61 ──         @_134 = false
+62 ┄─ %374  = @_134
+│             @_133 = %374
+└────         goto #64
+63 ──         @_133 = false
+64 ┄─ %378  = @_133
+└────         goto #66 if not %378
+65 ──         goto #67
+66 ── %381  = Main.P4CoupledTimeEvolution.throw
+│     %382  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %383  =   dynamic (%382)("complete coupled source tables missing")
+└────           dynamic (%381)(%383)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:63 within `unknown scope`
+67 ┄─ %385  = Main.P4CoupledTimeEvolution.:(:)
+│     %386  =   dynamic (%385)(1, 3)
+│             @_31 = Base.iterate(%386)
+│     %388  = @_31
+│     %389  =   builtin %388 === nothing
+│     %390  =   dynamic Base.not_int(%389)
+└────         goto #91 if not %390
+68 ┄─ %392  = @_31
+│             k@_98 = Core.getfield(%392, 1)
+│     %394  =   builtin Core.getfield(%392, 2)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:64 within `unknown scope`
+│     %395  = Main.P4CoupledTimeEvolution.PAIRS
+│     %396  = k@_98
+│     %397  =   dynamic Base.getindex(%395, %396)
+│     %398  =   dynamic Base.indexed_iterate(%397, 1)
+│             i = Core.getfield(%398, 1)
+│             @_97 = Core.getfield(%398, 2)
+│     %401  = @_97
+│     %402  =   dynamic Base.indexed_iterate(%397, 2, %401)
+│             j@_100 = Core.getfield(%402, 1)
+│     %404  = i
+│     %405  =   dynamic Base.getindex(parent_ells, %404)
+│     %406  = j@_100
+│     %407  =   dynamic Base.getindex(parent_ells, %406)
+│     %408  = k@_98
+│     %409  =   dynamic Base.getindex(parent_ells, %408)
+│             expected = Core.tuple(%405, %407, %409)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:65 within `unknown scope`
+│     %411  = Main.P4CoupledTimeEvolution.:(==)
+│     %412  = k@_98
+│     %413  =   dynamic Base.getindex(tables_K, %412)
+│     %414  =   dynamic Base.getproperty(%413, :inventory)
+│     %415  =   dynamic Base.getproperty(%414, :domain)
+│     %416  =   dynamic (%411)(%415, :KS)
+└────         goto #76 if not %416
+69 ── %418  = Main.P4CoupledTimeEvolution.:(==)
+│     %419  = k@_98
+│     %420  =   dynamic Base.getindex(tables_E, %419)
+│     %421  =   dynamic Base.getproperty(%420, :inventory)
+│     %422  =   dynamic Base.getproperty(%421, :domain)
+│     %423  =   dynamic (%418)(%422, :EXTERIOR)
+└────         goto #74 if not %423
+70 ── %425  = k@_98
+│     %426  =   dynamic Base.getindex(tables_E, %425)
+│     %427  =   dynamic Base.getproperty(%426, :inventory)
+│     %428  =   dynamic Base.getproperty(%427, :angles)
+│     %429  = Main.P4CoupledTimeEvolution.:(==)
+│     %430  = k@_98
+│     %431  =   dynamic Base.getindex(tables_K, %430)
+│     %432  =   dynamic Base.getproperty(%431, :inventory)
+│     %433  =   dynamic Base.getproperty(%432, :angles)
+│     %434  =   dynamic (%429)(%433, %428)
+└────         goto #72 if not %434
+71 ── %436  = Main.P4CoupledTimeEvolution.:(==)
+│     %437  = expected
+│             @_138 = (%436)(%428, %437)
+└────         goto #73
+72 ──         @_138 = false
+73 ┄─ %441  = @_138
+│             @_137 = %441
+└────         goto #75
+74 ──         @_137 = false
+75 ┄─ %445  = @_137
+│             @_136 = %445
+└────         goto #77
+76 ──         @_136 = false
+77 ┄─ %449  = @_136
+└────         goto #79 if not %449
+78 ──         goto #80
+79 ── %452  = Main.P4CoupledTimeEvolution.throw
+│     %453  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %454  =   dynamic (%453)("coupled source coordinates/angles mismatch")
+└────           dynamic (%452)(%454)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:66 within `unknown scope`
+80 ┄─ %456  = Main.P4CoupledTimeEvolution.:(==)
+│     %457  = k@_98
+│     %458  =   dynamic Base.getindex(tables_K, %457)
+│     %459  =   dynamic Base.getproperty(%458, :coordinates)
+│     %460  = r
+│     %461  =   dynamic (%456)(%459, %460)
+└────         goto #82 if not %461
+81 ── %463  = Main.P4CoupledTimeEvolution.:(==)
+│     %464  = k@_98
+│     %465  =   dynamic Base.getindex(tables_E, %464)
+│     %466  =   dynamic Base.getproperty(%465, :coordinates)
+│     %467  = q
+│             @_139 = (%463)(%466, %467)
+└────         goto #83
+82 ──         @_139 = false
+83 ┄─ %471  = @_139
+└────         goto #85 if not %471
+84 ──         goto #86
+85 ── %474  = Main.P4CoupledTimeEvolution.throw
+│     %475  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %476  =   dynamic (%475)("coupled source tables on wrong grid")
+└────           dynamic (%474)(%476)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:67 within `unknown scope`
+86 ┄─ %478  = Main.P4CoupledTimeEvolution.:(==)
+│     %479  = k@_98
+│     %480  =   dynamic Base.getindex(tables_K, %479)
+│     %481  =   dynamic Base.getproperty(%480, :angular_factor)
+│     %482  = k@_98
+│     %483  =   dynamic Base.getindex(tables_E, %482)
+│     %484  =   dynamic Base.getproperty(%483, :angular_factor)
+│     %485  =   dynamic (%478)(%481, %484)
+└────         goto #88 if not %485
+87 ──         goto #89
+88 ── %488  = Main.P4CoupledTimeEvolution.throw
+│     %489  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %490  =   dynamic (%489)("coupled angular normalization mismatch")
+└────           dynamic (%488)(%490)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:68 within `unknown scope`
+89 ┄─         @_31 = Base.iterate(%386, %394)
+│     %493  = @_31
+│     %494  =   builtin %493 === nothing
+│     %495  =   dynamic Base.not_int(%494)
+└────         goto #91 if not %495
+90 ──         goto #68
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:70 within `unknown scope`
+91 ┄─ %498  = Main.P4CoupledTimeEvolution.State
+│     %499  = Main.P4CoupledTimeEvolution.zeros
+│     %500  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %501  = N
+│     %502  =   dynamic (%499)(%500, %501, 3, 24)
+│     %503  = Main.P4CoupledTimeEvolution.zeros
+│     %504  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %505  = Q
+│     %506  =   dynamic (%503)(%504, %505, 24)
+│     %507  = Main.P4CoupledTimeEvolution.zeros
+│     %508  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %509  = N
+│     %510  =   dynamic (%507)(%508, %509, 21)
+│     %511  = Main.P4CoupledTimeEvolution.zeros
+│     %512  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %513  = N
+│     %514  =   dynamic (%511)(%512, %513, 21)
+│     %515  = Main.P4CoupledTimeEvolution.zeros
+│     %516  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %517  = N
+│     %518  =   dynamic (%515)(%516, %517, 3)
+│     %519  = Main.P4CoupledTimeEvolution.zeros
+│     %520  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %521  = Q
+│     %522  =   dynamic (%519)(%520, %521, 3)
+│             state = (%498)(%502, %506, %510, %514, %518, %522)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:71 within `unknown scope`
+│     %524  = Main.P4CoupledTimeEvolution.:(:)
+│     %525  =   dynamic (%524)(1, 24)
+│             @_30 = Base.iterate(%525)
+│     %527  = @_30
+│     %528  =   builtin %527 === nothing
+│     %529  =   dynamic Base.not_int(%528)
+└────         goto #97 if not %529
+92 ┄─ %531  = @_30
+│             k@_103 = Core.getfield(%531, 1)
+│     %533  =   builtin Core.getfield(%531, 2)
+│     %534  = Main.P4CoupledTimeEvolution.:(:)
+│     %535  = N
+│     %536  =   dynamic (%534)(1, %535)
+│             @_102 = Base.iterate(%536)
+│     %538  = @_102
+│     %539  =   builtin %538 === nothing
+│     %540  =   dynamic Base.not_int(%539)
+└────         goto #95 if not %540
+93 ┄─ %542  = k@_103
+│             k@_105 = %542
+│     %544  = @_102
+│             j@_104 = Core.getfield(%544, 1)
+│     %546  =   builtin Core.getfield(%544, 2)
+│     %547  = state
+│     %548  =   dynamic Base.getproperty(%547, :wave)
+│     %549  = j@_104
+│     %550  = Main.P4CoupledTimeEvolution.:(:)
+│     %551  = k@_105
+│     %552  =   dynamic Base.dotview(%548, %549, %550, %551)
+│     %553  = t
+│     %554  = r
+│     %555  = j@_104
+│     %556  =   dynamic Base.getindex(%554, %555)
+│     %557  = k@_105
+│     %558  =   dynamic (initial_wave)(%553, %556, %557)
+│     %559  =   dynamic Base.broadcasted(Base.identity, %558)
+│               dynamic Base.materialize!(%552, %559)
+│             @_102 = Base.iterate(%536, %546)
+│     %562  = @_102
+│     %563  =   builtin %562 === nothing
+│     %564  =   dynamic Base.not_int(%563)
+└────         goto #95 if not %564
+94 ──         goto #93
+95 ┄─         @_30 = Base.iterate(%525, %533)
+│     %568  = @_30
+│     %569  =   builtin %568 === nothing
+│     %570  =   dynamic Base.not_int(%569)
+└────         goto #97 if not %570
+96 ──         goto #92
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:72 within `unknown scope`
+97 ┄─ %573  = Main.P4CoupledTimeEvolution.:(:)
+│     %574  =   dynamic (%573)(1, 24)
+│             @_29 = Base.iterate(%574)
+│     %576  = @_29
+│     %577  =   builtin %576 === nothing
+│     %578  =   dynamic Base.not_int(%577)
+└────         goto #103 if not %578
+98 ┄─ %580  = @_29
+│             k@_107 = Core.getfield(%580, 1)
+│     %582  =   builtin Core.getfield(%580, 2)
+│     %583  = Main.P4CoupledTimeEvolution.:(:)
+│     %584  = Q
+│     %585  =   dynamic (%583)(1, %584)
+│             @_106 = Base.iterate(%585)
+│     %587  = @_106
+│     %588  =   builtin %587 === nothing
+│     %589  =   dynamic Base.not_int(%588)
+└────         goto #101 if not %589
+99 ┄─ %591  = k@_107
+│             k@_109 = %591
+│     %593  = @_106
+│             j@_108 = Core.getfield(%593, 1)
+│     %595  =   builtin Core.getfield(%593, 2)
+│     %596  = u0
+│     %597  = q
+│     %598  = j@_108
+│     %599  =   dynamic Base.getindex(%597, %598)
+│     %600  = k@_109
+│     %601  =   dynamic (initial_exterior)(%596, %599, %600)
+│     %602  = state
+│     %603  =   dynamic Base.getproperty(%602, :exterior)
+│     %604  = j@_108
+│     %605  = k@_109
+│               dynamic Base.setindex!(%603, %601, %604, %605)
+│             @_106 = Base.iterate(%585, %595)
+│     %608  = @_106
+│     %609  =   builtin %608 === nothing
+│     %610  =   dynamic Base.not_int(%609)
+└────         goto #101 if not %610
+100 ─         goto #99
+101 ┄         @_29 = Base.iterate(%574, %582)
+│     %614  = @_29
+│     %615  =   builtin %614 === nothing
+│     %616  =   dynamic Base.not_int(%615)
+└────         goto #103 if not %616
+102 ─         goto #98
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:73 within `unknown scope`
+103 ┄ %619  = Main.P4CoupledTimeEvolution.:(:)
+│     %620  =   dynamic (%619)(1, 3)
+│             @_28 = Base.iterate(%620)
+│     %622  = @_28
+│     %623  =   builtin %622 === nothing
+│     %624  =   dynamic Base.not_int(%623)
+└────         goto #109 if not %624
+104 ┄ %626  = @_28
+│             k@_111 = Core.getfield(%626, 1)
+│     %628  =   builtin Core.getfield(%626, 2)
+│     %629  = Main.P4CoupledTimeEvolution.:(:)
+│     %630  = Q
+│     %631  =   dynamic (%629)(1, %630)
+│             @_110 = Base.iterate(%631)
+│     %633  = @_110
+│     %634  =   builtin %633 === nothing
+│     %635  =   dynamic Base.not_int(%634)
+└────         goto #107 if not %635
+105 ┄ %637  = k@_111
+│             k@_113 = %637
+│     %639  = @_110
+│             j@_112 = Core.getfield(%639, 1)
+│     %641  =   builtin Core.getfield(%639, 2)
+│     %642  = u0
+│     %643  = q
+│     %644  = j@_112
+│     %645  =   dynamic Base.getindex(%643, %644)
+│     %646  = k@_113
+│     %647  =   dynamic (initial_memory_exterior)(%642, %645, %646)
+│     %648  = state
+│     %649  =   dynamic Base.getproperty(%648, :memory_E)
+│     %650  = j@_112
+│     %651  = k@_113
+│               dynamic Base.setindex!(%649, %647, %650, %651)
+│             @_110 = Base.iterate(%631, %641)
+│     %654  = @_110
+│     %655  =   builtin %654 === nothing
+│     %656  =   dynamic Base.not_int(%655)
+└────         goto #107 if not %656
+106 ─         goto #105
+107 ┄         @_28 = Base.iterate(%620, %628)
+│     %660  = @_28
+│     %661  =   builtin %660 === nothing
+│     %662  =   dynamic Base.not_int(%661)
+└────         goto #109 if not %662
+108 ─         goto #104
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:74 within `unknown scope`
+109 ┄         goto #113 if not physical_sources
+110 ─ %666  = Main.P4CoupledTimeEvolution.any
+│     %667  = Main.P4CoupledTimeEvolution.:(var"#35#36")
+│     %668  = state
+│     %669  =   dynamic Core._typeof_captured_variable(%668)
+│     %670  = A
+│     %671  =   dynamic Core._typeof_captured_variable(%670)
+│     %672  =   builtin Core.apply_type(%667, %669, %671)
+│     %673  = state
+│     %674  = A
+│             #6 = %new(%672, %673, %674)
+│     %676  = #6
+│     %677  = Main.P4CoupledTimeEvolution.:(:)
+│     %678  =   dynamic (%677)(1, 3)
+│     %679  =   dynamic Base.Generator(%676, %678)
+│     %680  =   dynamic (%666)(%679)
+└────         goto #112 if not %680
+111 ─ %682  = Main.P4CoupledTimeEvolution.throw
+│     %683  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %684  =   dynamic (%683)("initial source memory/counter mismatch")
+│               dynamic (%682)(%684)
+└────         goto #112
+112 ┄         goto #113
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:75 within `unknown scope`
+113 ┄ %688  = Main.P4CoupledTimeEvolution.:+
+│     %689  = Main.P4CoupledTimeEvolution.:*
+│     %690  = Main.P4CoupledTimeEvolution.:(:)
+│     %691  =   dynamic (%690)(1, 3)
+│     %692  =   dynamic Base.broadcasted(%689, dr, %691)
+│     %693  =   dynamic Base.broadcasted(%688, outer, %692)
+│             rg = Base.materialize(%693)
+│     %695  = Main.P4CoupledTimeEvolution.:/
+│     %696  = rg
+│     %697  =   dynamic Base.broadcasted(%695, 1, %696)
+│             qg = Base.materialize(%697)
+│     %699  = Main.P4CoupledTimeEvolution.:-
+│     %700  = off
+│     %701  = Main.P4CoupledTimeEvolution.M
+│     %702  =   dynamic Base.getproperty(%701, :offset)
+│     %703  = rg
+│     %704  =   dynamic Base.broadcasted(%702, %703)
+│     %705  =   dynamic Base.broadcasted(%699, %700, %704)
+│             delays = Base.materialize(%705)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:76 within `unknown scope`
+│     %707  = Main.P4CoupledTimeEvolution.:>
+│     %708  = Main.P4CoupledTimeEvolution.minimum
+│     %709  = delays
+│     %710  =   dynamic (%708)(%709)
+│     %711  = Main.P4CoupledTimeEvolution.:*
+│     %712  =   dynamic (%711)(3, dt)
+│     %713  =   dynamic (%707)(%710, %712)
+└────         goto #115 if not %713
+114 ─         goto #116
+115 ─ %716  = Main.P4CoupledTimeEvolution.throw
+│     %717  = Main.P4CoupledTimeEvolution.ArgumentError
+│     %718  =   dynamic (%717)("coupled ghost history lacks causal stage margin")
+└────           dynamic (%716)(%718)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:77 within `unknown scope`
+116 ┄ %720  = Main.P4CoupledTimeEvolution.M
+│     %721  =   dynamic Base.getproperty(%720, :sampler)
+│     %722  = q
+│     %723  = qg
+│     %724  =   dynamic (%721)(%722, %723)
+│     %725  =   dynamic Base.indexed_iterate(%724, 1)
+│             starts = Core.getfield(%725, 1)
+│             @_26 = Core.getfield(%725, 2)
+│     %728  = @_26
+│     %729  =   dynamic Base.indexed_iterate(%724, 2, %728)
+│             weights = Core.getfield(%729, 1)
+│     %731  = Main.P4CoupledTimeEvolution.:+
+│     %732  = Main.P4CoupledTimeEvolution.ceil
+│     %733  = Main.P4CoupledTimeEvolution.Int
+│     %734  = Main.P4CoupledTimeEvolution.:/
+│     %735  = Main.P4CoupledTimeEvolution.maximum
+│     %736  = delays
+│     %737  =   dynamic (%735)(%736)
+│     %738  =   dynamic (%734)(%737, dt)
+│     %739  =   dynamic (%732)(%733, %738)
+│             capacity = (%731)(%739, 8)
+│     %741  = Main.P4CoupledTimeEvolution.CH
+│     %742  =   dynamic Base.getproperty(%741, :History)
+│     %743  = capacity
+│     %744  = Main.P4CoupledTimeEvolution.:-
+│     %745  = u0
+│     %746  = Main.P4CoupledTimeEvolution.:*
+│     %747  = Main.P4CoupledTimeEvolution.:-
+│     %748  = capacity
+│     %749  =   dynamic (%747)(%748, 1)
+│     %750  =   dynamic (%746)(%749, dt)
+│     %751  =   dynamic (%744)(%745, %750)
+│             history = (%742)(216, %743, %751)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:78 within `unknown scope`
+│     %753  = Main.P4CoupledTimeEvolution.zeros
+│     %754  = Main.P4CoupledTimeEvolution.ComplexF64
+│             record = (%753)(%754, 216)
+│     %756  = Main.P4CoupledTimeEvolution.similar
+│     %757  = record
+│             query = (%756)(%757)
+│     %759  = Main.P4CoupledTimeEvolution.zeros
+│     %760  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %761  = Main.P4CoupledTimeEvolution.:+
+│     %762  = N
+│     %763  =   dynamic (%761)(%762, 6)
+│             px = (%759)(%760, %763, 24)
+│     %765  = Main.P4CoupledTimeEvolution.similar
+│     %766  = px
+│             py = (%765)(%766)
+│     %768  = Main.P4CoupledTimeEvolution.zeros
+│     %769  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %770  = N
+│             Yr = (%768)(%769, %770, 21)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:79 within `unknown scope`
+│     %772  = Main.P4CoupledTimeEvolution.:(var"#37#38")
+│             #7 = %new(%772)
+│     %774  = #7
+│     %775  = Main.P4CoupledTimeEvolution.:(:)
+│     %776  =   dynamic (%775)(1, 3)
+│     %777  = Main.P4CoupledTimeEvolution.:(:)
+│     %778  =   dynamic (%777)(0, 5)
+│     %779  =   dynamic Base.product(%776, %778)
+│     %780  =   dynamic Base.Generator(%774, %779)
+│             E = Base.collect(%780)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:80 within `unknown scope`
+│     %782  = Main.P4CoupledTimeEvolution.zeros
+│     %783  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %784  = Q
+│             Phi = (%782)(%783, %784, 24)
+│     %786  = Main.P4CoupledTimeEvolution.similar
+│     %787  = Phi
+│             Pi = (%786)(%787)
+│     %789  = Main.P4CoupledTimeEvolution.similar
+│     %790  = Phi
+│             accepted_dw = (%789)(%790)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:81 within `unknown scope`
+│     %792  = Main.P4CoupledTimeEvolution.:(var"#43#44")
+│     %793  = N
+│     %794  =   dynamic Core._typeof_captured_variable(%793)
+│     %795  =   builtin Core.apply_type(%792, %794)
+│     %796  = N
+│             #10 = %new(%795, %796)
+│     %798  = #10
+│     %799  = Main.P4CoupledTimeEvolution.:(:)
+│     %800  =   dynamic (%799)(1, 3)
+│     %801  =   dynamic Base.Generator(%798, %800)
+│             parent_K = Base.collect(%801)
+│     %803  = Main.P4CoupledTimeEvolution.:(var"#45#46")
+│     %804  = Q
+│     %805  =   dynamic Core._typeof_captured_variable(%804)
+│     %806  =   builtin Core.apply_type(%803, %805)
+│     %807  = Q
+│             #11 = %new(%806, %807)
+│     %809  = #11
+│     %810  = Main.P4CoupledTimeEvolution.:(:)
+│     %811  =   dynamic (%810)(1, 3)
+│     %812  =   dynamic Base.Generator(%809, %811)
+│             parent_E = Base.collect(%812)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:82 within `unknown scope`
+│     %814  = Main.P4CoupledTimeEvolution.zeros
+│     %815  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %816  = N
+│             C0K = (%814)(%815, %816, 3)
+│     %818  = Main.P4CoupledTimeEvolution.similar
+│     %819  = C0K
+│             C1K = (%818)(%819)
+│     %821  = Main.P4CoupledTimeEvolution.zeros
+│     %822  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %823  = Q
+│             C0E = (%821)(%822, %823, 3)
+│     %825  = Main.P4CoupledTimeEvolution.similar
+│     %826  = C0E
+│             C1E = (%825)(%826)
+│     %828  = Main.P4CoupledTimeEvolution.fill!
+│     %829  = C1K
+│               dynamic (%828)(%829, 0)
+│     %831  = Main.P4CoupledTimeEvolution.fill!
+│     %832  = C1E
+│               dynamic (%831)(%832, 0)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:83 within `unknown scope`
+│     %834  = Main.P4CoupledTimeEvolution.similar
+│     %835  = C0K
+│             SK = (%834)(%835)
+│     %837  = Main.P4CoupledTimeEvolution.similar
+│     %838  = C0E
+│             SE = (%837)(%838)
+│     %840  = Main.P4CoupledTimeEvolution.zeros
+│     %841  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %842  = Q
+│             zeroE = (%840)(%841, %842)
+│     %844  = Main.P4CoupledTimeEvolution.zeros
+│     %845  = Main.P4CoupledTimeEvolution.ComplexF64
+│     %846  = N
+│             forceK = (%844)(%845, %846)
+│     %848  = Main.P4CoupledTimeEvolution.copy
+│     %849  = zeroE
+│             forceE = (%848)(%849)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:84 within `unknown scope`
+│     %851  = (:timejet_K, :timejet_K_scale, :timejet_E, :timejet_E_scale, :auxiliary, :auxiliary_scale, :source_join, :source_join_scale, :maximum_field)
+│     %852  =   builtin Core.apply_type(Core.NamedTuple, %851)
+│     %853  = Main.P4CoupledTimeEvolution.zeros
+│     %854  =   dynamic (%853)(3, 6)
+│     %855  = Main.P4CoupledTimeEvolution.zeros
+│     %856  =   dynamic (%855)(3, 6)
+│     %857  = Main.P4CoupledTimeEvolution.zeros
+│     %858  =   dynamic (%857)(3, 6)
+│     %859  = Main.P4CoupledTimeEvolution.zeros
+│     %860  =   dynamic (%859)(3, 6)
+│     %861  = Main.P4CoupledTimeEvolution.zeros
+│     %862  =   dynamic (%861)(3, 7)
+│     %863  = Main.P4CoupledTimeEvolution.zeros
+│     %864  =   dynamic (%863)(3, 7)
+│     %865  = Main.P4CoupledTimeEvolution.zeros
+│     %866  =   dynamic (%865)(3)
+│     %867  = Main.P4CoupledTimeEvolution.zeros
+│     %868  =   dynamic (%867)(3)
+│     %869  = Main.P4CoupledTimeEvolution.Ref
+│     %870  =   dynamic (%869)(0.0)
+│     %871  =   builtin Core.tuple(%854, %856, %858, %860, %862, %864, %866, %868, %870)
+│             diagnostics = (%852)(%871)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:85 within `unknown scope`
+│     %873  = Main.P4CoupledTimeEvolution.:(var"#project!#47")
+│     %874  =   dynamic Core._typeof_captured_variable(outer)
+│     %875  = cR
+│     %876  =   dynamic Core._typeof_captured_variable(%875)
+│     %877  =   builtin Core.apply_type(%873, %874, %876)
+│     %878  = cR
+│             project! = %new(%877, outer, %878)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:88 within `unknown scope`
+│     %880  = Main.P4CoupledTimeEvolution.:(var"#pad!#48")
+│     %881  = E
+│     %882  =   dynamic Core._typeof_captured_variable(%881)
+│     %883  = py
+│     %884  =   dynamic Core._typeof_captured_variable(%883)
+│     %885  = px
+│     %886  =   dynamic Core._typeof_captured_variable(%885)
+│     %887  = query
+│     %888  =   dynamic Core._typeof_captured_variable(%887)
+│     %889  = history
+│     %890  =   dynamic Core._typeof_captured_variable(%889)
+│     %891  = delays
+│     %892  =   dynamic Core._typeof_captured_variable(%891)
+│     %893  = off
+│     %894  =   dynamic Core._typeof_captured_variable(%893)
+│     %895  = N
+│     %896  =   dynamic Core._typeof_captured_variable(%895)
+│     %897  =   builtin Core.apply_type(%880, %882, %884, %886, %888, %890, %892, %894, %896)
+│     %898  = E
+│     %899  = py
+│     %900  = px
+│     %901  = query
+│     %902  = history
+│     %903  = delays
+│     %904  = off
+│     %905  = N
+│             pad! = %new(%897, %898, %899, %900, %901, %902, %903, %904, %905)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:98 within `unknown scope`
+│     %907  = Main.P4CoupledTimeEvolution.:(var"#fill_exterior_parents!#53")
+│     %908  = parent_E
+│     %909  =   dynamic Core._typeof_captured_variable(%908)
+│     %910  = Phi
+│     %911  =   dynamic Core._typeof_captured_variable(%910)
+│     %912  = Q
+│     %913  =   dynamic Core._typeof_captured_variable(%912)
+│     %914  = q
+│     %915  =   dynamic Core._typeof_captured_variable(%914)
+│     %916  =   builtin Core.apply_type(%907, %909, %911, %913, %915)
+│     %917  = parent_E
+│     %918  = Phi
+│     %919  = Q
+│     %920  = q
+│             fill_exterior_parents! = %new(%916, %917, %918, %919, %920)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:107 within `unknown scope`
+│     %922  = Main.P4CoupledTimeEvolution.:(var"#exterior_rhs!#54")
+│     %923  =   dynamic Core._typeof_captured_variable(tables_E)
+│     %924  =   dynamic Core._typeof_captured_variable(physical_sources)
+│     %925  =   dynamic Core._typeof_captured_variable(forcing_exterior)
+│     %926  = parallel@_124
+│     %927  =   dynamic Core._typeof_captured_variable(%926)
+│     %928  = fill_exterior_parents!
+│     %929  =   dynamic Core._typeof_captured_variable(%928)
+│     %930  = forceE
+│     %931  =   dynamic Core._typeof_captured_variable(%930)
+│     %932  = zeroE
+│     %933  =   dynamic Core._typeof_captured_variable(%932)
+│     %934  = SE
+│     %935  =   dynamic Core._typeof_captured_variable(%934)
+│     %936  = C1E
+│     %937  =   dynamic Core._typeof_captured_variable(%936)
+│     %938  = C0E
+│     %939  =   dynamic Core._typeof_captured_variable(%938)
+│     %940  = parent_E
+│     %941  =   dynamic Core._typeof_captured_variable(%940)
+│     %942  = Phi
+│     %943  =   dynamic Core._typeof_captured_variable(%942)
+│     %944  = off
+│     %945  =   dynamic Core._typeof_captured_variable(%944)
+│     %946  = A
+│     %947  =   dynamic Core._typeof_captured_variable(%946)
+│     %948  = grids
+│     %949  =   dynamic Core._typeof_captured_variable(%948)
+│     %950  = Q
+│     %951  =   dynamic Core._typeof_captured_variable(%950)
+│     %952  = q
+│     %953  =   dynamic Core._typeof_captured_variable(%952)
+│     %954  =   builtin Core.apply_type(%922, %923, %924, %925, %927, %929, %931, %933, %935, %937, %939, %941, %943, %945, %947, %949, %951, %953)
+│     %955  = parallel@_124
+│     %956  = fill_exterior_parents!
+│     %957  = forceE
+│     %958  = zeroE
+│     %959  = SE
+│     %960  = C1E
+│     %961  = C0E
+│     %962  = parent_E
+│     %963  = Phi
+│     %964  = off
+│     %965  = A
+│     %966  = grids
+│     %967  = Q
+│     %968  = q
+│             exterior_rhs! = %new(%954, tables_E, physical_sources, forcing_exterior, %955, %956, %957, %958, %959, %960, %961, %962, %963, %964, %965, %966, %967, %968)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:130 within `unknown scope`
+│     %970  = Main.P4CoupledTimeEvolution.:(var"#rhs!#61")
+│     %971  =   dynamic Core._typeof_captured_variable(dr)
+│     %972  =   dynamic Core._typeof_captured_variable(tables_K)
+│     %973  =   dynamic Core._typeof_captured_variable(physical_sources)
+│     %974  =   dynamic Core._typeof_captured_variable(forcing_KS)
+│     %975  = parallel@_124
+│     %976  =   dynamic Core._typeof_captured_variable(%975)
+│     %977  =   dynamic Core._typeof_captured_variable(parent_ells)
+│     %978  = exterior_rhs!
+│     %979  =   dynamic Core._typeof_captured_variable(%978)
+│     %980  = pad!
+│     %981  =   dynamic Core._typeof_captured_variable(%980)
+│     %982  = project!
+│     %983  =   dynamic Core._typeof_captured_variable(%982)
+│     %984  = diagnostics
+│     %985  =   dynamic Core._typeof_captured_variable(%984)
+│     %986  = forceK
+│     %987  =   dynamic Core._typeof_captured_variable(%986)
+│     %988  = SE
+│     %989  =   dynamic Core._typeof_captured_variable(%988)
+│     %990  = SK
+│     %991  =   dynamic Core._typeof_captured_variable(%990)
+│     %992  = C1E
+│     %993  =   dynamic Core._typeof_captured_variable(%992)
+│     %994  = C1K
+│     %995  =   dynamic Core._typeof_captured_variable(%994)
+│     %996  = C0K
+│     %997  =   dynamic Core._typeof_captured_variable(%996)
+│     %998  = parent_K
+│     %999  =   dynamic Core._typeof_captured_variable(%998)
+│     %1000 = Yr
+│     %1001 =   dynamic Core._typeof_captured_variable(%1000)
+│     %1002 = py
+│     %1003 =   dynamic Core._typeof_captured_variable(%1002)
+│     %1004 = px
+│     %1005 =   dynamic Core._typeof_captured_variable(%1004)
+│     %1006 = ells
+│     %1007 =   dynamic Core._typeof_captured_variable(%1006)
+│     %1008 = q
+│     %1009 =   dynamic Core._typeof_captured_variable(%1008)
+│     %1010 = r
+│     %1011 =   dynamic Core._typeof_captured_variable(%1010)
+│     %1012 = N
+│     %1013 =   dynamic Core._typeof_captured_variable(%1012)
+│     %1014 =   builtin Core.apply_type(%970, %971, %972, %973, %974, %976, %977, %979, %981, %983, %985, %987, %989, %991, %993, %995, %997, %999, %1001, %1003, %1005, %1007, %1009, %1011, %1013)
+│     %1015 = parallel@_124
+│     %1016 = exterior_rhs!
+│     %1017 = pad!
+│     %1018 = project!
+│     %1019 = diagnostics
+│     %1020 = forceK
+│     %1021 = SE
+│     %1022 = SK
+│     %1023 = C1E
+│     %1024 = C1K
+│     %1025 = C0K
+│     %1026 = parent_K
+│     %1027 = Yr
+│     %1028 = py
+│     %1029 = px
+│     %1030 = ells
+│     %1031 = q
+│     %1032 = r
+│     %1033 = N
+│             rhs! = %new(%1014, dr, tables_K, physical_sources, forcing_KS, %1015, parent_ells, %1016, %1017, %1018, %1019, %1020, %1021, %1022, %1023, %1024, %1025, %1026, %1027, %1028, %1029, %1030, %1031, %1032, %1033)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:185 within `unknown scope`
+│     %1035 = Main.P4CoupledTimeEvolution.:(var"#accepted_fields!#68")
+│     %1036 =   dynamic Core._typeof_captured_variable(outer)
+│     %1037 =   dynamic Core._typeof_captured_variable(physical_sources)
+│     %1038 = parallel@_124
+│     %1039 =   dynamic Core._typeof_captured_variable(%1038)
+│     %1040 =   dynamic Core._typeof_captured_variable(parent_ells)
+│     %1041 = exterior_rhs!
+│     %1042 =   dynamic Core._typeof_captured_variable(%1041)
+│     %1043 = project!
+│     %1044 =   dynamic Core._typeof_captured_variable(%1043)
+│     %1045 = diagnostics
+│     %1046 =   dynamic Core._typeof_captured_variable(%1045)
+│     %1047 = accepted_dw
+│     %1048 =   dynamic Core._typeof_captured_variable(%1047)
+│     %1049 = Pi
+│     %1050 =   dynamic Core._typeof_captured_variable(%1049)
+│     %1051 = Phi
+│     %1052 =   dynamic Core._typeof_captured_variable(%1051)
+│     %1053 = record
+│     %1054 =   dynamic Core._typeof_captured_variable(%1053)
+│     %1055 = weights
+│     %1056 =   dynamic Core._typeof_captured_variable(%1055)
+│     %1057 = starts
+│     %1058 =   dynamic Core._typeof_captured_variable(%1057)
+│     %1059 = qg
+│     %1060 =   dynamic Core._typeof_captured_variable(%1059)
+│     %1061 = rg
+│     %1062 =   dynamic Core._typeof_captured_variable(%1061)
+│     %1063 = cR
+│     %1064 =   dynamic Core._typeof_captured_variable(%1063)
+│     %1065 = A
+│     %1066 =   dynamic Core._typeof_captured_variable(%1065)
+│     %1067 = grids
+│     %1068 =   dynamic Core._typeof_captured_variable(%1067)
+│     %1069 = Q
+│     %1070 =   dynamic Core._typeof_captured_variable(%1069)
+│     %1071 =   builtin Core.apply_type(%1035, %1036, %1037, %1039, %1040, %1042, %1044, %1046, %1048, %1050, %1052, %1054, %1056, %1058, %1060, %1062, %1064, %1066, %1068, %1070)
+│     %1072 = parallel@_124
+│     %1073 = exterior_rhs!
+│     %1074 = project!
+│     %1075 = diagnostics
+│     %1076 = accepted_dw
+│     %1077 = Pi
+│     %1078 = Phi
+│     %1079 = record
+│     %1080 = weights
+│     %1081 = starts
+│     %1082 = qg
+│     %1083 = rg
+│     %1084 = cR
+│     %1085 = A
+│     %1086 = grids
+│     %1087 = Q
+│             accepted_fields! = %new(%1071, outer, physical_sources, %1072, parent_ells, %1073, %1074, %1075, %1076, %1077, %1078, %1079, %1080, %1081, %1082, %1083, %1084, %1085, %1086, %1087)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:207 within `unknown scope`
+│     %1089 = Main.P4CoupledTimeEvolution.:(:)
+│     %1090 = Main.P4CoupledTimeEvolution.:-
+│     %1091 = capacity
+│     %1092 =   dynamic (%1090)(%1091, 1)
+│     %1093 =   dynamic (%1089)(%1092, -1, 1)
+│             @_22 = Base.iterate(%1093)
+│     %1095 = @_22
+│     %1096 =   builtin %1095 === nothing
+│     %1097 =   dynamic Base.not_int(%1096)
+└────         goto #125 if not %1097
+117 ┄ %1099 = @_22
+│             k@_116 = Core.getfield(%1099, 1)
+│     %1101 =   builtin Core.getfield(%1099, 2)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:208 within `unknown scope`
+│     %1102 = Main.P4CoupledTimeEvolution.:-
+│     %1103 = u0
+│     %1104 = Main.P4CoupledTimeEvolution.:*
+│     %1105 = k@_116
+│     %1106 =   dynamic (%1104)(%1105, dt)
+│             u = (%1102)(%1103, %1106)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:209 within `unknown scope`
+│     %1108 = Main.P4CoupledTimeEvolution.:(:)
+│     %1109 =   dynamic (%1108)(1, 24)
+│             @_114 = Base.iterate(%1109)
+│     %1111 = @_114
+│     %1112 =   builtin %1111 === nothing
+│     %1113 =   dynamic Base.not_int(%1112)
+└────         goto #123 if not %1113
+118 ┄ %1115 = @_114
+│             f@_118 = Core.getfield(%1115, 1)
+│     %1117 =   builtin Core.getfield(%1115, 2)
+│     %1118 = Main.P4CoupledTimeEvolution.:(:)
+│     %1119 =   dynamic (%1118)(1, 3)
+│             @_117 = Base.iterate(%1119)
+│     %1121 = @_117
+│     %1122 =   builtin %1121 === nothing
+│     %1123 =   dynamic Base.not_int(%1122)
+└────         goto #121 if not %1123
+119 ┄ %1125 = f@_118
+│             f@_120 = %1125
+│     %1127 = @_117
+│             a = Core.getfield(%1127, 1)
+│     %1129 =   builtin Core.getfield(%1127, 2)
+│     %1130 = record
+│     %1131 = Main.P4CoupledTimeEvolution.:(:)
+│     %1132 = Main.P4CoupledTimeEvolution.:-
+│     %1133 = Main.P4CoupledTimeEvolution.:+
+│     %1134 = Main.P4CoupledTimeEvolution.:*
+│     %1135 = Main.P4CoupledTimeEvolution.:-
+│     %1136 = f@_120
+│     %1137 =   dynamic (%1135)(%1136, 1)
+│     %1138 =   dynamic (%1134)(9, %1137)
+│     %1139 = Main.P4CoupledTimeEvolution.:*
+│     %1140 = a
+│     %1141 =   dynamic (%1139)(3, %1140)
+│     %1142 =   dynamic (%1133)(%1138, %1141)
+│     %1143 =   dynamic (%1132)(%1142, 2)
+│     %1144 = Main.P4CoupledTimeEvolution.:+
+│     %1145 = Main.P4CoupledTimeEvolution.:*
+│     %1146 = Main.P4CoupledTimeEvolution.:-
+│     %1147 = f@_120
+│     %1148 =   dynamic (%1146)(%1147, 1)
+│     %1149 =   dynamic (%1145)(9, %1148)
+│     %1150 = Main.P4CoupledTimeEvolution.:*
+│     %1151 = a
+│     %1152 =   dynamic (%1150)(3, %1151)
+│     %1153 =   dynamic (%1144)(%1149, %1152)
+│     %1154 =   dynamic (%1131)(%1143, %1153)
+│     %1155 =   dynamic Base.dotview(%1130, %1154)
+│     %1156 = u
+│     %1157 = rg
+│     %1158 = a
+│     %1159 =   dynamic Base.getindex(%1157, %1158)
+│     %1160 = f@_120
+│     %1161 =   dynamic (history_value)(%1156, %1159, %1160)
+│     %1162 =   dynamic Base.broadcasted(Base.identity, %1161)
+│               dynamic Base.materialize!(%1155, %1162)
+│             @_117 = Base.iterate(%1119, %1129)
+│     %1165 = @_117
+│     %1166 =   builtin %1165 === nothing
+│     %1167 =   dynamic Base.not_int(%1166)
+└────         goto #121 if not %1167
+120 ─         goto #119
+121 ┄         @_114 = Base.iterate(%1109, %1117)
+│     %1171 = @_114
+│     %1172 =   builtin %1171 === nothing
+│     %1173 =   dynamic Base.not_int(%1172)
+└────         goto #123 if not %1173
+122 ─         goto #118
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:210 within `unknown scope`
+123 ┄ %1176 = Main.P4CoupledTimeEvolution.CH
+│     %1177 =   dynamic Base.getproperty(%1176, :record!)
+│     %1178 = history
+│     %1179 = u
+│     %1180 = record
+│               dynamic (%1177)(%1178, %1179, %1180)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:211 within `unknown scope`
+│             @_22 = Base.iterate(%1093, %1101)
+│     %1183 = @_22
+│     %1184 =   builtin %1183 === nothing
+│     %1185 =   dynamic Base.not_int(%1184)
+└────         goto #125 if not %1185
+124 ─         goto #117
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:212 within `unknown scope`
+125 ┄ %1188 = accepted_fields!
+│     %1189 = state
+│     %1190 = t
+│             first = (%1188)(%1189, %1190)
+│     %1192 = Main.P4CoupledTimeEvolution.CH
+│     %1193 =   dynamic Base.getproperty(%1192, :record!)
+│     %1194 = history
+│     %1195 = u0
+│     %1196 = record
+│               dynamic (%1193)(%1194, %1195, %1196)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:213 within `unknown scope`
+│     %1198 = Main.P4CoupledTimeEvolution.Float64
+│     %1199 = t
+│             times = Base.getindex(%1198, %1199)
+│     %1201 = first
+│     %1202 =   dynamic Base.getproperty(%1201, :parent_news)
+│             parent_news = Base.vect(%1202)
+│     %1204 = first
+│     %1205 =   dynamic Base.getproperty(%1204, :child_news)
+│             child_news = Base.vect(%1205)
+│     %1207 = first
+│     %1208 =   dynamic Base.getproperty(%1207, :child_Phi)
+│             child_Phi = Base.vect(%1208)
+│     %1210 = first
+│     %1211 =   dynamic Base.getproperty(%1210, :parent_PiChi0)
+│             parent_PiChi0 = Base.vect(%1211)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:214 within `unknown scope`
+│     %1213 = Main.P4CoupledTimeEvolution.:(===)
+│     %1214 = Main.P4CoupledTimeEvolution.nothing
+│     %1215 =   dynamic (%1213)(on_sample, %1214)
+└────         goto #127 if not %1215
+126 ─         goto #128
+127 ─ %1218 = t
+│     %1219 = Main.P4CoupledTimeEvolution.:+
+│     %1220 = t
+│     %1221 = off
+│     %1222 =   dynamic (%1219)(%1220, %1221)
+│     %1223 = first
+│     %1224 = diagnostics
+└────           dynamic (on_sample)(0, %1218, %1222, %1223, %1224)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:215 within `unknown scope`
+128 ┄ %1226 = Main.P4CoupledTimeEvolution.blank
+│     %1227 = state
+│             stage = (%1226)(%1227)
+│     %1229 = Main.P4CoupledTimeEvolution.blank
+│     %1230 = state
+│             k1 = (%1229)(%1230)
+│     %1232 = Main.P4CoupledTimeEvolution.blank
+│     %1233 = state
+│             k2 = (%1232)(%1233)
+│     %1235 = Main.P4CoupledTimeEvolution.blank
+│     %1236 = state
+│             k3 = (%1235)(%1236)
+│     %1238 = Main.P4CoupledTimeEvolution.blank
+│     %1239 = state
+│             k4 = (%1238)(%1239)
+└────         steps = 0
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:216 within `unknown scope`
+129 ┄ %1242 = Main.P4CoupledTimeEvolution.:<
+│     %1243 = t
+│     %1244 = stop
+│     %1245 =   dynamic (%1242)(%1243, %1244)
+└────         goto #137 if not %1245
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:217 within `unknown scope`
+130 ─ %1247 = Main.P4CoupledTimeEvolution.min
+│     %1248 = Main.P4CoupledTimeEvolution.Float64
+│     %1249 =   dynamic (%1248)(dt)
+│     %1250 = Main.P4CoupledTimeEvolution.:-
+│     %1251 = stop
+│     %1252 = t
+│     %1253 =   dynamic (%1250)(%1251, %1252)
+│             h = (%1247)(%1249, %1253)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:218 within `unknown scope`
+│     %1255 = rhs!
+│     %1256 = k1
+│     %1257 = state
+│     %1258 = t
+│               dynamic (%1255)(%1256, %1257, %1258, true)
+│     %1260 = Main.P4CoupledTimeEvolution.stage!
+│     %1261 = stage
+│     %1262 = state
+│     %1263 = k1
+│     %1264 = Main.P4CoupledTimeEvolution.:/
+│     %1265 = h
+│     %1266 =   dynamic (%1264)(%1265, 2)
+│               dynamic (%1260)(%1261, %1262, %1263, %1266)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:219 within `unknown scope`
+│     %1268 = rhs!
+│     %1269 = k2
+│     %1270 = stage
+│     %1271 = Main.P4CoupledTimeEvolution.:+
+│     %1272 = t
+│     %1273 = Main.P4CoupledTimeEvolution.:/
+│     %1274 = h
+│     %1275 =   dynamic (%1273)(%1274, 2)
+│     %1276 =   dynamic (%1271)(%1272, %1275)
+│               dynamic (%1268)(%1269, %1270, %1276)
+│     %1278 = Main.P4CoupledTimeEvolution.stage!
+│     %1279 = stage
+│     %1280 = state
+│     %1281 = k2
+│     %1282 = Main.P4CoupledTimeEvolution.:/
+│     %1283 = h
+│     %1284 =   dynamic (%1282)(%1283, 2)
+│               dynamic (%1278)(%1279, %1280, %1281, %1284)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:220 within `unknown scope`
+│     %1286 = rhs!
+│     %1287 = k3
+│     %1288 = stage
+│     %1289 = Main.P4CoupledTimeEvolution.:+
+│     %1290 = t
+│     %1291 = Main.P4CoupledTimeEvolution.:/
+│     %1292 = h
+│     %1293 =   dynamic (%1291)(%1292, 2)
+│     %1294 =   dynamic (%1289)(%1290, %1293)
+│               dynamic (%1286)(%1287, %1288, %1294)
+│     %1296 = Main.P4CoupledTimeEvolution.stage!
+│     %1297 = stage
+│     %1298 = state
+│     %1299 = k3
+│     %1300 = h
+│               dynamic (%1296)(%1297, %1298, %1299, %1300)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:221 within `unknown scope`
+│     %1302 = rhs!
+│     %1303 = k4
+│     %1304 = stage
+│     %1305 = Main.P4CoupledTimeEvolution.:+
+│     %1306 = t
+│     %1307 = h
+│     %1308 =   dynamic (%1305)(%1306, %1307)
+│               dynamic (%1302)(%1303, %1304, %1308)
+│     %1310 = Main.P4CoupledTimeEvolution.update!
+│     %1311 = state
+│     %1312 = k1
+│     %1313 = k2
+│     %1314 = k3
+│     %1315 = k4
+│     %1316 = h
+│               dynamic (%1310)(%1311, %1312, %1313, %1314, %1315, %1316)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:222 within `unknown scope`
+│     %1318 = Main.P4CoupledTimeEvolution.:+
+│     %1319 = t
+│     %1320 = h
+│             t = (%1318)(%1319, %1320)
+│     %1322 = Main.P4CoupledTimeEvolution.:+
+│     %1323 = steps
+│             steps = (%1322)(%1323, 1)
+│     %1325 = accepted_fields!
+│     %1326 = state
+│     %1327 = t
+│             sample = (%1325)(%1326, %1327)
+│     %1329 = Main.P4CoupledTimeEvolution.CH
+│     %1330 =   dynamic Base.getproperty(%1329, :record!)
+│     %1331 = history
+│     %1332 = Main.P4CoupledTimeEvolution.:+
+│     %1333 = t
+│     %1334 = off
+│     %1335 =   dynamic (%1332)(%1333, %1334)
+│     %1336 = record
+│               dynamic (%1330)(%1331, %1335, %1336)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:223 within `unknown scope`
+│     %1338 = Main.P4CoupledTimeEvolution.push!
+│     %1339 = times
+│     %1340 = t
+│               dynamic (%1338)(%1339, %1340)
+│     %1342 = Main.P4CoupledTimeEvolution.push!
+│     %1343 = parent_news
+│     %1344 = sample
+│     %1345 =   dynamic Base.getproperty(%1344, :parent_news)
+│               dynamic (%1342)(%1343, %1345)
+│     %1347 = Main.P4CoupledTimeEvolution.push!
+│     %1348 = child_news
+│     %1349 = sample
+│     %1350 =   dynamic Base.getproperty(%1349, :child_news)
+│               dynamic (%1347)(%1348, %1350)
+│     %1352 = Main.P4CoupledTimeEvolution.push!
+│     %1353 = child_Phi
+│     %1354 = sample
+│     %1355 =   dynamic Base.getproperty(%1354, :child_Phi)
+│               dynamic (%1352)(%1353, %1355)
+│     %1357 = Main.P4CoupledTimeEvolution.push!
+│     %1358 = parent_PiChi0
+│     %1359 = sample
+│     %1360 =   dynamic Base.getproperty(%1359, :parent_PiChi0)
+│               dynamic (%1357)(%1358, %1360)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:224 within `unknown scope`
+│     %1362 = Main.P4CoupledTimeEvolution.max
+│     %1363 = diagnostics
+│     %1364 =   dynamic Base.getproperty(%1363, :maximum_field)
+│     %1365 =   dynamic Base.getindex(%1364)
+│     %1366 = Main.P4CoupledTimeEvolution.maximum
+│     %1367 = Main.P4CoupledTimeEvolution.abs
+│     %1368 = state
+│     %1369 =   dynamic Base.getproperty(%1368, :wave)
+│     %1370 = Main.P4CoupledTimeEvolution.:(:)
+│     %1371 = Main.P4CoupledTimeEvolution.:(:)
+│     %1372 =   dynamic (view)(%1369, %1370, 1, %1371)
+│     %1373 =   dynamic (%1366)(%1367, %1372)
+│     %1374 =   dynamic (%1362)(%1365, %1373)
+│     %1375 = diagnostics
+│     %1376 =   dynamic Base.getproperty(%1375, :maximum_field)
+│               dynamic Base.setindex!(%1376, %1374)
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:225 within `unknown scope`
+│     %1378 = Main.P4CoupledTimeEvolution.all
+│     %1379 = Main.P4CoupledTimeEvolution.:(var"#85#86")
+│             #28 = %new(%1379)
+│     %1381 = #28
+│     %1382 = Main.P4CoupledTimeEvolution.arrays
+│     %1383 = state
+│     %1384 =   dynamic (%1382)(%1383)
+│     %1385 =   dynamic (%1378)(%1381, %1384)
+└────         goto #132 if not %1385
+131 ─         goto #133
+132 ─ %1388 = Main.P4CoupledTimeEvolution.error
+└────           dynamic (%1388)("nonfinite coupled wave/source state")
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:226 within `unknown scope`
+133 ┄ %1390 = Main.P4CoupledTimeEvolution.:(===)
+│     %1391 = Main.P4CoupledTimeEvolution.nothing
+│     %1392 =   dynamic (%1390)(on_sample, %1391)
+└────         goto #135 if not %1392
+134 ─         goto #136
+135 ─ %1395 = steps
+│     %1396 = t
+│     %1397 = Main.P4CoupledTimeEvolution.:+
+│     %1398 = t
+│     %1399 = off
+│     %1400 =   dynamic (%1397)(%1398, %1399)
+│     %1401 = sample
+│     %1402 = diagnostics
+└────           dynamic (on_sample)(%1395, %1396, %1400, %1401, %1402)
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:227 within `unknown scope`
+136 ┄         goto #129
+      @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:228 within `unknown scope`
+137 ─         goto #139 if not physical_sources
+138 ─         @_140 = "COMPLETE_SECOND_ORDER_EEE_CANDIDATE_NOT_VALIDATED"
+└────         goto #140
+139 ─         @_140 = "MANUFACTURED_COUPLED_OPERATOR_NOT_GR_PACKET"
+140 ┄ %1409 = @_140
+│             scope = %1409
+│     @ /liuyutian/BH_TI/repo/src/jl/p4_coupled_time_evolution.jl:229 within `unknown scope`
+│     %1411 = (:r, :q, :state, :Phi, :time, :steps, :times, :parent_news, :child_news, :child_Phi, :parent_PiChi0, :diagnostics, :scope)
+│     %1412 =   builtin Core.apply_type(Core.NamedTuple, %1411)
+│     %1413 = r
+│     %1414 = q
+│     %1415 = state
+│     %1416 = Main.P4CoupledTimeEvolution.copy
+│     %1417 = Phi
+│     %1418 =   dynamic (%1416)(%1417)
+│     %1419 = t
+│     %1420 = steps
+│     %1421 = times
+│     %1422 = parent_news
+│     %1423 = child_news
+│     %1424 = child_Phi
+│     %1425 = parent_PiChi0
+│     %1426 = diagnostics
+│     %1427 = scope
+│     %1428 =   builtin Core.tuple(%1413, %1414, %1415, %1418, %1419, %1420, %1421, %1422, %1423, %1424, %1425, %1426, %1427)
+│     %1429 =   dynamic (%1412)(%1428)
+└────         return %1429
+)

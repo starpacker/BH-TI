@@ -1,0 +1,107 @@
+{
+  "status": "PHYSICAL_CHILD_NORMALIZATION_AND_FINE_COMPARISON_REPLAY_PASS",
+  "completed_child_runs": [
+    {
+      "case": "packet_T2_generic",
+      "profile": "coarse",
+      "nodes": 45,
+      "coefficients": 9,
+      "raw_overlap_Ain_to_Qin_max_relative": 5.41502153624615e-16,
+      "raw_overlap_Ain_to_B_max_relative": 4.2383425763942825e-16,
+      "minimum_abs_Ain": 1.2850761184312323
+    },
+    {
+      "case": "packet_T2_generic",
+      "profile": "medium",
+      "nodes": 81,
+      "coefficients": 9,
+      "raw_overlap_Ain_to_Qin_max_relative": 5.897122587156158e-16,
+      "raw_overlap_Ain_to_B_max_relative": 4.857217527875369e-16,
+      "minimum_abs_Ain": 1.1596234416764437
+    },
+    {
+      "case": "packet_T2_generic",
+      "profile": "fine",
+      "nodes": 117,
+      "coefficients": 9,
+      "raw_overlap_Ain_to_Qin_max_relative": 6.313969567696045e-16,
+      "raw_overlap_Ain_to_B_max_relative": 5.510487779907084e-16,
+      "minimum_abs_Ain": 1.1006879463241643
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "profile": "coarse",
+      "nodes": 45,
+      "coefficients": 9,
+      "raw_overlap_Ain_to_Qin_max_relative": 4.720305448902724e-16,
+      "raw_overlap_Ain_to_B_max_relative": 4.2568849053940795e-16,
+      "minimum_abs_Ain": 5.202768613253102
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "profile": "medium",
+      "nodes": 81,
+      "coefficients": 9,
+      "raw_overlap_Ain_to_Qin_max_relative": 8.413068126549166e-16,
+      "raw_overlap_Ain_to_B_max_relative": 5.859333593437663e-16,
+      "minimum_abs_Ain": 3.7216198016508724
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "profile": "fine",
+      "nodes": 117,
+      "coefficients": 9,
+      "raw_overlap_Ain_to_Qin_max_relative": 6.225389948505603e-16,
+      "raw_overlap_Ain_to_B_max_relative": 7.22461911046996e-16,
+      "minimum_abs_Ain": 2.9154572401410896
+    }
+  ],
+  "fine_comparisons": [
+    {
+      "case": "T2",
+      "replay_exactly_matches_saved": true,
+      "max_relative_complex_error": 0.00010021492939456185,
+      "max_absolute_phase_error_rad": 9.465848783645382e-05,
+      "gamma_TD": 0.00013988918054418862,
+      "gamma_FD": 0.0001399527132446728,
+      "gamma_relative_difference": 0.0004539583335772267,
+      "max_alternative_trapezoid_Simpson_relative": 3.386755299904656e-16
+    },
+    {
+      "case": "T1",
+      "replay_exactly_matches_saved": true,
+      "max_relative_complex_error": 0.00011328461440025475,
+      "max_absolute_phase_error_rad": 0.00011267718252645626,
+      "gamma_TD": 3.646832947080275e-06,
+      "gamma_FD": 3.6814575081513507e-06,
+      "gamma_relative_difference": 0.009405123105294856,
+      "max_alternative_trapezoid_Simpson_relative": 2.8358172483237174e-16
+    }
+  ],
+  "synthetic_admission_checks": [
+    {
+      "fixture": "bad_coefficient",
+      "accepted": false,
+      "reason": "saved child coefficient differs from full-source node sum"
+    },
+    {
+      "fixture": "duplicate_coefficient",
+      "accepted": false,
+      "reason": "saved child coefficient differs from full-source node sum"
+    },
+    {
+      "fixture": "duplicate_harmonic_node",
+      "accepted": false,
+      "reason": "FD node/grid mismatch"
+    },
+    {
+      "fixture": "changed_overlap",
+      "accepted": true
+    },
+    {
+      "fixture": "zero_Ain1",
+      "accepted": true
+    }
+  ],
+  "scope": "Nine sampled child coefficients per packet, not a full time-waveform reconstruction, uniform spectrum or physical gate"
+}

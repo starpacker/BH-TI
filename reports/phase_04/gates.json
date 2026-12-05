@@ -22,7 +22,7 @@
     },
     "P4.5": {
       "status": "IN_PROGRESS",
-      "evidence": "Complete-source coupled independent quadratic PDE candidates executed for both original packets at coarse/medium: T2 Gamma3=8.37259e-5/1.378382568e-4; T1=-3.39015e-5/2.471636731e-6. Fine and remaining controls incomplete. Actual independent FD coarse references1.399529856e-4/3.681458219e-6 reveal underresolution; no physical agreement gate awarded. Source/filter/memory/log retained, clock-admission and FD vendor/archive bugs fixed; COUPLED_TIME_COMPONENT.md and scoped reviews. Full child-waveform/soft/tail/corner/error comparisons outstanding."
+      "evidence": "Complete-source independent PDE coarse/medium/fine both cases plus eight initial controls executed. Both fine vs FD cubic/complex-child comparisons completed; max sampled child discrepancy1.14e-4. Medium/fine Gamma changes1.4661% T2/32.2251% T1 fail original1% criterion; refined64 and boundary/time controls live. Initial margin changes0.0261%/0.6322%; soft/spectral/corner and combined error remain incomplete. COUPLED_PACKET_REFINEMENT_PROGRESS.md; no physical PASS awarded."
     },
     "P4.6": {
       "status": "NOT_RUN",
@@ -41,6 +41,6 @@
     "direct_gravitational_path_B": "VALIDATED_AT_APPROVED_A_1_4; sharp interval plus independent DOP853, boundary/regulator/scales; all errors labeled",
     "real_data_continuation": "IMPLEMENTED_AND_EXECUTED; all15 practical cases UNRESOLVED at declared priors/data; no certified uniform GR norm prior",
     "complex_contour_path_A": "EXECUTED_ALL16_32_64_AND_BOUNDARY64; fine/direct numerical discrepancy7.24506e-9, medium/fine5.22103e-12, fine/boundary9.35214e-15; numerical point controls completed; not interval-certified PathA",
-    "independent_packet_PDE": "COMPLETE_QUADRATIC_CANDIDATES_COARSE_MEDIUM_BOTH_EXECUTED; fine/controls and independent physical waveform/cubic error validation incomplete.61 prior linear runs and54 finite INITIAL memory diagnostics retained; component tests not P4.5."
+    "independent_packet_PDE": "COMPLETE_QUADRATIC_CANDIDATES_COARSE_MEDIUM_FINE_BOTH_EXECUTED; eight initial controls and sampled complex references complete; original convergence/error gates incomplete, next controls live."
   }
 }

@@ -1,10 +1,32 @@
 import tempfile
 import unittest
+import os
+from unittest.mock import patch
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from p4_coupled_packet_jobs import INPUTS, plan, profiles, archive_inputs
+from p4_coupled_packet_jobs import INPUTS, plan, profiles, archive_inputs,publish_input,runtime_environment,PARALLEL_PROFILE
 
 
 class CoupledPacketJobTests(unittest.TestCase):
+    def test_registered_parallel_controls_and_bounded_threads(self):
+        with tempfile.TemporaryDirectory() as d:
+            j=plan('packet_T2_generic','threaded_medium',Path(d)/'attempt',parallel=True)
+            self.assertEqual(j['profile_file'],PARALLEL_PROFILE)
+            self.assertEqual(j['profile']['threads'],'6')
+        with patch.dict(os.environ,{'JULIA_NUM_THREADS':'24'}):
+            self.assertEqual(runtime_environment({})['JULIA_NUM_THREADS'],'1')
+            self.assertEqual(runtime_environment({'threads':'6'})['JULIA_NUM_THREADS'],'6')
+            with self.assertRaises(ValueError):runtime_environment({'threads':'7'})
+
+    def test_concurrent_immutable_archive_publication(self):
+        with tempfile.TemporaryDirectory() as d:
+            payload=bytes(range(256))*4096
+            def publish(_):
+                p=publish_input(Path(d),payload,'.jl');self.assertEqual(p.read_bytes(),payload);return p
+            with ThreadPoolExecutor(max_workers=8) as pool:paths=list(pool.map(publish,range(32)))
+            self.assertEqual(len(set(paths)),1)
+            self.assertEqual(len(list(Path(d).iterdir())),1)
+
     def test_registered_cases_and_profiles(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/'attempt'

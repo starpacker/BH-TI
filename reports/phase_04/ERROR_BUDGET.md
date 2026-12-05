@@ -1,5 +1,7 @@
 # Phase4 error ledger — in progress
 
+Current empirical packet controls: coarse/medium/fine and eight initial controls completed; observed values and retained failures are in COUPLED_PACKET_REFINEMENT_PROGRESS.md and coupled_packet_initial_controls_summary.json. Medium/fine1% criterion fails. Initial margin shifts0.0261%/0.6322% are separate observed sensitivities, not rigorous error bars. Complex child coefficients agree at sampled frequencies, but initial/corner/soft/spectral/late-time and combined uncertainty remain open. Exact radial coefficient integrability alone does not bound the full packet remainder.
+
 All real-frequency uncertainty estimates below are conservative empirical absolute complex envelopes. They are not rigorous enclosures. The selected-pole and actual linear-factor records separately use Arb interval bounds.
 
 | Observable | Executed error directions | Evidence and limits |

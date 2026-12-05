@@ -7,7 +7,7 @@ import argparse,csv,hashlib,json
 from pathlib import Path
 import numpy as np
 from scipy.integrate import simpson
-from p4_coupled_packet_jobs import INPUTS,PROFILE
+from p4_coupled_packet_jobs import INPUTS,PROFILE,PARALLEL_PROFILE
 
 def validate_clock(T,u,profile,width):
     T=np.asarray(T,float);u=np.asarray(u,float)
@@ -51,16 +51,21 @@ def analyze(prefix):
     resources=json.loads(Path(base+'_resources.json').read_text());claim=json.loads(Path(base+'_claim.json').read_text())
     if resources['returncode']!=0:raise ValueError('failed or partial physical candidate is not admitted as completed')
     if resources['input_sha256']!=claim['input_sha256'] or resources['command']!=claim['command']:raise ValueError('launch/resource provenance mismatch')
-    if set(resources['input_sha256'])!=set(INPUTS) or set(resources['archived_inputs'])!=set(INPUTS):raise ValueError('complete scientific input map required')
+    cmd=resources['command'];parallel=len(cmd)==7 and cmd[6]==PARALLEL_PROFILE
+    expected=set(INPUTS)|({PARALLEL_PROFILE} if parallel else set())
+    if set(resources['input_sha256'])!=expected or set(resources['archived_inputs'])!=expected:raise ValueError('complete scientific input map required')
     if resources['archived_inputs']!=claim['archived_inputs']:raise ValueError('scientific input archive map mismatch')
-    cmd=resources['command']
-    if len(cmd)!=6 or cmd[:3]!=['/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia','--startup-file=no','src/jl/p4_coupled_packet_run.jl'] or cmd[3] not in ('packet_T2_generic','packet_T1_cancellation') or Path(cmd[5]).name!=prefix.name:raise ValueError('registered physical command required')
+    if len(cmd) not in (6,7) or (len(cmd)==7 and not parallel) or cmd[:3]!=['/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia','--startup-file=no','src/jl/p4_coupled_packet_run.jl'] or cmd[3] not in ('packet_T2_generic','packet_T1_cancellation') or Path(cmd[5]).name!=prefix.name:raise ValueError('registered physical command required')
     root=Path(__file__).resolve().parents[1]
     import subprocess,io
-    fixed=subprocess.check_output(['git','show',resources['preregistration']+':'+PROFILE],cwd=root)
-    if hashlib.sha256(fixed).hexdigest()!=resources['input_sha256'][PROFILE] or resources['preregistration']!=claim['preregistration']:raise ValueError('preregistered profile mismatch')
+    profile_file=PARALLEL_PROFILE if parallel else PROFILE
+    fixed=subprocess.check_output(['git','show',resources['preregistration']+':'+profile_file],cwd=root)
+    if hashlib.sha256(fixed).hexdigest()!=resources['input_sha256'][profile_file] or resources['preregistration']!=claim['preregistration']:raise ValueError('preregistered profile mismatch')
     registered={r['label']:r for r in csv.DictReader(io.StringIO(fixed.decode()))}
     if cmd[4] not in registered:raise ValueError('unregistered physical profile')
+    if parallel:
+        env=resources.get('runtime_environment',{})
+        if env!=claim.get('runtime_environment') or env.get('JULIA_NUM_THREADS')!=registered[cmd[4]]['threads']:raise ValueError('registered parallel runtime environment mismatch')
     for name,digest in resources['input_sha256'].items():
         # Earlier actual attempts recorded absolute launch paths. Resolve the
         # immutable content address inside this checkout for portable replay.
@@ -70,6 +75,7 @@ def analyze(prefix):
         if hashlib.sha256(archive.read_bytes()).hexdigest()!=digest:raise ValueError('archived scientific input mismatch')
     metadata=Path(base+'_metadata.txt').read_text()
     if 'COMPLETE_SECOND_ORDER_EEE_CANDIDATE_NOT_VALIDATED' not in metadata:raise ValueError('physical complete-source candidate metadata missing')
+    if parallel and f"Threads={registered[cmd[4]]['threads']} parallel_fields=true" not in metadata:raise ValueError('native parallel execution metadata missing')
     with Path(base+'_wave.csv').open() as f:rows=list(csv.DictReader(f))
     t=np.array([float(r['u']) for r in rows]);T=np.array([float(r['T']) for r in rows]);fields=[]
     name='data/processed/p4/packet_input_parameters.csv'

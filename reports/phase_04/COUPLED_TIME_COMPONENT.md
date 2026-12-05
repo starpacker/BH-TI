@@ -1,5 +1,7 @@
 # Coupled complete-source time evolution: current evidence
 
+Current refinement/child-reference update: [COUPLED_PACKET_REFINEMENT_PROGRESS.md](COUPLED_PACKET_REFINEMENT_PROGRESS.md). Fine packets and all eight initial controls below have now completed; descriptions of them as live are the preserved earlier snapshot. Overall target remains NOT_MET.
+
 Phase4 remains IN_PROGRESS / target NOT_MET. This component has executed genuine independent quadratic PDE candidates; P4.5 validation is incomplete. No scattered FD output initializes or drives their fields.
 
 The full bulk runtime retains115 rational KS operators per channel and49/54/54 exterior operators, including causal filters and source primitives. The21 constrained parent-jet fields and three labeled children evolve jointly with the compact null exterior through scri. The incoming particular is finite order6, parents order5; static logs, true past constants and polynomial tails remain present. It is not an exact GR corner certificate.
