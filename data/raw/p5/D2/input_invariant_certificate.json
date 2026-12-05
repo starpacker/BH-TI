@@ -1,0 +1,74 @@
+{
+  "status": "CERTIFIED_REGISTERED_INPUT_PHASE_INVARIANTS",
+  "preregistration": "129dd04e8d224dac4bb8b8831b17540f6f5eeb02",
+  "label": "PURE_GR_INCIDENT_DATA_GEOMETRY_NOT_SCATTERING_EVIDENCE",
+  "precision_bits": 384,
+  "normalization_bracket_proved": true,
+  "normalization_universal_bracket": [
+    "0.01",
+    "100"
+  ],
+  "normalization_bounds": [
+    {
+      "carrier": "0.15",
+      "A_lower_enclosure": "[0.857210789293109329219319449900929756309238689839542709009899197875650220323736778420135818568919758494140394812444 +/- 3.03e-115]",
+      "A_upper_enclosure": "[3.73937577897075133614405154817981440260486665350124471651334005039753129936798809008750524349142608171807296222794 +/- 1.03e-114]"
+    },
+    {
+      "carrier": "0.35",
+      "A_lower_enclosure": "[0.2292132131950866922490416087787764660060548312874352936374088930529357350777228249107398239506746909818589992483125 +/- 5.86e-116]",
+      "A_upper_enclosure": "[0.686824122668097184189723753747312849458036732275738825482042050073015952945140669607909126355568055825768503266356 +/- 3.56e-115]"
+    },
+    {
+      "carrier": "-0.50",
+      "A_lower_enclosure": "[0.1185282433351961572471103138422936320022042536509351003191965977235494264648348044189869630572973860765376055971553 +/- 4.06e-116]",
+      "A_upper_enclosure": "[0.3365438201073676202529646393361832962344379988151120244862006045357778169431189281078754719142283473546265666005146 +/- 7.09e-116]"
+    },
+    {
+      "carrier": "0.23",
+      "A_lower_enclosure": "[0.467613377238418321570658482365702420659175364904938949631527816664486946733082516167061612643596243045648667404249 +/- 1.46e-115]",
+      "A_upper_enclosure": "[1.590471739637843195902479391947936182582410202339848886985825163212560571564834253817937012827166102810144454633812 +/- 5.29e-115]"
+    },
+    {
+      "carrier": "0.41",
+      "A_lower_enclosure": "[0.1718256616180989702322657628879281210728590537481268497491015215335142829036350915921868324579479393774914618305585 +/- 8.05e-116]",
+      "A_upper_enclosure": "[0.5005113326998328677170800703988448783974390226280666634238557473762311376310513505471080783971272268807652685908902 +/- 7.84e-116]"
+    },
+    {
+      "carrier": "-0.64",
+      "A_lower_enclosure": "[0.0738747555221047351627107554854487646336210956393965702001300828097873688493537875365408076478441060408966979306704 +/- 2.52e-116]",
+      "A_upper_enclosure": "[0.2054100464522507447833036128760884376430895988861767727576907986668565777240716113939669628382741377896890665286344 +/- 4.25e-116]"
+    }
+  ],
+  "cutoff_transform_absolute_error_enclosure": "[0.000137957555527643146983192283258063486268068560568492111809278785085108151061732186449248178588171640588332200221178 +/- 5.35e-118]",
+  "cosine_matrix": [
+    [
+      "[+/- 2.77e+3]",
+      "[+/- 8.30e-16]"
+    ],
+    [
+      "[+/- 4.24e-14]",
+      "[+/- 2.10e+3]"
+    ]
+  ],
+  "sine_matrix": [
+    [
+      "[+/- 2.77e+3]",
+      "[+/- 8.30e-16]"
+    ],
+    [
+      "[+/- 4.24e-14]",
+      "[+/- 2.10e+3]"
+    ]
+  ],
+  "cosine_matrix_strict_diagonal_dominance": true,
+  "sine_matrix_strict_diagonal_dominance": true,
+  "consequence": "Both real2x2 blocks invertible; two complex rotational/time-translation scalar input bispectra injectively determine (cosPhi1,sinPhi1,cosPhi2,sinPhi2). Distinct phase pairs modulo2pi are not O(3)/time-translation related in fixed Bondi frame.",
+  "equality_domain": "All phases of the registered exact compact-time family, including cutoff leakage; not merely monochromatic carriers",
+  "equal_A3_curve_proved": false,
+  "outgoing_GR_waveform_difference_proved": false,
+  "P5_7_pass": false,
+  "proof": "theory/phase5/D2_INPUT_INVARIANTS.md",
+  "source_sha256": "daf6ef452ec701955200a3f4359acc6602715502473d8209812a4ab489bd60ed",
+  "preregistration_sha256": "7f94026a6503b4ee5191b249234cb3e5c8e8a7fdb4bfce7ee861b46d41ea0505"
+}

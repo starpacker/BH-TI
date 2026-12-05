@@ -1,0 +1,17 @@
+test_registered_two_phase_family_is_separated_by_true_invariants (test_p5_phase_invariants.InvariantCertificateTest.test_registered_two_phase_family_is_separated_by_true_invariants) ... ERROR
+
+======================================================================
+ERROR: test_registered_two_phase_family_is_separated_by_true_invariants (test_p5_phase_invariants.InvariantCertificateTest.test_registered_two_phase_family_is_separated_by_true_invariants)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p5_phase_invariants.py", line 6, in test_registered_two_phase_family_is_separated_by_true_invariants
+    r=certify()
+  File "/liuyutian/BH_TI/repo/src/p5_phase_invariants.py", line 69, in certify
+    if not cos_ok or not sin_ok:raise ArithmeticError('phase invariants not certified to separate histories')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: phase invariants not certified to separate histories
+
+----------------------------------------------------------------------
+Ran 1 test in 0.081s
+
+FAILED (errors=1)
