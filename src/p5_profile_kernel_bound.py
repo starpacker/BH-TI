@@ -1,6 +1,7 @@
 """Continuous real full-kernel modulus bounds from actual canonical profiles."""
 import argparse,hashlib,json
 from pathlib import Path
+from functools import lru_cache
 from flint import acb,arb,ctx,fmpq
 from p3_v9_overlap import parse_acb_ball
 from p5_campaign import ROOT
@@ -52,18 +53,24 @@ def source_tail_bounds(matrix,radius=80,arcs=64):
     return [j.up(M/R) for M in maxima]
 
 
+@lru_cache(maxsize=1024)
+def immutable_profile(path):
+    path=Path(path);record=json.loads(path.read_text())
+    if record['status']!='RIGOROUS_REAL_FREQUENCY_CANONICAL_PROFILE_NOT_PACKET_COEFFICIENT':raise ValueError('wrong physical canonical profile')
+    validate_radial_partition(record)
+    for name,digest in record['dependencies_sha256'].items():
+        archived=path.parent/(digest+'.py')
+        if not archived.exists() or hashlib.sha256(archived.read_bytes()).hexdigest()!=digest:
+            raise ValueError('canonical executed dependency missing or changed')
+    return record,hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def bound_from_profiles(paths,ells,ms):
     ctx.prec=256;records=[];lineage=[]
     for path,ell in zip(paths,ells):
-        path=Path(path);record=json.loads(path.read_text())
-        if record['ell']!=ell or record['status']!='RIGOROUS_REAL_FREQUENCY_CANONICAL_PROFILE_NOT_PACKET_COEFFICIENT':
-            raise ValueError('wrong physical canonical profile')
-        validate_radial_partition(record)
-        for name,digest in record['dependencies_sha256'].items():
-            archived=path.parent/(digest+'.py')
-            if not archived.exists() or hashlib.sha256(archived.read_bytes()).hexdigest()!=digest:
-                raise ValueError('canonical executed dependency missing or changed')
-        records.append(record);lineage.append(dict(path=str(path),sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
+        path=Path(path);record,digest=immutable_profile(str(path))
+        if record['ell']!=ell:raise ValueError('wrong physical canonical multipole')
+        records.append(record);lineage.append(dict(path=str(path),sha256=digest))
     domains=[profile_domain(r) for r in records];ws=[r[2] for r in domains]
     if not (ws[0]+ws[1]+ws[2]).contains(0):raise ValueError('closure plane is outside the declared frequency boxes')
     lowers=[arb(r['Ain_modulus_lower']) for r in records]
