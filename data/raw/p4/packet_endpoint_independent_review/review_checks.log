@@ -1,0 +1,47 @@
+{
+  "preregistered": "25647898f95130e30e9ae9b7b3a005dec5526f38",
+  "profiles": {
+    "source4": {
+      "horizon": 5,
+      "source": 4
+    },
+    "source5": {
+      "horizon": 5,
+      "source": 5
+    },
+    "linear6": {
+      "horizon": 6,
+      "source": 3
+    }
+  },
+  "legacy": [
+    {
+      "prefix": "packet_fd_T2_coarse_attempt2",
+      "scope": "INDEPENDENT_FULL_SOURCE_FD_PACKET_QUADRATURE_NOT_TAIL_CERTIFICATE",
+      "nodes": 25
+    },
+    {
+      "prefix": "packet_fd_children_T2_coarse_attempt1",
+      "scope": "INDEPENDENT_FULL_SOURCE_FD_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE",
+      "nodes": 45
+    },
+    {
+      "prefix": "packet_fd_bounded_T2_band_coarse_attempt1",
+      "scope": "INDEPENDENT_FULL_SOURCE_FD_BOUNDED_PACKET_NOT_TAIL_CERTIFICATE",
+      "nodes": 576
+    }
+  ],
+  "rejections": [
+    "wrong endpoint metadata packet_fd_endpoint_T1_source4_attempt1",
+    "nonzero terminal packet_fd_endpoint_T1_source4_attempt1",
+    "truncated history packet_fd_endpoint_T1_source4_attempt1",
+    "wrong endpoint metadata packet_fd_endpoint_children_T1_source4_attempt1",
+    "nonzero terminal packet_fd_endpoint_children_T1_source4_attempt1",
+    "truncated history packet_fd_endpoint_children_T1_source4_attempt1",
+    "wrong endpoint metadata packet_fd_endpoint_children_T2_source4_attempt1",
+    "nonzero terminal packet_fd_endpoint_children_T2_source4_attempt1",
+    "truncated history packet_fd_endpoint_children_T2_source4_attempt1"
+  ],
+  "status": "SCOPED_ENDPOINT_CHECKS_PASS"
+}
+actual_terminal_admissions 3

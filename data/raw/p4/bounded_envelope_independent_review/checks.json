@@ -1,0 +1,198 @@
+{
+  "status": "SCOPED_BOUNDED_AND_FORWARD_ENVELOPE_REVIEW_CHECKS_PASS",
+  "exact_potential": [
+    {
+      "ell": 2,
+      "literal_published_potential_identity": true,
+      "Sturm_positive_critical_points": 1,
+      "positive_critical_point_simple": true,
+      "peak_bracket": [
+        3,
+        4
+      ],
+      "C": 17,
+      "UH": "27/28",
+      "near_zeta_constant": "2511/112"
+    },
+    {
+      "ell": 4,
+      "literal_published_potential_identity": true,
+      "Sturm_positive_critical_points": 1,
+      "positive_critical_point_simple": true,
+      "peak_bracket": [
+        3,
+        4
+      ],
+      "C": 29,
+      "UH": "121/28",
+      "near_zeta_constant": "26499/112"
+    }
+  ],
+  "energy_identity": true,
+  "near_horizon_cancellation_identity": true,
+  "certificate_replay_exactly_matches": true,
+  "bounded_grids": [
+    {
+      "case": "packet_T2_generic",
+      "label": "band_coarse",
+      "nodes": 576,
+      "input_order": 256,
+      "half_width": 0.09375,
+      "sigma_half_width": 6.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T2_generic",
+      "label": "band_medium",
+      "nodes": 1024,
+      "input_order": 512,
+      "half_width": 0.109375,
+      "sigma_half_width": 7.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T2_generic",
+      "label": "band_fine",
+      "nodes": 2304,
+      "input_order": 1024,
+      "half_width": 0.125,
+      "sigma_half_width": 8.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "label": "band_coarse",
+      "nodes": 576,
+      "input_order": 256,
+      "half_width": 0.09375,
+      "sigma_half_width": 6.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "label": "band_medium",
+      "nodes": 1024,
+      "input_order": 512,
+      "half_width": 0.109375,
+      "sigma_half_width": 7.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "label": "band_fine",
+      "nodes": 2304,
+      "input_order": 1024,
+      "half_width": 0.125,
+      "sigma_half_width": 8.0,
+      "radial_method": "adaptive_published"
+    }
+  ],
+  "terminal_bounded": [
+    {
+      "scope": "INDEPENDENT_FULL_SOURCE_FD_BOUNDED_PACKET_NOT_TAIL_CERTIFICATE",
+      "case": "packet_T2_generic",
+      "profile": "band_coarse",
+      "order": 24,
+      "nodes": 576,
+      "max_W_error": 9.432700864185545e-11,
+      "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+      "unsampled_soft_spectral_bound": "NOT_ESTABLISHED",
+      "analysis_sha256": "5dde692323d3514f48c3a0bf2fe90e457bf42a43cc8986ac0bddaabe400135c5",
+      "gamma3": 0.0001399459033943362,
+      "weighted_C": [
+        [
+          -0.0032724488182383905,
+          0.0029826772165987047
+        ],
+        [
+          -0.0030071923779413207,
+          0.004285519704970908
+        ],
+        [
+          0.008038253284194245,
+          -0.006983159880746196
+        ]
+      ],
+      "expected_TD_channel_integrals": [
+        [
+          0.006544897636476781,
+          -0.005965354433197409
+        ],
+        [
+          0.006014384755882641,
+          -0.008571039409941816
+        ],
+        [
+          -0.01607650656838849,
+          0.013966319761492391
+        ]
+      ],
+      "data_sha256": {
+        "_nodes.csv": "411f66572e208d56b34a9db8a35210f8e65879bd16984a9fa7bc3fb272e3452c",
+        "_metadata.txt": "2155867bb4d9028587da2e2f7501a92ace10460d1385ae5412c0b4caf1fca79c",
+        "_claim.json": "5ec423c5c1d6ac71bb28156d34fbf3037818e935863a2e1776aadee0856b899e",
+        "_resources.json": "3ebdc231cc55278f194e43a0680f8912c7bbe295b7f24080a2a86e11f1c2e686",
+        ".log": "392e664ee03476d0e7e2a9598139234d93dbab5fcab6402d26681d10081711a8"
+      }
+    },
+    {
+      "scope": "INDEPENDENT_FULL_SOURCE_FD_BOUNDED_PACKET_NOT_TAIL_CERTIFICATE",
+      "case": "packet_T1_cancellation",
+      "profile": "band_coarse",
+      "order": 24,
+      "nodes": 576,
+      "max_W_error": 4.648780001907743e-11,
+      "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+      "unsampled_soft_spectral_bound": "NOT_ESTABLISHED",
+      "analysis_sha256": "5dde692323d3514f48c3a0bf2fe90e457bf42a43cc8986ac0bddaabe400135c5",
+      "gamma3": 3.6756150298324168e-06,
+      "weighted_C": [
+        [
+          -0.0007898816196440022,
+          0.001820523317240936
+        ],
+        [
+          -0.0012766369443695576,
+          0.0030183211080718093
+        ],
+        [
+          0.0021127077047141426,
+          -0.004835298635853839
+        ]
+      ],
+      "expected_TD_channel_integrals": [
+        [
+          0.0015797632392880044,
+          -0.003641046634481872
+        ],
+        [
+          0.0025532738887391153,
+          -0.006036642216143619
+        ],
+        [
+          -0.004225415409428285,
+          0.009670597271707678
+        ]
+      ],
+      "data_sha256": {
+        "_nodes.csv": "0bbe8af058eff48305217b8bfb72b16801e4e2eb49628d390371f2e254c40715",
+        "_metadata.txt": "5a1c4f2b1625614689dfccb1cc7c7ba02449fabe6a65a9db859d024793578e5b",
+        "_claim.json": "3d6de82d5f5a7e486e5e83efb0779ed3e857fa64bb80818713ee07be2c1dc263",
+        "_resources.json": "06840e858748dc799efe49e86ee22bf7f7eb42139a8dd44dd76c79f79259af7a",
+        ".log": "5d8f87b389715463126349a9331891ad9b9237d8ebf49b592e91ed2fcd5ddb23"
+      }
+    }
+  ],
+  "pending_or_failed_not_admitted": [
+    "packet_fd_bounded_T2_band_medium_attempt1",
+    "packet_fd_bounded_T2_band_fine_attempt1",
+    "packet_fd_bounded_T1_band_medium_attempt1",
+    "packet_fd_bounded_T1_band_fine_attempt1"
+  ],
+  "backward_operations": [
+    "INDEPENDENT_FULL_SOURCE_FD_PACKET_QUADRATURE_NOT_TAIL_CERTIFICATE",
+    "INDEPENDENT_FULL_SOURCE_FD_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE"
+  ],
+  "obsolete_archive_path_rebased_authenticated": true,
+  "scope": "Homogeneous real-frequency forward envelope and finite rectangle quadrature only; no complete spectral or inverse-class norm bound"
+}

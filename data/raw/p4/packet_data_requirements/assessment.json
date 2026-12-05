@@ -1,0 +1,55 @@
+{
+  "scope": "CONDITIONAL_DATA_AND_FINITE_PACKET_FEASIBILITY_DIAGNOSTIC_NOT_NEW_PHYSICAL_PRIOR",
+  "sample_count": 17,
+  "blaschke_modulus": "0.8356180210737416599463345629573068785968",
+  "cardinal_target_l1": "127289086649.2723711164515832960043019879",
+  "cardinal_boundary_l1": "16273806657647.6735686862327776427899416",
+  "conservative_uniform_noise_gain": "13725975201249.50339041669918435730090465",
+  "existing_largest_estimated_H_error": "0.0609425769766892047763371315455",
+  "current_M100_zero_noise_prior_remainder": "167.1236042147483319892669125914613757194",
+  "budget_allocations": [
+    {
+      "target_absolute_H_error": "0.01",
+      "uniform_H_noise_budget": "3.642728423073968433587276207431121465168e-16",
+      "largest_M_allowed_by_half_budget_remainder": "0.002991797612008872505954471191418093147485",
+      "sigma_per_Pstar_MK_over_r_for_half_noise_budget": "87846241287996821.69866687477988672578975",
+      "interpretation": "Sufficient allocation in this particular conservative continuation bound, conditional on compatible nominal interpolation and independent analytic priors. Not a necessary cost of all physical reconstruction methods."
+    },
+    {
+      "target_absolute_H_error": "0.0001",
+      "uniform_H_noise_budget": "3.642728423073968433587276207431121465168e-18",
+      "largest_M_allowed_by_half_budget_remainder": "0.00002991797612008872505954471191418093147485",
+      "sigma_per_Pstar_MK_over_r_for_half_noise_budget": "8784624128799682169.866687477988672578975",
+      "interpretation": "Sufficient allocation in this particular conservative continuation bound, conditional on compatible nominal interpolation and independent analytic priors. Not a necessary cost of all physical reconstruction methods."
+    }
+  ],
+  "packet_localization": {
+    "current_width": "64",
+    "current_two_parent_8sigma_output_halfwidth": ".25",
+    "real_interval": [
+      ".800",
+      ".818"
+    ],
+    "illustrative_center": "0.8091783775322391406937891954911139047728",
+    "width_sufficient_for_two_parent_8sigma_core_in_interval": "1813.725316229859716828933405412538367893",
+    "resulting_compact_input_duration_12sigma": "21764.70379475831660194720086495046041472",
+    "minimum_sample_spacing": "0.0001729324763709",
+    "width_for_disjoint_two_parent_symmetric_8sigma_output_cores": "185043.3225241477007233367652800761018284",
+    "symmetric_endpoint_core_fits_interval": false,
+    "condition": "Each parent frequency deviation <=8/sigma implies |delta s|<=16/sigma. This is a sufficient geometric core condition; actual compact spectra have nonzero leakage outside it."
+  },
+  "analytic_prior_status": "No independently justified uniform unknown-class M or MK is supplied. Forward fixed-input spectral bounds do not supply them.",
+  "cutoff_DC": "Registered news is the second derivative of compact chi, hence zero DC without a posteriori subtraction. Broadening sigma preserves this. Arbitrary truncated histories require the frozen cutoff/DC seminorm error; never set it to zero.",
+  "physical_conclusion": "Existing17 monochromatic samples cannot be relabelled finite-packet absorption observations. Current conditional continuation does not establish practical real-data residue recovery. Direct complex-contour access remains separately identified.",
+  "arithmetic": "120-digit mpmath, numerical diagnostics not interval enclosures",
+  "input_sha256": {
+    "data/raw/p4/real_continuation_assessment.json": "99f1ab143ecea86f8d1e9aa6a18970186271b3c797afaff9687e14b4031d811d",
+    "data/processed/p4/real_kernel_R4000_canonical.csv": "ed9aefdab308a6c48512799929db1a47f0bcec116685d996ecaec41d33f1cb9e",
+    "data/raw/p3/v9/jost_certificate_final.json": "7638bdb107ef830ca72eed18be9dc8b8e52891828bfbd0d2b651c25ad794a6fb",
+    "data/raw/p4/actual_conditioning.json": "3be2beb3f0692ed5b9d2c4add38f57f574943897f62cb369b1163fc784efc9e4",
+    "src/p4_real_continuation.py": "478387eab09260cdad74e5811cec4a01818005547f8f7bd7715c0716e9616b58",
+    "configs/frozen_predictions.yaml": "8b251f80fbed3b96c0e5f114f2522009974b57de60fb9cc2f94420e0281292c5"
+  },
+  "code_sha256": "1f4db7b9b8cd7d769ea8b9870c64b01d1fbc4e5ebe5d703d08f52c8f4f3f077d",
+  "heldout_evaluated": false
+}

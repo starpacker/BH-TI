@@ -28,6 +28,19 @@ def grid(case,order,spectrum_order=1024):
     spectrum=[a.news_spectrum(f,spectrum_order) for a,f in zip(p,(f1,f2,f3))]
     weights=np.outer(w,w)*(2/(np.sqrt(3)*width**2))*np.exp(x*x+y*y)*np.prod(spectrum,axis=0)/(2*np.pi)**2
     return [dict(case=case,order=order,i=i+1,j=j+1,omega1=float(f1[i,j]),omega2=float(f2[i,j]),omega3=float(f3[i,j]),weight_re=float(weights[i,j].real),weight_im=float(weights[i,j].imag)) for i in range(order) for j in range(order)]
+def bounded_grid(case,label):
+    with (ROOT/'configs/p4_packet_bounded_fd_profiles.csv').open() as f:
+        profiles={r['label']:r for r in csv.DictReader(f)}
+    if label not in profiles:raise ValueError('registered bounded frequency profile required')
+    profile=profiles[label];n=int(profile['order']);half=float(profile['half_width'])
+    if n not in (24,32,48) or half not in (.09375,.109375,.125):raise ValueError('bounded profile outside registered hierarchy')
+    p=packets(case);x,w=np.polynomial.legendre.leggauss(n)
+    f1,f2=np.meshgrid(p[0].omega+half*x,p[1].omega+half*x,indexing='ij');f3=-f1-f2
+    spectrum=[a.news_spectrum(f,int(profile['input_order'])) for a,f in zip(p,(f1,f2,f3))]
+    weights=half**2*np.outer(w,w)*np.prod(spectrum,axis=0)/(2*np.pi)**2
+    if any(np.any(f==0) for f in (f1,f2,f3)):raise ValueError('bounded numerical mesh crosses an exact soft axis')
+    return [dict(case=case,order=n,i=i+1,j=j+1,omega1=float(f1[i,j]),omega2=float(f2[i,j]),omega3=float(f3[i,j]),weight_re=float(weights[i,j].real),weight_im=float(weights[i,j].imag)) for i in range(n) for j in range(n)]
+
 def child_grid(case,order,spectrum_order=1024):
     if order not in (5,9,13,17):raise ValueError('preregistered frequency quadrature order required')
     p=packets(case);width=p[0].width;h,w=np.polynomial.hermite.hermgauss(order);records=[]

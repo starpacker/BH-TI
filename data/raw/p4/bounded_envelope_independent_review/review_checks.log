@@ -1,0 +1,103 @@
+{
+  "status": "SCOPED_BOUNDED_AND_FORWARD_ENVELOPE_REVIEW_CHECKS_PASS",
+  "exact_potential": [
+    {
+      "ell": 2,
+      "literal_published_potential_identity": true,
+      "Sturm_positive_critical_points": 1,
+      "positive_critical_point_simple": true,
+      "peak_bracket": [
+        3,
+        4
+      ],
+      "C": 17,
+      "UH": "27/28",
+      "near_zeta_constant": "2511/112"
+    },
+    {
+      "ell": 4,
+      "literal_published_potential_identity": true,
+      "Sturm_positive_critical_points": 1,
+      "positive_critical_point_simple": true,
+      "peak_bracket": [
+        3,
+        4
+      ],
+      "C": 29,
+      "UH": "121/28",
+      "near_zeta_constant": "26499/112"
+    }
+  ],
+  "energy_identity": true,
+  "near_horizon_cancellation_identity": true,
+  "certificate_replay_exactly_matches": true,
+  "bounded_grids": [
+    {
+      "case": "packet_T2_generic",
+      "label": "band_coarse",
+      "nodes": 576,
+      "input_order": 256,
+      "half_width": 0.09375,
+      "sigma_half_width": 6.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T2_generic",
+      "label": "band_medium",
+      "nodes": 1024,
+      "input_order": 512,
+      "half_width": 0.109375,
+      "sigma_half_width": 7.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T2_generic",
+      "label": "band_fine",
+      "nodes": 2304,
+      "input_order": 1024,
+      "half_width": 0.125,
+      "sigma_half_width": 8.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "label": "band_coarse",
+      "nodes": 576,
+      "input_order": 256,
+      "half_width": 0.09375,
+      "sigma_half_width": 6.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "label": "band_medium",
+      "nodes": 1024,
+      "input_order": 512,
+      "half_width": 0.109375,
+      "sigma_half_width": 7.0,
+      "radial_method": "adaptive_published"
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "label": "band_fine",
+      "nodes": 2304,
+      "input_order": 1024,
+      "half_width": 0.125,
+      "sigma_half_width": 8.0,
+      "radial_method": "adaptive_published"
+    }
+  ],
+  "pending_or_failed_not_admitted": [
+    "packet_fd_bounded_T2_band_medium_attempt1",
+    "packet_fd_bounded_T2_band_fine_attempt1",
+    "packet_fd_bounded_T1_band_medium_attempt1",
+    "packet_fd_bounded_T1_band_fine_attempt1"
+  ],
+  "backward_operations": [
+    "INDEPENDENT_FULL_SOURCE_FD_PACKET_QUADRATURE_NOT_TAIL_CERTIFICATE",
+    "INDEPENDENT_FULL_SOURCE_FD_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE"
+  ],
+  "obsolete_archive_path_rebased_authenticated": true,
+  "scope": "Homogeneous real-frequency forward envelope and finite rectangle quadrature only; no complete spectral or inverse-class norm bound"
+}
+terminal_Gamma [('packet_T2_generic', 'band_coarse', 0.0001399459033943362), ('packet_T1_cancellation', 'band_coarse', 3.6756150298324168e-06)]

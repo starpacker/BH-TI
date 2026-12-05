@@ -7,7 +7,7 @@ import argparse,csv,hashlib,io,json,subprocess
 from pathlib import Path
 import numpy as np
 from scipy.integrate import simpson
-from p4_packet_fd_jobs import ROOT,PROFILE,PREREGISTERED,CHILD_PREREGISTERED,inputs
+from p4_packet_fd_jobs import ROOT,PROFILE,PREREGISTERED,CHILD_PREREGISTERED,BOUNDED_PROFILE,BOUNDED_PREREGISTERED,ENDPOINT_PROFILE,ENDPOINT_PREREGISTERED,inputs
 PIN='f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327'
 def pair(z):return [float(z.real),float(z.imag)]
 def zrow(r,name):return complex(float(r[name+'_re']),float(r[name+'_im']))
@@ -31,19 +31,20 @@ def analyze_fd(prefix):
     if res.get('returncode')!=0:raise ValueError('partial or failed FD attempt cannot be admitted')
     for key in ('command','preregistration','input_sha256','archived_inputs','runtime_environment'):
         if key not in res or res[key]!=claim.get(key):raise ValueError('complete FD launch/resource provenance required')
-    cmd=res['command'];children=len(cmd)==8 and cmd[7]=='children'
-    if len(cmd) not in (7,8) or (len(cmd)==8 and not children) or cmd[:4]!=['/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia','--startup-file=no','--project=external/BlackHoleNonlinearities.jl','src/jl/p4_packet_fd_run.jl'] or Path(cmd[6]).name!=prefix.name:raise ValueError('registered FD command required')
+    cmd=res['command'];children=len(cmd)==8 and cmd[7] in ('children','endpoint_children');bounded=len(cmd)==8 and cmd[7]=='bounded';endpoint=len(cmd)==8 and cmd[7] in ('endpoint','endpoint_children')
+    if len(cmd) not in (7,8) or (len(cmd)==8 and not (children or bounded or endpoint)) or cmd[:4]!=['/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia','--startup-file=no','--project=external/BlackHoleNonlinearities.jl','src/jl/p4_packet_fd_run.jl'] or Path(cmd[6]).name!=prefix.name:raise ValueError('registered FD command required')
     case,label=cmd[4:6]
     if case not in ('packet_T2_generic','packet_T1_cancellation'):raise ValueError('registered physical packet required')
-    registered=CHILD_PREREGISTERED if children else PREREGISTERED
+    registered=ENDPOINT_PREREGISTERED if endpoint else (BOUNDED_PREREGISTERED if bounded else (CHILD_PREREGISTERED if children else PREREGISTERED))
     if res['preregistration']!=registered:raise ValueError('unknown FD preregistration')
-    fixed=subprocess.check_output(['git','show',registered+':'+PROFILE],cwd=ROOT)
+    profile_file=ENDPOINT_PROFILE if endpoint else (BOUNDED_PROFILE if bounded else PROFILE)
+    fixed=subprocess.check_output(['git','show',registered+':'+profile_file],cwd=ROOT)
     profiles={r['label']:r for r in csv.DictReader(io.StringIO(fixed.decode()))}
     if label not in profiles:raise ValueError('unregistered FD profile')
-    n=int(profiles[label]['order']);stem='fd_child_grid' if children else 'fd_grid';grid=f'data/raw/p4/{stem}_{case}_n{n}.csv'
-    job=dict(grid=grid);expected=set(inputs(job))
+    n=int(profiles[label]['order']);stem='fd_bounded_grid' if bounded else ('fd_child_grid' if children else 'fd_grid');grid=f'data/raw/p4/{stem}_{case}_n{n}.csv'
+    job=dict(grid=grid,profile_file=profile_file);expected=set(inputs(job))
     if set(res['input_sha256'])!=expected or set(res['archived_inputs'])!=expected:raise ValueError('complete FD scientific input map required')
-    if res['input_sha256'][PROFILE]!=hashlib.sha256(fixed).hexdigest():raise ValueError('FD profile bytes changed')
+    if res['input_sha256'][profile_file]!=hashlib.sha256(fixed).hexdigest():raise ValueError('FD profile bytes changed')
     for name,digest in res['input_sha256'].items():
         archive=Path(res['archived_inputs'][name])
         if archive.parent.name!='packet_fd_source_versions' or archive.name!=digest+Path(name).suffix:raise ValueError('FD archive content address mismatch')
@@ -54,8 +55,12 @@ def analyze_fd(prefix):
     if env.get('JULIA_NUM_THREADS')!='1' or env.get('OPENBLAS_NUM_THREADS')!='1' or Path(env.get('BHN_ROOT','')).parts[-2:]!=('external','BlackHoleNonlinearities.jl'):raise ValueError('pinned FD runtime environment required')
     first=Path(b+'.log').read_text().splitlines()[0]
     if first!=f"runtime_vendor={env['BHN_ROOT']} SourceEEE_sha256={PIN}":raise ValueError('actual runtime vendor/source attestation missing')
-    metadata=Path(b+'_metadata.txt').read_text();scope='INDEPENDENT_FULL_SOURCE_FD_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE' if children else 'INDEPENDENT_FULL_SOURCE_FD_PACKET_QUADRATURE_NOT_TAIL_CERTIFICATE'
+    metadata=Path(b+'_metadata.txt').read_text();scope=('INDEPENDENT_FULL_SOURCE_FD_ENDPOINT_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE' if children else 'INDEPENDENT_FULL_SOURCE_FD_ENDPOINT_PACKET_NOT_TAIL_CERTIFICATE') if endpoint else ('INDEPENDENT_FULL_SOURCE_FD_BOUNDED_PACKET_NOT_TAIL_CERTIFICATE' if bounded else ('INDEPENDENT_FULL_SOURCE_FD_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE' if children else 'INDEPENDENT_FULL_SOURCE_FD_PACKET_QUADRATURE_NOT_TAIL_CERTIFICATE'))
     if 'scope='+scope not in metadata:raise ValueError('FD operation metadata mismatch')
+    if endpoint:
+        p=profiles[label]
+        if not 0<int(p['source_cutoff_exponent'])<=int(p['horizon_exponent']):raise ValueError('source cutoff must not require linear extrapolation')
+        if f"horizon_exponent={p['horizon_exponent']} source_cutoff_exponent={p['source_cutoff_exponent']} quad_order={p['quad_order']}" not in metadata:raise ValueError('FD endpoint metadata mismatch')
     frozen=subprocess.check_output(['git','show',registered+':'+grid],cwd=ROOT)
     if hashlib.sha256(frozen).hexdigest()!=res['input_sha256'][grid]:raise ValueError('FD input grid differs from preregistration')
     expected_rows=list(csv.DictReader(io.StringIO(frozen.decode())));rows=_records(b+'_nodes.csv')

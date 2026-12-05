@@ -1,0 +1,187 @@
+{
+  "status": "EXACT_REAL_FREQUENCY_RADIAL_ENVELOPE_ALGEBRA",
+  "scope": "ell2/4, r>=2, real nonzero frequency, unit incident homogeneous master; not complex continuation, unknown response-class norm, full packet tail or numerical PDE error.",
+  "records": [
+    {
+      "ell": 2,
+      "L": 6,
+      "unit_incident_amplitude_bound": 17,
+      "U": "6*(4*r**3 + 4*r**2 + 6*r + 3)/(r**3*(2*r + 3)**2)",
+      "U_horizon": "27/28",
+      "upper_inequality": {
+        "numerator_shifted": [
+          "48",
+          "210",
+          "210"
+        ],
+        "denominator_shifted": [
+          "4",
+          "52",
+          "265",
+          "662",
+          "812",
+          "392"
+        ]
+      },
+      "lower_inequality": {
+        "numerator_shifted": [
+          "12",
+          "60",
+          "105",
+          "84"
+        ],
+        "denominator_shifted": [
+          "4",
+          "52",
+          "265",
+          "662",
+          "812",
+          "392"
+        ]
+      },
+      "U_decreasing": {
+        "numerator_shifted": [
+          "96",
+          "912",
+          "3528",
+          "6636",
+          "5082"
+        ],
+        "denominator_shifted": [
+          "8",
+          "148",
+          "1158",
+          "4967",
+          "12616",
+          "18984",
+          "15680",
+          "5488"
+        ]
+      },
+      "U_derivative_inequality": {
+        "numerator_shifted": [
+          "48",
+          "504",
+          "1512",
+          "1428"
+        ],
+        "denominator_shifted": [
+          "8",
+          "132",
+          "894",
+          "3179",
+          "6258",
+          "6468",
+          "2744"
+        ]
+      },
+      "V_derivative_shifted": [
+        "-96",
+        "-816",
+        "-2520",
+        "-2604",
+        "2310",
+        "5292"
+      ],
+      "descartes_sign_changes": 1,
+      "V_derivative_numerator_at3": "1566",
+      "V_derivative_numerator_at4": "-36792",
+      "zeta_constant": "2511/112",
+      "zeta_frequency_coefficient": "243/28",
+      "far_constant": "207/14"
+    },
+    {
+      "ell": 4,
+      "L": 20,
+      "unit_incident_amplitude_bound": 29,
+      "U": "2*(90*r**3 + 27*r**2 + 9*r + 1)/(r**3*(3*r + 1)**2)",
+      "U_horizon": "121/28",
+      "upper_inequality": {
+        "numerator_shifted": [
+          "66",
+          "266",
+          "266"
+        ],
+        "denominator_shifted": [
+          "9",
+          "96",
+          "409",
+          "870",
+          "924",
+          "392"
+        ]
+      },
+      "lower_inequality": {
+        "numerator_shifted": [
+          "90",
+          "534",
+          "1064",
+          "714"
+        ],
+        "denominator_shifted": [
+          "9",
+          "96",
+          "409",
+          "870",
+          "924",
+          "392"
+        ]
+      },
+      "U_decreasing": {
+        "numerator_shifted": [
+          "1080",
+          "9126",
+          "29106",
+          "41538",
+          "22386"
+        ],
+        "denominator_shifted": [
+          "27",
+          "405",
+          "2601",
+          "9271",
+          "19808",
+          "25368",
+          "18032",
+          "5488"
+        ]
+      },
+      "U_derivative_inequality": {
+        "numerator_shifted": [
+          "540",
+          "3780",
+          "8694",
+          "6594"
+        ],
+        "denominator_shifted": [
+          "27",
+          "351",
+          "1899",
+          "5473",
+          "8862",
+          "7644",
+          "2744"
+        ]
+      },
+      "V_derivative_shifted": [
+        "-1080",
+        "-8046",
+        "-19782",
+        "-11298",
+        "21294",
+        "23716"
+      ],
+      "descartes_sign_changes": 1,
+      "V_derivative_numerator_at3": "4804",
+      "V_derivative_numerator_at4": "-300440",
+      "zeta_constant": "26499/112",
+      "zeta_frequency_coefficient": "1089/28",
+      "far_constant": "783/14"
+    }
+  ],
+  "inputs_sha256": {
+    "external/BlackHoleNonlinearities.jl/jl/HomogeneousSolutions.jl": "390e55846c4ac2ef7f8d76d74735736a4b36285ef147ab597834304926f692c1",
+    "src/jl/p4_ks_evolution.jl": "da5aadfaa52a694589d3ef726f5a2496600e029d3cb344a512b7aa5be6b763e7"
+  },
+  "reproducer_sha256": "e966b2708b604901fb930eb4988c3033ac77892158c3a47843db40ce97ac6319"
+}

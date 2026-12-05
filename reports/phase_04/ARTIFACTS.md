@@ -2,6 +2,20 @@
 
 Status: IN_PROGRESS, not final handoff. No final review tag or P4.GH PASS is claimed.
 
+Current complete packet/control evidence supersedes older partial rows
+below: COUPLED_PACKET_REFINEMENT_PROGRESS.md (22 admitted TD profiles and
+all nine complex coefficients each), PACKET_ENDPOINT_VALIDATION.md
+(12 actual separate endpoint controls), PACKET_DATA_REQUIREMENTS.md
+(quantitative real-data/bandwidth limitations), BOUNDED_ENVELOPE and
+INPUT_ENVELOPE independent reviews plus responses. Full current Python
+131/131 and actual resources are in packet_endpoint_all_python_tests.log
+and its resources.json. New native endpoint9 and independently instrumented
+40 assertions are retained. Six bounded24/32/48 physical references and
+the compact-input/full-source spectral certificates are included.
+The global inventory pins their actual input/helper closure; standalone
+certificate lineage limitations remain disclosed. Refined64 live prefixes
+are excluded until terminal/admitted. No final gate is implied.
+
 | Gate or PI task | Exact current evidence |
 |---|---|
 | PI approval, immutable baseline | PI_AUTHORIZATION.md; approved_baseline_sha256.json; data/raw/p4/preservation_audit.json; previous_remote_tags.txt |

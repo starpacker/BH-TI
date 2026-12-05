@@ -1,6 +1,6 @@
 # Reconstruction conditioning — executed development assessment
 
-Phase4 remains NOT_READY. The actual linear factors and direct residue are now tightly controlled. The executed real-data continuation remains unresolved; complete complex cyclic-contour evaluation and independent packet PDE validation are outstanding.
+Phase4 remains NOT_READY. The actual linear factors and direct residue are tightly controlled. Complete complex16/32/64-node cyclic contours and a separate64-node boundary are executed; independent complete-source PDE fine packets and original controls are executed, with next refinement/error integration pending. Real-data continuation remains unresolved. The finite-packet data costs are now quantified in PACKET_DATA_REQUIREMENTS.md and its executable assessment.
 
 ## Actual pole and linear factors
 
@@ -30,4 +30,4 @@ No independently justified uniform GR norm M has yet been certified. The bounded
 
 ## Still required
 
-A production complex-contour complete K evaluation, independent norm-prior justification or an honestly failed real-reconstruction feasibility result, frequency-bandwidth control, compact-time cutoff and zero-DC correction error propagation, and actual independent finite-packet PDE comparison. The existing real monochromatic kernels are not packet absorption measurements. No Phase5 held-out result has been used.
+The current real-reconstruction feasibility result is negative at the declared data/prior scale. PACKET_DATA_REQUIREMENTS.md quantifies why the conservative17-node estimate remains vacuous even with zero nominal noise, and why width64 packets cannot localize their8sigma output core inside frozen I. No uniform unknown-class analytic norm is silently supplied by the known-GR forward envelope. Complete-source PDE/FD comparisons and reviewed fixed-input spectral complements are separate forward validation evidence. Next joint PDE refinement, final error integration and production handoff remain required. The existing real monochromatic kernels are not packet absorption measurements. No Phase5 held-out result has been used.

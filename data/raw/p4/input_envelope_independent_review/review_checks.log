@@ -1,0 +1,193 @@
+{
+  "status": "SCOPED_INPUT_ENVELOPE_AND_COMPLETE_SOURCE_COMPLEMENT_CHECKS_PASS",
+  "exact_replays": [
+    {
+      "original": "attempt3/derivatives.json",
+      "review": "derivative_replay/derivatives.json",
+      "exact_non_timing_JSON_match": true
+    },
+    {
+      "original": "fourier_attempt2/fourier.json",
+      "review": "fourier_replay/fourier.json",
+      "exact_non_timing_JSON_match": true
+    },
+    {
+      "original": "complement_attempt1/spectral_complement.json",
+      "review": "gamma_replay/spectral_complement.json",
+      "exact_non_timing_JSON_match": true
+    },
+    {
+      "original": "child_complement_attempt1/child_complement.json",
+      "review": "child_replay/child_complement.json",
+      "exact_non_timing_JSON_match": true
+    }
+  ],
+  "cap10_fails_required_precision": true,
+  "cap21_preserves_derivative20": true,
+  "Arb_uncertain_radius_is_outward": true,
+  "source_polynomial_independently_matches": true,
+  "source_terms": 345,
+  "positive_monomials": 146,
+  "total_degree": 11,
+  "physical_normalizations": "Gamma g\u00b2/(64pi\u00b3), child g/(4pi)",
+  "asymmetric_integer_convolution_and_subtraction": true,
+  "child_shifts": [
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "first_parent": 2,
+      "second_parent": 3,
+      "output_frequency": -0.265625,
+      "shift": -3
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "first_parent": 2,
+      "second_parent": 3,
+      "output_frequency": -0.25,
+      "shift": 0
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 1,
+      "first_parent": 2,
+      "second_parent": 3,
+      "output_frequency": -0.234375,
+      "shift": 3
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "first_parent": 3,
+      "second_parent": 1,
+      "output_frequency": -0.365625,
+      "shift": -3
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "first_parent": 3,
+      "second_parent": 1,
+      "output_frequency": -0.35,
+      "shift": 0
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 2,
+      "first_parent": 3,
+      "second_parent": 1,
+      "output_frequency": -0.334375,
+      "shift": 3
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "first_parent": 1,
+      "second_parent": 2,
+      "output_frequency": 0.584375,
+      "shift": -3
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "first_parent": 1,
+      "second_parent": 2,
+      "output_frequency": 0.6,
+      "shift": 0
+    },
+    {
+      "case": "packet_T2_generic",
+      "slot": 3,
+      "first_parent": 1,
+      "second_parent": 2,
+      "output_frequency": 0.615625,
+      "shift": 3
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "first_parent": 2,
+      "second_parent": 3,
+      "output_frequency": -0.165625,
+      "shift": -3
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "first_parent": 2,
+      "second_parent": 3,
+      "output_frequency": -0.15,
+      "shift": 0
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 1,
+      "first_parent": 2,
+      "second_parent": 3,
+      "output_frequency": -0.134375,
+      "shift": 3
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 2,
+      "first_parent": 3,
+      "second_parent": 1,
+      "output_frequency": -0.265625,
+      "shift": -3
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 2,
+      "first_parent": 3,
+      "second_parent": 1,
+      "output_frequency": -0.25,
+      "shift": 0
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 2,
+      "first_parent": 3,
+      "second_parent": 1,
+      "output_frequency": -0.234375,
+      "shift": 3
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "first_parent": 1,
+      "second_parent": 2,
+      "output_frequency": 0.384375,
+      "shift": -3
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "first_parent": 1,
+      "second_parent": 2,
+      "output_frequency": 0.4,
+      "shift": 0
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "slot": 3,
+      "first_parent": 1,
+      "second_parent": 2,
+      "output_frequency": 0.415625,
+      "shift": 3
+    }
+  ],
+  "independent_numerical_center_probes_contained": [
+    0,
+    15,
+    20,
+    21,
+    32,
+    60,
+    128,
+    326,
+    1304
+  ],
+  "approved_source_and_parameter_bytes_match": true,
+  "scope": "Conditional actual-GR fixed-input spectral complements only; core numerical/TD errors and inverse norms separate"
+}

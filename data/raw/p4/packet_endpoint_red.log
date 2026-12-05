@@ -1,0 +1,44 @@
+EFEE
+======================================================================
+ERROR: test_extrapolation_and_incompatible_operations_rejected (__main__.PacketEndpointTests.test_extrapolation_and_incompatible_operations_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_endpoint.py", line 22, in test_extrapolation_and_incompatible_operations_rejected
+    with self.assertRaises(ValueError):jobs.plan('packet_T2_generic','source4',prefix,endpoint=True,bounded=True)
+                                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan() got an unexpected keyword argument 'endpoint'
+
+======================================================================
+ERROR: test_partial_endpoint_children_never_overwritten (__main__.PacketEndpointTests.test_partial_endpoint_children_never_overwritten)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_endpoint.py", line 34, in test_partial_endpoint_children_never_overwritten
+    with self.assertRaises(FileExistsError):jobs.plan('packet_T1_cancellation','source5',prefix,children=True,endpoint=True)
+                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: plan() got an unexpected keyword argument 'endpoint'
+
+======================================================================
+ERROR: test_registered_independent_endpoint_changes_and_both_operations (__main__.PacketEndpointTests.test_registered_independent_endpoint_changes_and_both_operations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_endpoint.py", line 11, in test_registered_independent_endpoint_changes_and_both_operations
+    job=jobs.plan('packet_T2_generic',label,Path(directory)/'new',children=children,endpoint=True)
+TypeError: plan() got an unexpected keyword argument 'endpoint'
+
+======================================================================
+FAIL: test_legacy_physics_cannot_be_relabelled_endpoint (__main__.PacketEndpointTests.test_legacy_physics_cannot_be_relabelled_endpoint)
+----------------------------------------------------------------------
+ValueError: registered FD command required
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_endpoint.py", line 47, in test_legacy_physics_cannot_be_relabelled_endpoint
+    with self.assertRaisesRegex(ValueError,'unknown FD preregistration'):analyze_fd(prefix)
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "unknown FD preregistration" does not match "registered FD command required"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.344s
+
+FAILED (failures=1, errors=3)

@@ -1,0 +1,3 @@
+# Invalid initial derivative-bound prototype
+
+The original attempt1 result is **INVALID** for the claimed0..12 derivative range. Arb-series operations used the default ctx.cap=10 despite the input series precision13. Coefficients10..12 were silently read as zero. The nonmonotone high-order bounds exposed the error. Original source/results/logs are preserved; no Phase4 gate or physical tail bound used them. attempt1_reproducer.py preserves its exact executable bytes. The explicit series.prec guard is first added and observed to fail before correcting ctx.cap; its diagnostic log is retained separately.

@@ -1,5 +1,35 @@
 # Phase4 in-progress reproduction (authorized Phase4 only)
 
+Current new controls and mathematical evidence are reproduced in a fresh
+disposable checkout, preserving the archived originals. Set PYTHONPATH to
+`src` plus the installed requirements and use the recorded Julia/depot.
+Scripts with exclusive output guards intentionally reject overwriting.
+Use an output-copy/disposable directory for replays, preserving dependencies
+and input hashes:
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py' -v
+julia --startup-file=no tests/p4_packet_endpoint_options.jl
+python data/raw/p4/packet_endpoint_batch/analyze.py
+python data/raw/p4/coupled_packet_control_coefficients/reproduce.py
+python data/raw/p4/packet_data_requirements/reproduce.py
+```
+
+Endpoint physical generation uses p4_packet_fd_jobs.py with case/profile,
+`--endpoint --out NEW_PREFIX`, optionally `--children`; twelve jobs and
+four-thread maximum orchestration are recorded in packet_endpoint_batch/.
+Do not run that fixed-attempt generator on archived prefixes. The compact
+input derivative/Fourier/Gamma/child certificate scripts and exact review
+replays are under data/raw/p4/input_fourier_envelope/ and
+input_envelope_independent_review/. Review snapshots are content-addressed
+in reviewed_proof_snapshots/index.json. Verify the global inventory and
+review bindings before reusing these certificates; their standalone
+dependency closures are explicitly incomplete. These replays do not
+establish a total physical solver error or execute held-out residues.
+
+Current report/gates supersede older preparation narratives below. The
+final Phase4 clean production handoff remains incomplete.
+
 New complete complex PathA (run regeneration in a disposable checkout to
 preserve archived failures/logs; medium/fine jobs may take tens of minutes):
 

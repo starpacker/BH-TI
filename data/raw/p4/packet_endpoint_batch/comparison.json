@@ -1,0 +1,363 @@
+{
+  "scope": "ACTUAL_PACKET_ENDPOINT_CONTROLS_EMPIRICAL_NOT_INTERVAL",
+  "baseline": "old medium: horizon5 source3 R4000 tol1e-10 QuadGK8 n9",
+  "records": [
+    {
+      "case": "T2",
+      "children": false,
+      "profile": "source4",
+      "prefix": "data/raw/p4/packet_fd_endpoint_T2_source4_attempt1",
+      "nodes": 81,
+      "gamma3": 0.00013995345206210943,
+      "absolute_gamma_change": 8.505589496610177e-10,
+      "weighted_C": [
+        [
+          -0.003272409993495671,
+          0.002982657323280786
+        ],
+        [
+          -0.0030072130026112527,
+          0.004285518214869642
+        ],
+        [
+          0.008038329943478341,
+          -0.006983134316206753
+        ]
+      ],
+      "absolute_complex_channel_changes": [
+        1.6075348050855665e-08,
+        1.5357199542561866e-08,
+        6.639840224984466e-08
+      ],
+      "conservative_channel_change_to_gamma": 7.785139627465232e-09
+    },
+    {
+      "case": "T2",
+      "children": false,
+      "profile": "source5",
+      "prefix": "data/raw/p4/packet_fd_endpoint_T2_source5_attempt1",
+      "nodes": 81,
+      "gamma3": 0.00013994260481129262,
+      "absolute_gamma_change": 9.996691867147304e-09,
+      "weighted_C": [
+        [
+          -0.0032724772804819625,
+          0.0029826122701449775
+        ],
+        [
+          -0.003007228399186526,
+          0.004285467113104658
+        ],
+        [
+          0.008038276316465994,
+          -0.006983193052450177
+        ]
+      ],
+      "absolute_complex_channel_changes": [
+        7.208232126916496e-08,
+        6.661444601732978e-08,
+        3.255592559391166e-08
+      ],
+      "conservative_channel_change_to_gamma": 1.3627856294857456e-08
+    },
+    {
+      "case": "T2",
+      "children": false,
+      "profile": "linear6",
+      "prefix": "data/raw/p4/packet_fd_endpoint_T2_linear6_attempt1",
+      "nodes": 81,
+      "gamma3": 0.00013995256992463016,
+      "absolute_gamma_change": 3.157852961326729e-11,
+      "weighted_C": [
+        [
+          -0.0032724131889716158,
+          0.0029826383309925764
+        ],
+        [
+          -0.003007199819655468,
+          0.00428552728304575
+        ],
+        [
+          0.008038308870732003,
+          -0.006983197193035797
+        ]
+      ],
+      "absolute_complex_channel_changes": [
+        3.518595860100947e-09,
+        1.3523738649087278e-09,
+        2.627707083907534e-10
+      ],
+      "conservative_channel_change_to_gamma": 4.085300832632036e-10
+    },
+    {
+      "case": "T2",
+      "children": true,
+      "profile": "source4",
+      "prefix": "data/raw/p4/packet_fd_endpoint_children_T2_source4_attempt1",
+      "nodes": 81,
+      "absolute_complex_coefficient_changes": [
+        8.882771404862516e-07,
+        8.632128850975996e-07,
+        3.654488773946589e-07,
+        6.138786738054613e-07,
+        7.690592731718123e-07,
+        6.135048946597162e-07,
+        9.395496648532152e-07,
+        2.305831804208242e-06,
+        3.007277359451416e-06
+      ],
+      "relative_complex_coefficient_changes": [
+        6.561057756947964e-06,
+        5.26620266658558e-06,
+        3.0421015589155147e-06,
+        3.3915287191064387e-06,
+        3.3239592851220992e-06,
+        3.4886994909012517e-06,
+        3.6254641548395736e-06,
+        5.922883172079429e-06,
+        8.532121226128759e-06
+      ],
+      "max_relative_complex_change": 8.532121226128759e-06
+    },
+    {
+      "case": "T2",
+      "children": true,
+      "profile": "source5",
+      "prefix": "data/raw/p4/packet_fd_endpoint_children_T2_source5_attempt1",
+      "nodes": 81,
+      "absolute_complex_coefficient_changes": [
+        5.169800402302286e-06,
+        6.491668333903634e-06,
+        4.782453298500363e-06,
+        3.9852362504468365e-06,
+        2.8916992715604984e-06,
+        5.639643835229677e-06,
+        3.9724026901945115e-06,
+        4.953555320312393e-06,
+        1.5112660184954905e-05
+      ],
+      "relative_complex_coefficient_changes": [
+        3.818555885928837e-05,
+        3.960371963948056e-05,
+        3.981051669532706e-05,
+        2.2017450308263605e-05,
+        1.2498244256053561e-05,
+        3.2069870587981236e-05,
+        1.53284111533779e-05,
+        1.2723967721798818e-05,
+        4.287700578800166e-05
+      ],
+      "max_relative_complex_change": 4.287700578800166e-05
+    },
+    {
+      "case": "T2",
+      "children": true,
+      "profile": "linear6",
+      "prefix": "data/raw/p4/packet_fd_endpoint_children_T2_linear6_attempt1",
+      "nodes": 81,
+      "absolute_complex_coefficient_changes": [
+        7.846893581722454e-08,
+        1.941387923043176e-07,
+        1.6797861659589425e-07,
+        8.24940359935363e-08,
+        8.910413084659051e-08,
+        2.1509777950998496e-08,
+        2.6002974661935135e-08,
+        5.398282717318593e-08,
+        1.906015843556159e-08
+      ],
+      "relative_complex_coefficient_changes": [
+        5.795930082600404e-07,
+        1.184382489384535e-06,
+        1.3983023153714304e-06,
+        4.5575926345951127e-07,
+        3.851179140571796e-07,
+        1.2231548931434263e-07,
+        1.0033833876230018e-07,
+        1.3866318352527137e-07,
+        5.4076682302126514e-08
+      ],
+      "max_relative_complex_change": 1.3983023153714304e-06
+    },
+    {
+      "case": "T1",
+      "children": false,
+      "profile": "source4",
+      "prefix": "data/raw/p4/packet_fd_endpoint_T1_source4_attempt1",
+      "nodes": 81,
+      "gamma3": 3.6813336510723913e-06,
+      "absolute_gamma_change": 5.625952001974975e-10,
+      "weighted_C": [
+        [
+          -0.000789860414219531,
+          0.0018204762660214175
+        ],
+        [
+          -0.001276623327364848,
+          0.003018286436243264
+        ],
+        [
+          0.0021127447445988667,
+          -0.004835375863614781
+        ]
+      ],
+      "absolute_complex_channel_changes": [
+        5.031712647095272e-10,
+        1.0323640638865237e-08,
+        2.7675054313699868e-08
+      ],
+      "conservative_channel_change_to_gamma": 3.063881163371056e-09
+    },
+    {
+      "case": "T1",
+      "children": false,
+      "profile": "source5",
+      "prefix": "data/raw/p4/packet_fd_endpoint_T1_source5_attempt1",
+      "nodes": 81,
+      "gamma3": 3.6831869455066753e-06,
+      "absolute_gamma_change": 1.2906992340865826e-09,
+      "weighted_C": [
+        [
+          -0.0007898617663716485,
+          0.0018204788398576278
+        ],
+        [
+          -0.0012766192954734943,
+          0.0030182768932366637
+        ],
+        [
+          0.0021127653540443493,
+          -0.004835425639609888
+        ]
+      ],
+      "absolute_complex_channel_changes": [
+        3.3645669209244137e-09,
+        2.0678964895206128e-08,
+        2.619924102423637e-08
+      ],
+      "conservative_channel_change_to_gamma": 3.99819282609381e-09
+    },
+    {
+      "case": "T1",
+      "children": false,
+      "profile": "linear6",
+      "prefix": "data/raw/p4/packet_fd_endpoint_T1_linear6_attempt1",
+      "nodes": 81,
+      "gamma3": 3.6819292007061573e-06,
+      "absolute_gamma_change": 3.295443356853415e-11,
+      "weighted_C": [
+        [
+          -0.0007898601740613959,
+          0.0018204746457387343
+        ],
+        [
+          -0.0012766267975905013,
+          0.0030182958687949776
+        ],
+        [
+          0.002112755458563802,
+          -0.0048354013728408125
+        ]
+      ],
+      "absolute_complex_channel_changes": [
+        1.1408489664573335e-09,
+        2.7906846975915407e-10,
+        4.02301943493118e-11
+      ],
+      "conservative_channel_change_to_gamma": 1.1619485652423281e-10
+    },
+    {
+      "case": "T1",
+      "children": true,
+      "profile": "source4",
+      "prefix": "data/raw/p4/packet_fd_endpoint_children_T1_source4_attempt1",
+      "nodes": 81,
+      "absolute_complex_coefficient_changes": [
+        8.5121421108515e-09,
+        9.80034425798973e-08,
+        3.6080937141392865e-07,
+        1.6238472933147615e-08,
+        2.2665006857386873e-08,
+        8.160976668407802e-08,
+        2.3458939216644297e-06,
+        1.868182941978435e-06,
+        2.019773018187328e-07
+      ],
+      "relative_complex_coefficient_changes": [
+        1.4352371537138348e-07,
+        1.335095435662748e-06,
+        6.522519134049503e-06,
+        1.6220085355270256e-07,
+        1.8700663848040147e-07,
+        9.166193670695585e-07,
+        1.9857946874319088e-05,
+        9.829863436925442e-06,
+        1.0967684006182972e-06
+      ],
+      "max_relative_complex_change": 1.9857946874319088e-05
+    },
+    {
+      "case": "T1",
+      "children": true,
+      "profile": "source5",
+      "prefix": "data/raw/p4/packet_fd_endpoint_children_T1_source5_attempt1",
+      "nodes": 81,
+      "absolute_complex_coefficient_changes": [
+        1.2305184540196595e-08,
+        4.3196306553914247e-07,
+        9.936249500321493e-07,
+        3.046197334605364e-07,
+        3.494206271764694e-07,
+        8.115781497412769e-08,
+        1.3390898879936492e-07,
+        1.0807305803606972e-06,
+        6.467505688258193e-07
+      ],
+      "relative_complex_coefficient_changes": [
+        2.0747842088868231e-07,
+        5.884608764697559e-06,
+        1.796222122295875e-05,
+        3.0427479837365686e-06,
+        2.883033626027276e-06,
+        9.115431647085794e-07,
+        1.1335370116330262e-06,
+        5.6865062721343805e-06,
+        3.511956940620339e-06
+      ],
+      "max_relative_complex_change": 1.796222122295875e-05
+    },
+    {
+      "case": "T1",
+      "children": true,
+      "profile": "linear6",
+      "prefix": "data/raw/p4/packet_fd_endpoint_children_T1_linear6_attempt1",
+      "nodes": 81,
+      "absolute_complex_coefficient_changes": [
+        4.866430185548725e-08,
+        2.0560432184167325e-08,
+        6.202611100031287e-08,
+        6.833302471238947e-09,
+        7.953280786019993e-09,
+        1.2145370213979117e-08,
+        4.436963615697916e-09,
+        8.073907014808051e-10,
+        4.460914281747345e-09
+      ],
+      "relative_complex_coefficient_changes": [
+        8.2053157916032e-07,
+        2.800936216292253e-07,
+        1.1212749109725624e-06,
+        6.825564805150101e-08,
+        6.562170106732727e-08,
+        1.364135937486387e-07,
+        3.755881156864158e-08,
+        4.248267210594927e-09,
+        2.4223463617106218e-08
+      ],
+      "max_relative_complex_change": 1.1212749109725624e-06
+    }
+  ],
+  "code_sha256": "933d615a624e91641a470025f1a7f7804e097a360450ca79acb9d1c276a36b3a",
+  "preregistration": "25647898f95130e30e9ae9b7b3a005dec5526f38",
+  "limits": "Separate source cutoff and linear-start sensitivities; do not bound omitted horizon error by a rigorous claim or divide cancelled Gamma to infer waveform accuracy."
+}

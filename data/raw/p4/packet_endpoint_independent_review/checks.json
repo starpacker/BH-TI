@@ -1,0 +1,322 @@
+{
+  "preregistered": "25647898f95130e30e9ae9b7b3a005dec5526f38",
+  "profiles": {
+    "source4": {
+      "horizon": 5,
+      "source": 4
+    },
+    "source5": {
+      "horizon": 5,
+      "source": 5
+    },
+    "linear6": {
+      "horizon": 6,
+      "source": 3
+    }
+  },
+  "admitted": [
+    {
+      "prefix": "packet_fd_endpoint_T1_source4_attempt1",
+      "result": {
+        "scope": "INDEPENDENT_FULL_SOURCE_FD_ENDPOINT_PACKET_NOT_TAIL_CERTIFICATE",
+        "case": "packet_T1_cancellation",
+        "profile": "source4",
+        "order": 9,
+        "nodes": 81,
+        "max_W_error": 8.12474633624083e-11,
+        "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+        "unsampled_soft_spectral_bound": "NOT_ESTABLISHED",
+        "analysis_sha256": "9c1541354ad2e2d3320172af165cb591539d905786e0ac22a57e7b1db7626539",
+        "gamma3": 3.6813336510723913e-06,
+        "weighted_C": [
+          [
+            -0.000789860414219531,
+            0.0018204762660214175
+          ],
+          [
+            -0.001276623327364848,
+            0.003018286436243264
+          ],
+          [
+            0.0021127447445988667,
+            -0.004835375863614781
+          ]
+        ],
+        "expected_TD_channel_integrals": [
+          [
+            0.001579720828439062,
+            -0.003640952532042835
+          ],
+          [
+            0.002553246654729696,
+            -0.006036572872486528
+          ],
+          [
+            -0.004225489489197733,
+            0.009670751727229561
+          ]
+        ],
+        "data_sha256": {
+          "_nodes.csv": "b0100bf60c83da2bac223b2e80e3cc5715510bee3bdae37a6c7849ccd5ec2ea4",
+          "_metadata.txt": "fd4af86ba0d1a887446891a90273528ecfa90bab66ad68b06186cefe564b25ee",
+          "_claim.json": "fdfa9a739e17cf1196b31f86803609a4d5199b943e7b4128a9d20f86733c58cd",
+          "_resources.json": "283dc13b3672486b2ebb253ffd2e87c167155303ec9aa4afcb2d31f06b7e1d50",
+          ".log": "ed17ecbceb9b07f8e1fa4a25aaf7fa6fecd25ef58b201647a84da830b4ac2837"
+        }
+      }
+    },
+    {
+      "prefix": "packet_fd_endpoint_children_T1_source4_attempt1",
+      "result": {
+        "scope": "INDEPENDENT_FULL_SOURCE_FD_ENDPOINT_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE",
+        "case": "packet_T1_cancellation",
+        "profile": "source4",
+        "order": 9,
+        "nodes": 81,
+        "max_W_error": 5.701058985010228e-11,
+        "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+        "unsampled_soft_spectral_bound": "NOT_ESTABLISHED",
+        "analysis_sha256": "9c1541354ad2e2d3320172af165cb591539d905786e0ac22a57e7b1db7626539",
+        "coefficients": [
+          {
+            "reference_slot": 1,
+            "offset": -0.015625,
+            "output_frequency": -0.165625,
+            "n2_hat": [
+              -0.05005867830392595,
+              0.03180563667528563
+            ]
+          },
+          {
+            "reference_slot": 1,
+            "offset": 0.0,
+            "output_frequency": -0.15,
+            "n2_hat": [
+              -0.06365316443118194,
+              0.036560453176037136
+            ]
+          },
+          {
+            "reference_slot": 1,
+            "offset": 0.015625,
+            "output_frequency": -0.134375,
+            "n2_hat": [
+              -0.049034242322547536,
+              0.025606782776048588
+            ]
+          },
+          {
+            "reference_slot": 2,
+            "offset": -0.015625,
+            "output_frequency": -0.265625,
+            "n2_hat": [
+              -0.056130551952550733,
+              0.08289782568473388
+            ]
+          },
+          {
+            "reference_slot": 2,
+            "offset": 0.0,
+            "output_frequency": -0.25,
+            "n2_hat": [
+              -0.0746835089603459,
+              0.09545445197720795
+            ]
+          },
+          {
+            "reference_slot": 2,
+            "offset": 0.015625,
+            "output_frequency": -0.234375,
+            "n2_hat": [
+              -0.05899812568080874,
+              0.06667951992971766
+            ]
+          },
+          {
+            "reference_slot": 3,
+            "offset": -0.015625,
+            "output_frequency": 0.384375,
+            "n2_hat": [
+              -0.11495959548601474,
+              -0.027190482335079726
+            ]
+          },
+          {
+            "reference_slot": 3,
+            "offset": 0.0,
+            "output_frequency": 0.4,
+            "n2_hat": [
+              -0.18303707368332842,
+              -0.05115070596836688
+            ]
+          },
+          {
+            "reference_slot": 3,
+            "offset": 0.015625,
+            "output_frequency": 0.415625,
+            "n2_hat": [
+              -0.17484530938171924,
+              -0.05781781255322105
+            ]
+          }
+        ],
+        "data_sha256": {
+          "_nodes.csv": "90bca01f4a076458cd3629338244a24b99d04a00ecca9ea1c4eb748e6efbea41",
+          "_metadata.txt": "ed8305b1b8adeaacdcf2f4ec4e9f0eb8279c97d20ffa9e2a65a1727796169542",
+          "_claim.json": "bdc6cdfb76f90f86328af23f83882d204e9c3e3fec27d542f11882503ece49e0",
+          "_resources.json": "4d13989f0a7f73732eaa78958217fbae8fbebe5b1bfc47905c610b4ceeb72f73",
+          ".log": "dc71a27f22290d3eae27b5bc2a9ad0db306ebab518a739a2348899ed5b2d8d34",
+          "_coefficients.csv": "5b9f973707561e55cf0f36104f24ada533a3a5573595b41208f21993f08a1e7e"
+        }
+      }
+    },
+    {
+      "prefix": "packet_fd_endpoint_children_T2_source4_attempt1",
+      "result": {
+        "scope": "INDEPENDENT_FULL_SOURCE_FD_ENDPOINT_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE",
+        "case": "packet_T2_generic",
+        "profile": "source4",
+        "order": 9,
+        "nodes": 81,
+        "max_W_error": 1.1425466285831362e-10,
+        "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+        "unsampled_soft_spectral_bound": "NOT_ESTABLISHED",
+        "analysis_sha256": "9c1541354ad2e2d3320172af165cb591539d905786e0ac22a57e7b1db7626539",
+        "coefficients": [
+          {
+            "reference_slot": 1,
+            "offset": -0.015625,
+            "output_frequency": -0.265625,
+            "n2_hat": [
+              -0.11008199933007252,
+              0.07881301406034401
+            ]
+          },
+          {
+            "reference_slot": 1,
+            "offset": 0.0,
+            "output_frequency": -0.25,
+            "n2_hat": [
+              -0.14655545641791545,
+              0.07341719792957838
+            ]
+          },
+          {
+            "reference_slot": 1,
+            "offset": 0.015625,
+            "output_frequency": -0.234375,
+            "n2_hat": [
+              -0.11414992482506572,
+              0.03743242796362429
+            ]
+          },
+          {
+            "reference_slot": 2,
+            "offset": -0.015625,
+            "output_frequency": -0.365625,
+            "n2_hat": [
+              0.06612512332864671,
+              0.16849266863388768
+            ]
+          },
+          {
+            "reference_slot": 2,
+            "offset": 0.0,
+            "output_frequency": -0.35,
+            "n2_hat": [
+              0.037787879533633925,
+              0.22826169048989253
+            ]
+          },
+          {
+            "reference_slot": 2,
+            "offset": 0.015625,
+            "output_frequency": -0.334375,
+            "n2_hat": [
+              -0.006004995064648954,
+              0.17575184034295935
+            ]
+          },
+          {
+            "reference_slot": 3,
+            "offset": -0.015625,
+            "output_frequency": 0.584375,
+            "n2_hat": [
+              -0.06039219201254521,
+              -0.2520176872878538
+            ]
+          },
+          {
+            "reference_slot": 3,
+            "offset": 0.0,
+            "output_frequency": 0.6,
+            "n2_hat": [
+              -0.03259724566307271,
+              -0.38794144988925916
+            ]
+          },
+          {
+            "reference_slot": 3,
+            "offset": 0.015625,
+            "output_frequency": 0.615625,
+            "n2_hat": [
+              0.027666254524059776,
+              -0.3513764523061118
+            ]
+          }
+        ],
+        "data_sha256": {
+          "_nodes.csv": "f591512bda93b357fc03ec30caba465f6bf69d57ab87af6572a140c55b595061",
+          "_metadata.txt": "bfe263f26b1d65b34826cc220012343218cf57b8065e05ffd2312f74fee5367b",
+          "_claim.json": "340a94c3eaf299f72d6ed4e9f562bed856bda6a6b394f3b8090a951fee2b3f65",
+          "_resources.json": "867e08d2e1817017c414f82a593ba47ee2b3e09d92480d507b3b9684b0117878",
+          ".log": "ecc3464ac8a4738b4428d73e5414598b084f04237ecff8dcfec93db0cdebf235",
+          "_coefficients.csv": "58df896b5614c4337f354033ac0b76b1dc957c278705db0994cb00276c5aef33"
+        }
+      }
+    }
+  ],
+  "legacy": [
+    {
+      "prefix": "packet_fd_T2_coarse_attempt2",
+      "scope": "INDEPENDENT_FULL_SOURCE_FD_PACKET_QUADRATURE_NOT_TAIL_CERTIFICATE",
+      "nodes": 25
+    },
+    {
+      "prefix": "packet_fd_children_T2_coarse_attempt1",
+      "scope": "INDEPENDENT_FULL_SOURCE_FD_CHILD_COEFFICIENTS_NOT_TAIL_CERTIFICATE",
+      "nodes": 45
+    },
+    {
+      "prefix": "packet_fd_bounded_T2_band_coarse_attempt1",
+      "scope": "INDEPENDENT_FULL_SOURCE_FD_BOUNDED_PACKET_NOT_TAIL_CERTIFICATE",
+      "nodes": 576
+    }
+  ],
+  "rejections": [
+    "wrong endpoint metadata packet_fd_endpoint_T1_source4_attempt1",
+    "nonzero terminal packet_fd_endpoint_T1_source4_attempt1",
+    "truncated history packet_fd_endpoint_T1_source4_attempt1",
+    "wrong endpoint metadata packet_fd_endpoint_children_T1_source4_attempt1",
+    "nonzero terminal packet_fd_endpoint_children_T1_source4_attempt1",
+    "truncated history packet_fd_endpoint_children_T1_source4_attempt1",
+    "wrong endpoint metadata packet_fd_endpoint_children_T2_source4_attempt1",
+    "nonzero terminal packet_fd_endpoint_children_T2_source4_attempt1",
+    "truncated history packet_fd_endpoint_children_T2_source4_attempt1"
+  ],
+  "input_sha256": {
+    "src/p4_packet_fd_jobs.py": "c1700443e221313bed4f8a7ee2cf17dfc6d14ca7b2364700a515b40d0b866835",
+    "src/jl/p4_packet_fd_run.jl": "aab3da548fc9b044a0b2bbc45351f86670118f1fe99f28ed5569c2fb66653633",
+    "src/p4_packet_reference_analysis.py": "9c1541354ad2e2d3320172af165cb591539d905786e0ac22a57e7b1db7626539",
+    "tests/test_p4_packet_endpoint.py": "943e57b6091c1bbd23336fcf41234bbbe9fe1fcee58c380d2782626f9bd07265",
+    "tests/p4_packet_endpoint_options.jl": "2512dc87bd091e6d886628bc3b68ff89813c167f5c9edb7da735c7694dbc2a65",
+    "data/raw/p4/packet_endpoint_batch/reproduce.py": "fdb77043654d727fd6069654db626fa6fa5a0cdfc4b810f4427b52d64a944e92",
+    "theory/phase4/PACKET_ENDPOINT_CONTROLS.md": "a36a4f882f3b00dac8224d72c190c094264e0fa2d318de8913410b5d4f3c7609",
+    "configs/p4_packet_endpoint_fd_profiles.csv": "1eb4507034de4a3b4d4c055e943065817fc2ec99903448d51c6de44809d8a427",
+    "src/jl/bhti_qfactor.jl": "2cb5a4ec0e98f134e43a9bbd857f88267f8b80005ecab21e5cdbcb6605c2afa0",
+    "src/jl/p4_production.jl": "96695efdcd5dcb62010d4a40c72f0430b46254beda8b10de2565eac4df7ed939",
+    "external/BlackHoleNonlinearities.jl/jl/HomogeneousSolutions.jl": "390e55846c4ac2ef7f8d76d74735736a4b36285ef147ab597834304926f692c1",
+    "external/BlackHoleNonlinearities.jl/jl/QFactor.jl": "03f3453b7fbe48e68d3459586c1b151fdf8b7f8ed3c0437b2bf86749c80ec719"
+  },
+  "status": "SCOPED_ENDPOINT_CHECKS_PASS"
+}
