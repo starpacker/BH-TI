@@ -59,3 +59,22 @@ Error-model correction retained transparently: initial C ledger v1 used sampled 
 Remaining central science: A two finite full-history witnesses (including repeated parents) and independent PDE; B full64-node/boundary/error/discriminant comparisons and actual finite-band continuation; D1 resolved GR child/reference and D2 regular equal-A3 curve/frozen histories/GR second-order waveform difference. No principal figure or whole Phase5 completion claimed.
 
 B real-data diagnostics completed after all15native real datasets (5a x3radii,17nodes x3cyclics) terminal0. Same frozen rectangle/interval and preregistered three conditional M priors; all75count/prior/parameter cases unresolved, some nominal-data/prior incompatibilities retained. Full17node noise gain1.37259752012495e13; sufficient zero-noise remainder2M|Blaschke|=167.1236 even at M100. At a.21 measured max|H|158.425 already exceeds M100, reported incompatibility rather than enlarging M. Positive observed hierarchy H errors range~.0017--.0422, but unisolated arithmetic/physical measurement/finite-packet errors are additional, not falsely bounded. These are H(q) diagnostics from actual stationary real full-source data; no nonlinear complex target or direct residue input. Physical finite-band measurements, linear-factor propagation into a residue uncertainty and the corresponding P5.4 acceptance decision remain pending.
+
+User-directed foreground change: keep already-running finite-packet FD and
+medium/fine independent PDE jobs in the background, with read-only process
+monitoring and completion messages; prioritize remaining theory. The persistent
+automatic goal is paused. No native physics job was restarted or stopped.
+
+New D2 exact reductions proved and independently reviewed in
+theory/phase5/D2_REGULAR_CURVE_AND_OUTPUT.md: all-cyclic angular transfer gives
+f2=G_AH2/sqrt(7); exact16x16 Parseval prevents the other phase harmonics from
+canceling a nonzero f2 derivative on the whole registered grid; explicit
+finite-rectangle conditions certify a full equal-A3 curve when supplied with
+rigorous exact-GR coefficient bounds. Root-rounding and common-coefficient
+difference uncertainties are derived. Complete second-order (4,4)/(4,2)
+phase support and a physical test-waveform lower bound retain every allowed
+parent/reference interaction.20symbolic checks passed, with versioned source
+bindings; two minor review findings corrected. This provides no new actual
+GR coefficient enclosure, frozen histories or outgoing difference. P5.7
+remains PENDING. The physical class, input family and registered finite-step
+search are unchanged. Review: reports/phase_05/D2_THEORY_REDUCTION_REVIEW.md.

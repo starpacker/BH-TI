@@ -1,0 +1,382 @@
+{
+  "status": "EXACT_SYMBOLIC_REDUCTION_AUDIT_NOT_GR_DATA",
+  "checks": [
+    "cyclic_(0, 1, 2)_signed_1_Wigner_ratio",
+    "cyclic_(0, 1, 2)_signed_-1_Wigner_ratio",
+    "cyclic_(1, 2, 0)_signed_1_Wigner_ratio",
+    "cyclic_(1, 2, 0)_signed_-1_Wigner_ratio",
+    "cyclic_(2, 0, 1)_signed_1_Wigner_ratio",
+    "cyclic_(2, 0, 1)_signed_-1_Wigner_ratio",
+    "registered_f2_weights",
+    "registered_f2_has_no_hidden_cross_triple",
+    "exact_discrete_Parseval",
+    "no_derivative_harmonic_alias_on_registered_grid",
+    "only_constant_survives_grid_average",
+    "Fx_multipliers",
+    "Fxy_multipliers",
+    "Fyy_multipliers",
+    "all_registered_signed_components_present",
+    "exact_second_order_l4_m4_phase_support",
+    "exact_second_order_l4_m2_phase_support",
+    "N44_difference_identity",
+    "N42_difference_identity",
+    "finite_rectangle_optimized_sufficient_condition"
+  ],
+  "count": 20,
+  "cyclic_ratios": [
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "reality_sign": 1,
+      "ratio": "2*sqrt(7)/7"
+    },
+    {
+      "order": [
+        0,
+        1,
+        2
+      ],
+      "reality_sign": -1,
+      "ratio": "2*sqrt(7)/7"
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "reality_sign": 1,
+      "ratio": "2*sqrt(7)/7"
+    },
+    {
+      "order": [
+        1,
+        2,
+        0
+      ],
+      "reality_sign": -1,
+      "ratio": "2*sqrt(7)/7"
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "reality_sign": 1,
+      "ratio": "2*sqrt(7)/7"
+    },
+    {
+      "order": [
+        2,
+        0,
+        1
+      ],
+      "reality_sign": -1,
+      "ratio": "2*sqrt(7)/7"
+    }
+  ],
+  "f2_signed_triples": [
+    {
+      "modes": [
+        {
+          "id": "triad2_1_primary",
+          "ell": 2,
+          "m": 1,
+          "omega": "0.23",
+          "phase_power": [
+            0,
+            0
+          ],
+          "reality_prefactor": 1
+        },
+        {
+          "id": "triad2_1_primary",
+          "ell": 2,
+          "m": 1,
+          "omega": "0.23",
+          "phase_power": [
+            0,
+            0
+          ],
+          "reality_prefactor": 1
+        },
+        {
+          "id": "triad2_3_primary",
+          "ell": 4,
+          "m": -2,
+          "omega": "-0.64",
+          "phase_power": [
+            0,
+            1
+          ],
+          "reality_prefactor": 1
+        }
+      ],
+      "phase_power": [
+        0,
+        1
+      ],
+      "weight_multiplying_exact_signed_Gamma3": "1/2",
+      "angular_3j_exact_selection_diagnostic": "2*sqrt(7)/21",
+      "nominal_frequency_sum": "-0.18",
+      "frequency_sum_is_not_an_exclusion_rule": true
+    },
+    {
+      "modes": [
+        {
+          "id": "triad2_1_primary",
+          "ell": 2,
+          "m": 1,
+          "omega": "0.23",
+          "phase_power": [
+            0,
+            0
+          ],
+          "reality_prefactor": 1
+        },
+        {
+          "id": "triad2_2_primary",
+          "ell": 2,
+          "m": 1,
+          "omega": "0.41",
+          "phase_power": [
+            0,
+            0
+          ],
+          "reality_prefactor": 1
+        },
+        {
+          "id": "triad2_3_primary",
+          "ell": 4,
+          "m": -2,
+          "omega": "-0.64",
+          "phase_power": [
+            0,
+            1
+          ],
+          "reality_prefactor": 1
+        }
+      ],
+      "phase_power": [
+        0,
+        1
+      ],
+      "weight_multiplying_exact_signed_Gamma3": "1",
+      "angular_3j_exact_selection_diagnostic": "2*sqrt(7)/21",
+      "nominal_frequency_sum": "0.00",
+      "frequency_sum_is_not_an_exclusion_rule": true
+    },
+    {
+      "modes": [
+        {
+          "id": "triad2_2_primary",
+          "ell": 2,
+          "m": 1,
+          "omega": "0.41",
+          "phase_power": [
+            0,
+            0
+          ],
+          "reality_prefactor": 1
+        },
+        {
+          "id": "triad2_2_primary",
+          "ell": 2,
+          "m": 1,
+          "omega": "0.41",
+          "phase_power": [
+            0,
+            0
+          ],
+          "reality_prefactor": 1
+        },
+        {
+          "id": "triad2_3_primary",
+          "ell": 4,
+          "m": -2,
+          "omega": "-0.64",
+          "phase_power": [
+            0,
+            1
+          ],
+          "reality_prefactor": 1
+        }
+      ],
+      "phase_power": [
+        0,
+        1
+      ],
+      "weight_multiplying_exact_signed_Gamma3": "1/2",
+      "angular_3j_exact_selection_diagnostic": "2*sqrt(7)/21",
+      "nominal_frequency_sum": "0.18",
+      "frequency_sum_is_not_an_exclusion_rule": true
+    }
+  ],
+  "discrete_derivative_square_mean": "2*a**2 + 2*b**2 + 2*c**2 + 2*d**2 + 8*e**2 + 8*f**2",
+  "outgoing_pair_inventory": {
+    "4": [
+      {
+        "inputs": [
+          "triad1_1_primary",
+          "triad1_1_primary"
+        ],
+        "phase_power": [
+          0,
+          0
+        ],
+        "angular_selection_only": "1/3",
+        "bilinear_multiplicity": 1
+      },
+      {
+        "inputs": [
+          "triad1_1_primary",
+          "triad1_2_primary"
+        ],
+        "phase_power": [
+          0,
+          0
+        ],
+        "angular_selection_only": "1/3",
+        "bilinear_multiplicity": 2
+      },
+      {
+        "inputs": [
+          "triad1_1_primary",
+          "triad2_3_reality"
+        ],
+        "phase_power": [
+          0,
+          -1
+        ],
+        "angular_selection_only": "sqrt(330)/165",
+        "bilinear_multiplicity": 2
+      },
+      {
+        "inputs": [
+          "triad1_2_primary",
+          "triad1_2_primary"
+        ],
+        "phase_power": [
+          0,
+          0
+        ],
+        "angular_selection_only": "1/3",
+        "bilinear_multiplicity": 1
+      },
+      {
+        "inputs": [
+          "triad1_2_primary",
+          "triad2_3_reality"
+        ],
+        "phase_power": [
+          0,
+          -1
+        ],
+        "angular_selection_only": "sqrt(330)/165",
+        "bilinear_multiplicity": 2
+      },
+      {
+        "inputs": [
+          "triad2_3_reality",
+          "triad2_3_reality"
+        ],
+        "phase_power": [
+          0,
+          -2
+        ],
+        "angular_selection_only": "sqrt(715)/143",
+        "bilinear_multiplicity": 1
+      }
+    ],
+    "2": [
+      {
+        "inputs": [
+          "triad1_1_reality",
+          "triad1_3_reality"
+        ],
+        "phase_power": [
+          -1,
+          0
+        ],
+        "angular_selection_only": "sqrt(330)/165",
+        "bilinear_multiplicity": 2
+      },
+      {
+        "inputs": [
+          "triad1_3_reality",
+          "triad1_2_reality"
+        ],
+        "phase_power": [
+          -1,
+          0
+        ],
+        "angular_selection_only": "sqrt(330)/165",
+        "bilinear_multiplicity": 2
+      },
+      {
+        "inputs": [
+          "triad1_3_reality",
+          "triad2_3_primary"
+        ],
+        "phase_power": [
+          -1,
+          1
+        ],
+        "angular_selection_only": "sqrt(715)/143",
+        "bilinear_multiplicity": 2
+      },
+      {
+        "inputs": [
+          "triad2_1_primary",
+          "triad2_1_primary"
+        ],
+        "phase_power": [
+          0,
+          0
+        ],
+        "angular_selection_only": "2*sqrt(7)/21",
+        "bilinear_multiplicity": 1
+      },
+      {
+        "inputs": [
+          "triad2_1_primary",
+          "triad2_2_primary"
+        ],
+        "phase_power": [
+          0,
+          0
+        ],
+        "angular_selection_only": "2*sqrt(7)/21",
+        "bilinear_multiplicity": 2
+      },
+      {
+        "inputs": [
+          "triad2_2_primary",
+          "triad2_2_primary"
+        ],
+        "phase_power": [
+          0,
+          0
+        ],
+        "angular_selection_only": "2*sqrt(7)/21",
+        "bilinear_multiplicity": 1
+      }
+    ]
+  },
+  "source_sha256": {
+    "configs/p5_preregister.yaml": "7f94026a6503b4ee5191b249234cb3e5c8e8a7fdb4bfce7ee861b46d41ea0505",
+    "src/p5_two_phase_structure.py": "56278bdd3eaa90e442a2b885849c830d2c48f810273cb3f1cbfb6b8c2880b459",
+    "theory/CYCLIC_KERNEL.tex": "cee2c2a512544499228ff07c97abd0fb331fc06047881809a4d228daf3871797",
+    "theory/phase5/D2_REGULAR_CURVE_AND_OUTPUT.md": "cc25043f51652dd53eaeaabded644e050a061c9a155754ab9ecf8076cdafe49e",
+    "src/p5_d2_theory_audit.py": "66f075c58a11c616e3aef8ea18dbf804f91621238cd117c5302ba04ff784c359"
+  },
+  "exact_GR_coefficients_enclosed": false,
+  "regular_point_selected": false,
+  "exact_equal_A3_histories_frozen": false,
+  "physical_outgoing_difference_computed": false,
+  "P5_7_awarded": false
+}
