@@ -30,3 +30,6 @@ data/raw/p4/packet_fd_component_review/**/*.log -whitespace
 data/raw/p4/coupled_parallel*.log -whitespace
 data/raw/p4/coupled_parallel_independent_review/**/*.log -whitespace
 data/raw/p4/packet_child_reference_independent_review/**/*.log -whitespace
+
+# Preserve the independently regenerated CSV's native CRLF bytes.
+data/raw/p4/production_reproduction_independent_review/generated_probes/results/benchmarks/linear_error_envelope.csv -text whitespace=cr-at-eol
