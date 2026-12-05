@@ -1,0 +1,40 @@
+{
+  "cases": {
+    "T2": {
+      "gamma": 0.00013995303812547463,
+      "fd_absolute_uncertainty": 4.729020105509633e-06,
+      "uncertainty_over_nominal_gamma": 0.033790049639864476,
+      "max_actual_child_core_coordinate": 5.371345193674408,
+      "record_count": 21,
+      "replay_matches_attempt2": true,
+      "independent_node_sums_and_component_budgets": true
+    },
+    "T1": {
+      "gamma": 3.6821166466944458e-06,
+      "fd_absolute_uncertainty": 2.473440929649413e-05,
+      "uncertainty_over_nominal_gamma": 6.717443163757184,
+      "max_actual_child_core_coordinate": 5.371345193674404,
+      "record_count": 21,
+      "replay_matches_attempt2": true,
+      "independent_node_sums_and_component_budgets": true
+    }
+  },
+  "checks": {
+    "T2_live_refined64_guard": "REJECTED_BEFORE_SNAPSHOT_OR_WAVE",
+    "T1_live_refined64_guard": "REJECTED_BEFORE_SNAPSHOT_OR_WAVE",
+    "original_nominal_2percent_does_not_require_error_budget_below_2percent": true,
+    "T2_gamma_3p38percent_budget_is_not_2percent_true_accuracy": true
+  },
+  "status": "PRELIMINARY_FD_AND_STATIC_PASS_REFINED64_PENDING",
+  "inventory_entries": 2550,
+  "protected_entries": 508,
+  "input_sha256": {
+    "src/p4_packet_error_ledger.py": "0b5b10e4732fc206c1e4c246a99aad8871d8586d4e80f1ce9970e6111ae487dd",
+    "tests/test_p4_packet_error_ledger.py": "b332c58afc2b3025930eb38841d0ffc702d6de68928eb8244adcc8bd1175556c",
+    "theory/phase4/PACKET_ERROR_AGGREGATION_PROTOCOL.md": "23a32b5bf60f50766b8b523825c0ae1a6e313bdf1df7cfe6f008d7a97ef97f55",
+    "PROJECT.md": "5c4b01d60b3485b63c36caac257ea1f75661eadcfca82a06ef82c760388faf2c",
+    "configs/validation.yaml": "740e460aa18387e393bf68642de1fcdfb43d7081e4aed83ab42d3ead0df7172c",
+    "reports/phase_04/evidence_sha256.json": "907ca255cc5589052a32e1cc382ba39fb61ed6712a9a54b676fc2a39094f91ef",
+    "reports/phase_04/approved_baseline_sha256.json": "d1e05a1264d75a5de6c8d5ab64d5a20945ee8d3cf97a892f4913a342d1f1d9a8"
+  }
+}

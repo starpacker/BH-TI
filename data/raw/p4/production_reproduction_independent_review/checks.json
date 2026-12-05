@@ -1,0 +1,42 @@
+{
+  "actual_dirty_checkout_rejected_before_output": true,
+  "T2_missing_resources_guard_before_snapshot_and_output": [
+    "coupled_packet_T2_refined64_attempt1"
+  ],
+  "T1_missing_resources_guard_before_snapshot_and_output": [
+    "coupled_packet_T2_refined64_attempt1",
+    "coupled_packet_T1_refined64_attempt1"
+  ],
+  "adapter_binary_exclusive_modes_and_restore": true,
+  "actual_analyzers": {
+    "linear": {
+      "declared_outputs": [
+        "results/benchmarks/linear_validation.json",
+        "results/benchmarks/linear_error_envelope.csv"
+      ],
+      "all_generated_bytes_equal_pinned": true,
+      "original_bytes_unchanged": true
+    },
+    "nonlinear": {
+      "declared_outputs": [
+        "results/benchmarks/nonlinear_validation.json"
+      ],
+      "all_generated_bytes_equal_pinned": true,
+      "original_bytes_unchanged": true
+    },
+    "direct": {
+      "declared_outputs": [
+        "results/benchmarks/direct_residue_validation.json"
+      ],
+      "all_generated_bytes_equal_pinned": true,
+      "original_bytes_unchanged": true
+    }
+  },
+  "input_sha256": {
+    "src/p4_reproduction.py": "1f47e5ad96720a823278dfb831a63eb461bc70c3bb922f0afecbd0f51f6a1674",
+    "tests/test_p4_reproduction.py": "ac5a9bf688041f9b2c1d4a9054af0db4b984d80ac1acbcc8661472af3101c11e",
+    "reports/phase_04/evidence_sha256.json": "907ca255cc5589052a32e1cc382ba39fb61ed6712a9a54b676fc2a39094f91ef",
+    "reports/phase_04/approved_baseline_sha256.json": "d1e05a1264d75a5de6c8d5ab64d5a20945ee8d3cf97a892f4913a342d1f1d9a8"
+  },
+  "status": "STATIC_GUARDS_AND_ACTUAL_SMALL_ANALYZER_PROBES_PASS_FULL_CLEAN_REPLAY_PENDING"
+}

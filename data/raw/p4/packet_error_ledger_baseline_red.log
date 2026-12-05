@@ -1,0 +1,14 @@
+......F..
+======================================================================
+FAIL: test_rebuilt_inventory_cannot_authorize_changed_frozen_prediction (__main__.PacketErrorLedgerTests.test_rebuilt_inventory_cannot_authorize_changed_frozen_prediction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_error_ledger.py", line 89, in test_rebuilt_inventory_cannot_authorize_changed_frozen_prediction
+    with self.assertRaisesRegex(ValueError,'approved baseline'):ledger.Snapshot()
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.413s
+
+FAILED (failures=1)

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/data/raw/p4/packet_error_ledger_independent_review/review_checks.py", line 33, in <module>
+    history=fresh['history']['bounded' if family=='bounded' else 'cyclic'][label];expected=np.array([complex(*x) for x in history['weighted_C']]);assert np.all(abs(v-expected)<1e-15*np.maximum(abs(v),1e-20));vectors[family,label]=v
+                                                                                                                                                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

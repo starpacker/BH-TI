@@ -1,0 +1,14 @@
+...E....
+======================================================================
+ERROR: test_input_weight_bound_reaches_each_complex_channel_not_only_gamma (__main__.PacketErrorLedgerTests.test_input_weight_bound_reaches_each_complex_channel_not_only_gamma)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p4_packet_error_ledger.py", line 72, in test_input_weight_bound_reaches_each_complex_channel_not_only_gamma
+    actual=result['weighted_C_error_components']['input_weight_at_fixed_numeric_rule']
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'input_weight_at_fixed_numeric_rule'
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.551s
+
+FAILED (errors=1)
