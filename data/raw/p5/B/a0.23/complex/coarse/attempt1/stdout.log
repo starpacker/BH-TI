@@ -1,0 +1,32 @@
+point 0 canonical fields done, seconds=23.007841110229492
+ERROR: LoadError: KeyError: key (2, -0.2299999999999999999999999999999999999999999999999999999999999999999999999999976 + 0.0im) not found
+Stacktrace:
+  [1] getindex
+    @ ./dict.jl:477 [inlined]
+  [2] p5_kernel_point(io::IOStream, tailio::IOStream, node::Int64, s::Complex{BigFloat}, spec::@NamedTuple{bits::Int64, R::Int64, T::Int64, order::Int64, asymN::Int64, horN::Int64, tailN::Int64, quad::Int64, panel::Int64, epsh::SubString{String}, nodes::Int64}, outcache::Dict{Any, Any}, a::Complex{BigFloat}; cfree_c1m2::BigFloat, scales::Tuple{Complex{BigFloat}, Complex{BigFloat}, Complex{BigFloat}}, swap_inputs::Bool)
+    @ Main /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:29
+  [3] p5_kernel_point
+    @ /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:4 [inlined]
+  [4] (::var"#p5_main##8#p5_main##9"{IOStream, Dict{Any, Any}, Bool, BigFloat, Tuple{Complex{BigFloat}, Complex{BigFloat}, Complex{BigFloat}}, UnitRange{Int64}, BigFloat, Complex{BigFloat}, Complex{BigFloat}, @NamedTuple{bits::Int64, R::Int64, T::Int64, order::Int64, asymN::Int64, horN::Int64, tailN::Int64, quad::Int64, panel::Int64, epsh::SubString{String}, nodes::Int64}})(tailio::IOStream)
+    @ Main /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:94
+  [5] open(::var"#p5_main##8#p5_main##9"{IOStream, Dict{Any, Any}, Bool, BigFloat, Tuple{Complex{BigFloat}, Complex{BigFloat}, Complex{BigFloat}}, UnitRange{Int64}, BigFloat, Complex{BigFloat}, Complex{BigFloat}, @NamedTuple{bits::Int64, R::Int64, T::Int64, order::Int64, asymN::Int64, horN::Int64, tailN::Int64, quad::Int64, panel::Int64, epsh::SubString{String}, nodes::Int64}}, ::String, ::Vararg{String}; kwargs::@Kwargs{})
+    @ Base ./io.jl:410
+  [6] open
+    @ ./io.jl:407 [inlined]
+  [7] #p5_main##6
+    @ /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:89 [inlined]
+  [8] open(::var"#p5_main##6#p5_main##7"{String, Dict{Any, Any}, Bool, BigFloat, Tuple{Complex{BigFloat}, Complex{BigFloat}, Complex{BigFloat}}, UnitRange{Int64}, BigFloat, Complex{BigFloat}, Complex{BigFloat}, @NamedTuple{bits::Int64, R::Int64, T::Int64, order::Int64, asymN::Int64, horN::Int64, tailN::Int64, quad::Int64, panel::Int64, epsh::SubString{String}, nodes::Int64}}, ::String, ::Vararg{String}; kwargs::@Kwargs{})
+    @ Base ./io.jl:410
+  [9] open
+    @ ./io.jl:407 [inlined]
+ [10] p5_main(a_label::String, label::String, profile_path::String, prefix::String, first_node::Int64, last_node::Int64)
+    @ Main /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:88
+ [11] top-level scope
+    @ /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:99
+ [12] include(mod::Module, _path::String)
+    @ Base ./Base.jl:306
+ [13] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:317
+ [14] _start()
+    @ Base ./client.jl:550
+in expression starting at /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:99
