@@ -1,0 +1,85 @@
+{
+  "status": "CONTINUOUS_REAL_COMPLETE_KERNEL_MODULUS_BOUND_NOT_PACKET_COEFFICIENT",
+  "source_bounding_frequency_supersets": [
+    "[0.12 +/- 3.42e-3]",
+    "[-0.53 +/- 3.42e-3]",
+    "[0.41 +/- 6.83e-3]"
+  ],
+  "exact_certified_frequency_intervals": [
+    {
+      "center": "112425496269754806696184717432882686938780714501906728829521964790479377846429/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+      "half_width": "562209905/274877906944"
+    },
+    {
+      "center": "-30605835485268088094149025288268402118638950359964012760978592003166806017577/57896044618658097711785492504343953926634992332820282019728792003956564819968",
+      "half_width": "562209905/274877906944"
+    },
+    {
+      "center": "94316967873633650702549921794852936739860622814379368836533876815047379608701/231584178474632390847141970017375815706539969331281128078915168015826259279872",
+      "half_width": "562209905/137438953472"
+    }
+  ],
+  "ells": [
+    2,
+    4,
+    4
+  ],
+  "magnetic": [
+    2,
+    -4,
+    2
+  ],
+  "K_modulus_upper": "[377.4104776195575917630348945230151351040218501201028201066145459155046533396 +/- 1.94e-74]",
+  "cyclics": [
+    {
+      "target": 2,
+      "normalized_overlap_finite_upper": "[16.62848268554269637412742447879573327783416982693353550027174592069898326297 +/- 4.13e-75]",
+      "normalized_overlap_tail_upper": "[38.25889378110583938253125951755094430417714733012965557482479787296845173306 +/- 4.69e-75]",
+      "C_modulus_upper": "[63.05118668915706470245873257752873118252752674178442045128818573544409304448 +/- 1.39e-75]"
+    },
+    {
+      "target": 0,
+      "normalized_overlap_finite_upper": "[3145.151529099623640637281256401918206659655927767074445343257133207756395790 +/- 3.42e-73]",
+      "normalized_overlap_tail_upper": "[3410.747400670377412218381172403609926577832219563045901072480162302777171702 +/- 7.36e-74]",
+      "C_modulus_upper": "[148.5785092326786710589677359996767783064583328965214441388161857845540749952 +/- 1.91e-74]"
+    },
+    {
+      "target": 1,
+      "normalized_overlap_finite_upper": "[24.71177551589464684109086627617143254276714774989690944794514127879739682891 +/- 5.21e-77]",
+      "normalized_overlap_tail_upper": "[85.75843482971076825553270667038332122911936980716321617512726912691546444057 +/- 1.83e-76]",
+      "C_modulus_upper": "[165.7807816977218560016084259458096256150359904817969555165101743955064852999 +/- 1.51e-74]"
+    }
+  ],
+  "profile_lineage": [
+    {
+      "path": "/liuyutian/BH_TI/repo/data/raw/p5/D2_cross_core_campaign_v1/profiles/230e1549f16cd9ef/attempt1/profile.json",
+      "sha256": "955588dff2cd810ca848748d5a82822128dcaa78b975f48239832fab5553296d"
+    },
+    {
+      "path": "/liuyutian/BH_TI/repo/data/raw/p5/D2_cross_core_campaign_v1/profiles/169d5a3b8c52fc25/attempt1/profile.json",
+      "sha256": "b62028eeadf623757350c88812a6c9cad7532ca1d7e074bc07670b1b6375cd2b"
+    },
+    {
+      "path": "/liuyutian/BH_TI/repo/data/raw/p5/D2_cross_core_campaign_v1/profiles/248d8ae5adc21c34/attempt1/profile.json",
+      "sha256": "307eb8c6d7a4745975467ba791ead4e012f2b337809042a7fbba157128a1d260"
+    }
+  ],
+  "source_matrix_lineage": [
+    {
+      "path": "data/raw/p5/regular_source_matrices/244/attempt1/matrix.json",
+      "sha256": "af98b66fa6f8f16913fcb063b772281ee0384b5072a39181231c086626d1cfd4"
+    },
+    {
+      "path": "data/raw/p5/regular_source_matrices/442/attempt1/matrix.json",
+      "sha256": "5c7b096a402f5f792d8dcd9adcc9c2995c25b445f5584b4ded1c97f6eb56a545"
+    },
+    {
+      "path": "data/raw/p5/regular_source_matrices/424/attempt1/matrix.json",
+      "sha256": "5c05761612546c307690adbda3187b298ff49de40dc6c9bae1978dedfa51e14e"
+    }
+  ],
+  "implementation_sha256": "607f69e1f87ef5f6d9b7e2caa4ba04a02876b4500eaf463ad64af9e83273ff53",
+  "scope": "Uniform on the real closure-plane subset of the EXACT RATIONAL certified intervals only. Source bounding supersets do not enlarge the certified field domain. All cyclics/endpoints included.",
+  "D2_coefficient_certified": false,
+  "scientific_gate_awarded": false
+}

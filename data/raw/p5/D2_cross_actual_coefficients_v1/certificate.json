@@ -1,0 +1,104 @@
+{
+  "status": "RIGOROUS_COMPLETE_CROSS_COEFFICIENT_MODULUS_ENCLOSURES",
+  "cases": [
+    {
+      "ells": [
+        2,
+        4,
+        4
+      ],
+      "magnetic": [
+        2,
+        -4,
+        2
+      ],
+      "carriers": [
+        ".15",
+        "-.50",
+        ".64"
+      ],
+      "Gamma_complex_phase_modulus_upper": "[5.574164028955446150349046805110177180106257642546281742195276517137456626664e-8 +/- 2.02e-84]",
+      "original_uncomputed_and_spectral_complement_upper": "[5.359191604221340603258892818223141185738404275917429461481735987472084075971e-8 +/- 3.61e-84]",
+      "computed_selected_cell_sum_upper": "[2.149724247341055470901539868870359943678533666288522807135405296653725506927e-9 +/- 4.14e-85]",
+      "failed_selected_original_source_fallback_upper": "0",
+      "improved_cells": 3430,
+      "actual_certified_selected_cells": 3430,
+      "failed_selected_cells": 0
+    },
+    {
+      "ells": [
+        2,
+        4,
+        4
+      ],
+      "magnetic": [
+        2,
+        -4,
+        2
+      ],
+      "carriers": [
+        ".35",
+        "-.50",
+        ".64"
+      ],
+      "Gamma_complex_phase_modulus_upper": "[3.074627180466581625685054299647480432297917697366785714627573806066320458318e-9 +/- 3.20e-85]",
+      "original_uncomputed_and_spectral_complement_upper": "[2.703886312517664867354897487569169706296773595749225589130517530110600328879e-9 +/- 3.08e-85]",
+      "computed_selected_cell_sum_upper": "[3.707408679489167583301568120783107260011441016175601254970562759557201294383e-10 +/- 1.65e-86]",
+      "failed_selected_original_source_fallback_upper": "0",
+      "improved_cells": 2064,
+      "actual_certified_selected_cells": 2064,
+      "failed_selected_cells": 0
+    },
+    {
+      "ells": [
+        4,
+        4,
+        4
+      ],
+      "magnetic": [
+        -4,
+        2,
+        2
+      ],
+      "carriers": [
+        "-.50",
+        ".64",
+        ".64"
+      ],
+      "Gamma_complex_phase_modulus_upper": "[5.269461833272028673209011400033542891673287333143120668659592160215273032703e-9 +/- 2.71e-85]",
+      "original_uncomputed_and_spectral_complement_upper": "[1.907172931456706287367383411342182625561355432354144581482604143224927025622e-9 +/- 1.93e-85]",
+      "computed_selected_cell_sum_upper": "[3.362288901815322385841627988691360266111931900788976087176988016990346007081e-9 +/- 1.34e-86]",
+      "failed_selected_original_source_fallback_upper": "0",
+      "improved_cells": 1985,
+      "actual_certified_selected_cells": 2003,
+      "failed_selected_cells": 0
+    }
+  ],
+  "f12_complex_disk": {
+    "center_real": "0",
+    "center_imag": "0",
+    "radius_upper": "[2.940813373501052156458776117537462611668024706141480156829016948872044336248e-8 +/- 9.42e-85]"
+  },
+  "f122_complex_disk": {
+    "center_real": "0",
+    "center_imag": "0",
+    "radius_upper": "[1.317365458318007168302252850008385722918321833285780167164898040053818258176e-9 +/- 1.67e-85]"
+  },
+  "coefficient_normalization": "f12=(Gamma_case0+Gamma_case1)/2; f122=Gamma_case2/4. All physical news, Fourier, repeated-input and cyclic factors retained.",
+  "physical_scope": "Original complete Einstein source and compact-time inputs. Every uncomputed or failed cell retains its original source majorant. Entire noncompact and low-frequency complement included.",
+  "zero_scope": "Complex disks are rigorous enclosures, not assertions of exact zero.",
+  "manifest_sha256": "38d800c94323b0e1bb8bebce60b6880170ba1310c2bedec65f6e972b0aae12ac",
+  "profile_resources_sha256": "7ba2e54537148bd44970014820961c979129928bd91b9be616c1861be77bf9a1",
+  "exact_convolution_audit_sha256": "e825c1a967b31622e6d67add156788c7272aff68abd108610de27bfc481a9af8",
+  "dependencies_sha256": {
+    "src/p5_cross_profile_aggregate.py": "072f753b560d3887c225032cb1d074cf5d95dae24a60c208d564db7c3fcbffaf",
+    "src/p5_profile_kernel_bound.py": "607f69e1f87ef5f6d9b7e2caa4ba04a02876b4500eaf463ad64af9e83273ff53",
+    "src/p5_regular_source_matrix.py": "ba8aa3fdf92d546e251dbb33985c622dd03591839eff87a0da81194e0b44ca48",
+    "src/p5_raw_source_matrix.py": "d6493495db1ef817b755b5939b09c23253850f65d373431e6210742b7b586f63",
+    "src/p5_frequency_profile_campaign.py": "7c7169ddc3c8b4f3122e616a5e095d37bfb650b53fa82ffd98e4a09d7adb4140"
+  },
+  "errors": [],
+  "elapsed_seconds": 429.18879257235676,
+  "all_four_D2_coefficients_completed": false,
+  "scientific_gate_awarded": false
+}
