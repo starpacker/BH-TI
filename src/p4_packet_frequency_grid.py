@@ -40,8 +40,8 @@ def child_grid(case,order,spectrum_order=1024):
                 records.append(dict(case=case,order=order,reference_slot=k,offset=offset,node=node+1,ell1=p[i].ell,m1=(2,2,-4)[i],ell2=p[j].ell,m2=(2,2,-4)[j],ell_output=p[k-1].ell,omega1=float(wi[node]),omega2=float(wj[node]),output_frequency=s,weight_re=float(weight[node].real),weight_im=float(weight[node].imag)))
     return records
 def main():
-    p=argparse.ArgumentParser();p.add_argument('case');p.add_argument('order',type=int);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
-    records=grid(a.case,a.order)
+    p=argparse.ArgumentParser();p.add_argument('case');p.add_argument('order',type=int);p.add_argument('--out',type=Path,required=True);p.add_argument('--children',action='store_true');a=p.parse_args()
+    records=(child_grid if a.children else grid)(a.case,a.order)
     with a.out.open('x',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n');w.writeheader();w.writerows(records)
     print(json.dumps(dict(rows=len(records),file=str(a.out),sha256=hashlib.sha256(a.out.read_bytes()).hexdigest(),scope='COMPACT_INPUT_FREQUENCY_GRID_NOT_GR_OUTPUT_OR_TAIL_BOUND')))
