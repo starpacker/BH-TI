@@ -1,0 +1,19 @@
+test_incomplete_and_failed_runs_never_become_contour_data (test_p5_complex_absorption.AttemptSafetyTests.test_incomplete_and_failed_runs_never_become_contour_data) ... ERROR
+test_actual_anchor_three_complex_terms_reproduced (test_p5_complex_absorption.FullSourceAssemblyRegression.test_actual_anchor_three_complex_terms_reproduced) ... ok
+test_actual_anchor_geometry_accepts_only_actual_a (test_p5_complex_absorption.GeometryTests.test_actual_anchor_geometry_accepts_only_actual_a) ... ok
+test_duplicate_node_not_convergence_evidence (test_p5_complex_absorption.GeometryTests.test_duplicate_node_not_convergence_evidence) ... ok
+test_missing_feedback_and_missing_tail_fail_closed (test_p5_complex_absorption.GeometryTests.test_missing_feedback_and_missing_tail_fail_closed) ... ok
+test_moved_contour_and_unsigned_feedback_rejected (test_p5_complex_absorption.GeometryTests.test_moved_contour_and_unsigned_feedback_rejected) ... ok
+
+======================================================================
+ERROR: test_incomplete_and_failed_runs_never_become_contour_data (test_p5_complex_absorption.AttemptSafetyTests.test_incomplete_and_failed_runs_never_become_contour_data)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/tests/test_p5_complex_absorption.py", line 47, in test_incomplete_and_failed_runs_never_become_contour_data
+    from p5_complex_absorption import load_attempt
+ImportError: cannot import name 'load_attempt' from 'p5_complex_absorption' (/liuyutian/BH_TI/repo/src/p5_complex_absorption.py)
+
+----------------------------------------------------------------------
+Ran 6 tests in 4.292s
+
+FAILED (errors=1)
