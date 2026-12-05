@@ -1,0 +1,59 @@
+{
+  "status": "REQUIREMENT_SCOPED_NUMERICAL_AND_PRESERVATION_AUDIT_PASS",
+  "scientific_commit": "e48dfedb59117f1d109bb1e65491ca7f6857f3d1",
+  "clean_stages": 22,
+  "tests": 145,
+  "linear_rows": 480,
+  "published_nonlinear_cases": 3,
+  "independent_phase_cases": 2,
+  "physical_packet_cases": [
+    {
+      "case": "T2",
+      "gamma_TD": 0.0001399551778781282,
+      "gamma_FD": 0.00013995303812547463,
+      "assessment": {
+        "resolved": true,
+        "scale": 0.00013995303812547463,
+        "scale_kind": "REFERENCE_MODULUS",
+        "absolute_complex_discrepancy": 2.1397526535728902e-09,
+        "normalized_discrepancy": 1.528907612319569e-05,
+        "combined_absolute_uncertainty": 5.051003641207987e-06,
+        "threshold_pass": true,
+        "combined_error_consistency": true,
+        "comparison_pass": true,
+        "absolute_refinement_change": 6.599733393957579e-08,
+        "normalized_refinement_change": 0.00047156050201333546,
+        "relative_refinement_diagnostic": 0.00047156050201333546,
+        "refinement_pass": true,
+        "physical_nonzero_claim": false,
+        "uncertainty_type": "EMPIRICAL_TOTAL_WITH_IDENTIFIED_CONDITIONAL_INTERVAL_COMPONENTS"
+      }
+    },
+    {
+      "case": "T1",
+      "gamma_TD": 3.683703847232633e-06,
+      "gamma_FD": 3.6821166466944458e-06,
+      "assessment": {
+        "resolved": false,
+        "scale": 1.0,
+        "scale_kind": "FROZEN_NEAR_ZERO_CONTROL",
+        "absolute_complex_discrepancy": 1.587200538187222e-09,
+        "normalized_discrepancy": 1.587200538187222e-09,
+        "combined_absolute_uncertainty": 2.48374739731489e-05,
+        "threshold_pass": true,
+        "combined_error_consistency": true,
+        "comparison_pass": true,
+        "absolute_refinement_change": 3.687090015235785e-08,
+        "normalized_refinement_change": 3.687090015235785e-08,
+        "relative_refinement_diagnostic": 0.01000919229162707,
+        "refinement_pass": true,
+        "physical_nonzero_claim": false,
+        "uncertainty_type": "EMPIRICAL_TOTAL_WITH_IDENTIFIED_CONDITIONAL_INTERVAL_COMPONENTS"
+      }
+    }
+  ],
+  "protected_files": 508,
+  "four_spectral_certificates_exact_replay": true,
+  "interval_vs_estimated_scopes_preserved": true,
+  "remaining": "Final independent runtime review, metadata handoff and immutable branch/tag verification; no new experiment."
+}

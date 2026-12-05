@@ -1,6 +1,6 @@
 # Phase4 error ledger — current incomplete integration
 
-This report supersedes historical pending statements preserved under history/progress_2e49/. Physical thresholds remain those frozen in configs/validation.yaml. Complete-source/no-free-incoming/charge/frame/memory assumptions are unchanged. P4.4/P4.5 physical numerical requirements now pass after actual refined64 validation and independent review; final clean production reproduction and handoff remain pending.
+This report supersedes historical pending statements preserved under history/progress_2e49/. Physical thresholds remain those frozen in configs/validation.yaml. Complete-source/no-free-incoming/charge/frame/memory assumptions are unchanged. P4.4/P4.5 physical numerical requirements now pass after actual refined64 validation and independent review; final clean production reproduction has passed; immutable handoff is verified at publication.
 
 ## Interpretation and propagation
 
@@ -44,7 +44,7 @@ Physical angular/Wigner factors are included once. Fixed STF parity/reality maps
 
 Stationary real jobs and bulk PDE use binary64; their errors are empirical. Complex contour arithmetic is independently refined256/384/512 bits; initial compact input flux is MP192/256. Those sweeps do not isolate full-PDE roundoff. Full-source tolerance, endpoint, frequency and independent physical comparisons constrain aggregate numerical behavior, while no zero or separately certified PDE roundoff term is claimed. Runtime source pins, archived scientific bytes and complete histories are mandatory admission evidence.
 
-A rigorous spectral complement does not certify total FD/PDE error. Final conservative sum must include measured finite-core/endpoint/source/time/radial/initial/boundary contributions and preserve unresolved or unisolated directions. The actual generic finest-two check and observable-by-observable aggregate are now complete and independently reviewed. Combined T2 Gamma budget5.05100e-6 (~3.61%) and nominal discrepancy.00152891% are both reported; no2% total true-error guarantee is inferred. T1 budget2.48375e-5 remains unresolved. Full clean reproduction/handoff remain pending before the whole objective is achieved.
+A rigorous spectral complement does not certify total FD/PDE error. Final conservative sum must include measured finite-core/endpoint/source/time/radial/initial/boundary contributions and preserve unresolved or unisolated directions. The actual generic finest-two check and observable-by-observable aggregate are now complete and independently reviewed. Combined T2 Gamma budget5.05100e-6 (~3.61%) and nominal discrepancy.00152891% are both reported; no2% total true-error guarantee is inferred. T1 budget2.48375e-5 remains unresolved. Full clean reproduction has passed; completion becomes effective on verified immutable publication.
 
 ## Deferred reproducibility/diagnostic limitations
 

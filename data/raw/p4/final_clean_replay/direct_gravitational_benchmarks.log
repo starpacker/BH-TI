@@ -1,0 +1,98 @@
+{
+  "status": "DIRECT_GR_PATH_NUMERICALLY_VALIDATED_AT_DEVELOPMENT_ANCHOR",
+  "relative_fine_medium_change": "2.869965209964848715677516e-11",
+  "physical_B_fine": [
+    "-0.029633676528425822734775055117922058787794108",
+    "-0.032543715444781984759534428565575093688142103"
+  ],
+  "empirical_uB_absolute": "3.415047705282628403533566e-8",
+  "empirical_uB_relative": "0.000000775897123518947200617069",
+  "empirical_uI_absolute": "1.494385106203155455510942e-9",
+  "derivative_difference_contribution": "3.408799574555265316956181e-8",
+  "horizon_leading_contribution": "8.040369521931652657319435e-15",
+  "interval_reference_radius_upper": "6.985961149841291017992262e-10",
+  "interval_comparison_absolute_difference": "4.015316263377429622226725e-10",
+  "agrees_with_combined_estimated_and_interval_error": true,
+  "refinement_within_one_percent": true,
+  "estimated_error_within_one_percent": true,
+  "variants": [
+    {
+      "variant": "coarse",
+      "physical_B_interval_contains": false,
+      "source_overlap_interval_contains": false,
+      "physical_B": [
+        "-0.0296336765169016695251627071055011931614239122",
+        "-0.0325437153860284200924622765680650873916108942"
+      ],
+      "absolute_B_difference_from_fine": "5.987309469441551905673449e-11"
+    },
+    {
+      "variant": "medium",
+      "physical_B_interval_contains": true,
+      "source_overlap_interval_contains": true,
+      "physical_B": [
+        "-0.0296336765296806615634247066965275559818674685",
+        "-0.0325437154449270116466593243454987539450091505"
+      ],
+      "absolute_B_difference_from_fine": "1.263191705116830988752761e-12"
+    },
+    {
+      "variant": "fine",
+      "physical_B_interval_contains": true,
+      "source_overlap_interval_contains": true,
+      "physical_B": [
+        "-0.029633676528425822734775055117922058787794108",
+        "-0.032543715444781984759534428565575093688142103"
+      ],
+      "absolute_B_difference_from_fine": "0.0"
+    },
+    {
+      "variant": "boundary",
+      "physical_B_interval_contains": true,
+      "source_overlap_interval_contains": true,
+      "physical_B": [
+        "-0.0296336765290080030746926749649605622380983541",
+        "-0.0325437154453064618395225143856690929495108382"
+      ],
+      "absolute_B_difference_from_fine": "7.835880011966903264717688e-13"
+    },
+    {
+      "variant": "regulator",
+      "physical_B_interval_contains": true,
+      "source_overlap_interval_contains": true,
+      "physical_B": [
+        "-0.0296336765284259554616990490404267128298330077",
+        "-0.0325437154447815163717245934737989622952731741"
+      ],
+      "absolute_B_difference_from_fine": "4.868301313137905783664069e-16"
+    },
+    {
+      "variant": "rescaling",
+      "physical_B_interval_contains": true,
+      "source_overlap_interval_contains": true,
+      "physical_B": [
+        "-0.029633676527933373323686057894867363718229747",
+        "-0.0325437154445305921163871692093052470174812189"
+      ],
+      "absolute_B_difference_from_fine": "5.529056732485799586595714e-13"
+    }
+  ],
+  "coarse_not_in_sharp_interval": "Retained coarse ODE result need not fit fine certified enclosure; no physical falsification inferred from unresolved coarse error.",
+  "uncertainty_scope": "empirical convergence envelope plus derivative/horizon directions; separate interval reference is rigorous under stated proof inputs",
+  "control_relative_changes": {
+    "regulator": "1.106075613363827417810815e-14",
+    "rescaling": "1.256198912791985012030064e-11"
+  },
+  "regulator_and_rescaling_within_one_percent": true,
+  "thermodynamic_path_A_compared": false,
+  "finite_packet_time_evolution": false,
+  "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+  "evidence_sha256": {
+    "coarse": "2ed8822367c31c220bfd84a111cbdf20d02f0455f64e8be04fed7bf5d9120030",
+    "medium": "4ab2e5ea26891b2e21b6e793d238ca9fd85b6301d29a8f73d830394ffa6f0649",
+    "fine": "2270362a8256ed7ec772aed24472c46389b58ace7f895b0ccd683a3985d49d93",
+    "boundary": "77a88b33ff1782afed4447c806b244e4349d0cf399928b8a7c32382410910280",
+    "regulator": "2e1b333be8151ee8e2eda4e392d5dee792e9f306f637526ea07ca45577bf9ff4",
+    "rescaling": "71e80d220d1dc76251d41c9328d39bd2faac6e02a4eb2b413d520720a4d1e165"
+  }
+}

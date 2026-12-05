@@ -1,4 +1,4 @@
-# Phase4 complete production replay — final execution pending
+# Phase4 complete production replay — actual clean execution passed
 
 Use a clean checkout, Python dependencies from requirements-phase4.txt and Julia1.12.4. Both completed refined64 raw records are mandatory; outputs must be new and external:
 
@@ -6,7 +6,7 @@ Use a clean checkout, Python dependencies from requirements-phase4.txt and Julia
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python src/p4_reproduction.py --out /tmp/bhti-phase4-new-replay --julia /absolute/path/to/julia
 ```
 
-This runs all145 Python tests, regenerates benchmark/complete-complex tables from raw outputs, replays selected-pole/linear/source/direct and compact-input/spectral certificates, and evaluates both completed independent packet ledgers. Versions, commit/inventory/code bindings, exact commands, stage logs and resources are retained. It refuses dirty inputs, incomplete records and output reuse. Multi-hour native GR evolutions remain archived raw inputs, not rerun by this analysis command. See reports/phase_04/REPRODUCTION_GUIDE.md for exact scope. Final actual runtime evidence is still pending; earlier preparation commands below remain historical evidence.
+This runs all145 Python tests, regenerates benchmark/complete-complex tables from raw outputs, replays selected-pole/linear/source/direct and compact-input/spectral certificates, and evaluates both completed independent packet ledgers. Versions, commit/inventory/code bindings, exact commands, stage logs and resources are retained. It refuses dirty inputs, incomplete records and output reuse. Multi-hour native GR evolutions remain archived raw inputs, not rerun by this analysis command. See reports/phase_04/REPRODUCTION_GUIDE.md for exact scope. Actual full runtime evidence is archived under data/raw/p4/final_clean_replay/result.json and stage logs:22stages and145tests passed from scientific snapshot e48dfedb59117f1d109bb1e65491ca7f6857f3d1. Final package changes only metadata/evidence, with scientific inputs/code preserved. Earlier preparation commands below remain historical evidence.
 
 # Phase4 in-progress reproduction (authorized Phase4 only)
 

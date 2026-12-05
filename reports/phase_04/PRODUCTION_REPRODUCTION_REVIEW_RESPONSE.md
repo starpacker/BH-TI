@@ -1,10 +1,8 @@
 # Response to the continuing reproduction review
 
-No Critical/Important issue was found in the preliminary static/probe
-review. The two helper tests, three actual small benchmark regenerations,
+No Critical/Important issue was found in the completed static/probe and actual full-runtime review. The two helper tests, three actual small benchmark regenerations,
 binary/exclusive-write and dirty/incomplete-input guards passed without
-changing archived originals. Full clean runtime verification remains
-pending; no final reproduction or overall gate PASS is inferred yet.
+changing archived originals. Full clean runtime verification now passes all22stages/145tests with unchanged checked inputs. The final handoff audit finds no Critical/Important blocker; immutable publication remains a separately verified mechanic.
 
 Minor, deferred: main checks regenerated benchmark JSON equality against
 the pinned originals without separately repeating their pass predicates.

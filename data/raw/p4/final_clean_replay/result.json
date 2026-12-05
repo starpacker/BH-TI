@@ -1,0 +1,268 @@
+{
+  "status": "CLEAN_PRODUCTION_ANALYSIS_AND_PROOF_REPLAY_PASS_NOT_PI_APPROVAL",
+  "commit": "e48dfedb59117f1d109bb1e65491ca7f6857f3d1",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:09:02) [GCC 11.2.0]",
+  "published_inventory_sha256": "80fed5cc2076cc1a9e146bb213292edb060fca98f1897bf3f7207ca06e242cdb",
+  "generated_benchmark_tables": [
+    "results/benchmarks/linear_validation.json",
+    "results/benchmarks/linear_error_envelope.csv",
+    "results/benchmarks/nonlinear_validation.json",
+    "results/benchmarks/direct_residue_validation.json",
+    "data/raw/p4/complex_A_coarse_evaluated.json",
+    "data/raw/p4/complex_A_medium_evaluated.json",
+    "data/raw/p4/complex_A_fine_evaluated.json",
+    "data/raw/p4/complex_A_boundary_evaluated.json",
+    "data/raw/p4/complex_controls_comparison.json"
+  ],
+  "commands": [
+    {
+      "label": "software",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "import sys,platform,numpy,scipy,sympy,mpmath,flint; print(sys.version); print(platform.platform()); print({\"numpy\":numpy.__version__,\"scipy\":scipy.__version__,\"sympy\":sympy.__version__,\"mpmath\":mpmath.__version__,\"python_flint\":flint.__version__,\"FLINT\":flint.__FLINT_VERSION__})"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.3973325463011861
+    },
+    {
+      "label": "Julia_software",
+      "command": [
+        "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+        "--startup-file=no",
+        "-e",
+        "println(\"Julia=\",VERSION,\" MPFR=\",Base.MPFR.version(),\" default_BigFloat_bits=\",precision(BigFloat))"
+      ],
+      "returncode": 0,
+      "wall_seconds": 2.1130003854632378
+    },
+    {
+      "label": "all_Python_tests",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "wall_seconds": 272.15065840724856
+    },
+    {
+      "label": "linear_benchmarks",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; import runpy,sys; from p4_reproduction import redirect_outputs; sys.argv=['src/p4_linear_analyze.py', '--root', '/liuyutian/BH_TI/phase4-endpoint-audit-20261205'];\nwith redirect_outputs({'/liuyutian/BH_TI/phase4-endpoint-audit-20261205/results/benchmarks/linear_validation.json': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/results/benchmarks/linear_validation.json', '/liuyutian/BH_TI/phase4-endpoint-audit-20261205/results/benchmarks/linear_error_envelope.csv': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/results/benchmarks/linear_error_envelope.csv'}): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/src/p4_linear_analyze.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.20292483735829592
+    },
+    {
+      "label": "nonlinear_benchmarks",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; import runpy,sys; from p4_reproduction import redirect_outputs; sys.argv=['src/p4_benchmark_analyze.py'];\nwith redirect_outputs({'/liuyutian/BH_TI/phase4-endpoint-audit-20261205/results/benchmarks/nonlinear_validation.json': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/results/benchmarks/nonlinear_validation.json'}): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/src/p4_benchmark_analyze.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.2719086389988661
+    },
+    {
+      "label": "direct_gravitational_benchmarks",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; import runpy,sys; from p4_reproduction import redirect_outputs; sys.argv=['src/p4_direct_analyze.py'];\nwith redirect_outputs({'/liuyutian/BH_TI/phase4-endpoint-audit-20261205/results/benchmarks/direct_residue_validation.json': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/results/benchmarks/direct_residue_validation.json'}): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/src/p4_direct_analyze.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.0697754295542836
+    },
+    {
+      "label": "complete_complex_coarse",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; import runpy,sys; from p4_reproduction import redirect_outputs; sys.argv=['src/p4_complex_absorption.py', 'coarse'];\nwith redirect_outputs({'/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/complex_A_coarse_evaluated.json': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/data/raw/p4/complex_A_coarse_evaluated.json'}): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/src/p4_complex_absorption.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0,
+      "wall_seconds": 23.6950018517673
+    },
+    {
+      "label": "complete_complex_medium",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; import runpy,sys; from p4_reproduction import redirect_outputs; sys.argv=['src/p4_complex_absorption.py', 'medium'];\nwith redirect_outputs({'/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/complex_A_medium_evaluated.json': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/data/raw/p4/complex_A_medium_evaluated.json'}): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/src/p4_complex_absorption.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0,
+      "wall_seconds": 76.69030619133264
+    },
+    {
+      "label": "complete_complex_fine",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; import runpy,sys; from p4_reproduction import redirect_outputs; sys.argv=['src/p4_complex_absorption.py', 'fine'];\nwith redirect_outputs({'/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/complex_A_fine_evaluated.json': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/data/raw/p4/complex_A_fine_evaluated.json'}): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/src/p4_complex_absorption.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0,
+      "wall_seconds": 215.29175114445388
+    },
+    {
+      "label": "complete_complex_boundary",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; import runpy,sys; from p4_reproduction import redirect_outputs; sys.argv=['src/p4_complex_absorption.py', 'boundary'];\nwith redirect_outputs({'/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/complex_A_boundary_evaluated.json': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/data/raw/p4/complex_A_boundary_evaluated.json'}): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/src/p4_complex_absorption.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0,
+      "wall_seconds": 231.94419222697616
+    },
+    {
+      "label": "complex_controls",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from pathlib import Path; import runpy,sys; from p4_reproduction import redirect_outputs; sys.argv=['src/p4_complex_controls.py'];\nwith redirect_outputs({'/liuyutian/BH_TI/phase4-endpoint-audit-20261205/data/raw/p4/complex_controls_comparison.json': '/liuyutian/BH_TI/phase4-production-clean-replay-20261205/generated/data/raw/p4/complex_controls_comparison.json'}): runpy.run_path('/liuyutian/BH_TI/phase4-endpoint-audit-20261205/src/p4_complex_controls.py',run_name=\"__main__\")"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.2171846991404891
+    },
+    {
+      "label": "selected_pole",
+      "command": [
+        "/opt/conda/bin/python3",
+        "src/p3_v9_jost_certificate.py",
+        "--center",
+        "data/raw/p3/v9/jost_certificate_final.json",
+        "--out",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/selected_pole.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 10.49432816915214
+    },
+    {
+      "label": "actual_conditioning",
+      "command": [
+        "/opt/conda/bin/python3",
+        "src/p4_conditioning.py",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/actual_conditioning.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 10.125925492495298
+    },
+    {
+      "label": "full_source_overlap_interval",
+      "command": [
+        "/opt/conda/bin/python3",
+        "src/p4_overlap_tail.py",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/full_source_overlap_interval.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.17194051295518875
+    },
+    {
+      "label": "direct_physical_residue_interval",
+      "command": [
+        "/opt/conda/bin/python3",
+        "-c",
+        "from p4_direct_certificate import certify; certify(out='/liuyutian/BH_TI/phase4-production-clean-replay-20261205/direct_physical_residue_interval.json')"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.14882989414036274
+    },
+    {
+      "label": "compact_derivatives",
+      "command": [
+        "/opt/conda/bin/python3",
+        "data/raw/p4/input_fourier_envelope/derivative_bounds.py",
+        "--out",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/compact_derivatives"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.7878411039710045
+    },
+    {
+      "label": "compact_Fourier",
+      "command": [
+        "/opt/conda/bin/python3",
+        "data/raw/p4/input_fourier_envelope/fourier_envelope.py",
+        "--derivatives",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/compact_derivatives/derivatives.json",
+        "--out",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/compact_Fourier"
+      ],
+      "returncode": 0,
+      "wall_seconds": 43.29648634418845
+    },
+    {
+      "label": "Gamma_spectral_complements",
+      "command": [
+        "/opt/conda/bin/python3",
+        "data/raw/p4/input_fourier_envelope/spectral_complement_bound.py",
+        "--out",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/Gamma_complements"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.993124877102673
+    },
+    {
+      "label": "child_spectral_complements",
+      "command": [
+        "/opt/conda/bin/python3",
+        "data/raw/p4/input_fourier_envelope/child_spectral_complement_bound.py",
+        "--out",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/child_complements"
+      ],
+      "returncode": 0,
+      "wall_seconds": 2.6143988193944097
+    },
+    {
+      "label": "physical_packet_T2",
+      "command": [
+        "/opt/conda/bin/python3",
+        "src/p4_packet_error_ledger.py",
+        "T2",
+        "--out",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/packet_T2.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 34.549079433083534
+    },
+    {
+      "label": "physical_packet_T1",
+      "command": [
+        "/opt/conda/bin/python3",
+        "src/p4_packet_error_ledger.py",
+        "T1",
+        "--out",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/packet_T1.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 23.712305983528495
+    },
+    {
+      "label": "residue_error_ledger",
+      "command": [
+        "/opt/conda/bin/python3",
+        "src/p4_residue_error_ledger.py",
+        "--out",
+        "/liuyutian/BH_TI/phase4-production-clean-replay-20261205/residue_error_ledger.json"
+      ],
+      "returncode": 0,
+      "wall_seconds": 3.516016305424273
+    }
+  ],
+  "wall_seconds": 954.8718699878082,
+  "child_maxrss_KiB": 437796,
+  "child_user_seconds": 858.635332,
+  "inputs_unchanged": true,
+  "heldout_evaluated": false,
+  "new_native_GR_source_jobs": false,
+  "scope": "Regenerated benchmark/complex tables from pinned raw outputs, complete mathematical certificate algorithms and independently evolved packet/FD comparisons. Multi-hour GR source evolutions are archived inputs, not rerun here. Same proof algorithms, not an independent interval integrator."
+}

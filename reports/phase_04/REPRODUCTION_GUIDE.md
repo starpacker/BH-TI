@@ -35,8 +35,10 @@ Phase5. Native-generation commands and exact source/input/resource captures
 remain archived with each physical run. A regenerated table agreeing with
 its pinned reference is distinct from a new GR solve or PI approval.
 
-The preliminary independent review verifies output isolation, exclusive
-guards, actual small benchmark regeneration and the version command. The
-complete clean runtime replay is still pending until both required native
-inputs are complete and committed. Its eventual result.json and stage
-logs, followed by the final gate audit, provide the authoritative handoff.
+The completed independent review covers both the preliminary isolation/
+benchmark probes and the actual full clean runtime. The recorded scientific
+snapshot e48dfedb59117f1d109bb1e65491ca7f6857f3d1 passed all22stages and
+145tests, generated9identical tables, replayed certificates and final
+packet/residue criteria, and remained clean. Verbatim evidence is archived
+under data/raw/p4/final_clean_replay/. Final publication metadata preserves
+that tested scientific snapshot; branch/tag identity is verified at handoff.

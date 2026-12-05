@@ -1,6 +1,6 @@
 # Independent residue calculation paths
 
-Phase4 physical numerical validation is complete at the authorized development anchor/cases; final clean replay and immutable handoff remain pending. Direct PathB and complete16/32/64 complex PathA plus64-node boundary and absolute error ledgers are independently checked. Both finite-packet PDE cases now finish4levels andallcontrols, with final actual-data reviews and original thresholds passing.
+Phase4 physical numerical validation is complete at the authorized development anchor/cases; final clean replay has passed and immutable handoff is verified at publication. Direct PathB and complete16/32/64 complex PathA plus64-node boundary and absolute error ledgers are independently checked. Both finite-packet PDE cases now finish4levels andallcontrols, with final actual-data reviews and original thresholds passing.
 
 | Path | Current implementation | Actual evidence and limit |
 |---|---|---|

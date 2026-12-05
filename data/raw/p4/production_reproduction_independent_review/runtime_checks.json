@@ -1,0 +1,86 @@
+{
+  "status": "FINAL_CLEAN_RUNTIME_EVIDENCE_CHECKS_PASS_NOT_PI_APPROVAL",
+  "commit": "e48dfedb59117f1d109bb1e65491ca7f6857f3d1",
+  "all22_stages_terminal0": true,
+  "all145_tests_pass": true,
+  "all9_generated_tables_byte_identical": true,
+  "fresh_selected_pole_same_math": true,
+  "certificate_comparisons": [
+    {
+      "fresh": "compact_derivatives/derivatives.json",
+      "pinned": "data/raw/p4/input_fourier_envelope/attempt3/derivatives.json",
+      "mathematical_JSON_equal": true,
+      "status": "CERTIFIED_COMPACT_INPUT_DERIVATIVE_L1_BOUNDS"
+    },
+    {
+      "fresh": "compact_Fourier/fourier.json",
+      "pinned": "data/raw/p4/input_fourier_envelope/fourier_attempt2/fourier.json",
+      "mathematical_JSON_equal": true,
+      "status": "CERTIFIED_COMPACT_INPUT_FOURIER_ENVELOPE"
+    },
+    {
+      "fresh": "Gamma_complements/spectral_complement.json",
+      "pinned": "data/raw/p4/input_fourier_envelope/complement_attempt1/spectral_complement.json",
+      "mathematical_JSON_equal": true,
+      "status": "CERTIFIED_POSITIVE_MAJORANT_SUM_NOT_PHASE4_GATE"
+    },
+    {
+      "fresh": "child_complements/child_complement.json",
+      "pinned": "data/raw/p4/input_fourier_envelope/child_complement_attempt1/child_complement.json",
+      "mathematical_JSON_equal": true,
+      "status": "CERTIFIED_FIXED_OUTPUT_POSITIVE_SPECTRAL_SUM_NOT_TOTAL_ERROR"
+    },
+    {
+      "fresh": "actual_conditioning.json",
+      "pinned": "data/raw/p4/actual_conditioning.json",
+      "mathematical_JSON_equal": true,
+      "status": "CERTIFIED_ACTUAL_LINEAR_CONDITIONING"
+    },
+    {
+      "fresh": "full_source_overlap_interval.json",
+      "pinned": "data/raw/p4/overlap_tail_refined.json",
+      "mathematical_JSON_equal": true,
+      "status": "CERTIFIED_REFINED_FULL_SOURCE_OVERLAP"
+    },
+    {
+      "fresh": "direct_physical_residue_interval.json",
+      "pinned": "data/raw/p4/direct_residue_certificate.json",
+      "mathematical_JSON_equal": true,
+      "status": "CERTIFIED_DIRECT_PHYSICAL_GR_RESIDUE"
+    }
+  ],
+  "packet_ledger_replays": [
+    {
+      "case": "T2",
+      "gamma_TD": 0.0001399551778781282,
+      "gamma_FD": 0.00013995303812547463,
+      "combined_uncertainty": 5.051003641207987e-06,
+      "resolved": true,
+      "numerical_flags": true
+    },
+    {
+      "case": "T1",
+      "gamma_TD": 3.683703847232633e-06,
+      "gamma_FD": 3.6821166466944458e-06,
+      "combined_uncertainty": 2.48374739731489e-05,
+      "resolved": false,
+      "numerical_flags": true
+    }
+  ],
+  "residue_ledger_replay_same_numeric_values": true,
+  "clean_tree_verified_now": true,
+  "snapshot_inventory_files": 2667,
+  "protected_baseline_files": 508,
+  "published_inventory_sha256": "80fed5cc2076cc1a9e146bb213292edb060fca98f1897bf3f7207ca06e242cdb",
+  "wall_seconds": 954.8718699878082,
+  "child_user_seconds": 858.635332,
+  "child_maxrss_KiB": 437796,
+  "scientific_code_sha256": {
+    "src/p4_reproduction.py": "1f47e5ad96720a823278dfb831a63eb461bc70c3bb922f0afecbd0f51f6a1674",
+    "src/p4_packet_error_ledger.py": "0b5b10e4732fc206c1e4c246a99aad8871d8586d4e80f1ce9970e6111ae487dd",
+    "src/p4_residue_error_ledger.py": "d1ecb53ad7222ac3253ee8e263e5cf03a8d3c3de4652f19419388f3cd8dc5636"
+  },
+  "source_result_sha256": "dd5f96852f7a26416f35149cd9a6f855e35eb3be7b0a0d7901c2255a69bf10b3",
+  "commands_sha256": "2ba118814fac9122e425e6b7a80abea45ad867f369374544ad33804bb1c6817b",
+  "limitations": "Archived native evolutions are not rerun; proof replay reuses same algorithms and archived prerequisites; empirical and conditional interval errors remain distinct; T1/real continuation unresolved; P4.GH publication/PI approval separate; Phase5 unauthorized."
+}

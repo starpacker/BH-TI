@@ -1,0 +1,166 @@
+{
+  "scope": "COMPLEX_PATH_ABSOLUTE_EMPIRICAL_LEDGER_WITH_CERTIFIED_LINEAR_DIRECT_FACTORS",
+  "a": "0.25",
+  "contour_radius": "5e-25",
+  "reconstructed_A": [
+    "-0.0296336763893459239881957795708675465464700097756389406079951",
+    "-0.0325437156694981313177854548965215912244502857028769626412467"
+  ],
+  "direct_B": [
+    "-0.029633676528425822734775055117922058787794108",
+    "-0.032543715444781984759534428565575093688142103"
+  ],
+  "direct_interval_center": [
+    "-0.0296336762922943086080272757861388468004739626817801941167448",
+    "-0.0325437157695427505328069111932160237714481078574916012723002"
+  ],
+  "estimated_A_residue_uncertainty": "0.000000083171653244374878773927708751662615621222750752971",
+  "A_error_components": {
+    "coupled_source_field_precision_tail_and_boundary": "0.000000083038338531871424051341145273089836114371571158811",
+    "fine32_64_discrete_contour": "1.402478402303012770114697999990968358224136990963e-72",
+    "certified_reflection_division": "0.0000000001333147125034547225865634785727795068511795941602"
+  },
+  "per_channel_kernel_error_components": [
+    {
+      "coarse_medium": "0.00000000044369999890310138272089591976125934331326740783566",
+      "medium_fine": "0.00000000000060485742163466284518547389559297932588887961456487",
+      "fine_boundary": "2.017049565489546884081515029148344491921023414609e-16",
+      "regulator_node0_only": "3.2548796007605452739445547353809619119423509966493e-17",
+      "rescaling_node0_only": "0.0",
+      "exchange_node0_only": "4.2858607558507683618503539381276299768994606305866e-17"
+    },
+    {
+      "coarse_medium": "0.0000000020178632788032507344786917519839544323544607527948",
+      "medium_fine": "0.000000000001198850489602819354071742559724079027093855577515",
+      "fine_boundary": "0.0000000000000013284167447125007478107217691597874829482375937738",
+      "regulator_node0_only": "6.0304454106341238793948224494657884425243437994092e-17",
+      "rescaling_node0_only": "0.0",
+      "exchange_node0_only": "3.0643974751086017435705327675910604529847924686154e-16"
+    },
+    {
+      "coarse_medium": "32953114638660568.986655450028864800071105664863689",
+      "medium_fine": "91194307957.598443534863519407548820119897346255087",
+      "fine_boundary": "163351351.45708084416795996390147834027979716686719",
+      "regulator_node0_only": "28276931.93301721676517353757446400096142067504964",
+      "rescaling_node0_only": "0.0",
+      "exchange_node0_only": "16471746.385488274603845448546770939092280087164848"
+    }
+  ],
+  "direct_B_empirical_uncertainty": "0.00000003415047705282628403533566",
+  "direct_interval_radius": "0.0000000006985961149841291017992261913605034351348876953125",
+  "A_B_absolute_discrepancy": "0.00000000026427365506109022317142984636858016904026279091396",
+  "A_B_relative_discrepancy": "0.0000000060042841705125918408860309350630685597251907299839",
+  "A_B_combined_error_consistency": true,
+  "A_direct_interval_combined_consistency": true,
+  "finest_two_relative_residue_change": "0.0000000000052210286420188229584910446356030941018059662495755",
+  "finest_two_numerical_pass": true,
+  "hierarchy": [
+    {
+      "left": "coarse",
+      "right": "medium",
+      "maximum_relative_C_changes": [
+        "0.0000000050986084576753135725512068089323103924820761561523",
+        "0.0000006844949428966092288617274433431525280285025549514",
+        "0.0000018866216458712993620163213402068987594858089064603"
+      ]
+    },
+    {
+      "left": "medium",
+      "right": "fine",
+      "maximum_relative_C_changes": [
+        "0.0000000000069504872059486000813503310865839414791474639421972",
+        "0.00000000040667130713315994026689638906284097746953398187729",
+        "0.0000000000052210286420188229584914143390943112090884442120926"
+      ]
+    },
+    {
+      "left": "fine",
+      "right": "boundary",
+      "maximum_relative_C_changes": [
+        "0.0000000000000023178151903651652315954842667053088050681222913101",
+        "0.00000000000045062247434123232401334880850751067841843330587658",
+        "0.000000000000009352141638779144518984117398715676701246271331837"
+      ]
+    }
+  ],
+  "source_cancellation_diagnostics": [
+    {
+      "cyclic": 1,
+      "maximum_source_finite_sector_cancellation_amplification": "2672.255048987550396966040547357856019279767208687",
+      "numerical_diagnostics": {
+        "Wronskian_error": "4.0562028146808239094851091539685144744178854995426e-35",
+        "field_final_term": "5.3268362770731228136865013619841537566028109021957e-94",
+        "structural_roundoff": "1.4332439381256242790587408663270575204495948635193e-151",
+        "horizon_consistency": "1.2292104500091681979946061759099584573378422454107e-23"
+      }
+    },
+    {
+      "cyclic": 2,
+      "maximum_source_finite_sector_cancellation_amplification": "95326.448081123309608958906645212717903977848450011",
+      "numerical_diagnostics": {
+        "Wronskian_error": "4.0562028146808239094851091539685144744178854995426e-35",
+        "field_final_term": "5.3268362770731228136865013619841537566028109021957e-94",
+        "structural_roundoff": "6.6022957692824795695963169854214040534808795626179e-152",
+        "horizon_consistency": "5.9031429670881337824083190359340858684573581929626e-28"
+      }
+    },
+    {
+      "cyclic": 3,
+      "maximum_source_finite_sector_cancellation_amplification": "3298.6206412121147373574697399590987875062330273975",
+      "numerical_diagnostics": {
+        "Wronskian_error": "4.0562028146808239094851091539685144744178854995426e-35",
+        "field_final_term": "5.3268362770731228136865013619841537566028109021957e-94",
+        "structural_roundoff": "2.1629188120480599555543799414842508128391767450341e-153",
+        "horizon_consistency": "7.0832818937373025567789122974663095977216916592435e-20"
+      }
+    }
+  ],
+  "feedback_numerical_residue_moduli": [
+    "2.8430439364043034934108941267707657684979389486355e-97",
+    "2.2413388418718204298139697619910279050519583919931e-98"
+  ],
+  "feedback_scope": "Numerical contour integrals only; they do not prove holomorphy. The separate approved full-source theorem supplies that proof.",
+  "PathA_interval_certified": false,
+  "overall_Phase4_gate_awarded": false,
+  "estimator_scope": "Positive sum includes both successive hierarchy changes, separate boundary and transferred node0 control sensitivities. Sampled maxima and point controls do not certify a uniform contour error. No arbitrary resolution difference is an interval enclosure.",
+  "precision_scope": "256/384/512-bit profiles change field/source/tail parameters jointly. Recorded small final terms and Wronskians are diagnostics, not physical error bounds.",
+  "input_sha256": {
+    "reports/phase_04/approved_baseline_sha256.json": "d1e05a1264d75a5de6c8d5ab64d5a20945ee8d3cf97a892f4913a342d1f1d9a8",
+    "configs/validation.yaml": "740e460aa18387e393bf68642de1fcdfb43d7081e4aed83ab42d3ead0df7172c",
+    "data/processed/p4/packet_input_parameters.csv": "60f8c834c6aafb198c0a011d6757f3f27bad5ddc3097909f9fac5658f6766e7e",
+    "data/raw/p4/complex_A_coarse_evaluated.json": "b06ccb26c53a75909fa2292b3a63173a784d2209eb122e9e63eaa3dfc23543f4",
+    "data/raw/p4/complex_A_coarse_metadata.txt": "86185207507a5dc4086fd72656e1c8fd5c7b8b42ab082a63134fe890d8497ecc",
+    "data/raw/p4/complex_A_coarse_channels.csv": "721792b6c2cff79d312ed7271d1f91fdac9348439a9aaa835c54aa2eb53a5640",
+    "data/raw/p4/complex_A_coarse_tails.csv": "984af512bd5e0852fae1ed66130ef2163be010c24dc96acbc9e6e27e4a93da78",
+    "data/raw/p4/complex_A_medium_evaluated.json": "2ffbd5c8d53de5f0585966caa03fd0b41f053d38c8b85e5ba2e7d6c12452098b",
+    "data/raw/p4/complex_A_medium_metadata.txt": "cb92e7a6a163ba0321e2be7dc7a374a76e00b587c55f04fa3c0fbb141e2cb375",
+    "data/raw/p4/complex_A_medium_channels.csv": "d19ad041f1259d924a508d7c2fa16572b0c80b456548ecdfe3edbb53da9ee7c9",
+    "data/raw/p4/complex_A_medium_tails.csv": "c8b15e7abf49dcb983e28ebc56040fd886d71fd411a18662fb08b8f37cd32a51",
+    "data/raw/p4/complex_A_fine_evaluated.json": "461a36b7b281c1baa972438ced170fa01f134e85f4d6e8e8d81f36db3d4c1788",
+    "data/raw/p4/complex_A_fine_metadata.txt": "93e05c2aedb3fe67a8f13a340d26d1869c516c93ebcd3cec88585ba0f84fc779",
+    "data/raw/p4/complex_A_fine_channels.csv": "927fa1da41268afd6e3e04c7aad2a79b06e3e3bff95c3fc2343ce9821d37eaff",
+    "data/raw/p4/complex_A_fine_tails.csv": "a0a61d5716f1c2affc28aa398265ca7c8262a234953a3dbb6d84084fde9ef9eb",
+    "data/raw/p4/complex_A_boundary_evaluated.json": "ac883d6c8b7fd96e2f132c7d5f1cb2cc955e100c0dd5792428c0f9780f572779",
+    "data/raw/p4/complex_A_boundary_metadata.txt": "0f2b9e70d76bb0dc703efef7f76ede3a7ef6b704e1d25a808e326415125c05f7",
+    "data/raw/p4/complex_A_boundary_channels.csv": "ed6f99526bee14ad410dabf431b09f4ce415cd9b02019d62b85ee4059500af13",
+    "data/raw/p4/complex_A_boundary_tails.csv": "1c61c77e961051f65f81a0f67f272a8c80d3e9442f97f7138fd979795b6b2d83",
+    "data/raw/p4/complex_A_regulator_evaluated.json": "54ed5d3d755658f94c37b908f6b8faa8317b82b312f6e13b2be382b4dd6dd2c7",
+    "data/raw/p4/complex_A_regulator_metadata.txt": "8fed196560a2864057191b6c6dcd69ffe10f7702520a6d96c98f112cdb4d23a9",
+    "data/raw/p4/complex_A_regulator_channels.csv": "78f224a5084efa3ad18295de188bc884b0eb6a1e0e51d1ae16e156539081a737",
+    "data/raw/p4/complex_A_regulator_tails.csv": "97e968cdf8e346bcc9c45ab3ac7041e641f4e1e6e431a790b0fe8f37488e7be8",
+    "data/raw/p4/complex_A_rescaling_evaluated.json": "ecc39c73897124e1e91ff18559de383e7b038f7e85a849e4134f736d78ec6163",
+    "data/raw/p4/complex_A_rescaling_metadata.txt": "4b17ff7ade28c05906a620f3e2cbc44342485b643caaac58bc04808b063a964f",
+    "data/raw/p4/complex_A_rescaling_channels.csv": "11250d8b2968797d403e047075d8c98e879a0b810897d046e25e6074f6cb78af",
+    "data/raw/p4/complex_A_rescaling_tails.csv": "d210e68160f4d97ef646d110770502cc9a3b139c72ad23f03f0d3d0328b28fc9",
+    "data/raw/p4/complex_A_exchange_evaluated.json": "135e4e71e93829e4b58606f3876dfc3171da0c343b405b8c645b603a42741b48",
+    "data/raw/p4/complex_A_exchange_metadata.txt": "2b83e4a5b263c08e3a0d1d756746cd4f2905ae8b060fa3f898439d76a7c24104",
+    "data/raw/p4/complex_A_exchange_channels.csv": "43c5f038153197c1255fba357c353970e71ff082efbfb0b7d767163b32bf9272",
+    "data/raw/p4/complex_A_exchange_tails.csv": "7d0ee4ed2b055dcf71102d762b7804edd87dec107f0f44ca70ca8d0f4ec9041d",
+    "data/raw/p4/actual_conditioning.json": "3be2beb3f0692ed5b9d2c4add38f57f574943897f62cb369b1163fc784efc9e4",
+    "data/raw/p4/direct_residue_certificate.json": "ce35578e311b458bf9f628da5eefe0bfb1b67828ecc05a4d94ca65e07c4c315d",
+    "results/benchmarks/direct_residue_validation.json": "b447090f6b3ce3a00eb6db51791ee446a0c22794ed48976bc6a2a5c2d7466ade"
+  },
+  "published_inventory_sha256": "80fed5cc2076cc1a9e146bb213292edb060fca98f1897bf3f7207ca06e242cdb",
+  "source_code_sha256": "d1ecb53ad7222ac3253ee8e263e5cf03a8d3c3de4652f19419388f3cd8dc5636",
+  "heldout_evaluated": false
+}

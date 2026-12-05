@@ -1,18 +1,18 @@
 # Independent review: production reproduction orchestration
 
-2026-12-05. **PRELIMINARY: static orchestration, negative guards and actual small analyzer redirection probes reviewed; full clean production replay PENDING.** This is one continuing component review. The separate packet review still awaits completed refined64 TD data. No full P4.7 or overall production-readiness conclusion is made here.
+2026-12-05. **FINAL: static orchestration, negative guards, actual small analyzer probes and the completed full clean production runtime reviewed.** This completes the same continuing component review. P4.7 now has actual clean-replay evidence; immutable publication and PI approval are separate.
 
 Scope is only `src/p4_reproduction.py` and its two tests. Existing solvers/analyzers, physical source/parameters, earlier error-ledger fixes and approved proof algorithms are not re-reviewed. No native physical source jobs or held-out experiments were launched.
 
 ## Findings
 
-**Critical: none identified. Important: none identified to date.** The actual full clean replay remains required evidence.
+**Critical: none identified. Important: none identified.** The single deferred Minor below does not invalidate this immutable successful replay.
 
 **Minor, deferred — explicit benchmark predicate assertions for future snapshots.** `analyzer()` checks regenerated benchmark JSON equality against the immutable pinned original; `main()` separately asserts packet/residue numerical predicates but does not separately assert linear/nonlinear/direct benchmark predicates. For this reviewed snapshot, the pinned originals have the required true pass/refinement predicates, the complete inventory binds them, and fresh JSON equality therefore entails those same true values. This is not a current incorrect PASS or missing physical benchmark. Explicit predicate assertions would harden a future inventory that intentionally pins a failed benchmark, preventing “reproduced the failure exactly” from being mistaken for successful production validation. No fix is required for the present immutable successful snapshot; no new requirement is imposed on earlier analyzers.
 
 ## Guards and output behavior
 
-The command first requires an existing Julia binary, a clean checkout and completed return-code-zero resources for both refined64 cases. Only after those checks and snapshot/baseline verification can it create a new external output directory. Existing destinations and checkout-contained destinations are refused. A final git-clean check is mandatory before writing a success result. The existing snapshot verifier supplies the 2550 current scientific and 508 protected baseline bindings; the unchanged helper was separately checked in the packet review.
+The command first requires an existing Julia binary, a clean checkout and completed return-code-zero resources for both refined64 cases. Only after those checks and snapshot/baseline verification can it create a new external output directory. Existing destinations and checkout-contained destinations are refused. A final git-clean check is mandatory before writing a success result. The existing snapshot verifier supplied the 2550 preliminary scientific bindings and, in the completed replay, 2667 current scientific bindings, with the same 508 protected baseline bindings; the unchanged helper was separately checked in the packet review.
 
 The output adapter patches declared `Path` writes only. Reads continue to use original immutable archived inputs; the generated file does not silently replace a later read from its source path. Declared write modes become exclusive creation, so a repeated write refuses to overwrite a generated result. Undeclared `Path` writes and append/read-write modes are rejected. The original method is restored when leaving the context. This is correctly described as an output adapter rather than a general I/O sandbox: arbitrary built-in or native writes are outside that patch. The actual analyzer implementations use the declared `Path` outputs, and the final clean-tree check remains necessary.
 
@@ -26,7 +26,7 @@ The sequence runs the full Python regression suite once, regenerates the three b
 
 Fresh certificate programs deliberately read their archived prerequisite inputs; they do not form an alternative in-memory dependency graph using newly written outputs. This is consistent with the adapter's stated read semantics and the pinned raw-input replay scope. The result is a replay of the existing proof algorithms and analyses, not an independent interval integrator or a rerun of all prior native evolutions. The expensive source evolutions are archived physical inputs, whose admission/provenance is checked by the ledgers. No new native GR source call or Phase 5 computation appears in the orchestration.
 
-## Fresh verification
+## Preliminary probes
 
 Artifacts: `data/raw/p4/production_reproduction_independent_review/`. Commands used repository root, `login:false`, `PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src`, `OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1` and `PYTHONDONTWRITEBYTECODE=1`:
 
@@ -38,8 +38,40 @@ python data/raw/p4/production_reproduction_independent_review/review_checks.py
 
 Both helper tests passed. Independent checks passed for the actual dirty-checkout refusal before output creation, each missing-completion position before snapshot/output creation, binary exclusive redirection, unsupported modes and method restoration. The T2/T1 completion-position probes simulated only prerequisite outcomes; they did not access any partial waveform. All three actual benchmark analyzers regenerated identical JSON/CSV outputs without input mutation. The native version command succeeded with Julia 1.12.4, MPFR 4.2.2 and default BigFloat precision 256. `checks.json` contains exact scope hashes and probe results. No full test suite or full proof/analysis replay was redundantly launched during this scoped review.
 
-## Pending runtime continuation
+## Completed full clean runtime
 
-The full command must still run once from the committed clean checkout after both refined64 records naturally finish and are admitted. Its external `commands.json`, logs and final result must show all stages return zero, both packet criteria hold under their original thresholds, the residue criteria hold, and the input checkout remains clean. This review will then assess that actual runtime evidence as a continuation of the same component review.
+The actual command completed with terminal code zero from clean commit `e48dfedb59117f1d109bb1e65491ca7f6857f3d1` in `/liuyutian/BH_TI/phase4-endpoint-audit-20261205`. Its external output is `/liuyutian/BH_TI/phase4-production-clean-replay-20261205`. `result.json` and `commands.json` agree on all 22 distinct stages, each with return code zero and a nonempty retained log. The result declares unchanged inputs, no held-out evaluation and no new native GR source jobs.
 
-Until that occurs, the allowed conclusion is that the reviewed orchestration and tested adapter/guards support the intended clean replay. A software helper PASS does not complete P4.7, validate a partial refined64 output, reduce any ledger uncertainty, or award overall Phase 4 approval. The packet TD review remains separately PENDING. Author implementation, live jobs, original records and protected physics were left unchanged.
+The full Python suite actually ran **145 tests in 270.623 seconds, all passing**. All nine generated benchmark/complex/control tables are byte-identical to the original committed files, including the linear CSV. This review separately verified the regenerated linear P4.2 flag, nonlinear P4.3 and benchmark-subset P4.4 flags, and direct benchmark refinement/error/normalization-control predicates. Thus the deferred absence of repeated benchmark assertions did not create a false success in this run.
+
+All four complete complex contours were actually recomputed from their raw channel/tail data. The fresh selected-pole certificate has the same exact binary center, pole radius, determinant/derivative bounds and strict Rouche result. Fresh conditioning, full-source overlap and direct physical-residue certificates match the pinned mathematical JSON after timing-only exclusions. The four compact-input derivative, Fourier, Gamma-complement and child-complement replays likewise match exactly after timing-only exclusions. Mathematical values, source hashes and bounds were not removed from these comparisons. These are replays of the approved algorithms using their archived prerequisites, not independent interval integrators.
+
+Both fresh packet ledgers reproduce the previously independently reviewed physics and uncertainty values, excluding only the changed publication-inventory hash. T2 has TD/FD Gamma `1.399551778781282e-4` / `1.3995303812547463e-4`, with combined uncertainty `5.051003641207987e-6`. Its original numerical refinement/comparison predicates pass. T1 has TD/FD Gamma `3.683703847232633e-6` / `3.6821166466944458e-6`, with combined uncertainty `2.48374739731489e-5`; it remains **UNRESOLVED**, using frozen absolute scale 1. Its greater-than-1% relative cubic refinement diagnostic is retained; no relative 1% or physical nonzero claim is made. All resolved child/channel criteria remain supported by the completed-data packet review. Broad empirical budgets are not 2% true-error certificates.
+
+The fresh residue ledger also reproduces its numeric values, including independent numerical/direct-interval consistency and finest-two predicates. Path A remains explicitly non-interval-certified. Sampled contour maxima, point transfers and discrete subsampling remain empirical estimates. The direct and reflection certificates do not silently turn those estimates into interval bounds.
+
+Recorded software is Python 3.13.5, NumPy 2.3.3, SciPy 1.17.1, SymPy 1.14.0, mpmath 1.3.0, python-flint 0.9.0/FLINT 3.6.0 and Julia 1.12.4/MPFR 4.2.2. Total wall time is **954.871870 seconds**, child user time 858.635332 seconds and maximum child RSS 437796 KiB. No source or parameter was edited during the run.
+
+Before this final report was modified, the reviewer freshly verified the complete 2667-file inventory and 508 protected bindings, checked the replay's inventory digest, confirmed the actual clean checkout still had empty `git status --porcelain`, and matched all three reviewed orchestration/ledger source hashes against that checkout. They remain unchanged. New evidence is `runtime_checks.py/json/log` in the same reviewer artifact directory; it records all stage/table/certificate/ledger/hash checks. No new test suite, proof computation or physical evolution was launched during this runtime evidence audit.
+
+## Required handoff consistency audit
+
+The audit uses the original `PROJECT.md` P4.1–P4.7 and `PI_AUTHORIZATION.md`, the existing independent component reviews and the actual completed data. It does not invent a full-PDE BigFloat, exact-corner or interval-total requirement, and does not relax any original threshold.
+
+| Original requirement | Current verifiable evidence and allowed conclusion |
+|---|---|
+| P4.1 equations/source/physical news | Pinned complete published source, fixed physical normalization, lossless source/precision/time adapters and their independent convention reviews; no toy source, missing cyclic or fitted factor. |
+| P4.2 linear production band | Regenerated raw-master-amplitude linear benchmark tables cover the preregistered signed/parity/frequency hierarchy and retain the original flux/transmission/phase criteria; actual pass flag verified. |
+| P4.3 second-order physical benchmarks | Regenerated three allowed-parity published cases and independent phase-sensitive monochromatic TD references, without uncertainty waiver. These are distinct from finite-packet evidence. |
+| P4.4 convergence/error estimates | Direct and complete complex hierarchies plus independent boundaries; both actual four-level packet hierarchies and all controls; each resolved key coefficient satisfies 1%. Positive estimated errors and unisolated directions are disclosed. T1 unresolved Gamma retains its original absolute-scale treatment and relative diagnostic. |
+| P4.5 independent finite packets | Actual independent complete-source PDE evolutions and independent FD Green references for both registered inputs. Resolved cubic nominal agreement satisfies 2% and combined estimates; the cancellation-sensitive control remains unresolved on frozen scale 1. No inverse-Fourier synthesis or target identity builds the independent PDE output. |
+| P4.6 structural tests | Existing executed signed reality, cyclic, exchange, angular, normalization, incoming-condition and rescaling tests; forbidden even-l BBB is identified analytically rather than fabricated as a numerical GR zero. |
+| P4.7 reproduction | This actual 22-stage clean command regenerates tables/certificate algorithms/final comparisons, records versions, commit/input bindings, commands and resources, and leaves the input tree clean. Native multi-hour source evolutions remain authenticated archived inputs. |
+
+The existing production interface, reports and error ledgers support this mapping. Practical real-data continuation remains **UNRESOLVED** with declared noise/bandwidth/prior limitations; the directive allows that negative feasibility assessment and forbids replacing it silently with complex-frequency access. No unknown-response-class analytic norm, physical information-loss claim or Route O success is inferred. Empirical total errors remain distinguished from identified conditional interval components. The two packet aggregate join/cancellation-reporting Minors and this reproduction predicate Minor remain explicitly deferred; the actual joins/values/predicates were independently checked and no error estimate was reduced.
+
+The source-commit handoff documents accurately called runtime/publication pending before execution. Final metadata should now replace their runtime-pending wording with this actual evidence, retain historical preparation/failure records and all uncertainty qualifications, and continue to identify P4.GH/tag mechanics as pending until verified. That is a metadata transition, not a new numerical or solver feature.
+
+## Final conclusion
+
+The completed runtime supports the requested clean production analysis/proof replay and supplies actual P4.7 evidence alongside the existing original-gate numerical evidence. No Critical or Important blocker was found in this final consistency audit. Mechanical immutable branch/tag publication and final packaging remain to be verified by the parent task. This review is not PI approval and grants no Phase 5 or held-out permission. The approved physical constraints, source and prediction remain unchanged.
