@@ -1,0 +1,24 @@
+test_p5_absorption (unittest.loader._FailedTest.test_p5_absorption) ... ERROR
+
+======================================================================
+ERROR: test_p5_absorption (unittest.loader._FailedTest.test_p5_absorption)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_p5_absorption
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/conda/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/liuyutian/BH_TI/repo/tests/test_p5_absorption.py", line 3, in <module>
+    from p5_absorption_jobs import build_plan
+  File "/liuyutian/BH_TI/repo/src/p5_absorption_jobs.py", line 33
+    row={**plan['spec'],pair=a.pair,protocol=a.protocol,omega1=plan['pair']['omega1'],omega2=plan['pair']['omega2']}
+                           ^
+SyntaxError: ':' expected after dictionary key
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)
