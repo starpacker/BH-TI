@@ -74,3 +74,12 @@ class ComplexProfilesTests(unittest.TestCase):
         self.assertEqual(complex_spec(c,'regulator')['c1m2'],1)
         self.assertTrue(complex_spec(c,'exchange')['exchange'])
         with self.assertRaises(ValueError):complex_spec(c,'custom_contour')
+
+class ComplexJobTests(unittest.TestCase):
+    def test_frozen_geometry_and_invalid_node_windows(self):
+        from p5_complex_jobs import build_plan
+        job=build_plan(ROOT,'129dd04e8d224dac4bb8b8831b17540f6f5eeb02','.23','fine',0,8)
+        self.assertEqual(job['a'],'0.23');self.assertEqual(job['first'],0);self.assertEqual(job['stop'],8)
+        self.assertEqual(job['spec']['nodes'],64)
+        for first,stop in [(-1,8),(8,8),(0,65)]:
+            with self.assertRaises(ValueError):build_plan(ROOT,'129dd04e8d224dac4bb8b8831b17540f6f5eeb02','.23','fine',first,stop)

@@ -1,0 +1,36 @@
+ERROR: LoadError: ArgumentError: Package WignerSymbols not found in current path.
+- Run `import Pkg; Pkg.add("WignerSymbols")` to install the WignerSymbols package.
+Stacktrace:
+  [1] macro expansion
+    @ ./loading.jl:2403 [inlined]
+  [2] macro expansion
+    @ ./lock.jl:376 [inlined]
+  [3] __require(into::Module, mod::Symbol)
+    @ Base ./loading.jl:2386
+  [4] require(into::Module, mod::Symbol)
+    @ Base ./loading.jl:2362
+  [5] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+  [6] top-level scope
+    @ /liuyutian/BH_TI/repo/src/jl/p4_precision_source.jl:63
+  [7] include(mapexpr::Function, mod::Module, _path::String)
+    @ Base ./Base.jl:307
+  [8] top-level scope
+    @ /liuyutian/BH_TI/repo/src/jl/p4_complex_kernel.jl:2
+  [9] include(mapexpr::Function, mod::Module, _path::String)
+    @ Base ./Base.jl:307
+ [10] top-level scope
+    @ /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:3
+ [11] include(mapexpr::Function, mod::Module, _path::String)
+    @ Base ./Base.jl:307
+ [12] top-level scope
+    @ none:1
+ [13] eval(m::Module, e::Any)
+    @ Core ./boot.jl:489
+ [14] exec_options(opts::Base.JLOptions)
+    @ Base ./client.jl:283
+ [15] _start()
+    @ Base ./client.jl:550
+in expression starting at /liuyutian/BH_TI/repo/src/jl/p4_precision_source.jl:1
+in expression starting at /liuyutian/BH_TI/repo/src/jl/p4_complex_kernel.jl:2
+in expression starting at /liuyutian/BH_TI/repo/src/jl/p5_complex_kernel.jl:3
