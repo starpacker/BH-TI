@@ -1,0 +1,43 @@
+{
+  "original": "src/jl/p4_coupled_packet_run.jl",
+  "original_sha256": "24d3624ad7ebe87dae77ae1541d537f9445ac546d84fe636fac8c2f61be6cdd6",
+  "adapter_sha256": "ac899f168567bedab01caadeaa030137e7f0a617181256f55319abf4010a24bc",
+  "edits": [
+    [
+      "include(\"p4_coupled_time_evolution.jl\")",
+      "include(joinpath(ENV[\"P5_CORE_SNAPSHOT\"],\"src/jl/p4_coupled_time_evolution.jl\"))"
+    ],
+    [
+      "include(\"p4_coupled_initial_data.jl\")",
+      "include(joinpath(ENV[\"P5_CORE_SNAPSHOT\"],\"src/jl/p4_coupled_initial_data.jl\"))\ninclude(ENV[\"P5_COMPOSITE_MODULE\"])"
+    ],
+    [
+      "profile_file=\"configs/p4_coupled_packet_profiles.csv\"",
+      "profile_file=\"DISABLED_REQUIRE_ARCHIVED_REGISTERED_PROFILE\""
+    ],
+    [
+      "case in (\"packet_T2_generic\",\"packet_T1_cancellation\")",
+      "case==\"A07_full_parent_sum\""
+    ],
+    [
+      "profile_file in (\"configs/p4_coupled_packet_profiles.csv\",\"configs/p4_coupled_parallel_profiles.csv\")",
+      "isabspath(profile_file) && isfile(profile_file)"
+    ],
+    [
+      "parallel=profile_file==\"configs/p4_coupled_parallel_profiles.csv\"",
+      "parallel=true"
+    ],
+    [
+      "data=I.build(case;",
+      "data=P5CompositeInputs.build(case;input_path=ENV[\"P5_INPUT_PARAMETERS\"],"
+    ],
+    [
+      "length(ARGS) in (3,4)",
+      "length(ARGS)==4"
+    ]
+  ],
+  "evolution_call_body_byte_identical": true,
+  "original_modules_unchanged": true,
+  "physical_input": "S=X+Y, Z; duplicated formal axes S,S,Z; report A3=Gamma/2 and physical parent-only child44=child3/2",
+  "scope": "input superposition adapter; no fitted extraction or source modification"
+}
