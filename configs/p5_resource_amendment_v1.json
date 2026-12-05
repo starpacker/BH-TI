@@ -1,0 +1,51 @@
+{
+  "kind": "OPERATIONAL_RESOURCE_AMENDMENT_NOT_SCIENTIFIC_PROTOCOL_CHANGE",
+  "original_preregistration": "129dd04e8d224dac4bb8b8831b17540f6f5eeb02",
+  "original_max_concurrent_B": 4,
+  "native_B_workers": 8,
+  "analysis_workers": 4,
+  "global_worker_threads_cap": 20,
+  "cpu_quota_unchanged": 24,
+  "memory_limit_unchanged_bytes": 257698037760,
+  "native_threads_per_worker": 1,
+  "OPENBLAS_NUM_THREADS": 1,
+  "measured_coarse_runs": [
+    {
+      "a": "0.21",
+      "native_returncode": 0,
+      "maxrss_KiB": 2105096,
+      "wall_seconds": 694.8218480255455,
+      "resource_record": "data/raw/p5/B/a0.21/complex/coarse/attempt2/resources.json",
+      "sha256": "3aefd8d59018539b1d82106c80afd1dc4d87a0a0f2667af08809e2efdb681582"
+    },
+    {
+      "a": "0.23",
+      "native_returncode": 0,
+      "maxrss_KiB": 2066408,
+      "wall_seconds": 730.9875337518752,
+      "resource_record": "data/raw/p5/B/a0.23/complex/coarse/attempt2/resources.json",
+      "sha256": "bec1699ce0eec37f7ec47f0c8fecdb3d7c8b497508e8a779ba57aa4016773bc4"
+    },
+    {
+      "a": "0.27",
+      "native_returncode": 0,
+      "maxrss_KiB": 2152440,
+      "wall_seconds": 694.7839152365923,
+      "resource_record": "data/raw/p5/B/a0.27/complex/coarse/attempt2/resources.json",
+      "sha256": "1f71597604b1559f73857f0ce8a5b300f136d5a125d4e3b897f3e9cb1473ea15"
+    },
+    {
+      "a": "0.29",
+      "native_returncode": 0,
+      "maxrss_KiB": 1983700,
+      "wall_seconds": 687.3914579926059,
+      "resource_record": "data/raw/p5/B/a0.29/complex/coarse/attempt2/resources.json",
+      "sha256": "9f2499ca07b6643a962657354a760476b95f83443ee24aa1ff170eb1cdfd77dc"
+    }
+  ],
+  "memory_rule": "Use8-node chunks for32/64node contours; exact global contour/node indices unchanged. Monitor actual maxRSS before increasing job groups. Reserve capacity for PDE; sum B/A/analysis/PDE threads never exceeds20.",
+  "reason": "Four successful complete coarse runs each used at most2.06GiB. Independent single-thread processes and8-node windows allow fuller use of existing24CPU/240GiB allocation. No new paid resources.",
+  "execution_isolation": "All future native workers run from an immutable detached production snapshot; outputs use unique absolute paths under original repo/data/raw/p5. Development and analysis cannot mutate their executable source.",
+  "scientific_invariants": "No change to frequencies, angular labels, phase grid, bandwidths, exact pole/contour, physical class, field/source algorithms, arithmetic/resolution profiles, uncertainty rules, thresholds or heldout roles. Original preregistration file remains byte-identical. Per-worker arithmetic single-threaded, so increasing independent jobs does not change summation order within a numerical solve.",
+  "scope": "Operational scheduling only, not a scientific acceptance waiver or a Phase5 gate PASS."
+}
