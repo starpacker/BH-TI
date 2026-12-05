@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/data/raw/p5/D2_main_gauss_campaign_v1/dispatch.py", line 56, in <module>
+    a=p.parse_args();run(a.base,a.workers)
+                     ~~~^^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/data/raw/p5/D2_main_gauss_campaign_v1/dispatch.py", line 19, in run
+    if manifest['status']!='FROZEN_NUMERICAL_CERTIFICATION_REQUESTS_NOT_D2_COEFFICIENTS':raise ValueError('unfrozen computation request')
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: unfrozen computation request
