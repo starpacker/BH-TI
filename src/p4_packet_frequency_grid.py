@@ -1,0 +1,37 @@
+"""Full compact INPUT spectra for independent real-frequency packet quadrature.
+
+Gaussian Hermite coordinates are an integration mesh, not a replacement of
+the compact input. Quadrature convergence alone does not bound unsampled soft
+or spectral tails. Those remain explicit production error-budget obligations.
+"""
+import argparse,csv,json,hashlib
+from pathlib import Path
+import numpy as np
+from p4_packet_inputs import Packet
+ROOT=Path(__file__).resolve().parents[1]
+def packets(case):
+    if case not in ('packet_T2_generic','packet_T1_cancellation'):raise ValueError('registered development packet required')
+    with (ROOT/'data/processed/p4/packet_input_parameters.csv').open() as f:rows=sorted((r for r in csv.DictReader(f) if r['case']==case),key=lambda r:int(r['slot']))
+    out=[]
+    for r in rows:
+        p=Packet(int(r['ell']),float(r['omega']),float(r['width']))
+        # Match the exact native input constants used by the PDE worker.
+        p.A=float(r['A']);p.g=float(r['g']);out.append(p)
+    if len(out)!=3:raise ValueError('three physical inputs required')
+    return out
+def grid(case,order,spectrum_order=1024):
+    if order not in (5,9,13,17):raise ValueError('preregistered frequency quadrature order required')
+    p=packets(case);width=p[0].width
+    if any(x.width!=width for x in p):raise ValueError('matched registered widths required')
+    h,w=np.polynomial.hermite.hermgauss(order);x,y=np.meshgrid(h,h,indexing='ij')
+    f1=p[0].omega+(x+y/np.sqrt(3))/width;f2=p[1].omega+(-x+y/np.sqrt(3))/width;f3=-f1-f2
+    spectrum=[a.news_spectrum(f,spectrum_order) for a,f in zip(p,(f1,f2,f3))]
+    weights=np.outer(w,w)*(2/(np.sqrt(3)*width**2))*np.exp(x*x+y*y)*np.prod(spectrum,axis=0)/(2*np.pi)**2
+    return [dict(case=case,order=order,i=i+1,j=j+1,omega1=float(f1[i,j]),omega2=float(f2[i,j]),omega3=float(f3[i,j]),weight_re=float(weights[i,j].real),weight_im=float(weights[i,j].imag)) for i in range(order) for j in range(order)]
+def main():
+    p=argparse.ArgumentParser();p.add_argument('case');p.add_argument('order',type=int);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    records=grid(a.case,a.order)
+    with a.out.open('x',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n');w.writeheader();w.writerows(records)
+    print(json.dumps(dict(rows=len(records),file=str(a.out),sha256=hashlib.sha256(a.out.read_bytes()).hexdigest(),scope='COMPACT_INPUT_FREQUENCY_GRID_NOT_GR_OUTPUT_OR_TAIL_BOUND')))
+if __name__=='__main__':main()
