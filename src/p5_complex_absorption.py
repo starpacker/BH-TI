@@ -152,6 +152,32 @@ def evaluate_attempt(directory):
     return out
 
 
+SCIENCE_KEYS=[
+ 'src/jl/p5_complex_kernel.jl','src/jl/p5_contour_geometry.jl',
+ 'src/jl/p4_complex_kernel.jl','src/jl/p4_complex_fields.jl',
+ 'src/jl/p4_precision_source.jl','src/jl/p4_laurent.jl',
+ 'src/jl/p4_contour_schedule.jl','configs/p4_q4_binary.csv',
+ 'external/BlackHoleNonlinearities.jl/jl/generated/SourceEEE.jl']
+
+
+def merge_payloads(payloads,science_keys=SCIENCE_KEYS):
+    if not payloads:raise ValueError('no actual completed parts')
+    base=payloads[0][0]
+    if base['profile'] not in ('coarse','medium','fine','boundary'):raise ValueError('point controls are not contour datasets')
+    rows=[];tails=[]
+    with mp.workdps(150):
+        for claim,r,t in payloads:
+            if any(claim.get(k)!=base.get(k) for k in ('a','profile','spec','preregistration')):raise ValueError('different parameter/profile/registration')
+            if any(claim['input_sha256'].get(k)!=base['input_sha256'].get(k) or k not in claim['input_sha256'] for k in science_keys):raise ValueError('different scientific executable/dependency versions')
+            validate_geometry(claim['a'],claim['spec'],claim['first'],claim['stop'],r,t)
+            rows.extend(r);tails.extend(t)
+        rows.sort(key=lambda r:(int(r['node']),int(r['cyclic'])))
+        tails.sort(key=lambda r:tuple(int(r[k]) for k in ('node','cyclic','signout','sign1','sign2','n')))
+        validate_geometry(base['a'],base['spec'],0,base['spec']['nodes'],rows,tails)
+    merged=dict(base,first=0,stop=base['spec']['nodes'])
+    return merged,rows,tails
+
+
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('attempt',type=Path);args=p.parse_args();result=evaluate_attempt(args.attempt)
     print(json.dumps({k:result[k] for k in ('a','profile','status','scope')}))

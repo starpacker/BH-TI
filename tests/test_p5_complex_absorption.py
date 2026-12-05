@@ -51,3 +51,25 @@ class AttemptSafetyTests(unittest.TestCase):
             with self.assertRaises(ValueError):load_attempt(p)
             (p/'resources.json').write_text(json.dumps({'returncode':1}))
             with self.assertRaises(ValueError):load_attempt(p)
+
+class ChunkMergeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.spec=complex_spec(yaml.safe_load((ROOT/'configs/p5_preregister.yaml').read_text()),'coarse')
+        cls.rows=list(csv.DictReader((ROOT/'data/raw/p4/complex_A_coarse_channels.csv').read_text().splitlines()))
+        cls.tails=list(csv.DictReader((ROOT/'data/raw/p4/complex_A_coarse_tails.csv').read_text().splitlines()))
+    def parts(self):
+        return [(dict(a='0.25',profile='coarse',spec=self.spec,first=f,stop=s,input_sha256={'science':'same'}),[r for r in self.rows if f<=int(r['node'])<s],[r for r in self.tails if f<=int(r['node'])<s]) for f,s in [(0,8),(8,16)]]
+    def test_full_grid_requires_each_actual_node_once(self):
+        from p5_complex_absorption import merge_payloads
+        with mp.workdps(150):
+            _,rows,tails=merge_payloads(self.parts(),science_keys=['science'])
+            self.assertEqual(len(rows),48);self.assertEqual(len(tails),len(self.tails))
+            with self.assertRaises(ValueError):merge_payloads(self.parts()[:1],science_keys=['science'])
+            with self.assertRaises(ValueError):merge_payloads(self.parts()*2,science_keys=['science'])
+    def test_mixed_parameter_or_scientific_version_rejected(self):
+        from p5_complex_absorption import merge_payloads
+        p=self.parts();p[1][0]['a']='0.23'
+        with self.assertRaises(ValueError):merge_payloads(p,science_keys=['science'])
+        p=self.parts();p[1][0]['input_sha256']['science']='changed'
+        with self.assertRaises(ValueError):merge_payloads(p,science_keys=['science'])

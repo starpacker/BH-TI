@@ -1,0 +1,21 @@
+test_p5_input_bounds (unittest.loader._FailedTest.test_p5_input_bounds) ... ERROR
+
+======================================================================
+ERROR: test_p5_input_bounds (unittest.loader._FailedTest.test_p5_input_bounds)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_p5_input_bounds
+Traceback (most recent call last):
+  File "/opt/conda/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/conda/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/liuyutian/BH_TI/repo/tests/test_p5_input_bounds.py", line 4, in <module>
+    from p5_input_bounds import normalization_interval,far_moment_bound,soft_moment_bound
+ModuleNotFoundError: No module named 'p5_input_bounds'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)
