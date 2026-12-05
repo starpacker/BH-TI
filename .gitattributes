@@ -14,3 +14,14 @@ data/raw/p4/incoming_memory_source_versions/*.csv whitespace=cr-at-eol
 
 # Preserve verbatim diagnostic spacing in the expected API RED log.
 data/raw/p4/incoming_leading_primitive_red.log -whitespace
+
+# Immutable coupled/FD dependency snapshots retain their exact native bytes.
+data/raw/p4/coupled_packet_source_versions/* -text -whitespace
+data/raw/p4/coupled_packet_source_versions/*.csv whitespace=cr-at-eol
+data/raw/p4/packet_fd_source_versions/* -text -whitespace
+data/raw/p4/packet_fd_source_versions/*.csv whitespace=cr-at-eol
+
+# Expected failures and review reproductions are verbatim scientific logs.
+data/raw/p4/coupled_initial_data_constructor_failure.log -whitespace
+data/raw/p4/coupled_time_component_review/**/*.log -whitespace
+data/raw/p4/packet_fd_component_review/**/*.log -whitespace

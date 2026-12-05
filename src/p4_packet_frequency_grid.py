@@ -28,6 +28,17 @@ def grid(case,order,spectrum_order=1024):
     spectrum=[a.news_spectrum(f,spectrum_order) for a,f in zip(p,(f1,f2,f3))]
     weights=np.outer(w,w)*(2/(np.sqrt(3)*width**2))*np.exp(x*x+y*y)*np.prod(spectrum,axis=0)/(2*np.pi)**2
     return [dict(case=case,order=order,i=i+1,j=j+1,omega1=float(f1[i,j]),omega2=float(f2[i,j]),omega3=float(f3[i,j]),weight_re=float(weights[i,j].real),weight_im=float(weights[i,j].imag)) for i in range(order) for j in range(order)]
+def child_grid(case,order,spectrum_order=1024):
+    if order not in (5,9,13,17):raise ValueError('preregistered frequency quadrature order required')
+    p=packets(case);width=p[0].width;h,w=np.polynomial.hermite.hermgauss(order);records=[]
+    for k,(i,j) in enumerate(((1,2),(0,2),(0,1)),1):
+        for offset in (-1/64,0.,1/64):
+            s=-p[k-1].omega+offset
+            wi=p[i].omega+offset/2+h/width;wj=s-wi
+            weight=w*np.exp(h*h)*p[i].news_spectrum(wi,spectrum_order)*p[j].news_spectrum(wj,spectrum_order)/(2*np.pi*width)
+            for node in range(order):
+                records.append(dict(case=case,order=order,reference_slot=k,offset=offset,node=node+1,ell1=p[i].ell,m1=(2,2,-4)[i],ell2=p[j].ell,m2=(2,2,-4)[j],ell_output=p[k-1].ell,omega1=float(wi[node]),omega2=float(wj[node]),output_frequency=s,weight_re=float(weight[node].real),weight_im=float(weight[node].imag)))
+    return records
 def main():
     p=argparse.ArgumentParser();p.add_argument('case');p.add_argument('order',type=int);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
     records=grid(a.case,a.order)

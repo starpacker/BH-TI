@@ -1,0 +1,95 @@
+{
+  "status": "MESH_MEASURE_INPUT_GRID_AND_COARSE_RECONSTRUCTION_CHECKS_PASS",
+  "jacobian": "2/(sqrt3 sigma\u00b2)",
+  "gaussian_exponent": "h1\u00b2+h2\u00b2; mesh only, full compact input spectra retained",
+  "one_dimensional_child": "1/(2pi sigma), mixed2B factor verified for both packets and all nine outputs",
+  "constant_kernel": [
+    {
+      "case": "packet_T2_generic",
+      "order": 5,
+      "relative_constant_kernel_error": 9.863459520640116e-08
+    },
+    {
+      "case": "packet_T2_generic",
+      "order": 9,
+      "relative_constant_kernel_error": 5.649073553159511e-09
+    },
+    {
+      "case": "packet_T2_generic",
+      "order": 13,
+      "relative_constant_kernel_error": 2.3537973787297355e-10
+    },
+    {
+      "case": "packet_T2_generic",
+      "order": 17,
+      "relative_constant_kernel_error": 1.2446107498544448e-11
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "order": 5,
+      "relative_constant_kernel_error": 9.927849277214383e-08
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "order": 9,
+      "relative_constant_kernel_error": 6.691603969701916e-09
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "order": 13,
+      "relative_constant_kernel_error": 3.235620129388272e-10
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "order": 17,
+      "relative_constant_kernel_error": 1.5996376999262138e-11
+    }
+  ],
+  "coarse": [
+    {
+      "case": "packet_T2_generic",
+      "nodes": 25,
+      "weighted_C": [
+        [
+          -0.003272410371376323,
+          0.00298263938434329
+        ],
+        [
+          -0.0030071985586795887,
+          0.004285525314604468
+        ],
+        [
+          0.008038310015410275,
+          -0.006983200190986124
+        ]
+      ],
+      "Gamma3": 0.00013995298557761417,
+      "max_W_error": 1.5043156219503766e-10,
+      "archive_count": 20,
+      "scope": "archive bytes verified; unpinned BHN_ROOT environment selection remains a provenance gap"
+    },
+    {
+      "case": "packet_T1_cancellation",
+      "nodes": 25,
+      "weighted_C": [
+        [
+          -0.0007898614735135708,
+          0.0018204791358820448
+        ],
+        [
+          -0.001276624371390298,
+          0.0030182891526363206
+        ],
+        [
+          0.002112748413288751,
+          -0.004835385087293075
+        ]
+      ],
+      "Gamma3": 3.681458219290419e-06,
+      "max_W_error": 6.290360912760169e-11,
+      "archive_count": 20,
+      "scope": "archive bytes verified; unpinned BHN_ROOT environment selection remains a provenance gap"
+    }
+  ],
+  "scope": "No scattering rerun; no unsampled soft/spectral bound, child scattering runner or physical gate"
+}

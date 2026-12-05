@@ -1,0 +1,23 @@
+{
+  "scope": "Read-only native process observations; not a retroactive record of terminal coarse environments",
+  "records": [
+    {
+      "pid": 161723,
+      "command": "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no --project=external/BlackHoleNonlinearities.jl src/jl/p4_packet_fd_run.jl packet_T1_cancellation medium /liuyutian/BH_TI/repo/data/raw/p4/packet_fd_T1_medium_attempt1",
+      "BHN_ROOT": "UNSET",
+      "observed_UTC": "2026-12-05T00:55:45.108688+00:00"
+    },
+    {
+      "pid": 161724,
+      "command": "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-file=no --project=external/BlackHoleNonlinearities.jl src/jl/p4_packet_fd_run.jl packet_T1_cancellation fine /liuyutian/BH_TI/repo/data/raw/p4/packet_fd_T1_fine_attempt1",
+      "BHN_ROOT": "UNSET",
+      "observed_UTC": "2026-12-05T00:55:45.108789+00:00"
+    },
+    {
+      "pid": 162609,
+      "command": "/bin/bash -c python3 - <<'PY' from pathlib import Path import subprocess,json,datetime records=[] for line in subprocess.check_output(['ps','-eo','pid,args'],text=True).splitlines():  parts=line.strip().split(maxsplit=1)  if len(parts)!=2 or '/bin/julia --startup-file=no --project=external/BlackHoleNonlinearities.jl src/jl/p4_packet_fd_run.jl' not in parts[1]:continue  pid=int(parts[0])  try:   env=Path(f'/proc/{pid}/environ').read_bytes().split(b'\\0')   values=[x.decode() for x in env if x.startswith(b'BHN_ROOT=')]   records.append(dict(pid=pid,command=parts[1],BHN_ROOT=values or 'UNSET',observed_UTC=datetime.datetime.now(datetime.timezone.utc).isoformat()))  except FileNotFoundError:records.append(dict(pid=pid,status='TERMINAL_DURING_OBSERVATION')) print(json.dumps(records,indent=2)) with Path('data/raw/p4/fd_live_vendor_environment_observation.json').open('x') as f:json.dump(dict(scope='Read-only native process observations; not a retroactive record of terminal coarse environments',records=records),f,indent=2) PY",
+      "BHN_ROOT": "UNSET",
+      "observed_UTC": "2026-12-05T00:55:45.108855+00:00"
+    }
+  ]
+}

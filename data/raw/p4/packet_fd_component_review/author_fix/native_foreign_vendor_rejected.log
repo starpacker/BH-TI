@@ -1,0 +1,13 @@
+ERROR: LoadError: registered FD worker rejects a foreign vendor override
+Stacktrace:
+ [1] error(s::String)
+   @ Base ./error.jl:44
+ [2] top-level scope
+   @ /liuyutian/BH_TI/repo/src/jl/p4_packet_fd_run.jl:4
+ [3] include(mod::Module, _path::String)
+   @ Base ./Base.jl:306
+ [4] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:317
+ [5] _start()
+   @ Base ./client.jl:550
+in expression starting at /liuyutian/BH_TI/repo/src/jl/p4_packet_fd_run.jl:4

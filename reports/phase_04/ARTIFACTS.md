@@ -9,7 +9,7 @@ Status: IN_PROGRESS, not final handoff. No final review tag or P4.GH PASS is cla
 | P4.2 | configs/validation.yaml; configs/p4_linear_grid.csv; src/jl/p4_linear_validation.jl; src/p4_linear_analyze.py; data/raw/p4/linear_{coarse,medium,fine,boundary,horizon}.csv; results/benchmarks/linear_validation.json; linear_error_envelope.csv |
 | P4.3 | src/jl/p4_benchmarks.jl; src/jl/p4_td_reference.jl; src/p4_benchmark_analyze.py; data/raw/p4/benchmarks_*.csv; td_reference.csv; results/benchmarks/nonlinear_validation.json; immutable upstream parity-plane and TD reference tables |
 | P4.4 partial | All5 benchmark/linear variants, raw finite and corrected source integrals, per-complex-amplitude variation; ERROR_BUDGET.md; still missing complete residue/packet refinements |
-| P4.5 outstanding | TIME_DOMAIN.md; upstream_root_audit.json; 61 independent LINEAR packet evolutions; no complete quadratic GR packet/cubic contraction yet |
+| P4.5 outstanding | TIME_DOMAIN.md; upstream_root_audit.json; 61 independent LINEAR evolutions plus completed full-source coupled quadratic coarse/medium candidates for T2/T1; COUPLED_TIME_COMPONENT.md, scoped reviews/responses; fine/controls/full physical comparison incomplete |
 | P4.6 partial | tests/p4_production_integration.jl; data/raw/p4/production_integration.csv/log; results/benchmarks/cyclic_regression.json; angular_stf_regression.log; tests/test_p4_physical.py |
 | PI Task5 linear subset | data/raw/p4/jost_certificate_replay.json/log; actual_conditioning.json/log; src/p4_conditioning.py; theory/phase4/COMPLEX_LINEAR_EXTENSION.md; COMPLEX_CERTIFICATION.md |
 | Independent scoped review | INITIAL_INDEPENDENT_REVIEW.md; REVIEW_RESPONSE.md; data/raw/p4/initial_independent_review/* |

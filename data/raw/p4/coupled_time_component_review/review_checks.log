@@ -1,0 +1,182 @@
+{
+  "status": "SCOPED_COUPLED_SOURCE_CONSTRAINT_CHART_AND_ARCHIVE_CHECKS_PASS",
+  "rational_inventories": [
+    {
+      "domain": "KS",
+      "angles": [
+        2,
+        2,
+        4
+      ],
+      "operators": 115
+    },
+    {
+      "domain": "KS",
+      "angles": [
+        2,
+        4,
+        2
+      ],
+      "operators": 115
+    },
+    {
+      "domain": "KS",
+      "angles": [
+        4,
+        2,
+        2
+      ],
+      "operators": 115
+    },
+    {
+      "domain": "EXTERIOR",
+      "angles": [
+        2,
+        2,
+        4
+      ],
+      "operators": 49
+    },
+    {
+      "domain": "EXTERIOR",
+      "angles": [
+        2,
+        4,
+        2
+      ],
+      "operators": 54
+    },
+    {
+      "domain": "EXTERIOR",
+      "angles": [
+        4,
+        2,
+        2
+      ],
+      "operators": 54
+    }
+  ],
+  "total_source_joins": [
+    {
+      "angles": [
+        2,
+        2,
+        4
+      ],
+      "u": "(0.25 + 0.12j)",
+      "v": "(-0.43 + 0.18j)",
+      "absolute_error": "5.75541729129063968423754177861e-85"
+    },
+    {
+      "angles": [
+        2,
+        2,
+        4
+      ],
+      "u": "(0.25 + 0.0j)",
+      "v": "(0.35 + 0.0j)",
+      "absolute_error": "2.23841016861670878146867697995e-86"
+    },
+    {
+      "angles": [
+        2,
+        2,
+        4
+      ],
+      "u": "(-0.6 + 0.0j)",
+      "v": "(0.35 + 0.0j)",
+      "absolute_error": "8.67954859551813582584160986255e-84"
+    },
+    {
+      "angles": [
+        2,
+        4,
+        2
+      ],
+      "u": "(0.25 + 0.12j)",
+      "v": "(-0.43 + 0.18j)",
+      "absolute_error": "2.32787773476633502261451907416e-83"
+    },
+    {
+      "angles": [
+        2,
+        4,
+        2
+      ],
+      "u": "(0.25 + 0.0j)",
+      "v": "(0.35 + 0.0j)",
+      "absolute_error": "2.22022099910970007479339195187e-84"
+    },
+    {
+      "angles": [
+        2,
+        4,
+        2
+      ],
+      "u": "(-0.6 + 0.0j)",
+      "v": "(0.35 + 0.0j)",
+      "absolute_error": "7.510253732373737906841247906e-83"
+    },
+    {
+      "angles": [
+        4,
+        2,
+        2
+      ],
+      "u": "(0.25 + 0.12j)",
+      "v": "(-0.43 + 0.18j)",
+      "absolute_error": "1.50488474518148388978307860934e-83"
+    },
+    {
+      "angles": [
+        4,
+        2,
+        2
+      ],
+      "u": "(0.25 + 0.0j)",
+      "v": "(0.35 + 0.0j)",
+      "absolute_error": "8.33311406881351073671660414334e-84"
+    },
+    {
+      "angles": [
+        4,
+        2,
+        2
+      ],
+      "u": "(-0.6 + 0.0j)",
+      "v": "(0.35 + 0.0j)",
+      "absolute_error": "6.30170057865927472737907333556e-83"
+    }
+  ],
+  "auxiliary_constraint": "C_t=-C/4 exactly for source-free parent KS equations",
+  "first_order_reduction": "dT(Phi_r-D)=0 in continuum; distinct diagnostic needed for discretization error",
+  "transitive_julia_files": 15,
+  "claim_snapshots": [
+    {
+      "file": "data/raw/p4/coupled_packet_T1_coarse_attempt1_claim.json",
+      "source_files": 42,
+      "scope": "COMPLETE_SECOND_ORDER_EEE_CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "file": "data/raw/p4/coupled_packet_T1_medium_attempt1_claim.json",
+      "source_files": 42,
+      "scope": "COMPLETE_SECOND_ORDER_EEE_CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "file": "data/raw/p4/coupled_packet_T2_coarse_attempt1_claim.json",
+      "source_files": 42,
+      "scope": "COMPLETE_SECOND_ORDER_EEE_CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "file": "data/raw/p4/coupled_packet_T2_fine_attempt1_claim.json",
+      "source_files": 42,
+      "scope": "COMPLETE_SECOND_ORDER_EEE_CANDIDATE_NOT_VALIDATED"
+    },
+    {
+      "file": "data/raw/p4/coupled_packet_T2_medium_attempt1_claim.json",
+      "source_files": 42,
+      "scope": "COMPLETE_SECOND_ORDER_EEE_CANDIDATE_NOT_VALIDATED"
+    }
+  ],
+  "scope": "Candidate component only; no physical gate or new PDE production run"
+}

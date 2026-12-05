@@ -1,0 +1,33 @@
+{
+  "records": [
+    {
+      "fixture": "truncated_early_history",
+      "status": "REJECTED_AS_REQUIRED",
+      "reason": "incomplete or altered registered time history"
+    },
+    {
+      "fixture": "decimated_output",
+      "status": "REJECTED_AS_REQUIRED",
+      "reason": "incomplete or altered registered time history"
+    },
+    {
+      "fixture": "wrong_T_clock",
+      "status": "REJECTED_AS_REQUIRED",
+      "reason": "incomplete or altered registered time history"
+    },
+    {
+      "case": "T2",
+      "status": "ADMITTED_COMPLETE_CANDIDATE_ONLY",
+      "rows": 12225,
+      "gamma3": 8.372594338304376e-05
+    },
+    {
+      "case": "T1",
+      "status": "ADMITTED_COMPLETE_CANDIDATE_ONLY",
+      "rows": 12225,
+      "gamma3": -3.390150638885079e-05
+    }
+  ],
+  "analysis_sha256": "65716327959f67fa06ba01f5981013838a5c13401a4aaed78828f2442b346b9f",
+  "scope": "Admission defect fix; raw PDE outputs unchanged; no P4.5 PASS"
+}

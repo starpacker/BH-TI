@@ -270,3 +270,8 @@ OPENBLAS_NUM_THREADS=1 /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia --startup-f
 ```
 
 All54 original attempts already exist and must not be overwritten. For a fresh diagnostic replay use a NEW prefix, e.g. `PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:src python3 src/p4_incoming_memory_jobs.py run 3 medium --out /tmp/unique-p4-initial-memory-replay`. The wrapper refuses existing evidence, authenticates the unchanged preregistered contract/input pairs, captures exact input archives and terminal resources. The independent MP reference is not passed to the source primitive constructor. Reference/identity generators are included in their raw directories; run them only in a disposable checkout to preserve original log/metadata bytes. Native/ideal constants, non-interval scope and remaining corner/PDE obligations are stated in the technical report and review response.
+
+
+## Coupled quadratic packet candidate (2026-12-05 progress)
+
+Use reports/phase_04/COUPLED_TIME_COMPONENT.md for current native launch, complete-clock admission and independent FD reference commands. Profiles were committed before execution at5461d8d7af89e2574d926060d83e8a18bc9e0a0c andde98fb7e379e32d4083805509981221a07c25654. Complete raw candidate runs are not a P4.5 PASS. Preserve every partial output and choose an unused prefix. No held-out nonlinear residue is authorized.

@@ -1,3 +1,9 @@
+# Current Phase4 progress — 2026-12-05
+
+Complete-source coupled quadratic time evolution is executed for T2/T1 at coarse and medium. T2 medium Gamma3=1.378382568e-4 versus independent FD coarse1.399529856e-4; T1 medium2.471636731e-6 versus3.681458219e-6. These preliminary comparisons do not close P4.5. Fine/controls, complex child coefficients and full error budgets remain open. See COUPLED_TIME_COMPONENT.md and the two new scoped reviews/responses. P4.2/P4.3 remain PASS; Phase4 target NOT_MET, no final tag or Phase5.
+
+The dated preparation narrative below is retained as history; current gate status is gates.json and the component report.
+
 # Phase4 technical progress report
 
 Current linear-packet update:45 actual independent physical parent evolutions (five distinct inputs, three levels and six controls) complete; fine carrier max relative discrepancy1.0973e-5, medium/fine max3.3961e-4. Current Python suite85/85 and new Julia boundary/history37/12 pass. Full quadratic packets andP4.5 remain NOT_RUN. LINEAR_PACKET_VALIDATION.md and independent review give precise scope.

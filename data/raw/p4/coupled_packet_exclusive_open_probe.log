@@ -1,0 +1,18 @@
+ERROR: ArgumentError: invalid open mode: x
+Stacktrace:
+ [1] open(fname::String, mode::String; lock::Bool)
+   @ Base ./iostream.jl:380
+ [2] open(fname::String, mode::String)
+   @ Base ./iostream.jl:379
+ [3] open(::var"#2#3", ::String, ::Vararg{String}; kwargs::@Kwargs{})
+   @ Base ./io.jl:408
+ [4] open(::Function, ::String, ::String)
+   @ Base ./io.jl:407
+ [5] top-level scope
+   @ none:1
+ [6] eval(m::Module, e::Any)
+   @ Core ./boot.jl:489
+ [7] exec_options(opts::Base.JLOptions)
+   @ Base ./client.jl:283
+ [8] _start()
+   @ Base ./client.jl:550

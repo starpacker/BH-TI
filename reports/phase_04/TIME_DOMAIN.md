@@ -1,3 +1,9 @@
+# Current coupled time-domain status — 2026-12-05
+
+Both original packets now have completed coarse/medium independent full-source quadratic PDE candidates. The fine runs and independent real-frequency comparisons are in progress; P4.5 remains incomplete. COUPLED_TIME_COMPONENT.md records actual contractions, source mismatch, physical news checks and remaining errors. No inverse transform of scattered FD output supplies the PDE.
+
+The following dated preparation records are historical and are superseded by that current component report where they say no quadratic evolution exists. Their failed probes and qualifications remain evidence.
+
 Current development:45 actual independent linear parent evolutions and
 controls are complete; see LINEAR_PACKET_VALIDATION.md and independent
 review. This supersedes older statements that no physical linear time

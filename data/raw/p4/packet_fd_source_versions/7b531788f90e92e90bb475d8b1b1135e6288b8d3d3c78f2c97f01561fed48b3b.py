@@ -1,0 +1,51 @@
+"""Independent real-frequency packet jobs bound to pre-output compact grids."""
+import argparse,csv,hashlib,json,os,resource,subprocess,sys,time,tempfile
+from datetime import datetime,timezone
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+PREREGISTERED='de98fb7e379e32d4083805509981221a07c25654'
+PROFILE='configs/p4_packet_fd_profiles.csv'
+def runtime_environment():
+    return dict(os.environ,OPENBLAS_NUM_THREADS='1',JULIA_NUM_THREADS='1',JULIA_DEPOT_PATH='/liuyutian/BH_TI/tools/depot',BHN_ROOT=str(ROOT/'external/BlackHoleNonlinearities.jl'))
+def publish_input(directory,data,suffix):
+    directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
+    digest=hashlib.sha256(data).hexdigest();target=directory/(digest+suffix)
+    if not target.exists():
+        with tempfile.NamedTemporaryFile(dir=directory,prefix='.pending-',delete=False) as f:
+            temporary=Path(f.name)
+            try:
+                f.write(data);f.flush();os.fsync(f.fileno())
+                try:os.link(temporary,target)
+                except FileExistsError:pass
+            finally:temporary.unlink(missing_ok=True)
+    if hashlib.sha256(target.read_bytes()).hexdigest()!=digest:raise ValueError('FD archive hash mismatch')
+    return target
+def profiles():
+    with (ROOT/PROFILE).open() as f:return {r['label']:r for r in csv.DictReader(f)}
+def plan(case,label,prefix):
+    if case not in ('packet_T2_generic','packet_T1_cancellation') or label not in profiles():raise ValueError('unregistered FD physical case/profile')
+    prefix=Path(prefix).resolve();profile=profiles()[label]
+    if any(Path(str(prefix)+s).exists() for s in ('_claim.json','.log','_nodes.csv','_metadata.txt','_resources.json')):raise FileExistsError('preserve all partial FD attempts')
+    return dict(case=case,label=label,profile=profile,prefix=prefix,grid=f"data/raw/p4/fd_grid_{case}_n{profile['order']}.csv")
+def inputs(job):
+    return ('src/p4_packet_fd_jobs.py','src/jl/p4_packet_fd_run.jl','src/jl/p4_production.jl','src/jl/bhti_qfactor.jl',PROFILE,job['grid'],'data/processed/p4/packet_input_parameters.csv','src/p4_packet_frequency_grid.py','src/p4_packet_inputs.py','external/BlackHoleNonlinearities.jl/Project.toml','external/BlackHoleNonlinearities.jl/Manifest.toml')+tuple(str(p.relative_to(ROOT)) for p in sorted((ROOT/'external/BlackHoleNonlinearities.jl/jl').rglob('*.jl')))
+def preregistered_inputs(job):
+    for name in (PROFILE,job['grid'],'data/processed/p4/packet_input_parameters.csv'):
+        if subprocess.check_output(['git','show',PREREGISTERED+':'+name],cwd=ROOT)!=(ROOT/name).read_bytes():raise ValueError('FD input differs from preregistration')
+    subprocess.run(['git','merge-base','--is-ancestor',PREREGISTERED,'HEAD'],cwd=ROOT,check=True)
+def main():
+    p=argparse.ArgumentParser();p.add_argument('case');p.add_argument('profile');p.add_argument('--out',required=True,type=Path);a=p.parse_args();job=plan(a.case,a.profile,a.out);preregistered_inputs(job)
+    prefix=job['prefix'];prefix.parent.mkdir(parents=True,exist_ok=True);archive=ROOT/'data/raw/p4/packet_fd_source_versions';archive.mkdir(exist_ok=True);hashes={};paths={}
+    for name in inputs(job):
+        data=(ROOT/name).read_bytes();h=hashlib.sha256(data).hexdigest();target=publish_input(archive,data,Path(name).suffix)
+        hashes[name]=h;paths[name]=str(target.relative_to(ROOT))
+    cmd=['/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia','--startup-file=no','--project=external/BlackHoleNonlinearities.jl','src/jl/p4_packet_fd_run.jl',a.case,a.profile,str(prefix)]
+    env=runtime_environment()
+    record=dict(command=cmd,started_UTC=datetime.now(timezone.utc).isoformat(),input_sha256=hashes,archived_inputs=paths,preregistration=PREREGISTERED,runtime_environment={k:env[k] for k in ('BHN_ROOT','OPENBLAS_NUM_THREADS','JULIA_NUM_THREADS','JULIA_DEPOT_PATH')},scope='INDEPENDENT_FULL_SOURCE_FD_PACKET_QUADRATURE_NOT_TAIL_CERTIFICATE')
+    with Path(str(prefix)+'_claim.json').open('x') as f:json.dump(record,f,indent=2)
+    start=time.monotonic()
+    with Path(str(prefix)+'.log').open('x') as f:r=subprocess.run(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT)
+    usage=resource.getrusage(resource.RUSAGE_CHILDREN);record.update(returncode=r.returncode,wall_seconds=time.monotonic()-start,child_maxrss_KiB=usage.ru_maxrss,child_user_seconds=usage.ru_utime)
+    with Path(str(prefix)+'_resources.json').open('x') as f:json.dump(record,f,indent=2)
+    print(json.dumps(dict(returncode=r.returncode,case=a.case,profile=a.profile)));return r.returncode
+if __name__=='__main__':sys.exit(main())
