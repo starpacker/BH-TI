@@ -1,0 +1,9 @@
+{
+  "status": "ANALYSIS_VALIDATION_FORMULA_FAILURE_NOT_NATIVE_SOLVER_FAILURE",
+  "executed_source_sha256": "eb71f24125dcb129e70fbc4f692bb1fe3cda9b8311e0e5a94e95546764ebe36a",
+  "error": "ValueError: native independent contraction differs",
+  "failed_check": "1e-12 times sum of moduli of integrated cyclic coefficients",
+  "diagnosis": "AH2 repeated-parent frequency quadrature has cancellation within each integrated channel. Rebuilt high-precision totals differ from binary64 native totals by 7.4e-31 to 6.3e-29, while the pre-integration absolute weighted masses are 1.3e-12 to4.3e-12. Arithmetic consistency must be scaled by that mass and operation count, not the already-cancelled answer.",
+  "physical_acceptance_threshold_changed": false,
+  "native_data_modified": false
+}

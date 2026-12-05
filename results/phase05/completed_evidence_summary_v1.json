@@ -1,0 +1,155 @@
+{
+  "status": "COMPLETED_EVIDENCE_DIAGNOSTICS_NOT_GATE_ACCEPTANCE",
+  "B_five_complex_comparisons": [
+    {
+      "a": "0.21",
+      "role": "specified_nonheldout",
+      "Path_A_ResB": [
+        "-0.02891396725437395102943213500489619405504079764478903909412",
+        "-0.0288089731061164826859705792860833059687466466111668401573522"
+      ],
+      "Path_B_ResB": [
+        "-0.028913967373332969900549319427749939928754625",
+        "-0.0288089728918962457298764215993913125381770661"
+      ],
+      "Path_A_absolute_u": "0.000000038230942834904675117020020871054544735314548589768202489093",
+      "Path_B_absolute_u": "0.0000000298450567346664715667778915612074327111650427846095739695094",
+      "relative_complex_discrepancy": "0.00000000600332439376128055496220415761923501381859626923661002023047",
+      "complex_numerical_criteria_met": true,
+      "combined_error_consistent": true,
+      "discriminant_zero_consistent": true
+    },
+    {
+      "a": "0.23",
+      "role": "held_out",
+      "Path_A_ResB": [
+        "-0.0290587217674616743737438000491843689491560268509743664719575",
+        "-0.0302120984955660755905277460067859325627294787116541149797445"
+      ],
+      "Path_B_ResB": [
+        "-0.0290587218940870114420580642790921567649638509",
+        "-0.0302120982780737514150858095600704385794898131"
+      ],
+      "Path_A_absolute_u": "0.0000000568366748305571067565463541625774224710327154597638838523557",
+      "Path_B_absolute_u": "0.0000000306585633051924873180399705723193200145904308645814253516033",
+      "relative_complex_discrepancy": "0.00000000600371691954831377604177201147040801144653062892622715506781",
+      "complex_numerical_criteria_met": true,
+      "combined_error_consistent": true,
+      "discriminant_zero_consistent": true
+    },
+    {
+      "a": "0.25",
+      "role": "phase3_nonzero_anchor",
+      "Path_A_ResB": [
+        "-0.0296336763893459239881957795708675465464700097756389406079951",
+        "-0.0325437156694981313177854548965215912244502857028769626412467"
+      ],
+      "Path_B_ResB": [
+        "-0.029633676528425822734775055117922058787794108",
+        "-0.032543715444781984759534428565575093688142103"
+      ],
+      "Path_A_absolute_u": "0.0000000831716532443748787739277087516626156212227507529708151870421",
+      "Path_B_absolute_u": "0.0000000322058551718902760643426109616390265854568364669276459306548",
+      "relative_complex_discrepancy": "0.00000000600428417051259184088603093506306855972519072998389008078265",
+      "complex_numerical_criteria_met": true,
+      "combined_error_consistent": true,
+      "discriminant_zero_consistent": true
+    },
+    {
+      "a": "0.27",
+      "role": "held_out",
+      "Path_A_ResB": [
+        "-0.0305095510973808604880829550080743976089249196095636764253305",
+        "-0.0361539095643771112469061561249433120005316245144697129805825"
+      ],
+      "Path_B_ResB": [
+        "-0.0305095512558380455723905776756371780470936148",
+        "-0.0361539093286253210978640351672924027874195873"
+      ],
+      "Path_A_absolute_u": "0.00000012183003884299157324242563185218332604472258195219998156029",
+      "Path_B_absolute_u": "0.0000000346302705640926817672162066339284212720133855055000506695119",
+      "relative_complex_discrepancy": "0.00000000600453454848876278397642407964413125303127242500237990335333",
+      "complex_numerical_criteria_met": true,
+      "combined_error_consistent": true,
+      "discriminant_zero_consistent": true
+    },
+    {
+      "a": "0.29",
+      "role": "held_out",
+      "Path_A_ResB": [
+        "-0.031380412687656899950862375985817789994315517126666599184466",
+        "-0.0415853873019992265928499905307915726181877375113383701568728"
+      ],
+      "Path_B_ResB": [
+        "-0.0313804128760282195774065120031657260332250167",
+        "-0.0415853870522508069504400988314962701798059628"
+      ],
+      "Path_A_absolute_u": "0.000000181254448164561816133173857154159292148422750832732335515906",
+      "Path_B_absolute_u": "0.0000000381497548908347727762234088736135032574132623022187957834758",
+      "relative_complex_discrepancy": "0.00000000600464487296523269995418984753656072145195875500313099662435",
+      "complex_numerical_criteria_met": true,
+      "combined_error_consistent": true,
+      "discriminant_zero_consistent": true
+    }
+  ],
+  "A_primary_PDE_FD": [
+    {
+      "level": "coarse",
+      "physical_full_A3": 0.00013792054319800313,
+      "parent_core_FD_full_A3": 0.00014000187275616752,
+      "relative_PDE_FD_discrepancy": 0.01486644083532591,
+      "measured_child44_window_pair_L2": 0.056613276540645976,
+      "measured_finite_window_overlap_modulus": 0.032091088738520325,
+      "C3_only_physical_A3_contribution": 0.0006384319252420208,
+      "scope": "Observed values, NOT certified lower bounds: finite-window and solver errors remain unclosed. The overlap lower inequality applies to the exact fields."
+    },
+    {
+      "level": "medium",
+      "physical_full_A3": 0.00013997230801509583,
+      "parent_core_FD_full_A3": 0.00014002848999060256,
+      "relative_PDE_FD_discrepancy": 0.0004012181771759219,
+      "measured_child44_window_pair_L2": 0.05664297919142098,
+      "measured_finite_window_overlap_modulus": 0.03218202834460397,
+      "C3_only_physical_A3_contribution": 0.000640241111220901,
+      "scope": "Observed values, NOT certified lower bounds: finite-window and solver errors remain unclosed. The overlap lower inequality applies to the exact fields."
+    }
+  ],
+  "B_real_data_reconstruction_accepted": false,
+  "D2_witness_accepted": false,
+  "scientific_gate_awarded": false,
+  "lineage": [
+    {
+      "path": "results/phase05/B_a021_comparison_v1.json",
+      "sha256": "f7be8dcd69ff9e03167b4812efc2e624be376d477ab83fc067da94d51b8cc73b"
+    },
+    {
+      "path": "results/phase05/B_a023_comparison_v1.json",
+      "sha256": "5d8b9cede7f843e72b1415dad26bee9effcaf5afd8df5157c707891f1017e80b"
+    },
+    {
+      "path": "results/phase05/B_a025_comparison_v1.json",
+      "sha256": "1e56ad8de35741970398953b0a30b0e33706539e6dd626663a1b9b0ba1fd4819"
+    },
+    {
+      "path": "results/phase05/B_a027_comparison_v1.json",
+      "sha256": "5056fa75e2887f1069c6cbd1688bffeb3688b22bc23ab3eb22b4cd2af4357052"
+    },
+    {
+      "path": "results/phase05/B_a029_comparison_v1.json",
+      "sha256": "82daf1f2a4323aa2a5149d89f62ff841892f5af80f865229f49cf7082c4cb4e4"
+    },
+    {
+      "path": "results/phase05/A_compact_core_hierarchy_v1.json",
+      "sha256": "3a84ca2b4d0e56ca8f6dced8258bb0eaf47314e8284395a12a751c0ef3edf21b"
+    },
+    {
+      "path": "results/phase05/A_full_history_PDE_coarse_v1.json",
+      "sha256": "ba04b441b1663bf51c651981029c9e44199b36fdf9560a3eab4ec12f3133dbdd"
+    },
+    {
+      "path": "results/phase05/A_full_history_PDE_medium_v1.json",
+      "sha256": "a9097ef1fc251daba2beb6c73bea546fcd578bea0f244c2c1caead7bbafc1286"
+    }
+  ],
+  "source_sha256": "4555acc139c09d7e11049cb1d35d63826ad4e88fc210b4816c46bcf9ccbd6595"
+}

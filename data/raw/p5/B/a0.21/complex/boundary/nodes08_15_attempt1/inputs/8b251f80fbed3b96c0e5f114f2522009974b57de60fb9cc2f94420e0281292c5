@@ -1,0 +1,70 @@
+protocol_version: "1.1"
+phase_frozen: 3
+revision: 9
+status: "FROZEN_THEOREM_DERIVED_PHYSICAL_PREDICTION"
+gate_P3_5: "PASS"
+date_utc: "2026-12-04"
+production_authorized: false
+amendment_rule: "Immutable for Phase5; any scientific amendment requires explicit PI approval and a preserved change record."
+theorem:
+  reference: "theory/IDENTIFIABILITY.tex: selected Schwarzschild pole theorem, equations (2)-(4)"
+  full_forward_proof: "theory/research_v9/ROUTE_R_FORWARD_THEOREM.md"
+  physical_class: "theory/research_v9/PHYSICAL_CLASS_NOTE.md"
+  graph_and_causality: "theory/research_v9/GRAPH_MEMBERSHIP_PROOF.md"
+  scope: "Selected EEE QNM residue; not full nonlinear channel reconstruction or a physical information-loss theorem."
+  assumptions: "Original approved Phase1 perturbative existence/decay/charge/news hypotheses; known complex Schwarzschild R; fixed Bondi frame; no independent quadratic incoming radiation."
+units: "G=M=c=1"
+fourier_convention: "exp(-i omega t)"
+prediction:
+  name: "oriented_q4_residue_discriminant"
+  exact_formula: "Res_q K(a,s-a,-s) + R4(-q) Res_q B3(a,s-a) = 0"
+  target_formula: "Res_q B3 = -Res_q K/R4(-q)"
+  target_angular_labels: [[2, 2], [2, 2], [4, 4]]
+  cubic_reference_labels: [4, -4]
+  complete_cyclic_requirement: "K must include C1+C2+C3, including both physical difference-frequency feedbacks."
+  known_nonzero_anchor: "At a=1/4 actual GR full overlap satisfies |Iplus|>0.54; no nonzero assertion at uncomputed held-out points."
+pole:
+  definition: "Unique simple l4 zero in the pinned exact-binary-center certificate; no global fundamental ordering claimed."
+  center_certificate: "data/raw/p3/v9/jost_certificate_final.json"
+  center_field: "center_binary"
+  enclosed_pole_radius: "1e-25"
+  common_domain: "|s-zc|<8e-25"
+  prescribed_contour: "s=zc+5e-25*exp(i theta), 0<=theta<=2*pi"
+  linear_domain_certificate: "data/raw/p3/v9/local_pole_domain.json"
+  parent_certificates: "data/raw/p3/v9/five_parent_certificates.json"
+parameters:
+  - {a: "0.21", role: "specified_nonheldout"}
+  - {a: "0.23", role: "held_out"}
+  - {a: "0.25", role: "phase3_nonzero_anchor"}
+  - {a: "0.27", role: "held_out"}
+  - {a: "0.29", role: "held_out"}
+conditioning:
+  reflection_modulus_lower: "1e-19"
+  inverse_reflection_amplification_upper: "1e19"
+  cleared_divisor: "P_a=A2(a)A2(-a)A2(s-a)A2(a-s)A4(s)A4(-s)"
+  divisor_prime_modulus_lower: "3"
+  exact_feedback_contour_contamination: "0"
+  contour_error_bound: "|delta Res B3| < 1e19 * 5e-25 * epsilon_C for uniform complete-K contour error epsilon_C, with separate certified R-factor uncertainty propagated."
+  real_data_domain: "G={.78<Re s<.84, -.115<Im s<.02}; I=[.800,.818]"
+  holomorphic_object: "H_a=P_a*K"
+  conditional_real_data_error: "|delta Res B3| < (1e19/3)*(2*M)^(1-theta)*(C_I*epsilon)^theta; C_I=max_I|P_a|; theta=harmonic_measure(G\\I,q,I)."
+  analytic_prior_rule: "M is an independently justified uniform analytic-norm prior for H_a; never fitted to held-out results. Exact uniqueness alone supplies no practical stability."
+finite_packets:
+  physical_domain: "Real smooth compact-time zero-DC STF news with matched charges and smooth past horizon."
+  ideal_packet_limit: "Frequency-localized Schwartz packets are only an exterior continuous extension, approximated by J_T=rho(v/T)J-(integral rho(v/T)J) b with integral b=1."
+  bandwidth_bound: "(L1+L2)*delta, or 4*M_K*delta/r under the theorem's holomorphic polydisk prior."
+  cutoff_and_dc_error: "Use the trilinear seminorm telescoping bound in DATA_TO_RESIDUE section1 and PHYSICAL_CLASS_NOTE equation24; retain leakage in epsilon."
+  nonsoft_requirement: "Keep all nominal bands separated from parent/output soft hyperplanes; apply the separately propagated cutoff leakage error."
+independent_comparison:
+  path_A: "Extract complete cubic K from polarized physical real-packet absorption and phase choices, with analytic-prior continuation; separately test direct complete cyclic continuation on the prescribed contour."
+  path_B: "Evaluate the target residue directly from the outgoing-Jost Einstein-source overlap, simple output determinant derivative and independent physical Bondi normalization; do not obtain it by subtracting feedback from K."
+  requirement: "Use independently assembled field/source/extraction code paths and propagate absolute complex errors; a reused cyclic identity is not an independent validation."
+  held_out_rule: "Do not tune theorem, contour, a values, class or target formula after nonlinear evaluation at held-out values."
+failure_conditions:
+  physical: ["A feedback pole or coincident source singularity on the certified domain", "A reflection zero contradicting the fixed-sheet bound", "Regulator or physical extraction dependence after fixed incoming/frame conditions", "A nonzero discriminant with independent rigorous errors excluding zero"]
+  numerical: ["Insufficient precision to resolve the prescribed contour", "Uncertified endpoint/continuation error or cancellation", "Incorrect signed reality, physical news normalization, omitted feedback or packet leakage"]
+  inconclusive_rule: "Numerical inability to resolve the target is INCONCLUSIVE, not physical falsification; record it without moving the frozen target."
+history:
+  gaussian_prediction: "reports/phase_03/history/v7/frozen_predictions.yaml"
+  gaussian_disposition: "WITHDRAWN_INVALID_CAUSAL_MEMBERSHIP; retained response-level algebra only"
+  v8_withdrawal_record: "reports/phase_03/history/v8_final/frozen_predictions.yaml"

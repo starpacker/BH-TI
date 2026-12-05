@@ -1,0 +1,772 @@
+protocol_version: '1.0'
+phase: 5
+status: PREREGISTERED_DESIGN_NOT_EXECUTED
+approved_baseline: e467c7a84957d9efb86e5d2843821b356d01c34f
+authority: reports/phase_05/PI_AUTHORIZATION.md
+frozen_prediction_sha256: 8b251f80fbed3b96c0e5f114f2522009974b57de60fb9cc2f94420e0281292c5
+preservation:
+  rule: All baseline files byte-identical except REPRODUCE.md explicitly authorized
+    Phase5 append. New Phase5 files extend interfaces; never overwrite old data or
+    failed attempts. All earlier review tags retained.
+  Route_O: BLOCKED
+  phase6_authorized: false
+  final_manuscript: false
+physical_input:
+  units: G=M=c=1; Fourier exp(-i omega t); fixed Bondi frame, orthonormal STF tensor
+    harmonics
+  mode_order:
+  - parity
+  - ell
+  - m
+  - signed_omega
+  reality: n_(l,-m)(-omega)=(-1)^m conjugate(n_(l,m)(omega)) in approved E/B convention
+  news_map: incoming=-i omega sqrt((l+2)!/[2(l-2)!]) for E and B; outgoing same for
+    E and negative for B; use physical news, not equal master amplitudes
+  compact_input: 'Reuse src/p4_packet_inputs.py Packet: chi=-A/g exp(-v^2/(2w^2))
+    exp(-i omega v) rho(v/w); n=g*chi_second. rho smooth C-infinity,1 on |v|<=5w,0
+    on |v|>=6w. Exactly zero DC by compact primitive.'
+  normalization: A positive from incoming data only, 2 integral |n_lm|^2 dv=1 per
+    mode/reality pair. Full history uses amplitude1 on each nominal component. Include
+    coherent parent overlap in full energy and A2. Same physical news/spectra in E
+    and B.
+  bandwidths:
+    time_widths:
+    - 64
+    - 96
+    nominal_frequency_widths:
+    - 1/64
+    - 1/96
+  charges: zero past primitive constants, smooth past horizon, no independent second-order
+    incoming news
+  leakage: Compact-time inputs have noncompact spectra. Integrate actual Fourier data,
+    retain near-soft and out-of-core error using approved source/linear seminorm and
+    conditional spectral-complement bounds where applicable. Zero DC supplies omega^2,
+    not a license to drop soft regions. Unresolved leakage blocks affected gate.
+  quadrature:
+    input_Fourier_orders:
+    - 512
+    - 1024
+    - 2048
+    pair_orders:
+    - 24
+    - 32
+    - 48
+    spectral_check_order: 64
+    core_halfwidth_in_sigma:
+    - 6
+    - 7
+    - 8
+  no_shortcut: A finite packet is not monochromatic K times an unverified Gaussian
+    factor. FD output transforms are not independent PDE evolution.
+experiment_A:
+  pairs:
+  - id: A01
+    omega1: '0.15'
+    omega2: '0.35'
+    role: primary
+  - id: A02
+    omega1: '0.15'
+    omega2: '0.40'
+    role: primary
+  - id: A03
+    omega1: '0.15'
+    omega2: '0.45'
+    role: primary
+  - id: A04
+    omega1: '0.20'
+    omega2: '0.35'
+    role: primary
+  - id: A05
+    omega1: '0.20'
+    omega2: '0.40'
+    role: primary
+  - id: A06
+    omega1: '0.20'
+    omega2: '0.45'
+    role: primary
+  - id: A07
+    omega1: '0.25'
+    omega2: '0.35'
+    role: primary
+  - id: A08
+    omega1: '0.25'
+    omega2: '0.40'
+    role: primary
+  - id: A09
+    omega1: '0.25'
+    omega2: '0.45'
+    role: primary
+  - id: AH1
+    omega1: '0.18'
+    omega2: '0.37'
+    role: held_out
+  - id: AH2
+    omega1: '0.23'
+    omega2: '0.41'
+    role: held_out
+  - id: AH3
+    omega1: '0.29'
+    omega2: '0.33'
+    role: held_out
+  angular:
+  - - 2
+    - 2
+  - - 2
+    - 2
+  - - 4
+    - -4
+  signed_frequencies: omega1,omega2,-omega1-omega2
+  phase_grid:
+    rule: 2*pi*j/16
+    indices:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+  allowed_protocols:
+  - EEE
+  - BBE
+  - EBB
+  - BEB
+  primary_forbidden: BBB
+  other_forbidden:
+  - BEE
+  - EBE
+  - EEB
+  zero_scope: even-l odd-axial parity proof plus actual angular projection; analytic
+    zeros distinct from executed measurements. Do not call unsupported source sectors
+    and label rejection zero.
+  cyclic: Save independently evaluated C1,C2,C3 and both difference feedbacks, with
+    absolute errors before sum. Independently assemble quadratic outgoing news and
+    contract with linear reflected news; do not impose nonzero sinusoid or fit target.
+    Full-history A3 includes every repeated-component and leakage triple; retain mixed
+    Gamma3 and full A3 as different named outputs.
+  phase_convention: parent phases0; reference phase Phi. Parent bands may overlap;
+    reference orthogonal ell makes A2 phase-independent. Include parent cross term
+    in full A2.
+  witnesses:
+  - pair: A07
+    width: 64
+  - pair: AH2
+    width: 96
+  phase_selection: 'coarse complete data: smallest grid index maximizing |A3_EEE-A3_BBB|;
+    commit selected phase before medium/fine and independent PDE confirmation. No
+    selection change when unresolved.'
+  observable: actual A3_EEE(Phi)-A3_BBB(Phi), units and frozen-scale normalization
+    reported; resolved only at >10 combined absolute uncertainty
+  nonisometry: prove dual physical tensors cannot be related by O(3), time translation
+    or residual frame transforms; parity/invariant signatures, not waveform plots
+experiment_B:
+  priority: 1
+  parameters:
+  - a: '0.21'
+    role: specified_nonheldout
+  - a: '0.23'
+    role: held_out
+  - a: '0.25'
+    role: phase3_nonzero_anchor
+  - a: '0.27'
+    role: held_out
+  - a: '0.29'
+    role: held_out
+  pole: exact center_binary in data/raw/p3/v9/jost_certificate_final.json; frozen
+    fixed sheet, radius5e-25 and domain; no alternative contour
+  path_A: independent Julia canonical Taylor fields, full published Einstein source,
+    all8 signed exterior sectors and physical tail moments; no PathB or target identity
+    input
+  path_A_profiles:
+    coarse:
+      bits: 256
+      R: 40
+      T: 100
+      order: 70
+      asymN: 70
+      horN: 260
+      tailN: 16
+      quad: 16
+      panel: 2
+      epsh: 1e-8
+      nodes: 16
+    medium:
+      bits: 384
+      R: 60
+      T: 120
+      order: 75
+      asymN: 80
+      horN: 280
+      tailN: 24
+      quad: 24
+      panel: 1
+      epsh: 1e-10
+      nodes: 32
+    fine:
+      bits: 512
+      R: 80
+      T: 160
+      order: 80
+      asymN: 100
+      horN: 320
+      tailN: 32
+      quad: 32
+      panel: 1
+      epsh: 1e-12
+      nodes: 64
+    boundary:
+      bits: 512
+      R: 100
+      T: 200
+      order: 80
+      asymN: 100
+      horN: 320
+      tailN: 32
+      quad: 32
+      panel: 1
+      epsh: 1e-12
+      nodes: 64
+  path_A_controls:
+    node: 0
+    scope: per parameter; point sensitivity not uniform certificate
+    regulator_c1m2: 1
+    scales:
+    - - '1.3'
+      - '0.2'
+    - - '-0.7'
+      - '0.4'
+    - - '0.8'
+      - '-0.3'
+    parent_exchange: true
+    precision_bits: 640
+    base: fine
+  path_B: independent Python DOP853 fields, mpmath complete source, transformed infinity-tail
+    quadrature and master-to-STF normalization; no cyclic input
+  path_B_profiles:
+  - name: coarse
+    tail_start: 80
+    ode_tolerance: 1.0e-10
+    quadrature_order: 12
+    source_digits: 60
+    asymptotic_order: 24
+    horizon_cutoff: '0.001'
+    panel: 2
+  - name: medium
+    tail_start: 80
+    ode_tolerance: 1.0e-12
+    quadrature_order: 20
+    source_digits: 60
+    asymptotic_order: 30
+    horizon_cutoff: '0.001'
+    panel: 2
+  - name: fine
+    tail_start: 80
+    ode_tolerance: 3.0e-14
+    quadrature_order: 28
+    source_digits: 70
+    asymptotic_order: 36
+    horizon_cutoff: '0.0001'
+    panel: 1
+  - name: boundary
+    tail_start: 120
+    ode_tolerance: 3.0e-14
+    quadrature_order: 28
+    source_digits: 70
+    asymptotic_order: 36
+    horizon_cutoff: '0.0001'
+    panel: 1
+  path_B_controls:
+    base: fine
+    regulator_c1m2: 1
+    scales:
+    - - '1.3'
+      - '0.2'
+    - - '-0.7'
+      - '0.4'
+    - - '0.8'
+      - '-0.3'
+    source_digits: 90
+    precision_scope: DOP853 fields remain binary64; increasing source digits is not
+      a higher-precision field test
+    source_tail_polynomial_orders:
+    - 8
+    - 10
+    - 12
+    - 16
+    source_tail_base_order: 10
+    horizon_leading_starts:
+    - 1e-7
+    - 1e-8
+    - 1e-9
+    horizon_base_start: 1e-8
+    horizon_leading_check_ratio: 10
+    control_scope: each parameter; asymptotic_order is field order and horizon_cutoff
+      is quadrature split, not these independent controls
+  report_fields:
+  - ResK
+  - ResB_A
+  - ResB_B
+  - individual_feedback_contour_integrals
+  - absolute_complex_discrepancy
+  - relative_discrepancy
+  - phase_if_resolved
+  - u_A
+  - u_B
+  - actual_Rminusq_conditioning
+  - discriminant_and_uncertainty
+  - resolution_precision_regulator_boundary_sensitivities
+  error_scope: positive absolute source/field/tail/endpoint/normalization terms before
+    cancellation. Existing anchor/common-linear certificates retain narrow scope;
+    new values empirical unless actually certified. Node differences are not uniform
+    contour errors.
+  real_data:
+    interval:
+    - '0.800'
+    - '0.818'
+    node_counts:
+    - 1
+    - 3
+    - 5
+    - 9
+    - 17
+    full_grid: 17 Chebyshev-Lobatto, endpoints exact decimal
+    radius_profiles:
+    - 2000
+    - 4000
+    - 8000
+    tolerances:
+    - 1e-10
+    - 1e-11
+    - 3e-12
+    quad_orders:
+    - 8
+    - 12
+    - 16
+    prior_M:
+    - '100'
+    - '10000'
+    - '100000000'
+    prior_scope: declared conditional sensitivity hypotheses only, not independently
+      certified uniform GR inverse-class norm
+    packet_widths:
+    - 64
+    - 96
+    retain: all15 Phase4 unresolved cases
+    report: actual bandwidth, time support/DC leakage, data uncertainty, continuation
+      gain, achievable residue disk and measurement precision for10u resolution
+    gate_rule: Indispensable finite-band component unresolved means P5.4 BLOCKED or
+      FAIL and request PI decision. Never waive based on complex-contour success.
+    packet_modes: 'For each registered a and real s-node: (E,2,2,a),(E,2,2,s-a),(E,4,-4,-s)
+      plus exact reality partners; actual compact physical input at widths64/96.'
+    phase_tomography: parents phase0, reference Phi_j=2*pi*j/16; independent eight-sign
+      polarization to isolate Gamma3 and full-history absorption reported separately.
+    observable: Actual finite-band convolution of full K with three known compact
+      input spectra, including both signed feedbacks, soft/out-of-core leakage. Use
+      band-averaged data with explicit finite-band deconvolution/localization uncertainty,
+      never relabel them pointwise K. Propagate bandwidth/time/DC/measurement uncertainty
+      into H continuation; if no bound, report unresolved required component.
+experiment_C:
+  label: RESPONSE_LEVEL_NOT_GR
+  packets:
+  - id: C1
+    role: primary
+    width: 64
+    modes:
+    - - 2
+      - 2
+      - '0.25'
+    - - 4
+      - 4
+      - '0.60'
+    phases_pi:
+    - '0'
+    - '0'
+  - id: C2
+    role: primary
+    width: 96
+    modes:
+    - - 2
+      - 2
+      - '0.20'
+    - - 4
+      - 4
+      - '0.55'
+    phases_pi:
+    - '0.25'
+    - '0.5'
+  - id: C3
+    role: primary
+    width: 64
+    modes:
+    - - 2
+      - 1
+      - '0.18'
+    - - 4
+      - 2
+      - '0.51'
+    phases_pi:
+    - '0.5'
+    - '0.25'
+  - id: C4
+    role: primary
+    width: 96
+    modes:
+    - - 2
+      - 2
+      - '0.29'
+    - - 2
+      - 1
+      - '0.33'
+    - - 4
+      - 4
+      - '0.62'
+    phases_pi:
+    - '0'
+    - '0.5'
+    - '0.75'
+  - id: C5
+    role: primary
+    width: 64
+    modes:
+    - - 2
+      - 1
+      - '0.23'
+    - - 4
+      - 2
+      - '0.64'
+    phases_pi:
+    - '0.75'
+    - '1'
+  - id: C6
+    role: held_out
+    width: 96
+    modes:
+    - - 2
+      - 2
+      - '0.27'
+    - - 2
+      - 1
+      - '0.37'
+    - - 4
+      - 4
+      - '0.64'
+    phases_pi:
+    - '0.125'
+    - '0.625'
+    - '0.375'
+  parities: E with exact reality partners
+  construction: approved scalar-Gaunt C/STF Q applied to actual Schwarzschild reflected
+    news; delta n2=d_t Q(n1,n1). Independently compute waveform/time contraction/signed
+    cyclic difference; no subtraction of measured projection. Preserve continuum proof.
+  coupling_strength: 1 in M units, not fitted
+  angular_grids:
+  - - 12
+    - 32
+  - - 18
+    - 48
+  - - 24
+    - 64
+  time_steps:
+  - 0.1
+  - 0.05
+  - 0.025
+  scope: no GR solution or stricter causal Schwarzschild inverse-class membership
+    asserted
+  frequency_grid:
+    signed_quadrature_max_abs:
+    - 1.0
+    - 1.25
+    - 1.5
+    dw:
+    - '0.001'
+    - '0.0005'
+    - '0.00025'
+    actual_R_sample_max_abs: '1.5'
+    actual_R_positive_sample_steps:
+    - '0.005'
+    - '0.0025'
+    - '0.00125'
+    R_sampling: actual Schwarzschild radial solver at all positive sample nodes, ell2/4,
+      exact signed reality; zero node only via separately justified soft limit, never
+      a radiative division at zero
+    R_interpolation: piecewise complex cubic spline with not-a-knot endpoints; compare
+      to actual independent midpoint samples and finer sample lattice. Propagate interpolation
+      residual separately; do not fit target or substitute toy R.
+  output_time:
+    primary_interval:
+    - -2048
+    - 2048
+    steps:
+    - 0.1
+    - 0.05
+    - 0.025
+    extension_control:
+    - -4096
+    - 4096
+    extension_frequency_step: '0.000125'
+    method: nonperiodic inverse Fourier quadrature of actual linear reflected inputs
+      in time blocks, analytic frequency multiplication for derivatives, independent
+      time-domain contraction quadrature. No FFT-periodic identity accepted as real-line
+      proof.
+    tail_control: bound/estimate omitted linear tails and boundary derivative functional
+      beyond output window using actual extension plus approved decay/Schwarzschild
+      transfer estimates; unknown residual stays unresolved. Independent frequency
+      cutoff/dw variation checks aliasing. Longer time window requires smaller dw
+      as registered.
+experiment_D1:
+  pair: A07
+  widths:
+  - 64
+  - 96
+  parent_modes:
+  - - 2
+    - 2
+  - - 2
+    - 2
+  reality_partners: true
+  proof: Rz(pi/2) J=-J and total absorption rotation invariance imply all odd coefficients
+    zero
+  outgoing_mode:
+  - 4
+  - 4
+  reference:
+  - 4
+  - -4
+  reference_phase_grid: same16 phases as A
+  measurement: full Einstein-source physical second-order news >10u; upon reference
+    introduction full aggregate cubic >10u with all3 cyclics; never attribute aggregate
+    solely to one channel
+experiment_D2:
+  width: 96
+  triads:
+  - parents:
+    - - 2
+      - 2
+      - '0.15'
+    - - 2
+      - 2
+      - '0.35'
+    reference:
+    - 4
+    - -4
+    - '-0.50'
+  - parents:
+    - - 2
+      - 1
+      - '0.23'
+    - - 2
+      - 1
+      - '0.41'
+    reference:
+    - 4
+    - -2
+    - '-0.64'
+  phases: vary only independent reference phases Phi1/Phi2; parent phases0, nominal
+    amplitudes1 plus real partners
+  quadratic_proof: parent spectra fixed; distinct reference (ell,|m|) sectors make
+    full A2 and incident energy exactly phase-independent. Retain same-angular parent
+    overlap.
+  cross_terms: all angularly allowed signed triples and full continuous convolutions,
+    including finite-band leakage; carrier arithmetic never proves cross-triad absence
+  existence: fixed16x16 coarse phase grid; lexicographically first certified point
+    with partial F/partial Phi2 nonzero over validated neighborhood. No arbitrary
+    nonzero derivative accepted. Use analytic or interval control of exact full-history
+    A3, including cross/leakage terms.
+  curve_selection: At selected point try DeltaPhi1=pi/8,pi/16,...,pi/4096 in that
+    order. Choose first displacement with a validated interval continuation rectangle
+    covering full path, partial_Phi2 bounded away from0, and interval-Newton/analytic
+    root existence for equal exact A3. If none certified, retain failure and mark
+    unresolved. Freeze exact selected inputs and existence certificate in commit before
+    independent higher-resolution confirmation. Deterministic list fixed now, not
+    tuned to confirmation.
+  symmetry_quotient: explicit rotational scalar input bispectra on exactly closed
+    signed frequencies, actual continuum spectral phase; prove time-shift cancellation
+    and O(3)/residual-frame independence; exclude symmetry-related points
+  output: physical second-order Bondi-news L2 difference, fixed frame, angular (4,4)/(4,2)
+    resolved modes. Linear difference not sufficient.
+numerics:
+  real_stationary_profiles:
+  - name: coarse
+    radius: 1000
+    tolerance: 1.0e-09
+    order: 6
+    horizon_exponent: 5
+    source_horizon_exponent: 3
+    c1m2: 0
+  - name: medium
+    radius: 2000
+    tolerance: 1.0e-10
+    order: 8
+    horizon_exponent: 5
+    source_horizon_exponent: 3
+    c1m2: 0
+  - name: fine
+    radius: 4000
+    tolerance: 1.0e-11
+    order: 12
+    horizon_exponent: 5
+    source_horizon_exponent: 3
+    c1m2: 0
+  - name: boundary
+    radius: 8000
+    tolerance: 1.0e-11
+    order: 12
+    horizon_exponent: 5
+    source_horizon_exponent: 3
+    c1m2: 0
+  - name: horizon_regulator
+    radius: 4000
+    tolerance: 1.0e-11
+    order: 12
+    horizon_exponent: 6
+    source_horizon_exponent: 4
+    c1m2: 1
+  PDE_method: Phase4 complete-source characteristic/radial+RK4, including memory,
+    matched initial/exterior/horizon, physical Bondi extraction; new input adapters
+    only
+  PDE_profiles:
+  - label: coarse
+    dr: 0.25
+    dt: 0.05
+    outer: 200
+    inner: 1.5
+    exterior_intervals: 3200
+    initial_bits: 256
+    initial_order: 6
+    u_stop: 400
+  - label: medium
+    dr: 0.125
+    dt: 0.025
+    outer: 200
+    inner: 1.5
+    exterior_intervals: 6400
+    initial_bits: 256
+    initial_order: 6
+    u_stop: 400
+  - label: fine
+    dr: 0.0625
+    dt: 0.0125
+    outer: 200
+    inner: 1.5
+    exterior_intervals: 12800
+    initial_bits: 256
+    initial_order: 6
+    u_stop: 400
+  PDE_controls:
+    outer: 400
+    inner: 1.25
+    u_stop: 640
+    initial_orders:
+    - 4
+    - 5
+    - 6
+    initial_margins:
+    - 20
+    - 60
+    primitive_steps:
+    - 0.025
+    - 0.0125
+    initial_bits:
+    - 256
+    - 384
+    scope: field PDE remains binary64 unless actual higher-precision evolution executed;
+      disclose unisolated precision error
+  uncertainty: sum positive absolute coarse/medium AND medium/fine variations plus
+    independent boundaries, tails, source/extraction, angular, primitive, time, arithmetic
+    and cancellation budgets. Certified conditional components separate from empirical
+    totals. Unknown errors not zero.
+acceptance:
+  original_gates: PROJECT.md P5.1-P5.8 unchanged
+  flux_balance_absolute: 1e-6
+  EB_transmission_relative: 1e-4
+  small_transmission_threshold: 1e-6
+  small_transmission_mismatch_absolute: 1e-10
+  finest_two_resolved_refinement: '0.01'
+  independent_PDE_relative: '0.02'
+  independent_PDE_combined_error_consistency: true
+  signal_over_u_strictly_greater: 10
+  absolute_news_scale: '1'
+  frozen_nonzero_cubic_scale: '0.00014'
+  scale_basis: approved pre-Phase5 T2 Gamma~1.39955e-4, rounded; never fitted to new
+    results
+  C_D2_zero_abs_max: '0.00000014'
+  zero_requires_combined_error_consistency: true
+  unresolved: retain T1 unresolved and all negatives; missing mandatory evidence not
+    PASS
+resources:
+  cpu_quota: 24
+  memory_bytes: 257698037760
+  max_worker_threads_total: 20
+  max_concurrent_PDE: 2
+  PDE_threads_each: 6
+  max_concurrent_B: 4
+  OPENBLAS_NUM_THREADS: 1
+  julia: /liuyutian/BH_TI/tools/julia-1.12.4/bin/julia
+  depot: /liuyutian/BH_TI/tools/depot
+  python_dependency_path: /liuyutian/BH_TI/tools/python-phase4
+  accounting: immutable attempt directory; command/source/preregistration hashes,
+    run ID, wall,user,maxRSS and terminal status; never restart a confirmed live handle;
+    no paid external compute
+  budget: No fixed success deadline; prioritize B. Native Phase4 PDE costs tens of
+    thousands of CPU seconds; finite-band and D2 controls can be substantial. Record
+    measured resource use, not forecasts as execution.
+execution_sequence:
+- commit preregistration before production
+- guard tests and nonheldout regressions
+- B five independent frozen residue comparisons
+- A all12pairs and16phases, finite witnesses/PDE
+- C six real-Schwarzschild packets
+- D1 physical mode and reference aggregate
+- D2 exact existence/symmetry proof, freeze chosen histories, higher-resolution confirmation
+- B physical finite-band/real-data limitation or resolution; gate disposition
+- three-level/boundary/tail uncertainties, independent review
+- four actual-result figures, reports, full clean reproduction, immutable checkpoint;
+  stop before Phase6
+handoff:
+  branch: research/phase-05
+  tag: phase-05-review-v1
+  dirs:
+  - results/phase05
+  - data/raw/p5
+  - figures/phase05
+  reports:
+  - REPORT.md
+  - EXECUTIVE_SUMMARY_ZH.md
+  - ERROR_BUDGET.md
+  - FROZEN_PREDICTION_VALIDATION.md
+  - PHYSICAL_WITNESSES.md
+  - CLAIM_EVIDENCE_MATRIX.md
+  - REFEREE_SELF_REVIEW.md
+  - ARTIFACTS.md
+  - gates.json
+  four_figures:
+  - nonlinear_degeneracy_breaking
+  - actual_cyclic_pole_structure
+  - five_frozen_residue_comparisons_with_real_data_limits
+  - D1_D2_pure_GR_with_C_separately_labeled
+  publication: immutable full-SHA remote branch/tag verification and protected-file/prior-tag
+    preservation. No final PRL manuscript, no Phase6.
+observable_conventions:
+  radiative_inner_product: <X,Y>_rad=(1/(32*pi))*Re integral X_AB Y^AB du dOmega,
+    as theory/BONDI_DERIVATION.tex
+  A2: '||J||_rad^2-||RJ||_rad^2'
+  A3: -2<RJ,B(J,J)>_rad
+  Gamma3: D^3 A[0](X,Y,Z)=-4[<RX,B(Y,Z)>+<RY,B(X,Z)>+<RZ,B(X,Y)>]
+  full_history: A3[J]=Gamma3[J,J,J]/6. For J=sum_j J_j, sum ALL ordered triples including
+    repeated components, all reality partners and leakage. Distinct-component Gamma3
+    alone is not full A3.
+  PDE: for distinct parents n2_ij=2B(J_i,J_j); use exact polarization/reality factors
+    from approved normalization proof, independently checked against full-history
+    contraction.
+  frozen_scale: 1.4e-4 is a preexisting mixed Gamma3 unit-news reference used solely
+    as a fixed nonzero absolute comparison scale; never silently identify it with
+    full-history A3.

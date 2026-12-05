@@ -78,3 +78,37 @@ bindings; two minor review findings corrected. This provides no new actual
 GR coefficient enclosure, frozen histories or outgoing difference. P5.7
 remains PENDING. The physical class, input family and registered finite-step
 search are unchanged. Review: reports/phase_05/D2_THEORY_REDUCTION_REVIEW.md.
+
+Subsequent completed-data analysis: all12medium/fine compact FD cases and
+the medium independent PDE are terminal0. Full parent-core phase0 A3 values
+at fine level are0.000140036080468(A07) and0.000268601821895(AH2). Positive
+medium-to-fine pre-cancellation sensitivities are9.990e-9 and1.317e-8, but
+these do not bound the omitted spectral diagonals. A07 medium PDE gives
+0.000139972308015, relative discrepancy0.0401218percent from matching FD
+core, versus1.48664percent at coarse. Its observed physical child44 window
+norm is0.05664298. Fine PDE remains live, and no closed uncertainty/gate
+acceptance follows from these observed values.
+
+All five independent B complex/direct comparison ledgers are now complete,
+including held-outs. Relative complex discrepancies6.0033e-9--6.0047e-9 and
+all recorded complex numerical criteria met; positive cyclic errors and
+actual linear conditioning retained. Physical real-data/finite-packet
+reconstruction remains pending and all75real diagnostics unresolved.
+
+Three new proof notes independently reviewed: D1 physical waveform norm
+lower bound with exact16pi normalization and finite-window test; B4 packet
+averaging/error transfer with certified linear conversion upper1.679924324;
+real-kernel Cauchy-Gauss, exact oscillatory horizon integral and eight-sector
+infinity moment control. No missing244/444 source identity was assumed.
+These formulas have not been executed as an improved kernel enclosure.
+Scoped review hashes are in registration/theory_integral_review_v1.json.
+
+Initial compact-core replay arithmetic validation failed on four tiny AH2
+diagonal core answers because it scaled rounding after cancellation; native
+data remained untouched. Source and failure archived. The corrected
+standard binary64 replay check uses positive weighted node mass and an
+operation-count gamma_n bound, not a relaxed physical acceptance threshold.
+All12case native reconstructions then agree. Full details and reproduction
+are in THEORY_AND_COMPLETED_DATA_UPDATE.md. All3264protected baseline files
+other than the explicitly appendable REPRODUCE.md were freshly hash-checked
+with zero mismatch.
