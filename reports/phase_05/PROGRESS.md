@@ -1,0 +1,15 @@
+# Phase5 execution ledger
+
+Current status: preregistration design and baseline preservation; no Phase5 production results yet.
+
+Authority: PI_AUTHORIZATION.md, copied verbatim from /liuyutian/BH_TI/phase5_goal.md. Approved base e467c7a84957d9efb86e5d2843821b356d01c34f; branch research/phase-05.
+
+The user authorized complete execution according to this supplied scientific design. Reuse approved tools; no new generic tool-development campaign or separate design-approval detour. The implementation plan is docs/superpowers/plans/2026-12-05-phase5.md.
+
+Baseline ledger binds every approved tracked file. Only REPRODUCE.md may receive the explicitly requested Phase5 command update; new files hold Phase5 code and evidence. Existing p4 guards remain intact; Phase5 authorization is separately bound in new interfaces.
+
+Task0: branch created, authorization copied, baseline bindings and full campaign config written. Independent preregistration review completed; five Important specification omissions corrected before production; see PREREGISTRATION_REVIEW.md. No production computation or heldout nonlinear evaluation has started.
+
+Environment finding: system Python lacks PyYAML; use existing PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4. First config-generation attempt failed before writing config and before any production; corrected environment, successful generation. No scientific attempt/results discarded.
+
+Next: finalize reviewed preregistration and commit; bind full preregistration SHA before all new nonlinear calculations. Highest-priority B: nonheldout adapter regression, then five-parameter independent paths and finite-band/real-data assessment.
