@@ -1,6 +1,7 @@
 # Phase5 complete cyclic parameter extension, original Phase4 source unmodified.
 # Numerical primitives and source/tail formulas reused unchanged; no PathB inputs.
 include("p4_complex_kernel.jl")
+include("p5_contour_geometry.jl")
 function p5_kernel_point(io,tailio,node,s,spec,outcache,a;cfree_c1m2=0,scales=(CB(1),CB(1),CB(1)),swap_inputs=false)
     ws=(a,s-a,-s);ells=(2,2,4);ms=(2,2,-4)
     R=BigFloat(spec.R);T=BigFloat(spec.T);hom=Dict{Tuple{Int,CB},Any}();start=time()
@@ -20,8 +21,8 @@ function p5_kernel_point(io,tailio,node,s,spec,outcache,a;cfree_c1m2=0,scales=(C
     println("point ",node," canonical fields done, seconds=",time()-start);flush(stdout)
     rule=gauss_rule(spec.quad);epsh=parse(BigFloat,spec.epsh);panel=BigFloat(spec.panel)
     for k in 1:3
-        ij=filter(!=(k),1:3);swap_inputs && reverse!(ij)
-        i,j=ij;u=ws[i];v=ws[j];w=u+v;angles=(ells[i],ells[j],ells[k])
+        i,j,u,v,w=P5ContourGeometry.signed_channel(ws,k;exchange=swap_inputs)
+        angles=(ells[i],ells[j],ells[k])
         iseven(sum(angles)) || error("forbidden EEE parity")
         abs(ms[i]+ms[j])<=ells[k] || error("invalid angular source projection")
         cf=iszero(cfree_c1m2) ? P4PrecisionSource.coefficients_eee(angles...,ms[i],ms[j],u,v) :
@@ -59,7 +60,7 @@ function p5_kernel_point(io,tailio,node,s,spec,outcache,a;cfree_c1m2=0,scales=(C
         println(io,join((node,k,real(s),imag(s),real(u),imag(u),real(v),imag(v),real(w),imag(w),
             real(integral),imag(integral),real(small),imag(small),endpoint_consistency,
             real(hout.D),imag(hout.D),real(h1.Ain),imag(h1.Ain),real(h2.Ain),imag(h2.Ain),
-            real(reflection),imag(reflection),factor,Werror,fieldterm,zerodefect,time()-start),','));flush(io)
+            real(reflection),imag(reflection),factor,Werror,fieldterm,zerodefect,abs(u+v-w),time()-start),','));flush(io)
         println("point ",node," cyclic ",k," finite=",integral," D=",hout.D," seconds=",time()-start);flush(stdout)
     end
 end
@@ -87,7 +88,7 @@ function p5_main(a_label,label,profile_path,prefix,first_node,last_node)
     end
     open(prefix*"_channels.csv","w") do io
       open(prefix*"_tails.csv","w") do tailio
-        println(io,"node,cyclic,s_re,s_im,u_re,u_im,v_re,v_im,w_re,w_im,finite_re,finite_im,horizon_leading_re,horizon_leading_im,horizon_consistency,D_re,D_im,Ain1_re,Ain1_im,Ain2_re,Ain2_im,R_re,R_im,atoh_ratio,Wronskian_error,field_final_term,structural_roundoff,seconds")
+        println(io,"node,cyclic,s_re,s_im,u_re,u_im,v_re,v_im,w_re,w_im,finite_re,finite_im,horizon_leading_re,horizon_leading_im,horizon_consistency,D_re,D_im,Ain1_re,Ain1_im,Ain2_re,Ain2_im,R_re,R_im,atoh_ratio,Wronskian_error,field_final_term,structural_roundoff,frequency_closure_roundoff,seconds")
         println(tailio,"node,cyclic,signout,sign1,sign2,tau_re,tau_im,weight_re,weight_im,n,coefficient_re,coefficient_im")
         for j in window
             s=q+rho*exp(2im*BigFloat(pi)*j/spec.nodes)
