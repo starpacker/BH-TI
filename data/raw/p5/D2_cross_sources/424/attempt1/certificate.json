@@ -1,0 +1,46 @@
+{
+  "status": "EXACT_CROSS_SOURCE_KS_INVENTORY",
+  "angles": [
+    4,
+    2,
+    4
+  ],
+  "operator_count": 115,
+  "certificate": {
+    "status": "EXACT_KS_SOURCE_POLE_REMOVAL",
+    "angles": [
+      4,
+      2,
+      4
+    ],
+    "raw_r2_pole_orders": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "regularized_r2_pole_orders": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+    "physical_basis": "Phi, zeta=(1/2+2*dT)^(-1) G[Phi]; zero past constants"
+  },
+  "same_forward_majorant_prerequisites_met": true,
+  "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+  "source_csv_sha256": "bbf46055eab9b57b2e69ded9e51bfd684ea7c9c525768568ebcff3602ecb5b1a",
+  "approved_compiler_sha256": {
+    "src/p4_time_radial_source.py": "a63fd0a5187e4710285738ee2f833ffae8c522d088439010bddc036cdfdfae35",
+    "src/p4_ks_source.py": "2bb9cbcd00f6f9685a2fee39c7ecf29f98d5d90494699bff27c13ce0c336408b"
+  },
+  "private_radial_sha256": "208da1ebce670851c49a8cd8c06e594cab725062c3c99efe5c19939c19dacabb",
+  "only_radial_compiler_semantic_change": {
+    "before": "if angles not in ((2,2,4),(2,4,2),(4,2,2)):",
+    "after": "if angles not in ((2,4,4),(4,2,4),(4,4,2),(4,4,4)):"
+  },
+  "implementation_sha256": "229b7a24a061b4fe93a03c2bb38efbe8090e573766fdac2a0a9cdddcd509216d",
+  "elapsed_seconds": 183.89019978698343,
+  "scope": "Exact full source and zero-past KS algebra only. No numerical GR coefficient, spectral bound or admissible-response-class obstruction claimed."
+}

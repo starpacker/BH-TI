@@ -1,0 +1,10 @@
+{"pair": "A07", "level": "coarse", "A3": "[0.0001400018747 +/- 2.29e-14]", "spectral_tail": "[0.009031069822502035425037563768346165218880209294973130061418593015998114621118 +/- 1.56e-79]"}
+{"pair": "A07", "level": "medium", "A3": "[0.0001400284906 +/- 2.85e-14]", "spectral_tail": "[2.779098952411562742645412116895732273229220251527441563561871803221883599534e-6 +/- 5.49e-83]"}
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/src/p5_partitioned_compact_analysis.py", line 124, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--out',required=True,type=Path);a=p.parse_args();r=build()
+                                                                                                   ~~~~~^^
+  File "/liuyutian/BH_TI/repo/src/p5_partitioned_compact_analysis.py", line 83, in build
+    if cert['reproducer_sha256']!=sha(ROOT/'src/p5_compact_complement.py'):raise ValueError('spectral bound version differs; use its archived executed source')
+                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: spectral bound version differs; use its archived executed source

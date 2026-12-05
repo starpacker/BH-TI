@@ -1,0 +1,71 @@
+{
+  "status": "INPUT_ONLY_NO_GR_RESPONSE_NORMALIZATION_ADDENDUM",
+  "cases": [
+    {
+      "ells": [
+        2,
+        4,
+        4
+      ],
+      "magnetic": [
+        2,
+        -4,
+        2
+      ],
+      "carriers": [
+        "0.15",
+        "-0.50",
+        "0.64"
+      ],
+      "width": 96,
+      "original_chi_weight_mass_upper": "[1.886954491494572102933853615239505459963255582064593993431964082896567841243e-11 +/- 4.20e-87]",
+      "native_K_conversion_factor": "[1.256879165858069140222464527297590301013105579202706745625750348969045898604 +/- 4.42e-76]",
+      "physical_Gamma_input_L1_mass_at_K_equal_one_upper": "[2.371673787281834804923461220169309007114487291042881424625806878603998706327e-11 +/- 2.07e-87]"
+    },
+    {
+      "ells": [
+        2,
+        4,
+        4
+      ],
+      "magnetic": [
+        2,
+        -4,
+        2
+      ],
+      "carriers": [
+        "0.35",
+        "-0.50",
+        "0.64"
+      ],
+      "width": 96,
+      "original_chi_weight_mass_upper": "[1.523707661633154734857073898287719074919886238510747572590916807294288416014e-12 +/- 3.95e-88]",
+      "native_K_conversion_factor": "[1.256879165858069140222464527297590301013105579202706745625750348969045898604 +/- 4.42e-76]",
+      "physical_Gamma_input_L1_mass_at_K_equal_one_upper": "[1.915116414765028582630898419133837140749244734486101353193788429820458471057e-12 +/- 9.11e-89]"
+    },
+    {
+      "ells": [
+        4,
+        4,
+        4
+      ],
+      "magnetic": [
+        -4,
+        2,
+        2
+      ],
+      "carriers": [
+        "-0.50",
+        "0.64",
+        "0.64"
+      ],
+      "width": 96,
+      "original_chi_weight_mass_upper": "[1.419098177770296944935130320765171135568106786943816011049519201820932749835e-13 +/- 2.10e-89]",
+      "native_K_conversion_factor": "[4.867872077563371541427137848624617133052876085318533534966082986168424335987 +/- 8.70e-76]",
+      "physical_Gamma_input_L1_mass_at_K_equal_one_upper": "[6.907988394889090146095022141344445469503676953130096933927293046420112881213e-13 +/- 7.86e-90]"
+    }
+  ],
+  "correction": "Legacy v1 is the auxiliary chi-envelope integral with monomial powers(2,2,2), not directly the phase-extraction mass for native physical unit-news K. Multiply by product(g)/(16*pi^3). No GR coefficient was certified using the legacy label.",
+  "derivation": "Gamma_complex = integral K*J1hat*J2hat*J3hat d\u03c91d\u03c92/(16*pi^3); Jhat=A*width*\u03c9\u00b2*F and auxiliary chi scaling divides every input by g.",
+  "original_file_sha256": "0854fcefed97751c3c839d3e7f7894c8224d445826fa4118d79d9cd91f11df7c"
+}

@@ -112,3 +112,18 @@ All12case native reconstructions then agree. Full details and reproduction
 are in THEORY_AND_COMPLETED_DATA_UPDATE.md. All3264protected baseline files
 other than the explicitly appendable REPRODUCE.md were freshly hash-checked
 with zero mismatch.
+
+
+Continuous-frequency certification update,2026-12-05: the fine PDE and all
+12supplemental native reference grids are complete. Actual smooth-partition
+contractions have strict spectral components1.118982177e-6(A07 width64) and
+7.263852929e-7(AH2 width96), with numerical interior errors still separate.
+New complete raw/regular source matrices include every needed224/244/444
+cyclic ordering. Canonical frequency Taylor fields now give an independently
+reviewed continuous-box kernel modulus bound470.168758573for the corrected
+244trial. The exact dyadic domain and replayable Ain normalization fix are
+recorded in FREQUENCY_CERTIFICATION_REVIEW.md. Original trial and loose
+bounds remain preserved. A frozen652profile campaign targets all selected
+cross-coefficient cells while charging every other cell and the entire
+spectral tail. Four useful exact D2 coefficient enclosures remain pending;
+no Phase5 gate is awarded and Route O remains BLOCKED.

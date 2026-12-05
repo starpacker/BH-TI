@@ -1,0 +1,15 @@
+{
+  "scope": "Precision metadata correction only; original scientific balls and failed broad results preserved",
+  "affected": [
+    "finite/attempt1",
+    "horizon/attempt1",
+    "tail/attempt1"
+  ],
+  "recorded_requested_bits": 384,
+  "actual_bits": 512,
+  "cause": "Approved jost helper sets ctx.prec=512 at first import, after runner originally set384.",
+  "verification": "Execute each archived integral module after ctx.prec=384 in a fresh process; ctx.prec becomes512. Captured original source imports the same helper and subsequent functions do not alter precision.",
+  "source_checked_sha256": "131b92d0968ad97b621c9861110ce0c5be1078f99594cdc31e6fe1ba4ab1f971",
+  "fix": "Runner now enforces requested precision after all snapshot imports and reports actual ctx.prec plus requested_bits.",
+  "physical_input_or_constraint_changed": false
+}

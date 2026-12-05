@@ -1,0 +1,95 @@
+{
+  "status": "ACTUAL_INDEPENDENT_FULL_HISTORY_PDE_NOT_TOTAL_ERROR_ACCEPTANCE",
+  "profile": "fine",
+  "physical_full_A3": 0.00014003833115994557,
+  "formal_Gamma_S_S_Z": 0.00028007666231989113,
+  "formal_complex_channel_integrals": [
+    [
+      0.012572839338832185,
+      -0.014555862508063375
+    ],
+    [
+      0.012572839338832185,
+      -0.014555862508063375
+    ],
+    [
+      -0.032184772955953324,
+      0.02797031337565773
+    ]
+  ],
+  "physical_A3_channel_contributions": [
+    [
+      -0.00025012869118442243,
+      0.00028957968364053496
+    ],
+    [
+      -0.00025012869118442243,
+      0.00028957968364053496
+    ],
+    [
+      0.0006402957135287904,
+      -0.0005564517041956607
+    ]
+  ],
+  "restricted_D1_child44_real_pair_L2": 0.05664395957154103,
+  "restricted_D1_child44_peak": 0.007087583419307091,
+  "physical_input_news_norm_squared": 3.000075512411925,
+  "physical_input_energy": 0.029842302965581793,
+  "physical_outgoing_linear_news_norm_squared": 2.700175656963942,
+  "physical_A2_from_finite_PDE_window": 0.002983159026693211,
+  "parent_formal_slot_identity_defect": 0.0,
+  "feedback_formal_slot_identity_defect": 0.0,
+  "extraction_diagnostics": {
+    "scope": "COUPLED_PHYSICAL_CANDIDATE_NOT_P4_5_PASS",
+    "u_start": -822.3804794005384,
+    "u_stop": 400.00000000000006,
+    "rows": 97792,
+    "gamma3": 0.00028007666231989113,
+    "complex_channel_integrals": [
+      [
+        0.012572839338832185,
+        -0.014555862508063375
+      ],
+      [
+        0.012572839338832185,
+        -0.014555862508063375
+      ],
+      [
+        -0.032184772955953324,
+        0.02797031337565773
+      ]
+    ],
+    "sum_channel_moduli": 0.08110847212386352,
+    "cancellation_ratio": 0.0879197378239262,
+    "last64_gamma3": 4.1530197282182605e-19,
+    "last64_integral_moduli": [
+      1.0257972554855593e-17,
+      1.0257972554855593e-17,
+      6.568500513220453e-20
+    ],
+    "late_time_remainder_bound": "NOT_ESTABLISHED; last64 diagnostic is not an upper bound",
+    "parent_news_derivative_relative_L2": [
+      5.040681047032365e-09,
+      5.040681047032365e-09,
+      1.102480932163222e-07
+    ],
+    "child_news_derivative_relative_L2": [
+      1.2466487986081074e-09,
+      1.2466487986081074e-09,
+      4.7865241749630195e-09
+    ]
+  },
+  "scope": "Physical S=X+Y,Z from independently evolved complete GR source. A3=Gamma(S,S,Z)/2 and restricted S-only child44=child3/2 by polarization, with all cyclic feedbacks. Not an FD-synthesized waveform.",
+  "uncertainty_status": "Three PDE levels and boundary/initial/tail/precision controls pending. Nonzero raw norms alone do not pass P5.2/3/6.",
+  "physical_history": "S+Z, not2S+Z; coherent parent overlap retained",
+  "P5_gate_awarded": false,
+  "input_sha256": {
+    "claim.json": "07def526cda10d52a0583ff96d71efd566bb03065a48df749678d69da6347963",
+    "resources.json": "bceb669af0ae393abd4c6464d3bed41a3232b499fbaef09ba8b1b3ab116bc479",
+    "data_wave.csv": "26ae9a19d7cf8704187845d22ad9359f9933a1de889e0071aed52f4ec36c14bb",
+    "data_metadata.txt": "4e74ba6296e4e04a25dfcff7adfac5a21b756c0774939eeb4c2af6d29b078ffd",
+    "incident.csv": "e661ec3c2040c8317ae0223bcf0d5e3d6256129ace3578bb90ac0ca5d3be2838",
+    "profile.csv": "e4648f6fc9f40ec011314c5717098b5179adb388b2339211190369b3fb68fcbc"
+  },
+  "analysis_sha256": "8a0b2c94c1b4d046e8779b2c2b7d5e7220c0dd83fa539bc682b70f6329f7e271"
+}

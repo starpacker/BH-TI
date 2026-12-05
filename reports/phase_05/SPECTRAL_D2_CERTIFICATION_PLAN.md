@@ -34,7 +34,7 @@ or a conditional lemma alone is not this target. No gate is waived.
 6. Independently review the full scientific dependency chain, publish exact
    sources/data/logs, and report the actual completion or unresolved status.
 
-Current operation: the original fine PDE remains live and unchanged.
+Original campaign update: the fine PDE and all supplemental charts are now terminal0.
 Reference-chart native dispatch uses4single-thread Julia workers, the pinned
 da88a128830084f25da1ef890fcdd7ffad356a8c source snapshot and the existing
 registered solver profiles. Combined reserved workers remain within20threads.
@@ -49,3 +49,45 @@ Verification so far:3reference-chart guard tests first failed for the missing
 module, then passed after implementation. They check inner-core coverage,
 no overlap overcount, omitted-row scope, nonsoft source requests and the
 coordinate measure. They do not certify any GR result.
+
+## Continuous-frequency execution update, 2026-12-05
+
+Actual smooth-partition integrals now exist at all three levels for both
+witnesses. Fine strict spectral complement bounds are1.118982177e-6(A07
+width64) and7.263852929e-7(AH2 width96). These are spectral components, not
+total numerical errors. Fine independent PDE A3=0.00014003833115994557.
+
+Exact source matrices224/242/422/244/424/442/444 now preserve polynomial
+cancellations before interval evaluation in both raw S/f and regular KS
+bases. All use unchanged published SourceEEE. A real AH2 point kernel is
+enclosed nontrivially; it is not substituted for a packet coefficient.
+
+The next cross-coefficient campaign is frozen in
+data/raw/p5/D2_cross_core_campaign_v1/manifest.json. It requests652canonical
+one-dimensional frequency profiles, with at most16one-thread subprocesses.
+The three cases select3430/2064/2003disjoint source-envelope cells; every
+unselected cell, all computationally omitted low-frequency regions, and the
+entire unbounded complement retain their original complete-source bounds.
+Remaining original-source error bounds before actual core responses are
+5.359191605e-8,2.703886313e-9,1.907172932e-9. These are NOT full coefficient
+bounds until selected cells receive actual certified kernel bounds.
+
+Ruling: use frequency Taylor coefficients and explicit analytic remainders
+to avoid interval wrapping over broad frequency boxes. This is numerical
+refinement under existing physical hypotheses, not a new response-class
+norm bound. FREQUENCY_TAYLOR_CERTIFICATION.md proves the canonical analytic
+disk argument. Complex scattering inverses are not assumed. Raw intervals
+state their exact rational domains.
+
+Independent review found the initial profile consumer enlarged its domain
+by re-reading rounded display strings. Fixed by exact dyadic domain export,
+formal-domain declarations, and RED-to-GREEN coverage checks. Initial trial
+output is retained as superseded. Ain now saves enough midpoint digits and
+computes a replayable component-aware modulus lower bound. Corrected
+trial244 kernel modulus bound470.168758573includes all cyclics and both
+radial endpoints on one requested real box.
+
+The input-only legacy mass requires product(g)/(16*pi^3) for the native
+physical unit-news K convention; corrected values are recorded in
+input_weight_mass_native_K_v2.json. No GR coefficient was certified using
+the old input-only label. All Phase5 gates remain PENDING.

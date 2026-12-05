@@ -1,0 +1,78 @@
+{
+  "status": "EXECUTED_NOT_VALIDATED",
+  "scope": "ACTUAL_COMPLETE_SOURCE_PDE_DUPLICATE_FORMAL_AXES_NOT_FD_OUTPUT_SYNTHESIS",
+  "profile": {
+    "label": "fine",
+    "inner": 1.5,
+    "outer": 200,
+    "dr": 0.0625,
+    "exterior_intervals": 12800,
+    "dt": 0.0125,
+    "initial_order": 6,
+    "parent_step": 0.025,
+    "initial_step": 0.05,
+    "bits": 256,
+    "initial_margin": 20,
+    "u_stop": 400,
+    "threads": 6
+  },
+  "native_core_commit": "da88a128830084f25da1ef890fcdd7ffad356a8c",
+  "phase_freeze_commit": "14335bad845e4384b24a2b9a3594b8d18c978dfb",
+  "input_sha256": {
+    "src/jl/p5_composite_initial.jl": "014b6e649233c8bc89048f64cc7a577ad554df55a42f2e622c70751e6c2f29d6",
+    "src/jl/p5_composite_pde_run.jl": "ac899f168567bedab01caadeaa030137e7f0a617181256f55319abf4010a24bc",
+    "src/p5_composite_pde_jobs.py": "583430332328f53f754c07a782c17fd9783dafdece538beef04d185e7ec01f03",
+    "configs/p5_A_frozen_phases_v1.json": "746efdd42ffe8c91f72bd500bac2facbebe7527289d783baa518a4c0d46e76e9",
+    "configs/p5_preregister.yaml": "7f94026a6503b4ee5191b249234cb3e5c8e8a7fdb4bfce7ee861b46d41ea0505"
+  },
+  "physical_input_components": [
+    {
+      "slot": "X",
+      "ell": 2,
+      "omega": 0.25,
+      "A": 1.056076002197598,
+      "width": 64.0,
+      "g": 3.4641016151377544
+    },
+    {
+      "slot": "Y",
+      "ell": 2,
+      "omega": 0.35,
+      "A": 0.5403515079223777,
+      "width": 64.0,
+      "g": 3.4641016151377544
+    },
+    {
+      "slot": "Z",
+      "ell": 4,
+      "omega": -0.6,
+      "A": 0.18423139181922923,
+      "width": 64.0,
+      "g": 13.416407864998739
+    }
+  ],
+  "observables": "Physical A3[S+Z]=Gamma[S,S,Z]/2; physical restricted S-only child44=child3/2. Factors from polarization, not fitting.",
+  "pid": 1066311,
+  "preregistration": "129dd04e8d224dac4bb8b8831b17540f6f5eeb02",
+  "returncode": 0,
+  "wall_seconds": 19601.733467652462,
+  "child_user_seconds": 42257.22616,
+  "child_maxrss_KiB": 904440,
+  "command": [
+    "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+    "--startup-file=no",
+    "--project=/liuyutian/BH_TI/phase5-production-da88a12/external/BlackHoleNonlinearities.jl",
+    "/liuyutian/BH_TI/repo/data/raw/p5/A_PDE/A07/fine/attempt1/inputs/ac899f168567bedab01caadeaa030137e7f0a617181256f55319abf4010a24bc.jl",
+    "A07_full_parent_sum",
+    "fine",
+    "/liuyutian/BH_TI/repo/data/raw/p5/A_PDE/A07/fine/attempt1/data",
+    "/liuyutian/BH_TI/repo/data/raw/p5/A_PDE/A07/fine/attempt1/profile.csv"
+  ],
+  "archived_inputs": {
+    "src/jl/p5_composite_initial.jl": "/liuyutian/BH_TI/repo/data/raw/p5/A_PDE/A07/fine/attempt1/inputs/014b6e649233c8bc89048f64cc7a577ad554df55a42f2e622c70751e6c2f29d6.jl",
+    "src/jl/p5_composite_pde_run.jl": "/liuyutian/BH_TI/repo/data/raw/p5/A_PDE/A07/fine/attempt1/inputs/ac899f168567bedab01caadeaa030137e7f0a617181256f55319abf4010a24bc.jl",
+    "src/p5_composite_pde_jobs.py": "/liuyutian/BH_TI/repo/data/raw/p5/A_PDE/A07/fine/attempt1/inputs/583430332328f53f754c07a782c17fd9783dafdece538beef04d185e7ec01f03.py",
+    "configs/p5_A_frozen_phases_v1.json": "/liuyutian/BH_TI/repo/data/raw/p5/A_PDE/A07/fine/attempt1/inputs/746efdd42ffe8c91f72bd500bac2facbebe7527289d783baa518a4c0d46e76e9.json",
+    "configs/p5_preregister.yaml": "/liuyutian/BH_TI/repo/data/raw/p5/A_PDE/A07/fine/attempt1/inputs/7f94026a6503b4ee5191b249234cb3e5c8e8a7fdb4bfce7ee861b46d41ea0505.yaml"
+  }
+}

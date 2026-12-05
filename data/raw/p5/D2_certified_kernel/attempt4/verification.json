@@ -1,0 +1,16 @@
+{
+  "scoped_test_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONPATH=/liuyutian/BH_TI/tools/python-phase4:/liuyutian/BH_TI/repo/src python3 -m unittest discover -s /liuyutian/BH_TI/repo/tests -p test_p5_certified_real_kernel.py",
+  "scoped_tests": {"count": 6, "wall_seconds": 203.939, "terminal_status": "OK", "threads_per_process": 1},
+  "checks": ["independent high-order mpmath horizon-series values enclosed", "narrow real boxes cover point values", "complex frequency rejected", "all incoming scattering amplitudes exclude zero and flux residual contains zero", "actual rational source exterior bounds cover independent source samples", "finite radial interval enclosure covers independent horizon-series Simpson quadrature"],
+  "full_suite_executed": false,
+  "separate_source_regression_invocation": "Interrupted with KeyboardInterrupt during coefficient-program parsing after accidental brief overlap with the scoped test invocation; no pass claimed. No scientific certificate run was overlapped.",
+  "development_failure_history": [
+    "Initial three tests failed because the new implementation did not exist.",
+    "First implementation encountered unsupported mpmath/Acb arithmetic in the reused numerical Taylor helper. Replaced that call with the exact Acb recurrence; all three tests then passed.",
+    "New physical-normalization regression initially failed on the missing normalized-source field; implemented the physical incoming-news normalization and passed.",
+    "New exterior regression initially failed on the missing source_matrix_tail_bound function; implemented pinned raw-basis/Cauchy source bounds and passed.",
+    "New finite-integral regression initially failed on the missing finite_overlaps function; implemented validated panel range integration and passed."
+  ],
+  "artifact_checks": "Executed source snapshot SHA256 matches certificate implementation_sha256; three Ain divisors exclude zero; three times eight exterior sector records retained; full kernel ball contains zero and nonzero_certified is false.",
+  "claim_boundary": "Actual complete point-kernel enclosure only. No resolved signal, no finite-packet derivative, no D2 phase selection, no P5.7 award."
+}
