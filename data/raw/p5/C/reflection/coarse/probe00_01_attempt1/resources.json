@@ -1,0 +1,51 @@
+{
+  "label": "coarse",
+  "first": 0,
+  "stop": 2,
+  "total": 300,
+  "step": "0.005",
+  "frequencies": [
+    "0.005",
+    "0.010"
+  ],
+  "profile": {
+    "radius": 1000,
+    "tol": "1e-9",
+    "horizon": 5
+  },
+  "ells": [
+    2,
+    4
+  ],
+  "scope": "RESPONSE_LEVEL_NOT_GR",
+  "preregistration": "129dd04e8d224dac4bb8b8831b17540f6f5eeb02",
+  "core_commit": "da88a128830084f25da1ef890fcdd7ffad356a8c",
+  "core_sha256": {
+    "external/BlackHoleNonlinearities.jl/jl/HomogeneousSolutions.jl": "390e55846c4ac2ef7f8d76d74735736a4b36285ef147ab597834304926f692c1",
+    "external/BlackHoleNonlinearities.jl/Project.toml": "8e35c68cee057793133f572250b704d482d55ee92841494a539292eb2b3088cc",
+    "external/BlackHoleNonlinearities.jl/Manifest.toml": "ec7646c02580affd2c87404857ed2aa8379f8708f8e6526d67f96d98c12eed0a"
+  },
+  "archived_sources": {
+    "driver": "/liuyutian/BH_TI/repo/data/raw/p5/C/source_versions/4f1aa374df3db83c0861d177c74026bc0f791f86a872dca098cf7ade0c9becc2.jl",
+    "dispatcher": "/liuyutian/BH_TI/repo/data/raw/p5/C/source_versions/5b6c16f9e0bccae53b403dc72b8a265e69cb8daf5a75ec913ffd2727528da386.py",
+    "preregistration": "/liuyutian/BH_TI/repo/data/raw/p5/C/source_versions/7f94026a6503b4ee5191b249234cb3e5c8e8a7fdb4bfce7ee861b46d41ea0505.yaml"
+  },
+  "command": [
+    "/liuyutian/BH_TI/tools/julia-1.12.4/bin/julia",
+    "--startup-file=no",
+    "--project=/liuyutian/BH_TI/phase5-production-da88a12/external/BlackHoleNonlinearities.jl",
+    "/liuyutian/BH_TI/repo/data/raw/p5/C/source_versions/4f1aa374df3db83c0861d177c74026bc0f791f86a872dca098cf7ade0c9becc2.jl",
+    "/liuyutian/BH_TI/repo/data/raw/p5/C/reflection/coarse/probe00_01_attempt1/grid.csv",
+    "/liuyutian/BH_TI/repo/data/raw/p5/C/reflection/coarse/probe00_01_attempt1/reflection.csv",
+    "1000",
+    "1e-9",
+    "5"
+  ],
+  "started_unix": 1796470065.2528565,
+  "status": "EXECUTED_NOT_VALIDATED",
+  "arithmetic": "Float64 ODE; not an interval certificate",
+  "returncode": 0,
+  "wall_seconds": 41.51685150992125,
+  "child_user_seconds": 19.975409,
+  "child_maxrss_KiB": 1130900
+}

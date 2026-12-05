@@ -53,6 +53,15 @@ Schwarzschild passivity |R_l|≤1 transfers these input tail bounds to the
 reflected modes. It does not certify interpolation or ODE errors inside
 the retained frequency band.
 
+For continuum derivative norms, vanishing at both infinities gives
+sup|f^(k)|≤||f^(k+1)||1/2, hence ||f^(k)||2≤sqrt(Mk M_(k+1)/2).
+Leibniz bounds one complex news derivative by
+A sum_(k=0)^3 binom(3,k)|Omega|^(3-k)w^(1/2-k)sqrt(Mk M_(k+1)/2).
+Orthogonal signed angular modes are combined in squared norm. Passivity
+gives ||X'||2≤||J'||2, and the Sobolev inequality gives
+||X||infinity²≤||J||2||J'||2. These continuum bounds enter rigorous tail
+propagation. In-band quadrature retains separate empirical errors.
+
 Implementation: src/p5_input_bounds.py, with Arb arithmetic. The native
 input Fourier quadrature and cutoff underflow remain separate numerical
 errors; these continuum inequalities do not certify that quadrature.

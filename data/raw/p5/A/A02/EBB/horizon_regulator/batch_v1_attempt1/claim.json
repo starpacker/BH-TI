@@ -1,0 +1,44 @@
+{
+  "pair": {
+    "id": "A02",
+    "omega1": "0.15",
+    "omega2": "0.40",
+    "role": "primary"
+  },
+  "protocol": "EBB",
+  "profile": "horizon_regulator",
+  "spec": {
+    "name": "horizon_regulator",
+    "radius": 4000,
+    "tolerance": 1e-11,
+    "order": 12,
+    "horizon_exponent": 6,
+    "source_horizon_exponent": 4,
+    "c1m2": 1
+  },
+  "modes": [
+    [
+      "E",
+      2,
+      2,
+      "0.15"
+    ],
+    [
+      "B",
+      2,
+      2,
+      "0.40"
+    ],
+    [
+      "B",
+      4,
+      -4,
+      "-0.55"
+    ]
+  ],
+  "preregistration": "129dd04e8d224dac4bb8b8831b17540f6f5eeb02",
+  "scope": "MONOCHROMATIC_MIXED_GAMMA3_PER_UNIT_TIME_NOT_FINITE_HISTORY_A3",
+  "native_source_commit": "da88a128830084f25da1ef890fcdd7ffad356a8c",
+  "batch": "/liuyutian/BH_TI/repo/data/raw/p5/A_stationary_batch_v1",
+  "worker": 0
+}

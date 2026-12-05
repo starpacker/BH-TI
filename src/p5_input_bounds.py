@@ -58,3 +58,34 @@ def soft_moment_bound(omega,width,radius,moment=0,power=1):
     F=(2*arb.pi()).sqrt()*((-(z*z)/2).exp()+(arb(5)/arb(2).sqrt()).erfc())
     degree=power*(moment+2)
     return (2*(A*w*F)**power*r**(degree+1)/(degree+1)).upper()
+
+
+def incident_derivative_L2_bound(omega,width):
+    """One complex news component; its reality partner is a separate mode.
+
+    sup |f^(k)| <= ||f^(k+1)||1/2 by vanishing at both infinities,
+    hence ||f^(k)||2 <= sqrt(Mk M_(k+1)/2). Apply Leibniz to phi'''.
+    """
+    om=abs(arb(omega));w=arb(width);A=normalization_interval(omega,width).upper();M=derivative_bounds()
+    total=sum((math.comb(3,k)*om**(3-k)*w.sqrt()*w**(-k)*(arb(M[k])*M[k+1]/2).sqrt() for k in range(4)),arb(0))
+    return (A*total).upper()
+
+
+def continuum_cut_error_bounds(modes,width,cutoff='1.5',soft='0.00125'):
+    """Arb continuum bounds for omitted soft/hard reflected spectra.
+
+    Distinct nonzero magnetic pairs are orthogonal. The Q derivative bound
+    uses only exact input norms, passivity and the Sobolev inequality.
+    """
+    if len({(l,abs(m)) for l,m,_ in modes})!=len(modes) or any(m==0 for _,m,_ in modes):
+        raise ValueError('distinct nonzero signed angular pairs required')
+    L1sq=arb(0);L2sq=arb(0);Ld2sq=arb(0);Jd2sq=arb(0)
+    for _,_,carrier in modes:
+        a=far_moment_bound(carrier,width,cutoff)+soft_moment_bound(carrier,width,soft)
+        b=far_moment_bound(carrier,width,cutoff,power=2)+soft_moment_bound(carrier,width,soft,power=2)
+        d=far_moment_bound(carrier,width,cutoff,moment=1,power=2)+soft_moment_bound(carrier,width,soft,moment=1,power=2)
+        L1sq+=2*a*a;L2sq+=2*b;Ld2sq+=2*d
+        j=incident_derivative_L2_bound(carrier,width);Jd2sq+=2*j*j
+    eInf=L1sq.sqrt()/(2*arb.pi());e2=(L2sq/(2*arb.pi())).sqrt();ed2=(Ld2sq/(2*arb.pi())).sqrt()
+    Jd2=Jd2sq.sqrt();J2=arb(len(modes)).sqrt();Xinf=(J2*Jd2).sqrt();Aang=(arb(14)/(4*arb.pi())).sqrt()
+    return dict(X_L2=e2.upper(),X_Linf=eInf.upper(),D_L2=(2*Aang*(eInf*(Jd2+ed2)+Xinf*ed2)).upper(),incident_derivative_L2=Jd2.upper())
