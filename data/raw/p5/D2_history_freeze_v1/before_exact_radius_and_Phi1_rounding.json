@@ -1,0 +1,35 @@
+{
+  "status": "FROZEN_EXACT_D2_EQUAL_CUBIC_ABSORPTION_HISTORIES_NOT_WAVEFORM_ACCEPTANCE",
+  "preregistration": "129dd04e8d224dac4bb8b8831b17540f6f5eeb02",
+  "width": 96,
+  "history_A": {
+    "Phi1_exact": "0",
+    "Phi2_exact": "0"
+  },
+  "history_B": {
+    "Phi1_exact": "pi/2048",
+    "Phi2_exact": "unique root y in the certified lift (-r,r) of exact full-GR F(pi/2048,y)-F(0,0)=0",
+    "root_isolation_radius": "[0.03141787227398589250342959612756353254722294198076022726527959541647104939220988700776230703153158510727972624813993 +/- 5.14e-118]",
+    "Phi2_simulation_seed": "-0.0003995865170025390930748365736491223287885077297687530517578125000000000000000000000000000000000000000",
+    "Phi2_phase_radius_upper": "[0.001565281242622075864108327352800420775835520386948185273082071556505613129759641614608575433869153081 +/- 3.59e-103]",
+    "Phi2_root_enclosure": "[+/- 1.97e-3]",
+    "root_definition_uses_actual_coefficients_not_disk_centers": true
+  },
+  "midpoint_absorption_difference_enclosure": "[-3.5962077952306238858795765196835452663725721669242070922624217173690407625397356572763505202e-21 +/- 2.01e-8]",
+  "midpoint_absorption_difference_upper": "[2.009764629718273540428231605197478300364370698276637257216692420709226242171736904076253973565727635e-8 +/- 5.21e-109]",
+  "exact_A2_equality_proved": true,
+  "exact_A3_equality_proved": true,
+  "exact_incident_energy_equality_proved": true,
+  "nonisometry": "The unchanged exact compact-input invariant certificate separates every distinct phase pair modulo2pi. Phi1 displacement pi/2048 is nonzero independently of the unknown exact Phi2.",
+  "phase_rounding_scope": "The simulation seed is NOT the exact root. Independent outgoing-waveform errors must include the saved phase-radius uncertainty; the common-coefficient absorption difference enclosure is propagated separately.",
+  "evidence_sha256": {
+    "data/raw/p5/D2_complete_coefficients_v1/certificate.json": "2075d552622eddd188339e69d9230efefe5caab42a684fbe5527a608d89ea9ec",
+    "data/raw/p5/D2_coefficient_regular_point_v1/certificate.json": "d918a6c627e0db310e33758cb9658f57f10efd5c0dde7be10ccfb137980e05b6",
+    "data/raw/p5/D2/input_invariant_certificate.json": "43e07e16e32494d01249c7e5ae98132f4e9838c15d2929ee0b187ed91ab0f33f",
+    "configs/p5_preregister.yaml": "7f94026a6503b4ee5191b249234cb3e5c8e8a7fdb4bfce7ee861b46d41ea0505"
+  },
+  "implementation_sha256": "ff2c5cd68d2bd2e25411d3b7c937cb84b68bbbb3092d36790ba31a1dd43dacb8",
+  "independent_waveform_confirmed": false,
+  "scientific_gate_awarded": false,
+  "equality_scope": "Incident energy,A2,and cubic coefficient A3 only; not exact finite-amplitude entropy or all higher-order observables."
+}

@@ -1,0 +1,41 @@
+{
+  "status": "FROZEN_EXACT_D2_EQUAL_CUBIC_ABSORPTION_HISTORIES_NOT_WAVEFORM_ACCEPTANCE",
+  "preregistration": "129dd04e8d224dac4bb8b8831b17540f6f5eeb02",
+  "width": 96,
+  "history_A": {
+    "Phi1_exact": "0",
+    "Phi2_exact": "0"
+  },
+  "history_B": {
+    "Phi1_exact": "pi/2048",
+    "Phi2_exact": "unique root y in the certified lift (-r,r) of exact full-GR F(pi/2048,y)-F(0,0)=0",
+    "root_isolation_radius": "[0.03141787227398589250342959612756353254722294198076022726527959541647104939220988700776230703153158510727972624813993 +/- 1.08e-117]",
+    "root_isolation_radius_exact_dyadic": [
+      "19806835168273959096685573553080605139435650174692248099009656490253938425150103453440148384502794678639971962416109",
+      "-388"
+    ],
+    "Phi1_simulation_seed": "0.001533980787885641169920880599875090410932898521423339843750000000000000000000000000000000000000000000",
+    "Phi1_phase_radius_upper": "[5.979720698961685435674150059936528604539792216421280097963193798761134512956158059960065824536781364e-20 +/- 1.76e-120]",
+    "Phi2_simulation_seed": "-0.0003995865170025390930748365736491223287885077297687530517578125000000000000000000000000000000000000000",
+    "Phi2_phase_radius_upper": "[0.001565281242622075864108327352800420775835520386948185273082071556505613129759641614608575433869153081 +/- 3.59e-103]",
+    "Phi2_root_enclosure": "[+/- 1.97e-3]",
+    "root_definition_uses_actual_coefficients_not_disk_centers": true
+  },
+  "midpoint_absorption_difference_enclosure": "[-3.5958903824100946953508176748265753191947653109677355952031550217748595423490094314508133320e-21 +/- 2.01e-8]",
+  "midpoint_absorption_difference_upper": "[2.009764629718273508686949552278425424479885001281919476531096773559520315502177485954234900943145081e-8 +/- 3.34e-108]",
+  "exact_A2_equality_proved": true,
+  "exact_A3_equality_proved": true,
+  "exact_incident_energy_equality_proved": true,
+  "nonisometry": "The unchanged exact compact-input invariant certificate separates every distinct phase pair modulo2pi. Phi1 displacement pi/2048 is nonzero independently of the unknown exact Phi2.",
+  "phase_rounding_scope": "The simulation seed is NOT the exact root. Independent outgoing-waveform errors must include the saved phase-radius uncertainty; the common-coefficient absorption difference enclosure is propagated separately.",
+  "evidence_sha256": {
+    "data/raw/p5/D2_complete_coefficients_v1/certificate.json": "2075d552622eddd188339e69d9230efefe5caab42a684fbe5527a608d89ea9ec",
+    "data/raw/p5/D2_coefficient_regular_point_v1/certificate.json": "d918a6c627e0db310e33758cb9658f57f10efd5c0dde7be10ccfb137980e05b6",
+    "data/raw/p5/D2/input_invariant_certificate.json": "43e07e16e32494d01249c7e5ae98132f4e9838c15d2929ee0b187ed91ab0f33f",
+    "configs/p5_preregister.yaml": "7f94026a6503b4ee5191b249234cb3e5c8e8a7fdb4bfce7ee861b46d41ea0505"
+  },
+  "implementation_sha256": "6f9a1608aa3b0908e89b0915355ff9b48bc0ab3cac56b4d428244fb435865b28",
+  "independent_waveform_confirmed": false,
+  "scientific_gate_awarded": false,
+  "equality_scope": "Incident energy,A2,and cubic coefficient A3 only; not exact finite-amplitude entropy or all higher-order observables."
+}

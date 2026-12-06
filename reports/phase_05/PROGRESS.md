@@ -138,3 +138,12 @@ The registered grid first point and a sufficient finite-step IFT rectangle
 are certified. See D2_COEFFICIENTS_AND_SPECTRAL_TAILS.md and
 results/phase05/D2_complete_coefficients_v1.json. P5.7 and the whole Phase5
 remain pending the physical history freeze and independent waveform evidence.
+
+## D2 exact-history freeze
+
+The exact pair is now specified in configs/p5_D2_frozen_histories.yaml:
+(0,0) and(pi/2048,y*), with y* the unique root of the actual complete
+functional. Both phase-rounding errors are retained. Midpoint absorption
+difference <=2.010e-8; exact root uncertainty is not discarded in waveform
+confirmation. Independent read-only review found no Critical/Important
+issues. Existing A07 PDE cannot stand in for the six-component D2 family.
