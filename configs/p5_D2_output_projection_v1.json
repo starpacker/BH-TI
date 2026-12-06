@@ -1,0 +1,12 @@
+{
+  "purpose": "Fixed physical N42 test projection for independent D2 waveform lower certificate; no acceptance award",
+  "frozen_histories_commit": "3fe28cf85dc03fa6ebeb99ce6a4cd5fcb1121f0f",
+  "test_waveform": {"ell": 4, "m": 2, "carrier_exact": "0.35", "width": 96, "phase": 0, "real_pair_norm": 1},
+  "choice": "The first registered V1 interaction has output carrier -0.15+0.50=0.35. This fixes the test envelope before packet calculations; no observed packet signal or threshold is used to choose it.",
+  "complex_pairing": "H=int conj(q) B dt, with Fourier measure (2*pi)^(-2); no absorption (4*pi)^(-1) factor",
+  "full_difference_pairing": "Hdelta=2[(exp(-ih)-1)(H_V1a+H_V1b)+(exp(i(y*-h))-1)H_V2]",
+  "physical_mode_norm_lower": "||delta N42||_pair >= 2|Hdelta|, by complex Cauchy-Schwarz, equivalently Bessel on the fixed orthonormal real quadratures q and i*q",
+  "requirements": ["Retain both other output interactions", "Retain entire real frequency plane including soft and noncompact complements", "Propagate both saved phase-rounding bounds", "Three independent resolution levels and boundary/tail controls", "Frozen >10 combined absolute waveform uncertainty threshold unchanged"],
+  "first_calculation": {"component": "V1a", "profile": "coarse", "parent_order": 24, "Fourier_order": 512, "parent_halfwidth_sigma": 6, "scope": "One projection core only, not complete waveform evidence"},
+  "scientific_gate_awarded": false
+}

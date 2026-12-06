@@ -7,6 +7,18 @@ class OutputPreflightTests(unittest.TestCase):
         self.assertEqual(sum(r['physical_polarization_weight']==1 for r in c),1)
         self.assertEqual(sum(r['ell1']==4 and r['ell2']==4 for r in c),2)
         for r in c:self.assertEqual(r['m1']+r['m2'],r['mout'])
+    def test_packet_projection_measure_matches_time_domain_parseval(self):
+        import numpy as np
+        from p5_d2_output_preflight import main_packet_grid
+        from p4_packet_inputs import Packet
+        rows=main_packet_grid();self.assertEqual(len(rows),24**2)
+        value=sum(complex(r['pairing_weight_re'],r['pairing_weight_im']) for r in rows)
+        x,w=np.polynomial.legendre.leggauss(2048);t=576*x
+        a,b,q=[Packet(l,f,96) for l,f in [(2,-.15),(4,.50),(4,.35)]]
+        direct=576*np.sum(w*a.news(t)*b.news(t)*q.news(t).conjugate())
+        self.assertLess(abs(value-direct),1e-5*abs(direct))
+        self.assertTrue(all(float(r['omega1'])+float(r['omega2'])>.2 for r in rows))
+
     def test_no_pilot_is_a_packet_waveform_or_acceptance_claim(self):
         from p5_d2_output_preflight import scope
         c=scope();self.assertFalse(c['finite_packet_waveform_computed']);self.assertFalse(c['scientific_gate_awarded'])
