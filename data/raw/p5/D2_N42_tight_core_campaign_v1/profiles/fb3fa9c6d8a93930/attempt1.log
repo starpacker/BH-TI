@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/src/p5_frequency_profiles.py", line 74, in <module>
+    a=p.parse_args();build(a.center,a.scale,a.ell,a.outdir,a.degree,a.radius)
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p5_frequency_profiles.py", line 52, in build
+    outgoing=FrequencyState.outgoing(c,s,ell,degree=degree,eta=eta,radius=radius)
+  File "/liuyutian/BH_TI/repo/src/p5_frequency_jost_taylor.py", line 118, in outgoing
+    disk=outgoing_disk(center,eta,ell,radius,order);w=acb_series([acb(center),acb(scale)])
+  File "/liuyutian/BH_TI/repo/src/p5_frequency_jost_taylor.py", line 32, in outgoing_disk
+    raise ValueError('exterior contour does not certify decay on this disk')
+ValueError: exterior contour does not certify decay on this disk

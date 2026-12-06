@@ -147,3 +147,13 @@ functional. Both phase-rounding errors are retained. Midpoint absorption
 difference <=2.010e-8; exact root uncertainty is not discarded in waveform
 confirmation. Independent read-only review found no Critical/Important
 issues. Existing A07 PDE cannot stand in for the six-component D2 family.
+
+D2 physical output advancement: all three main packet resolutions and both
+2304-node boundary/horizon controls completed. The495-profile6166-cell
+campaign completed with one documented auxiliary-disk retry on unchanged
+real domains. Full-continuum single-output bounds are7.170126315502569e-8
+and8.199996076413855e-8. Main fine-core frequency complement improved to
+2.223969353826105e-6 by exact partial-cell majorant accounting. The updated
+conditional projection budget retains uncertified native-core errors and
+does not award P5.7 or identify projected with full-waveform uncertainty.
+See D2_FROZEN_HISTORY_AND_OUTPUT_PROGRESS.md and raw versioned certificates.

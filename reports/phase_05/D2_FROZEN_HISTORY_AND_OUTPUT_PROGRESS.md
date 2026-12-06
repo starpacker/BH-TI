@@ -28,22 +28,55 @@ The physical full difference requires both additional interactions:
                      +(exp(i(y*-h))-1)H_V2],
     ||delta N42||_pair >= 2|Hdelta|.
 
-The other interactions and all frequency complements have NOT been set
-to zero. Direct full-source positive majorants, using the reviewed R-free
-overlap transfer, yield conservative H bounds6.1366 and0.88335. They are
-far too broad to certify waveform separation. This failed certification
-is retained in data/raw/p5/D2_N42_other_pairing_majorants_v1.
+The other interactions and all frequency complements have not been set to
+zero. The initial global majorants were too broad; those unsuccessful
+certificates remain archived. A completed campaign of495 canonical profiles
+and6166 continuous full-source kernel cells now gives:
 
-A new exact union7/core request manifest is prepared to tighten those
-bounds with495 canonical profiles and6166 continuous source-kernel cells.
-Every uncomputed/soft/noncompact part retains its original positive bound.
-The physical histories, full source, unit-news convention, zero-past
-conditions and scientific thresholds are unchanged.
+| Quantity | Certified absolute upper bound |
+|---|---:|
+| H_V1b, entire frequency plane | 7.170126315502569e-8 |
+| H_V2, entire frequency plane | 8.199996076413855e-8 |
+| H_V1a outside the intended fine numerical core | 2.223969353826105e-6 |
 
-Independent review found no Critical/Important issue in the freeze,
-normalization, mode inventory, physical-pairing factors or partial-scope
-labels. Configuration drift is now rejected. Three-level data and source
-archives are retained. The numerical core values alone do not give a
-complete-waveform norm lower bound. Main-core complements, remaining
-interactions, phase uncertainty and numerical controls must be combined
-before P5.7 can pass. All scientific gate flags remain false.
+Single-output polynomial bounds and exact rational convolution audits retain
+all uncomputed, soft and noncompact contributions. The last bound also uses
+the known majorant density on fractional boundary cells; only its INSIDE
+portion is subtracted. This is a computational domain refinement, with no
+physical spectral cutoff. The original failed auxiliary complex disk and its
+successful smaller-disk retry on the same real domain are both archived.
+
+Both registered fine-grid control runs completed2304 native nodes each:
+
+| Control | H_V1a on the numerical frequency core |
+|---|---|
+| boundary | 7.048658159499358e-5 + 2.142340749855157e-5 i |
+| horizon/source regulator | 7.047432943367923e-5 + 2.1419814973948823e-5 i |
+
+The fixed-phase main projected norm scale is4.51883500552e-7. The rigorous
+complements and other terms contribute at most1.52336789087e-8 in that norm.
+The sum of observed resolution, boundary and horizon variations is
+5.09946951228e-7 in the complex H core pairing. This is an empirical
+diagnostic, not a certified bound on the fine-core error. A VALID absolute
+fine-core pairing error E below4.21234771347e-6 would suffice for the
+projected10-error test, according to the retained conditional budget.
+No such E has yet been certified, and projected uncertainty is not silently
+identified with full unprojected waveform uncertainty.
+
+All physical histories, complete published source, unit-news convention,
+zero-past conditions and original scientific thresholds are unchanged.
+P5.7 and the overall Phase5 remain PENDING. Next work is certification of
+native main-core field/quadrature/arithmetic errors and the required
+waveform error transfer, alongside the remaining Phase5 gates.
+
+Evidence: data/raw/p5/D2_N42_single_output_refinement_v1,
+D2_N42_main_fractional_complement_v1, D2_N42_conditional_error_budget_v2,
+and the two control projection directories. Twelve targeted regression
+tests passed after the control-profile extension; the earlier full suite
+passed243 tests before that extension.
+
+Independent read-only review found no Critical/Important issue in the
+single-output refinement,495-profile lineage and exact real-domain
+coverage, auxiliary-disk retry, or fractional-cell proof. It replayed the
+fractional certificate (160 cells) and both conditional budgets exactly.
+All reported acceptance flags remain false.

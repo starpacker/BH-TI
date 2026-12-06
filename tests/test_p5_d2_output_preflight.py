@@ -31,6 +31,13 @@ class OutputPreflightTests(unittest.TestCase):
         with patch.object(p,'projection_spec',return_value=spec):
             with self.assertRaises(ValueError):p.main_packet_grid()
 
+    def test_boundary_control_changes_native_profile_but_keeps_fine_packet_grid(self):
+        from p5_d2_output_preflight import packet_quadrature_level
+        self.assertEqual(packet_quadrature_level('boundary'),2)
+        self.assertEqual(packet_quadrature_level('horizon_regulator'),2)
+        self.assertEqual(packet_quadrature_level('coarse'),0)
+        with self.assertRaises(ValueError):packet_quadrature_level('unregistered')
+
     def test_no_pilot_is_a_packet_waveform_or_acceptance_claim(self):
         from p5_d2_output_preflight import scope
         c=scope();self.assertFalse(c['finite_packet_waveform_computed']);self.assertFalse(c['scientific_gate_awarded'])

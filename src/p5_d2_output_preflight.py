@@ -17,12 +17,17 @@ def projection_spec():
     return json.loads((ROOT/'configs/p5_D2_output_projection_v1.json').read_text())['test_waveform']
 
 
+def packet_quadrature_level(profile_name):
+    if profile_name in ['boundary','horizon_regulator']:return 2
+    return ['coarse','medium','fine'].index(profile_name)
+
+
 def main_packet_grid(profile_name="coarse"):
     import numpy as np
     from p4_packet_inputs import Packet
     test=projection_spec()
     if (test['ell'],test['m'],test['carrier_exact'],test['width'],test['phase'],test['real_pair_norm'])!=(4,2,'0.35',96,0,1):raise ValueError('frozen physical test projection changed')
-    level=["coarse","medium","fine"].index(profile_name);c=load_registration(ROOT,"129dd04e8d224dac4bb8b8831b17540f6f5eeb02");quad=c["physical_input"]["quadrature"]
+    level=packet_quadrature_level(profile_name);c=load_registration(ROOT,"129dd04e8d224dac4bb8b8831b17540f6f5eeb02");quad=c["physical_input"]["quadrature"]
     order=quad["pair_orders"][level];fourier_order=quad["input_Fourier_orders"][level];half=quad["core_halfwidth_in_sigma"][level]/96
     x,w=np.polynomial.legendre.leggauss(order)
     u,v=np.meshgrid(-.15+half*x,.50+half*x,indexing='ij');out=u+v
@@ -77,4 +82,4 @@ def run(core,outdir,freeze_commit,packet_main_coarse=False,packet_profile="coars
     (outdir/'resources.json').write_text(json.dumps(record,indent=2)+'\n');print(json.dumps(record,indent=2));return 0 if record['all_native_processes_completed'] else 1
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--snapshot',required=True);p.add_argument('--outdir',required=True);p.add_argument('--freeze-commit',required=True);p.add_argument('--packet-main-coarse',action='store_true');p.add_argument('--packet-profile',choices=['coarse','medium','fine'],default='coarse');a=p.parse_args();raise SystemExit(run(a.snapshot,a.outdir,a.freeze_commit,a.packet_main_coarse,a.packet_profile))
+    p=argparse.ArgumentParser();p.add_argument('--snapshot',required=True);p.add_argument('--outdir',required=True);p.add_argument('--freeze-commit',required=True);p.add_argument('--packet-main-coarse',action='store_true');p.add_argument('--packet-profile',choices=['coarse','medium','fine','boundary','horizon_regulator'],default='coarse');a=p.parse_args();raise SystemExit(run(a.snapshot,a.outdir,a.freeze_commit,a.packet_main_coarse,a.packet_profile))

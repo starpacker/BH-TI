@@ -31,7 +31,7 @@ def analyze(directory):
             if not all(math.isfinite(t) for t in [z.real,z.imag,weight.real,weight.imag,float(y['Wronskian_error'])]):raise ValueError('nonfinite physical data')
             if abs(float(y['omega_out'])-(float(x['omega1'])+float(x['omega2'])))>1e-12:raise ValueError('output frequency mismatch')
             values.append(z*weight);count+=1;peak=max(peak,float(y['Wronskian_error']))
-    expected={'coarse':576,'medium':1024,'fine':2304}
+    expected={'coarse':576,'medium':1024,'fine':2304,'boundary':2304,'horizon_regulator':2304}
     if count!=expected.get(profile):raise ValueError('incomplete registered physical projection')
     H=complex(math.fsum(v.real for v in values),math.fsum(v.imag for v in values));delta=2*(cmath.exp(-1j*math.pi/2048)-1)*H
     return dict(status='ACTUAL_COMPLETE_SOURCE_PARTIAL_N42_PROJECTION_CORE_ONLY',profile=profile,actual_nodes=count,H_V1a_core=[H.real,H.imag],

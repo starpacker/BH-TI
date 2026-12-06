@@ -1,0 +1,19 @@
+{
+  "status": "CONDITIONAL_PROJECTED_ERROR_BUDGET_NOT_A_WAVEFORM_CERTIFICATE",
+  "main_component_projected_norm_scale": "[4.518835005520616305574097193492741949499472130396788306234093476568901317513645558278343213845826849468286070013918e-7 +/- 1.50e-122]",
+  "rigorously_bounded_complements_and_other_terms_in_projected_norm": "[1.523367890868724552115988546136496187619576411725437854183398671159311625103711356951707838255778095519070176321354e-8 +/- 2.08e-123]",
+  "empirical_native_three_level_core_variation": "[4.731482756946066086447824425777438747303652481199497884610669077713855878013706202043440547442653569254986477159594e-7 +/- 4.80e-123]",
+  "maximum_total_native_core_error_for_projected_10error_test": "[4.212347713476958051065831530974813349048490219268938705935430542040455912589647038310174204596458679140474080660452e-6 +/- 5.60e-122]",
+  "empirical_boundary_and_horizon_variation": "[3.679867553339398793786252388941149354403224906438509298961894781333838156895018665779689217247067972176236026693388e-8 +/- 1.78e-123]",
+  "empirical_sum_of_all_available_controls": "[5.099469512280005965826449664671553682743974971843348814506858555847239693703208068621409469167360366472610079828933e-7 +/- 3.36e-123]",
+  "remaining_core_error_allowance_beyond_all_available_controls": "[3.702400762248957454483186564507657980774092722084603824484744686455731943219326231448033257679722642493213072677558e-6 +/- 4.78e-121]",
+  "conditional_projected_norm_lower_if_core_error_equals_empirical_control_sum": "[4.335208266460605084182284742896746666607925877277479655618165489861416159289284134111719193592404592686247474015468e-7 +/- 2.35e-122]",
+  "conditional_projected_error_if_core_error_equals_empirical_control_sum": "[1.836267390600112213918124505959952828915462531193086506159279867074851582243614241666240202534222567820385959984497e-8 +/- 4.82e-123]",
+  "formula": "For a VALID bound E on the native fine-core complex pairing error: projected physical norm >= S - [known+4|exp(-ih)-1|E]. S>11*[known+4|exp(-ih)-1|E] is a sufficient projected10error test.",
+  "missing": "A bound E on native field/quadrature/normalization/rounding error is not supplied by observed resolution variation alone. Boundary and horizon/source-regulator variations are included as diagnostics; their sum is not an absolute error bound. Remaining arithmetic/precision and quadrature certification are required. Full unprojected waveform uncertainty is not identified with projected uncertainty.",
+  "exact_input_phase_handling": "Basis pairings are independent of reference phases. Exact h is used analytically; the entire certified y* enclosure is retained in the other-term bound. No root seed is treated as the exact input.",
+  "core_error_certified": false,
+  "projected_10error_certified": false,
+  "scientific_gate_awarded": false,
+  "implementation_sha256": "24f59868bf6a66c36a7ba8105fb399fd1347673a265013ab6ce45fc5e5667717"
+}

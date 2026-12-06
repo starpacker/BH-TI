@@ -1,0 +1,80 @@
+{
+  "status": "RIGOROUS_FULL_CONTINUUM_OUTPUT_PAIRING_MODULUS_BOUNDS",
+  "cases": [
+    {
+      "ells": [
+        2,
+        4,
+        4
+      ],
+      "magnetic": [
+        2,
+        -4,
+        2
+      ],
+      "carriers": [
+        ".35",
+        "-.50",
+        ".35"
+      ],
+      "Gamma_complex_phase_modulus_upper": "[1.816778268427611662206408818906405615747265493260291411501865809472606886752e-7 +/- 4.14e-83]",
+      "original_uncomputed_and_spectral_complement_upper": "[1.260008712846972969203659965876554051836590253997671809932420365333089155165e-7 +/- 4.91e-83]",
+      "computed_selected_cell_sum_upper": "[5.567695555806386930027488530298515639106752392626196015694454441395177315860e-8 +/- 4.73e-84]",
+      "failed_selected_original_source_fallback_upper": "0",
+      "improved_cells": 2749,
+      "actual_certified_selected_cells": 2775,
+      "failed_selected_cells": 0
+    },
+    {
+      "ells": [
+        4,
+        4,
+        4
+      ],
+      "magnetic": [
+        -4,
+        2,
+        2
+      ],
+      "carriers": [
+        "-.50",
+        ".64",
+        ".35"
+      ],
+      "Gamma_complex_phase_modulus_upper": "[2.823487857226924228264474136825854851307354466153464745666134252208285763122e-7 +/- 3.06e-83]",
+      "original_uncomputed_and_spectral_complement_upper": "[5.460087436916621436596476930750439752267294118685395256455929889230772810599e-8 +/- 1.15e-85]",
+      "computed_selected_cell_sum_upper": "[2.277479113535262084604826443750810876080625054284925220020541263285208482062e-7 +/- 3.53e-83]",
+      "failed_selected_original_source_fallback_upper": "0",
+      "improved_cells": 3361,
+      "actual_certified_selected_cells": 3391,
+      "failed_selected_cells": 0
+    }
+  ],
+  "H_V1b_complex_disk": {
+    "center_real": "0",
+    "center_imag": "0",
+    "radius_upper": "[2.283030904517508079531698564249631429883919148232860765154563607964803692232e-6 +/- 3.40e-82]"
+  },
+  "H_V2_complex_disk": {
+    "center_real": "0",
+    "center_imag": "0",
+    "radius_upper": "[3.548099483905636862550873682178174354430767885273554213180410219920741653084e-6 +/- 1.20e-82]"
+  },
+  "coefficient_normalization": "R-free source-overlap B bound; H=4pi times the old Gamma-normalized positive envelope. Cases are exact real-partner conjugates, all m even; moduli unchanged. No f12/f122 factors apply.",
+  "physical_scope": "Original complete Einstein source and compact-time inputs. Every uncomputed or failed cell retains its original source majorant. Entire noncompact and low-frequency complement included.",
+  "zero_scope": "Complex disks are rigorous enclosures, not assertions of exact zero.",
+  "manifest_sha256": "b36fc52d0b48a0846d772e4d79dd7d7a335f3d67469d9f60c590cc61206453bb",
+  "profile_resources_sha256": "5c3567e4e161bf9b4148cc00221ee74bf9b152adc8548547ae2ceceff38492a1",
+  "exact_convolution_audit_sha256": "1b9c9a0886d7b5f912ea59c4be5792002e03ed8ce09d07d54a99ae3246610533",
+  "dependencies_sha256": {
+    "data/raw/p5/D2_N42_tight_core_campaign_v1_setup/private_pairing_aggregate_v2.py": "2ea37905be93e3bf434a4bb01e606908ef5d31ca83fa856bb251c7e98561e8d6",
+    "src/p5_profile_kernel_bound.py": "607f69e1f87ef5f6d9b7e2caa4ba04a02876b4500eaf463ad64af9e83273ff53",
+    "src/p5_regular_source_matrix.py": "19c391866d3bd5493430857decc72425f7225fd412651609817f26a410d69b66",
+    "src/p5_raw_source_matrix.py": "d6493495db1ef817b755b5939b09c23253850f65d373431e6210742b7b586f63",
+    "src/p5_frequency_profile_campaign.py": "7c7169ddc3c8b4f3122e616a5e095d37bfb650b53fa82ffd98e4a09d7adb4140"
+  },
+  "errors": [],
+  "elapsed_seconds": 27.795868452638388,
+  "waveform_difference_certified": false,
+  "scientific_gate_awarded": false
+}
