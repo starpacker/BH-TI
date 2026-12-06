@@ -1,0 +1,103 @@
+{
+  "status": "QUEUED_NOT_COMPUTED_NO_GATE",
+  "commands": [
+    [
+      "python",
+      "src/p5_A07_cubic_certificate.py",
+      "--norms",
+      "data/raw/p5/A07_coherent_norms_v1",
+      "--cells",
+      "data/raw/p5/A07_coherent_complex_v1",
+      "--complement",
+      "data/raw/p5/A07_coherent_exact_complement_v3/certificate.json",
+      "--outdir",
+      "data/raw/p5/A07_full_continuum_cubic_v1"
+    ],
+    [
+      "python",
+      "src/p5_composite_pde_jobs.py",
+      "--profile",
+      "coarse",
+      "--width",
+      "96",
+      "--snapshot",
+      "/liuyutian/BH_TI/phase5-production-da88a12",
+      "--outdir",
+      "data/raw/p5/D1_PDE/A07_width96/coarse/attempt1",
+      "--preregistered",
+      "129dd04e8d224dac4bb8b8831b17540f6f5eeb02"
+    ],
+    [
+      "python",
+      "src/p5_composite_pde_analysis.py",
+      "--directory",
+      "data/raw/p5/D1_PDE/A07_width96/coarse/attempt1",
+      "--out",
+      "results/phase05/D1_A07_width96_coarse_v1.json"
+    ],
+    [
+      "python",
+      "src/p5_composite_pde_jobs.py",
+      "--profile",
+      "medium",
+      "--width",
+      "96",
+      "--snapshot",
+      "/liuyutian/BH_TI/phase5-production-da88a12",
+      "--outdir",
+      "data/raw/p5/D1_PDE/A07_width96/medium/attempt1",
+      "--preregistered",
+      "129dd04e8d224dac4bb8b8831b17540f6f5eeb02"
+    ],
+    [
+      "python",
+      "src/p5_composite_pde_analysis.py",
+      "--directory",
+      "data/raw/p5/D1_PDE/A07_width96/medium/attempt1",
+      "--out",
+      "results/phase05/D1_A07_width96_medium_v1.json"
+    ],
+    [
+      "python",
+      "src/p5_composite_pde_jobs.py",
+      "--profile",
+      "fine",
+      "--width",
+      "96",
+      "--snapshot",
+      "/liuyutian/BH_TI/phase5-production-da88a12",
+      "--outdir",
+      "data/raw/p5/D1_PDE/A07_width96/fine/attempt1",
+      "--preregistered",
+      "129dd04e8d224dac4bb8b8831b17540f6f5eeb02"
+    ],
+    [
+      "python",
+      "src/p5_composite_pde_analysis.py",
+      "--directory",
+      "data/raw/p5/D1_PDE/A07_width96/fine/attempt1",
+      "--out",
+      "results/phase05/D1_A07_width96_fine_v1.json"
+    ]
+  ],
+  "source_sha256": {
+    "src/p5_A07_cubic_certificate.py": "912a3e86da1b7863a9db88bb7e275cc7715b8088a7ccc315f77a30c409237650",
+    "src/p5_A07_coherent_core.py": "02c0fef12ed01aeece4e4d5d21b001e977950e837952c424d88bd3e8b3749460",
+    "src/p5_compact_hierarchy_analysis.py": "b41e4525f4ed813eaa6c7bc26780e1eb306ccc9b28656f4a6770d1a93aa82cb5",
+    "src/p5_composite_pde_jobs.py": "23a0ed47fac32e49ec2274af4efc3c88110625329996bc124fd7b567abf8b0ba",
+    "src/p5_composite_pde_analysis.py": "8a0b2c94c1b4d046e8779b2c2b7d5e7220c0dd83fa539bc682b70f6329f7e271",
+    "src/jl/p5_composite_initial.jl": "014b6e649233c8bc89048f64cc7a577ad554df55a42f2e622c70751e6c2f29d6",
+    "src/jl/p5_composite_pde_run.jl": "ac899f168567bedab01caadeaa030137e7f0a617181256f55319abf4010a24bc",
+    "src/p4_packet_inputs.py": "88f3b89a5fc329e86c8109d4a1d3dc0f021bc08cf128b734dcbf95d9b4885d8a",
+    "src/p5_campaign.py": "44fce3403b243cdf1cc801f1de7e9a1de4f7e60bf2cefad38546f07761e8b64b",
+    "src/p5_reflection_jobs.py": "5b6c16f9e0bccae53b403dc72b8a265e69cb8daf5a75ec913ffd2727528da386",
+    "src/p4_coupled_packet_jobs.py": "a1c6e33cb1da17bd16b6e6f1ebd64fa807fcb4c5b101e3623b47c5fe34852971",
+    "src/p4_coupled_packet_analysis.py": "f12d2b02307e2a0f72bdb65428505bbe6098e9bd8d5ed6744611d45359688191",
+    "configs/p5_preregister.yaml": "7f94026a6503b4ee5191b249234cb3e5c8e8a7fdb4bfce7ee861b46d41ea0505",
+    "configs/p5_A_frozen_phases_v1.json": "746efdd42ffe8c91f72bd500bac2facbebe7527289d783baa518a4c0d46e76e9"
+  },
+  "complex_parent_pid": 2067351,
+  "B_parent_pid": 1887140,
+  "notes": "Wait for the actual A07 complex parent and workers to leave before certificate replay; then wait for B native workers to leave before 6-thread serial D1 PDE. Original width64 witness unchanged. Registered width96 PDE finite window u_stop400 does not cover all late radiation by itself; registered u_stop640/tail and remaining controls still required. All results remain unaccepted until full scientific/error review.",
+  "P5_gate_awarded": false
+}

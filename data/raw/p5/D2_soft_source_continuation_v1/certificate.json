@@ -1,0 +1,79 @@
+{
+  "status": "EXACT_COMPLETE_SOURCE_SOFT_CONTINUATION_ALGEBRA_NOT_WAVEFORM_NORM",
+  "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+  "cases": [
+    {
+      "angles": [
+        2,
+        4,
+        4
+      ],
+      "magnetic": [
+        2,
+        -4
+      ],
+      "complete_basis_entries": 4,
+      "exact_leading_branch_polynomials_before_common_angular_factor": {
+        "(-1, -1)": "I*(8888*u**5*v**3 + 48984*I*u**5*v**2 + 216*u**5*v + 17776*u**4*v**4 + 77403*I*u**4*v**3 + 186300*u**4*v**2 - 16200*I*u**4*v + 174960*u**4 + 8888*u**3*v**5 + 7854*I*u**3*v**4 + 368766*u**3*v**3 - 73224*I*u**3*v**2 + 519048*u**3*v - 20565*I*u**2*v**5 + 179496*u**2*v**4 - 92016*I*u**2*v**3 + 618192*u**2*v**2 - 3186*u*v**5 - 34992*I*u*v**4 + 29160*u*v**3 - 69984*v**4)/29160",
+        "(-1, 1)": "(106640*u**5*v**4 + 586320*I*u**5*v**3 + 792*u**5*v**2 + 106640*u**4*v**5 + 398349*I*u**4*v**4 + 2388906*u**4*v**3 + 137052*I*u**4*v**2 - 17496*u**4*v + 524880*I*u**4 - 187971*I*u**3*v**5 + 2421918*u**3*v**4 + 276696*I*u**3*v**3 + 389772*u**3*v**2 + 892296*I*u**3*v + 33804*u**2*v**5 + 139644*I*u**2*v**4 + 512244*u**2*v**3 + 734832*I*u**2*v**2 + 104976*u*v**4 + 209952*I*u*v**3 + 209952*I*v**4)/87480",
+        "(1, -1)": "(106640*u**5*v**4 - 586320*I*u**5*v**3 + 792*u**5*v**2 + 106640*u**4*v**5 - 398349*I*u**4*v**4 + 2388906*u**4*v**3 - 137052*I*u**4*v**2 - 17496*u**4*v - 524880*I*u**4 + 187971*I*u**3*v**5 + 2421918*u**3*v**4 - 276696*I*u**3*v**3 + 389772*u**3*v**2 - 892296*I*u**3*v + 33804*u**2*v**5 - 139644*I*u**2*v**4 + 512244*u**2*v**3 - 734832*I*u**2*v**2 + 104976*u*v**4 - 209952*I*u*v**3 - 209952*I*v**4)/87480",
+        "(1, 1)": "-I*(8888*u**5*v**3 - 48984*I*u**5*v**2 + 216*u**5*v + 17776*u**4*v**4 - 77403*I*u**4*v**3 + 186300*u**4*v**2 + 16200*I*u**4*v + 174960*u**4 + 8888*u**3*v**5 - 7854*I*u**3*v**4 + 368766*u**3*v**3 + 73224*I*u**3*v**2 + 519048*u**3*v + 20565*I*u**2*v**5 + 179496*u**2*v**4 + 92016*I*u**2*v**3 + 618192*u**2*v**2 - 3186*u*v**5 + 34992*I*u*v**4 + 29160*u*v**3 - 69984*v**4)/29160"
+      },
+      "exact_v_equal_minus_u_branch_polynomials_before_common_angular_factor": {
+        "(-1, -1)": "6*I*u**4",
+        "(-1, 1)": "21*I*u**4/5",
+        "(1, -1)": "-21*I*u**4/5",
+        "(1, 1)": "-6*I*u**4"
+      },
+      "nonsoft_identity_checks": 3,
+      "output_zero_matrix_finite": true,
+      "matrix_sha256": "4f597798b0790a135267e57ea99ef6ac12a8ca14bca0bf98239c57e2c61a5e2c"
+    },
+    {
+      "angles": [
+        4,
+        4,
+        4
+      ],
+      "magnetic": [
+        -4,
+        2
+      ],
+      "complete_basis_entries": 4,
+      "exact_leading_branch_polynomials_before_common_angular_factor": {
+        "(-1, -1)": "I*(1111*u**5*v**3 + 6123*I*u**5*v**2 + 27*u**5*v + 2222*u**4*v**4 + 6129*I*u**4*v**3 + 16011*u**4*v**2 - 5805*I*u**4*v + 44550*u**4 + 1111*u**3*v**5 - 6111*I*u**3*v**4 + 31968*u**3*v**3 - 11610*I*u**3*v**2 + 182250*u**3*v - 6117*I*u**2*v**5 + 16011*u**2*v**4 - 4320*I*u**2*v**3 + 319950*u**2*v**2 + 27*u*v**5 + 1485*I*u*v**4 + 182250*u*v**3 + 44550*v**4)/3645",
+        "(-1, 1)": "(u + v)*(13330*u**4*v**4 + 73290*I*u**4*v**3 + 99*u**4*v**2 - 73290*I*u**3*v**4 + 189351*u**3*v**3 + 14769*I*u**3*v**2 - 4455*u**3*v + 133650*I*u**3 + 99*u**2*v**4 - 14769*I*u**2*v**3 + 192375*u**2*v**2 - 4455*u*v**3 - 133650*I*v**3)/10935",
+        "(1, -1)": "(u + v)*(13330*u**4*v**4 - 73290*I*u**4*v**3 + 99*u**4*v**2 + 73290*I*u**3*v**4 + 189351*u**3*v**3 - 14769*I*u**3*v**2 - 4455*u**3*v - 133650*I*u**3 + 99*u**2*v**4 + 14769*I*u**2*v**3 + 192375*u**2*v**2 - 4455*u*v**3 + 133650*I*v**3)/10935",
+        "(1, 1)": "-I*(1111*u**5*v**3 - 6123*I*u**5*v**2 + 27*u**5*v + 2222*u**4*v**4 - 6129*I*u**4*v**3 + 16011*u**4*v**2 + 5805*I*u**4*v + 44550*u**4 + 1111*u**3*v**5 + 6111*I*u**3*v**4 + 31968*u**3*v**3 + 11610*I*u**3*v**2 + 182250*u**3*v + 6117*I*u**2*v**5 + 16011*u**2*v**4 + 4320*I*u**2*v**3 + 319950*u**2*v**2 + 27*u*v**5 - 1485*I*u*v**4 + 182250*u*v**3 + 44550*v**4)/3645"
+      },
+      "exact_v_equal_minus_u_branch_polynomials_before_common_angular_factor": {
+        "(-1, -1)": "110*I*u**4/9",
+        "(-1, 1)": "0",
+        "(1, -1)": "0",
+        "(1, 1)": "-110*I*u**4/9"
+      },
+      "nonsoft_identity_checks": 3,
+      "output_zero_matrix_finite": true,
+      "matrix_sha256": "375ec525ebe4b898eee60e13d0a0d135c98f092b0e4fa88a7482adf4caae41d9"
+    }
+  ],
+  "dependencies_sha256": {
+    "data/raw/p5/raw_source_matrices/244/attempt1/matrix.json": "4f597798b0790a135267e57ea99ef6ac12a8ca14bca0bf98239c57e2c61a5e2c",
+    "data/raw/p5/raw_source_matrices/244/attempt1/executed_source.py": "ad4a3a37e0677045c015db44440ed48806181c914ce3b7baceba31ba82d2ee07",
+    "src/p4_time_radial_source.py": "a63fd0a5187e4710285738ee2f833ffae8c522d088439010bddc036cdfdfae35",
+    "src/p4_ks_source.py": "2bb9cbcd00f6f9685a2fee39c7ecf29f98d5d90494699bff27c13ce0c336408b",
+    "data/raw/p5/raw_source_matrices/444/attempt1/matrix.json": "375ec525ebe4b898eee60e13d0a0d135c98f092b0e4fa88a7482adf4caae41d9",
+    "data/raw/p5/raw_source_matrices/444/attempt1/executed_source.py": "ad4a3a37e0677045c015db44440ed48806181c914ce3b7baceba31ba82d2ee07",
+    "src/p5_soft_source_matrix.py": "f39afc4eee71f6e92156e3fbd359890cf4f2555df3f25776a18dbefc236e1d30",
+    "src/p5_raw_source_matrix.py": "d6493495db1ef817b755b5939b09c23253850f65d373431e6210742b7b586f63",
+    "theory/phase5/SOFT_SOURCE_CONTINUATION.md": "907f2c98c799989d598719f862bf92ccf2df5f92248233331e6b6cba6c1a3a6f",
+    "theory/phase5/SOFT_WEIGHTED_RADIAL_BOUND.md": "23a5d1691c02e5aea015299cbdaba69fc03db36d16e715f99c4d6e27b2be93b7",
+    "data/raw/p5/D2_soft_source_continuation_v1/audit.py": "fe715c83b60ebaeb195e16c0f42d7316f34bc1eb825867fceda13626084c8782"
+  },
+  "numerator_representation": "Qred=omega1*omega2*s*M_raw; M_raw=S_reg/f. Physical single-B formula retains1/s and both compact chi spectra.",
+  "quantitative_A_s_norm_computed": false,
+  "physical_memory_amplitude_computed": false,
+  "full_waveform_error_certified": false,
+  "physical_constraints_relaxed": false,
+  "scientific_gate_awarded": false
+}

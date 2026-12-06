@@ -1,6 +1,6 @@
 # Phase5 execution ledger
 
-Current status: preregistration design and baseline preservation; no Phase5 production results yet.
+Current status: Phase5 production and strict-error closure are in progress. P5.1/P5.5 pass; the remaining original gates are pending. The chronological entries below retain their original dates and findings.
 
 Authority: PI_AUTHORIZATION.md, copied verbatim from /liuyutian/BH_TI/phase5_goal.md. Approved base e467c7a84957d9efb86e5d2843821b356d01c34f; branch research/phase-05.
 
@@ -204,3 +204,18 @@ versusfinite~1e-4/1e-5); nextrefinement must improve finite source/field
 bounds, not merely infinity moments. All3new regression tests passed.
 The negative precision outcome is preserved; no physical constraint or
 threshold changed. See SOFT_WAVEFORM_BOUND_PROGRESS.md.
+
+
+2026-12-06 current continuation: exact A07 coherent complementv3,
+7021completed norms and original-target refinement now available; actual
+1086complex production remains live. New D2 complete-source numerator
+and horizon-regular two-chart reduction independently reviewed without
+changing physics; quantitative A(s) uncomputed. B finite partialv2
+freezes91actual complete cases, retaining unknown total error. D1width96
+registered three-level native PDE queue launched but waiting for current
+workers to drain. A07 prospective aggregator Important native-provenance
+finding fixed with RED→GREEN regression and actual raw replay. Full
+suite before that fix300tests+12subtests passed662.61sec; current suite
+includes the fix and width96 launcher behavior and completed303tests plus
+20subtests in668.84sec with no failures.
+See A07_AND_SOFT_SOURCE_REVIEW.md. Gate statuses unchanged.

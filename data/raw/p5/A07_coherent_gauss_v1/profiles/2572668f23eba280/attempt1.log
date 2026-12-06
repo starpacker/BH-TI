@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/src/p5_main_frequency_profiles.py", line 111, in <module>
+    a=p.parse_args();build(a.center,a.scale,a.ell,a.outdir,a.degree,a.radius,a.compressed)
+                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p5_main_frequency_profiles.py", line 85, in build
+    data=scattering(center,scale,ell,degree,radius)
+  File "/liuyutian/BH_TI/repo/src/p5_frequency_scattering.py", line 50, in scattering
+    if not lower>0:raise ArithmeticError('actual complex Ain disk enclosure does not exclude zero')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ArithmeticError: actual complex Ain disk enclosure does not exclude zero

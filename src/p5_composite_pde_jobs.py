@@ -7,8 +7,23 @@ from p5_campaign import ROOT,load_registration,claim_attempt
 from p5_reflection_jobs import CORE_SHA
 PHASE_FREEZE='14335ba'
 
+def physical_components(config, selected, width=None):
+    """Retain the frozen primary input and the separately registered D1 widths."""
+    d1=config['experiment_D1']
+    if selected['pair']!='A07' or d1['pair']!='A07' or selected['selected_phase_index']!=0:
+        raise ValueError('only the registered A07 phase-zero physical history')
+    width=selected['width'] if width is None else width
+    if width not in d1['widths']:
+        raise ValueError('unregistered D1 packet width')
+    pair=next(p for p in config['experiment_A']['pairs'] if p['id']=='A07')
+    a,b=float(pair['omega1']),float(pair['omega2']);inputs=[]
+    for slot,ell,omega in zip(['X','Y','Z'],[2,2,4],[a,b,-a-b]):
+        packet=Packet(ell,omega,width)
+        inputs.append(dict(slot=slot,ell=ell,omega=omega,A=packet.A,width=packet.width,g=packet.g))
+    return inputs
+
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--profile',required=True);p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--outdir',type=Path,required=True);p.add_argument('--preregistered',required=True);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--profile',required=True);p.add_argument('--snapshot',type=Path,required=True);p.add_argument('--outdir',type=Path,required=True);p.add_argument('--preregistered',required=True);p.add_argument('--width',type=int,help='one of the original registered D1 widths; default frozen primary width');a=p.parse_args()
     c=load_registration(ROOT,a.preregistered);core=a.snapshot.resolve();out=a.outdir.resolve()
     frozen_path='configs/p5_A_frozen_phases_v1.json';frozen=subprocess.check_output(['git','show',PHASE_FREEZE+':'+frozen_path],cwd=ROOT)
     subprocess.run(['git','merge-base','--is-ancestor',PHASE_FREEZE,'HEAD'],cwd=ROOT,check=True)
@@ -19,9 +34,7 @@ def main():
     profiles={p['label']:p for p in c['numerics']['PDE_profiles']}
     if a.profile not in profiles:raise ValueError('unregistered PDE resolution')
     q=profiles[a.profile];profile=dict(label=a.profile,inner=q['inner'],outer=q['outer'],dr=q['dr'],exterior_intervals=q['exterior_intervals'],dt=q['dt'],initial_order=q['initial_order'],parent_step=.025,initial_step=.05,bits=q['initial_bits'],initial_margin=20,u_stop=q['u_stop'],threads=c['resources']['PDE_threads_each'])
-    par=next(p for p in c['experiment_A']['pairs'] if p['id']=='A07');a1,b=float(par['omega1']),float(par['omega2']);inputs=[]
-    for slot,l,w in zip(['X','Y','Z'],[2,2,4],[a1,b,-a1-b]):
-        packet=Packet(l,w,selected['width']);inputs.append(dict(slot=slot,ell=l,omega=w,A=packet.A,width=packet.width,g=packet.g))
+    inputs=physical_components(c,selected,a.width)
     code=['src/jl/p5_composite_initial.jl','src/jl/p5_composite_pde_run.jl','src/p5_composite_pde_jobs.py',frozen_path,'configs/p5_preregister.yaml']
     hashes={name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in code}
     record=dict(status='RUNNING_NOT_VALIDATED',scope='ACTUAL_COMPLETE_SOURCE_PDE_DUPLICATE_FORMAL_AXES_NOT_FD_OUTPUT_SYNTHESIS',profile=profile,native_core_commit=CORE_SHA,phase_freeze_commit=subprocess.check_output(['git','rev-parse',PHASE_FREEZE],cwd=ROOT,text=True).strip(),input_sha256=hashes,physical_input_components=inputs,observables='Physical A3[S+Z]=Gamma[S,S,Z]/2; physical restricted S-only child44=child3/2. Factors from polarization, not fitting.',pid=os.getpid(),preregistration=a.preregistered)

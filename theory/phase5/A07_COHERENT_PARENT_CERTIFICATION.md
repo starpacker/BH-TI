@@ -93,3 +93,29 @@ anchors and physical packet carriers, and does not provide the old
 single-packet `carriers` key. The old final-Gamma packet integrator cannot
 silently consume it as a different physical triad. A coherent input-weight
 adapter and positive full-source complements remain necessary.
+
+## Actual refinement and exact-input complement
+
+The59parent profiles succeeded, while all117wide target Ain enclosures
+failed and remain recorded. A half-width target pilot and234narrower
+target requests then succeeded. Each original parent cell is bisected
+on both axes. The exact target index is
+`q2=-2(j+k)-su-sv+1`, its center is`-.60+q2*H`, and its half-width isH,
+where H=pi/(16*64) is the OLD parent half-width. New parent half-widths
+areH/2. The7,021retained child rectangles cover the whole square through
+exchange symmetry; diagonal child squares retain1/2and off-diagonal
+children1. The original integration region is preserved.
+
+The new coherent positive complement uses exact decimal inputs directly.
+The two parent Fourier offsets from the numerical midpoint are±3.2;
+verified neighboring Fourier cells cover them, and their independently
+normalized amplitudes are added before positive integer convolution.
+The target uses the three cells needed for exact frequency closure.
+The finite parent index box isj=-651..651. Beyond its midpoint radius255,
+at least one original parent coordinate has magnitude>255-3.2=251.8.
+The existing exact far lemma can therefore be applied on that enlarged
+domain separately to XXZ, XYZ andYYZ with weights1/2,1,1/2.
+
+The exact full complement is<=1.314268148382e-6. It authenticates all
+345source rows and retains all real frequencies, soft axes and infinity.
+It does not certify the1,086selected complex core integrals still running.

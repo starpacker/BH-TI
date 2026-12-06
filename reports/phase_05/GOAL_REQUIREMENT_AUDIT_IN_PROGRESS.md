@@ -40,3 +40,12 @@ The specifically requested REPRODUCE.md update will be addressed in final
 packaging with an explicit history-preservation record: the old Phase4
 snapshot test binds its original bytes, so append-only documentation and
 historical replay must be reconciled, not hidden by changing approved tests.
+
+
+Current additions: A07 exact whole-spectrum complement and7021norms are
+complete,1086complex cells remain live; D2 exact regular source reduction
+has no computed A(s) yet. Finite B v2snapshot now has91closed cases with
+null total uncertainty. The required physical-witness, artifact and
+self-review files now exist as explicitly unfinished working documents.
+D1width96 is queued under original profiles; no waveform gate follows
+from queue creation. All original missing acceptance conditions remain.

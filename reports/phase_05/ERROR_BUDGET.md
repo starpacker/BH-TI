@@ -92,3 +92,25 @@ keep rigorous/conditional/empirical labels distinct. Bind final error rows
 to immutable raw hashes, all three levels and controls. Recheck original
 P5.1–P5.8 and the full target before final checkpoint publication. Preserve
 T1 unresolved, historical failures, heldout negative cases and all old tags.
+
+## Coherent A07 strict components and D2 source continuation
+
+A07 exact-decimal exterior spectral contribution is <=1.314268148382e-6.
+The5935 uncomputed core rectangles contribute <=5.980596514e-6. Their
+sum <=7.294864663e-6 is a bound on these components only. The1086
+selected complex-cell errors must still be charged, individually per
+cyclic channel before cancellation. No total uncertainty is inferred
+from a partial campaign. Initial target-profile failures are preserved
+and their physical domains are fully covered by exact subdivision.
+
+D2 numerator continuation and the horizon-regular chart are exact
+algebraic reductions, not quantitative source-norm or waveform-error
+certificates. Existing broad soft bounds remain applicable and
+insufficient. The required A(s), all other output interactions and
+independent A3 confirmation remain pending. No projected error is
+substituted for full waveform uncertainty.
+
+The91-case B finite-packet v2 snapshot retains total measurement error
+as null. Acquisition, phase, band localization, source and leakage
+components are not assigned zero. Native replay consistency alone does
+not produce a physical residue uncertainty.

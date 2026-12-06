@@ -60,8 +60,8 @@ Five independent complex-contour versus direct-GR residue comparisons agree
 within the existing empirical estimates. These test the frozen theorem;
 actual real-frequency diagnostics remain unresolved. Finite packet data for
 all170 registered B inputs are now being computed, with170 certified compact
-input normalizations and four independently replayed terminal cases in the
-initial partial snapshot. Physical finite-band reconstruction is not accepted.
+input normalizations and91 independently replayed terminal cases in the
+v2 partial snapshot, including the held-out a=.23. Physical finite-band reconstruction is not accepted.
 
 ## Remaining principal work
 
@@ -92,3 +92,28 @@ and gates.json. Figure3 interim exports bind all5actual comparison inputs
 and explicitly distinguish complex access from practical physical inversion.
 
 No final PRL manuscript or Phase6 audit is executed in this phase.
+
+## Current coherent A07 and D2 source work
+
+The original A07,width64 witness now has an exact-decimal full-spectrum
+complement <=1.314268148382e-6 and all7021 refined core norms completed.
+The1086 selected complex cells remain in production;5935 uncomputed
+cells carry their complete positive bound <=5.980596514e-6. No total
+A07 coefficient/error certificate is claimed before the complex campaign
+and independent cyclic replay finish. All117 initial wide-target Ain
+enclosure failures remain archived;234 narrower target profiles and one
+reused pilot cover precisely the original real domain.
+
+The exact D2 source numerator u*v*s*(S_reg/f) is regular across output
+zero without removing the physical1/s. The exact source algebra and
+physical normalization have been independently checked; the required
+quantitative source norm A(s) has not been computed. The new two-chart
+reduction identifies a horizon-regular matrix for this same numerator.
+It supplies no numerical waveform error by itself.
+
+A queued continuation will aggregate A07 only after its actual workers
+leave, then compute the separately registered D1 A07,width96 histories
+at the original three PDE resolutions after the B workers leave. The
+six-thread solver, native core and input normalization are preserved.
+The original width64 witness is unchanged. PDE finite-window data alone
+do not close the registered late-time, boundary or precision controls.
