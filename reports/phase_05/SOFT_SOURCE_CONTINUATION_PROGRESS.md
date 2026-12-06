@@ -50,3 +50,19 @@ retarded auxiliary filters. The maximum of actual horizon and exterior
 radial suprema supplies the same required A(s). Both suprema still need
 quantitative computation; no raw coordinate pole, parent-soft cell or
 physical infinity contribution is silently discarded.
+
+
+A stronger chart-weighted transfer has now also been proved and
+independently reviewed. For the actual l4target and |s|<=1/64, the whole
+existing body chart[17/8,128] obeys V>=2s². The body coefficient in the
+weighted modulus estimate is4/5 rather than the global simplification32.
+The full expression keeps separate horizon/infinity source envelopes
+and shares the same positive forbidden-region measure. This improves
+how source bounds can be propagated without relaxing any physical
+constraint. All three actual convolved source envelopes remain uncomputed.
+
+One additional actual ell4parent-field pilot and its finite-body source
+numerator estimate are archived in D2_soft_parent_pilot_v1. The estimate
+39.79448… concerns only a tiny parent-frequency rectangle BEFORE chi
+weights/convolution, and cannot be used as A_b. The replay and new proof
+were independently checked; neither establishes the full waveform error.

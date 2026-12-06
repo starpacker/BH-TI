@@ -37,3 +37,8 @@ independent reviews and resolved native-provenance finding;
 horizon/exterior norm decomposition. The future continuation commands,
 source bindings and actual wait-controller start are preserved in
 `data/raw/p5/phase5_after_A07_queue_v1`. Queueing is not completion evidence.
+
+`theory/phase5/SOFT_SOURCE_CHART_WEIGHTED_BOUND.md` and
+`data/raw/p5/D2_soft_parent_pilot_v1` retain the subsequently reviewed
+chart-weighted transfer, exact constant checks and auxiliary numerator
+pilot. The actual full convolved source envelopes remain uncomputed.

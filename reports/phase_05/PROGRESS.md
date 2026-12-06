@@ -219,3 +219,13 @@ suite before that fix300tests+12subtests passed662.61sec; current suite
 includes the fix and width96 launcher behavior and completed303tests plus
 20subtests in668.84sec with no failures.
 See A07_AND_SOFT_SOURCE_REVIEW.md. Gate statuses unchanged.
+
+
+Follow-up theoretical progress: the complete existing l4finite-body
+chart stays in V>=2s² for |s|<=1/64, giving transfer coefficient4/5
+instead of32 and preserving separate horizon/infinity source weights.
+Independent proof review found no concrete flaw. One actual auxiliary
+ell4field pilot completed86.42384sec, and its interval numerator replay
+passed. It is not a convolved source norm or full-waveform certificate.
+No gate status changed. The prior full checkpointa24724f0c0ef25a0ebb14e6e3111fe579ab32177
+was pushed and independently matched to the remote research/phase-05ref.

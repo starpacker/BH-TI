@@ -45,3 +45,12 @@ Verification after the native-provenance fix and registered-width launcher:
 The full log and fresh3265-file baseline-preservation check are archived in
 `data/raw/p5/A07_source_continuation_verification_v1`. This confirms the
 regression checks; it is not a substitute for scientific error closure.
+
+
+Subsequent additional read-only review checked
+`SOFT_SOURCE_CHART_WEIGHTED_BOUND.md`: exact endpoint margins, the
+4/5body coefficient, shared-positive-measure maximum, separate horizon/
+infinity weights and real-pair normalization all agree. No concrete
+issue was identified. The reviewer also ran the single light auxiliary
+finite-body pilot replay, recovering39.794480646458… with no convolved
+source norm or gate claim. No new physical restriction was introduced.

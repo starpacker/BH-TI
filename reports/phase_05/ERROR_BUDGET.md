@@ -114,3 +114,12 @@ The91-case B finite-packet v2 snapshot retains total measurement error
 as null. Acquisition, phase, band localization, source and leakage
 components are not assigned zero. Native replay consistency alone does
 not produce a physical residue uncertainty.
+
+
+The subsequent chart-weighted proof reduces the l4finite-body transfer
+coefficient from the all-radius simplification32 to4/5 and retains
+separate horizon/infinity terms. This is a proved conditional transfer
+constant, not a40fold reduction of an already evaluated full error.
+Actual A_h,A_b,A_e remain uncomputed. The single-rectangle auxiliary
+numerator pilot lacks chi folding/convolution and both exterior charts,
+so its39.79448… bound is not entered in the waveform error ledger.
