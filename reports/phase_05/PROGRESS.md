@@ -157,3 +157,40 @@ and8.199996076413855e-8. Main fine-core frequency complement improved to
 conditional projection budget retains uncertified native-core errors and
 does not award P5.7 or identify projected with full-waveform uncertainty.
 See D2_FROZEN_HISTORY_AND_OUTPUT_PROGRESS.md and raw versioned certificates.
+
+Full-goal continuation2026-12-06: original stationary P5.1 independently
+reviewed and PASS (all240case/profile records,48aggregates,1200raw hashes).
+P5.2–P5.8 remain pending. The355 actual D2 single-B core integrals all
+completed0cell failures; the final driver resource lookup failed afterward
+and is preserved. Independent artifact replay certifies native core
+pairing error<=1.43620206394246e-6. With unchanged full-frequency tails,
+other interactions and the exact root enclosure, the complete projected
+error is<=2.40461035391e-8 and the physical outgoing-news norm is
+>=4.27837397013e-7 by Bessel. The17.79238projected ratio does NOT award
+the full-waveform uncertainty gate. Independent review and full saved-model
+reintegration confirmed the result. Additional192models are running for
+an entire-time waveform-core L2 error calculation; no projected error is
+identified with full-waveform error.
+
+B4 now has all170 registered compact input normalizations rigorously
+certified, with exact native carrier discrepancies retained. The actual
+coarse source campaign on all5a×17s×2widths is live with4Julia workers;
+first4closed cases independently replayed and published as a partial
+snapshot, all total measurement errors remain unknown. Source core values
+are not relabeled pointwise K or residues. One-dimensional fixed-a priors
+do not supply the missing transverse localization bound. An interim
+three-panel5parameter comparison figure has source data, hashes and
+rendered/font/alignment audits; it is not a final gate-approved figure.
+
+All192 additional waveform-core models completed0fail in1093.50s.
+Combined547actual models give a rigorous entire-time single-B complex
+core L2 error<=1.339516072675e-6, including1134positive uncomputed cells.
+This is a real waveform-core uncertainty component, not a fixed-q pairing.
+Outside-core/missing interactions and final phase/error assembly remain
+required. The physical single-barrier soft-output lemma is independently
+reviewed: conserved-current modulus convexity gives an integrable
+576k[1+log(1/k)] radial envelope under the original constraints. Actual
+full-source parent-convolution constants K0/K1 are the next calculation;
+no quantitative soft-tail or full-waveform gate is awarded yet.
+Fresh suite:267tests+12subtests passed816.78s, followed by16targeted
+post-collection tests passed4.47s. All3265protected baseline files unchanged.

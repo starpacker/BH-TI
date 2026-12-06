@@ -61,11 +61,11 @@ def horizon_profile(path):
         omitted_normalized_fields=[j.up(omitted[0]/lower),j.up(omitted[1]/lower)])
 
 
-def horizon_taylor(paths,frequencies,ells,ms):
+def horizon_taylor(paths,frequencies,ells,ms,targets=(0,1,2)):
     start=time.monotonic();records=[horizon_profile(str(p)) for p in paths]
     params=[(w-r['center'])/r['scale'] for w,r in zip(frequencies,records)]
     boxes=[real_frequency_box(w) for w in frequencies];results=[];metadata=[]
-    for target in range(3):
+    for target in targets:
         i,jj=[s for s in range(3) if s!=target];angles=tuple(ells[s] for s in [i,jj,target]);magnetic=(ms[i],ms[jj])
         matrix=RegularSourceMatrix(angles,magnetic,boxes[i],boxes[jj])
         # Frequency Taylor coefficient source matrices use the same exact

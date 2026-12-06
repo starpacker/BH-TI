@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/liuyutian/BH_TI/repo/src/p5_output_core_campaign.py", line 107, in <module>
+    integrand=kernel
+         ^^^^^^^^^^^
+  File "/liuyutian/BH_TI/repo/src/p5_output_core_campaign.py", line 96, in profiles
+    for f in concurrent.futures.as_completed([pool.submit(job,r) for r in manifest['profiles']]):
+                       ^^^^^^^^^^
+  File "/opt/conda/lib/python3.13/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/opt/conda/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/conda/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/liuyutian/BH_TI/repo/src/p5_output_core_campaign.py", line 80, in job
+    if 'reuse' in request:
+    
+TypeError: dict() got multiple values for keyword argument 'id'

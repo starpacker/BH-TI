@@ -2,8 +2,10 @@
 
 Status: independently reviewed with no Critical/Important findings. The
 original source proof derives 2B before the external reflection factor; the
-transfer retains all original physical/source hypotheses. Numerical bounds
-remain too broad and award no waveform gate.
+transfer retains all original physical/source hypotheses. The initial global numerical bounds
+were too broad; later single-output refinements and the independent main-core
+certificate now resolve the fixed physical projection. No full-waveform
+uncertainty gate is awarded by this transfer alone.
 
 For one actual output channel k, the approved physical kernel convention
 writes C_k=-(-1)^m R_k B_k. The full source-overlap representation bounds

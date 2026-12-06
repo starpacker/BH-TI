@@ -1,5 +1,9 @@
 # D2 history freeze and independent physical output progress
 
+Historical milestone snapshot. The later independent core certificate and
+rigorous nonzero physical-news result are in D2_PHYSICAL_PROJECTED_DIFFERENCE.md.
+The full Phase5 remains incomplete.
+
 The exact histories are frozen at commit
 `3fe28cf85dc03fa6ebeb99ce6a4cd5fcb1121f0f`, before all new independent output
 runs: A=(0,0), B=(pi/2048,y*), with y* the unique root of the actual full

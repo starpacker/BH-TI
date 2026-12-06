@@ -45,7 +45,19 @@ def serialize_model(model):
             for k,c in enumerate(model.poly) if not c.is_zero()])
 
 
-def kernel_taylor(paths,frequencies,ells,ms):
+def physical_channel(overlap,pref,reflection=None):
+    """Construct B directly; absorption additionally multiplies by -R.
+
+    No division by R is used, including at physical reflection zeros.
+    """
+    response=pref*overlap
+    return response if reflection is None else -reflection*response
+
+
+def kernel_taylor(paths,frequencies,ells,ms,response_target=None):
+    if response_target is not None and response_target not in (0,1,2):
+        raise ValueError('response target must be one physical slot0/1/2')
+    targets=(0,1,2) if response_target is None else (response_target,)
     ctx.prec=384;start=time.monotonic();fs=list(frequencies)
     if source_sha256()!=PINNED_SHA256:raise ValueError('published complete source changed')
     records=[load_profile(str(p)) for p in paths];boxes=[real_frequency_box(f) for f in fs];parameters=[]
@@ -57,8 +69,8 @@ def kernel_taylor(paths,frequencies,ells,ms):
     R=records[0]['exterior_radius'];gauss=records[0]['gauss_order'];count=len(records[0]['panels'])
     if any(r['exterior_radius']!=R or r['gauss_order']!=gauss or len(r['panels'])!=count for r in records):raise ValueError('canonical Gauss geometries differ')
     reflections=[field_model(r['master_reflection'],t) for r,t in zip(records,parameters)]
-    tail,tail_metadata=tail_taylor(fs,ells,ms,reflections,radius=R)
-    horizon,horizon_metadata=horizon_taylor(paths,fs,ells,ms)
+    tail,tail_metadata=tail_taylor(fs,ells,ms,reflections,radius=R,targets=targets)
+    horizon,horizon_metadata=horizon_taylor(paths,fs,ells,ms,targets=targets)
     # Each one-dimensional frequency model is shared by every cyclic term.
     # All subsequent multiplication uses the SAME two real parameters.
     prepared=[prepared_node_models(path,record,t) for path,record,t in zip(paths,records,parameters)]
@@ -73,7 +85,7 @@ def kernel_taylor(paths,frequencies,ells,ms):
             models.append([p[panel_index][node_index] for p in prepared])
         node_models.append(models)
     total=TM(0);channels=[];gs=[arb(12 if ell==2 else 180).sqrt() for ell in ells]
-    for target in range(3):
+    for position,target in enumerate(targets):
         i,jj=[s for s in range(3) if s!=target];angles=tuple(ells[s] for s in [i,jj,target]);magnetic=(ms[i],ms[jj])
         matrix=RawSourceMatrix(angles,magnetic,fs[i],fs[jj],convert=TM)
         scalar=RawSourceMatrix(angles,magnetic,boxes[i],boxes[jj])
@@ -95,14 +107,16 @@ def kernel_taylor(paths,frequencies,ells,ms):
                 phase=(2*acb(0,1)*fs[target]*x).exp()
                 finite+=weight*models[target][0].conjugate()*source*phase
         pref=gs[target]/(4*fs[i]*fs[jj]*gs[i]*gs[jj])
-        C=-reflections[target]*pref*(finite+tail[target]+horizon[target])
+        C=physical_channel(finite+tail[position]+horizon[position],pref,
+            reflections[target] if response_target is None else None)
         pref_upper=gs[target]/(4*boxes[i].abs_lower()*boxes[jj].abs_lower()*gs[i]*gs[jj])
         C=C.with_error(j.up(pref_upper*qerror));total+=C
-        channels.append(dict(target=target,C=serialize_model(C),finite_overlap_model_error=str(finite.error),
-            horizon_metadata=horizon_metadata[target],finite_gauss_positive_error=str(j.up(qerror)),
-            tail_metadata=tail_metadata[target]))
-    metadata=dict(status='ACTUAL_COMPLETE_PHYSICAL_KERNEL_TAYLOR_MODEL_NOT_PACKET_COEFFICIENT',frequency_Taylor_degree=TM.DEGREE,
-        K=serialize_model(total),channels=channels,profile_lineage=[dict(path=str(p),sha256=r['_sha256']) for p,r in zip(paths,records)],
+        channels.append(dict(target=target,**{'C' if response_target is None else 'B':serialize_model(C)},finite_overlap_model_error=str(finite.error),
+            horizon_metadata=horizon_metadata[position],finite_gauss_positive_error=str(j.up(qerror)),
+            tail_metadata=tail_metadata[position]))
+    metadata=dict(status='ACTUAL_COMPLETE_PHYSICAL_KERNEL_TAYLOR_MODEL_NOT_PACKET_COEFFICIENT' if response_target is None else 'ACTUAL_SINGLE_OUTPUT_FULL_SOURCE_B_TAYLOR_MODEL_NOT_PACKET_COEFFICIENT',frequency_Taylor_degree=TM.DEGREE,
+        physical_quantity='cyclic_K' if response_target is None else 'single_B',response_target=response_target,
+        **{'K' if response_target is None else 'B':serialize_model(total)},channels=channels,profile_lineage=[dict(path=str(p),sha256=r['_sha256']) for p,r in zip(paths,records)],
         implementation_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),bits=ctx.prec,elapsed_seconds=time.monotonic()-start,
         scope='Original two real frequency parameters shared across all source, field, phase, normalization, cyclic and endpoint terms; every Taylor truncation is charged.',
         D2_coefficient_certified=False,scientific_gate_awarded=False)

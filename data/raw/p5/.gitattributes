@@ -1,2 +1,8 @@
 # Content-addressed scientific input snapshots must preserve every native byte.
 **/inputs/* -text -whitespace
+# These executed all-source snapshots contain approved native trailing spaces.
+D2_N42_B_*_implementation/src/* -text -whitespace
+# Preserve the exact source excerpts in the two diagnosed driver tracebacks.
+D2_N42_B_core_campaign_v1/failed_dispatch.log -text -whitespace
+D2_N42_B_core_complex_v1/terminal_driver_failure.log -text -whitespace
+phase5_continuation_verification_v1/root_collection_interrupted.log -text -whitespace

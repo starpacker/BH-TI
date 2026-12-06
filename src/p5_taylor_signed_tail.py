@@ -21,13 +21,13 @@ def real_frequency_box(model):
     return acb(arb(c,j.up(radius)))
 
 
-def tail_taylor(freqs,ells,ms,reflections,radius=128,terms=16,arcs=32,order=8):
+def tail_taylor(freqs,ells,ms,reflections,radius=128,terms=16,arcs=32,order=8,targets=(0,1,2)):
     started=time.monotonic();R=arb(radius);rho=arb(1)/32;ratio=1/(R*rho)
     if not ratio<1:raise ValueError('invalid source Laurent disk')
     class Jet(TaylorLaurent):CAP=terms+8
     Z=Jet({1:1});vectors=[(1,0),(0,1),(-1,-1)];fs=[real_frequency_box(w) for w in freqs]
     moment_cache={};results=[];metadata=[]
-    for target in range(3):
+    for target in targets:
         left,right=[s for s in range(3) if s!=target]
         angles=tuple(ells[s] for s in [left,right,target]);magnetic=(ms[left],ms[right])
         matrix=RawSourceMatrix(angles,magnetic,freqs[left],freqs[right],convert=TM)
