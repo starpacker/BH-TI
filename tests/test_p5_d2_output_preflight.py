@@ -19,6 +19,18 @@ class OutputPreflightTests(unittest.TestCase):
         self.assertLess(abs(value-direct),1e-5*abs(direct))
         self.assertTrue(all(float(r['omega1'])+float(r['omega2'])>.2 for r in rows))
 
+    def test_packet_levels_use_frozen_quadrature_inventory(self):
+        from p5_d2_output_preflight import main_packet_grid
+        self.assertEqual(len(main_packet_grid('medium')),32**2)
+        with self.assertRaises(ValueError):main_packet_grid('unregistered')
+
+    def test_projection_configuration_drift_is_rejected(self):
+        from unittest.mock import patch
+        import p5_d2_output_preflight as p
+        spec=dict(p.projection_spec());spec['carrier_exact']='0.36'
+        with patch.object(p,'projection_spec',return_value=spec):
+            with self.assertRaises(ValueError):p.main_packet_grid()
+
     def test_no_pilot_is_a_packet_waveform_or_acceptance_claim(self):
         from p5_d2_output_preflight import scope
         c=scope();self.assertFalse(c['finite_packet_waveform_computed']);self.assertFalse(c['scientific_gate_awarded'])
