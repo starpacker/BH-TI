@@ -36,8 +36,10 @@ The two E/B incident histories have equal physical spectra/energy and
 analytically identical A2, including same-angular parent interference.
 The existing inversion-parity proof excludes their equivalence under
 O(3), time translation and the approved frame transformations. A separate
-actual E/B finite-input linear computation is being prepared for the
-required numerical A2 agreement and its registered controls.
+actual E/B finite-input linear computation has now completed three levels
+plus boundary/horizon controls for both registered inputs. All10cases
+satisfy original P4.2; see A_FINITE_A2_REVIEW.md. Its core errors remain
+empirical; overall control/error acceptance and A07 are still required.
 
 Evidence: `data/raw/p5/AH2_full_continuum_cubic_v1/certificate.json`,
 its `coefficient_replay/` and `angular_audit.json`;

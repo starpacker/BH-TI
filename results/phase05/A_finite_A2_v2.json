@@ -1,0 +1,221 @@
+{
+  "status": "ACTUAL_FINITE_A2_PARITY_COMPARISON_EMPIRICAL_CORE_RIGOROUS_SPECTRAL_COMPLEMENT",
+  "cases": [
+    {
+      "pair": "A07",
+      "levels": {
+        "coarse": {
+          "A2_core_E": 0.0029831071979759863,
+          "A2_core_B": 0.0029831071978190325,
+          "absolute_core_E_B_difference": 1.5695387697856056e-13,
+          "incoming_energy_core": 0.029842297490731334,
+          "maximum_flux_residual": 2.0202080008857592e-09,
+          "maximum_original_probability_tolerance_ratio": 1.5642333779802988e-06,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[1.575930311004743220638136830944816046353737803021995417235601670524391321013024212118492255209357061e-15 +/- 4.19e-115]"
+        },
+        "medium": {
+          "A2_core_E": 0.002983107190813699,
+          "A2_core_B": 0.0029831071908837338,
+          "absolute_core_E_B_difference": 7.003468985300465e-14,
+          "incoming_energy_core": 0.02984230290581538,
+          "maximum_flux_residual": 4.875042591834244e-10,
+          "maximum_original_probability_tolerance_ratio": 1.3081283441181993e-06,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[1.052110606821473127474687160202693812176826031323351662325778792568270304009036890918138658782030229e-15 +/- 4.74e-115]"
+        },
+        "fine": {
+          "A2_core_E": 0.0029831071903031036,
+          "A2_core_B": 0.0029831071902612174,
+          "absolute_core_E_B_difference": 4.188619937006699e-14,
+          "incoming_energy_core": 0.029842302965586247,
+          "maximum_flux_residual": 1.5301315769988832e-10,
+          "maximum_original_probability_tolerance_ratio": 2.573323092221784e-06,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[8.325212123773740472570277703731271944112625760982266130937778012957224821324409194064189620277994666e-16 +/- 4.61e-116]"
+        },
+        "boundary": {
+          "A2_core_E": 0.002983107190450566,
+          "A2_core_B": 0.002983107190409016,
+          "absolute_core_E_B_difference": 4.1550096696596484e-14,
+          "incoming_energy_core": 0.029842302965586247,
+          "maximum_flux_residual": 2.391595810280478e-10,
+          "maximum_original_probability_tolerance_ratio": 2.5733604017822684e-06,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[8.325212123773740472570277703731271944112625760982266130937778012957224821324409194064189620277994666e-16 +/- 4.61e-116]"
+        },
+        "horizon_regulator": {
+          "A2_core_E": 0.0029831071891163402,
+          "A2_core_B": 0.0029831071897669036,
+          "absolute_core_E_B_difference": 6.505633705355951e-13,
+          "incoming_energy_core": 0.029842302965586247,
+          "maximum_flux_residual": 6.7914548429470756e-09,
+          "maximum_original_probability_tolerance_ratio": 0.00011373414957085785,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[8.325212123773740472570277703731271944112625760982266130937778012957224821324409194064189620277994666e-16 +/- 4.61e-116]"
+        }
+      },
+      "absolute_error_ledger": {
+        "E": {
+          "components": {
+            "coarse_medium": 7.162287256334832e-12,
+            "medium_fine": 5.105954721529304e-13,
+            "boundary": 1.4746233747975346e-13,
+            "horizon_regulator": 1.1867633611939432e-12,
+            "rigorous_input_spectrum_complement": 8.325212123773741e-16
+          },
+          "positive_empirical_sum": 9.007940948373836e-12
+        },
+        "B": {
+          "components": {
+            "coarse_medium": 6.9352986895032664e-12,
+            "medium_fine": 6.225163613760021e-13,
+            "boundary": 1.4779844015322396e-13,
+            "horizon_regulator": 4.943137912882811e-13,
+            "rigorous_input_spectrum_complement": 8.325212123773741e-16
+          },
+          "positive_empirical_sum": 8.20075980353315e-12
+        }
+      },
+      "all_profiles_meet_original_P4_2": true,
+      "quadratic_matching_proof": "theory/phase5/FLUX_MATCHING_AND_RESTRICTED_SYMMETRY.md",
+      "error_scope": "Full omitted spectrum rigorous; native ODE/quadrature/input Fourier convergence and boundary controls empirical. No total rigorous solver-error claim."
+    },
+    {
+      "pair": "AH2",
+      "levels": {
+        "coarse": {
+          "A2_core_E": 0.0076127483609101584,
+          "A2_core_B": 0.0076127483608649975,
+          "absolute_core_E_B_difference": 4.516092361184221e-14,
+          "incoming_energy_core": 0.02984153580582293,
+          "maximum_flux_residual": 2.3274357996427852e-09,
+          "maximum_original_probability_tolerance_ratio": 1.2244136367871913e-06,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[1.029277919930128708328597056841669070389583456941186214223800488391984697033748399680750031069808047e-15 +/- 4.60e-115]"
+        },
+        "medium": {
+          "A2_core_E": 0.007612752474497856,
+          "A2_core_B": 0.007612752474562064,
+          "absolute_core_E_B_difference": 6.420732001632956e-14,
+          "incoming_energy_core": 0.02984155165638805,
+          "maximum_flux_residual": 5.134432878861617e-10,
+          "maximum_original_probability_tolerance_ratio": 1.3404803946409887e-06,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[6.548361327273289941986130180498541308057962363662429782512949964275442161932948515796414934299816065e-16 +/- 2.11e-116]"
+        },
+        "fine": {
+          "A2_core_E": 0.007612752517972539,
+          "A2_core_B": 0.007612752517981375,
+          "absolute_core_E_B_difference": 8.835814024887867e-15,
+          "incoming_energy_core": 0.0298415518297397,
+          "maximum_flux_residual": 1.7366685867159504e-10,
+          "maximum_original_probability_tolerance_ratio": 2.3703457446104557e-06,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[5.042570096693485813033264963827758973985851219381557245635143799696150680221279292862864053352656864e-16 +/- 4.81e-116]"
+        },
+        "boundary": {
+          "A2_core_E": 0.007612752518581164,
+          "A2_core_B": 0.007612752518590831,
+          "absolute_core_E_B_difference": 9.667613931618746e-15,
+          "incoming_energy_core": 0.0298415518297397,
+          "maximum_flux_residual": 2.750875083279425e-10,
+          "maximum_original_probability_tolerance_ratio": 2.370447521624409e-06,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[5.042570096693485813033264963827758973985851219381557245635143799696150680221279292862864053352656864e-16 +/- 4.81e-116]"
+        },
+        "horizon_regulator": {
+          "A2_core_E": 0.0076127525045004635,
+          "A2_core_B": 0.0076127525162457705,
+          "absolute_core_E_B_difference": 1.1745306983945714e-11,
+          "incoming_energy_core": 0.0298415518297397,
+          "maximum_flux_residual": 3.739894838261648e-09,
+          "maximum_original_probability_tolerance_ratio": 0.00010411612356009482,
+          "pointwise_original_P4_2_tolerance_met": true,
+          "rigorous_total_error_certificate": false,
+          "rigorous_omitted_spectrum_A2_upper": "[5.042570096693485813033264963827758973985851219381557245635143799696150680221279292862864053352656864e-16 +/- 4.81e-116]"
+        }
+      },
+      "absolute_error_ledger": {
+        "E": {
+          "components": {
+            "coarse_medium": 4.113587697904264e-09,
+            "medium_fine": 4.347468305493374e-11,
+            "boundary": 6.086242620995108e-13,
+            "horizon_regulator": 1.3472075885423429e-11,
+            "rigorous_input_spectrum_complement": 5.042570096693485e-16
+          },
+          "positive_empirical_sum": 4.171143585363731e-09
+        },
+        "B": {
+          "components": {
+            "coarse_medium": 4.113697066147892e-09,
+            "medium_fine": 4.3419311548942296e-11,
+            "boundary": 6.094560620062417e-13,
+            "horizon_regulator": 1.7356047155026033e-12,
+            "rigorous_input_spectrum_complement": 5.042570096693485e-16
+          },
+          "positive_empirical_sum": 4.159461942731353e-09
+        }
+      },
+      "all_profiles_meet_original_P4_2": true,
+      "quadratic_matching_proof": "theory/phase5/FLUX_MATCHING_AND_RESTRICTED_SYMMETRY.md",
+      "error_scope": "Full omitted spectrum rigorous; native ODE/quadrature/input Fourier convergence and boundary controls empirical. No total rigorous solver-error claim."
+    }
+  ],
+  "evidence_sha256": {
+    "data/raw/p5/A_finite_A2_v1/resources.json": "3056573c01ed78e82fc1c745b9cbf00516a2a5a17833e9a994b77068211688cc",
+    "data/raw/p5/A_finite_A2_v1/A07/coarse/claim.json": "f45ed9dfe4e8fbc9e584b5cb90b75b40d7acafc4fe7072d414c36b4e15576add",
+    "data/raw/p5/A_finite_A2_v1/A07/coarse/grid.csv": "c6a8fe52c400187504a981d6c7f5299134f0b00328af9954fdaae83622c879b0",
+    "data/raw/p5/A_finite_A2_v1/A07/coarse/linear.csv": "b337a0bb55e2a15bff7f889f9f3ad219455226f57b22bdaa067116589c5f8171",
+    "data/raw/p5/A_finite_A2_v1/A07/coarse/linear.csv.complete": "f6d3e17716c1fbb737947700db703c3431fa5856533f4535c4ccfd5ededdc3a2",
+    "data/raw/p5/A_finite_A2_v1/A07/medium/claim.json": "82ff6da243fb27c117e0b7b5ca544692ea72d6e62f4c9f3e6e3f3556b69b3a72",
+    "data/raw/p5/A_finite_A2_v1/A07/medium/grid.csv": "6cb1f759964851d12dad3edecf15db85731db586e115ff4add227ea05b7910f3",
+    "data/raw/p5/A_finite_A2_v1/A07/medium/linear.csv": "0f3dfd5974fa3c69d6b2d5068bfd2748a61f0800628c3caa3bf6161495a85ba3",
+    "data/raw/p5/A_finite_A2_v1/A07/medium/linear.csv.complete": "8dc933ad9166a9aba5494dd8a3f91f8080748f74a10d5e7e6872b0ea37a2a27b",
+    "data/raw/p5/A_finite_A2_v1/A07/fine/claim.json": "ec065d2744912bf6fb1214c87b2a2cadd417c7d9e4a9744ec3e8a67a99a6c572",
+    "data/raw/p5/A_finite_A2_v1/A07/fine/grid.csv": "f34a5f417bcb41e4411869ac032db90cb96c3712ff74373e1b8ab14a301407bb",
+    "data/raw/p5/A_finite_A2_v1/A07/fine/linear.csv": "830d93a589e64477c99d70191b0527a4f96bad58212139d187028e2ca84216a5",
+    "data/raw/p5/A_finite_A2_v1/A07/fine/linear.csv.complete": "b082f8a90da392c4c119ca44bdcbbaf70ce9d7b56a0647fc6e1f6ad5c5bbb830",
+    "data/raw/p5/A_finite_A2_v1/A07/boundary/claim.json": "42886e02866637782cb7d001bfb60a4f30cbf4594b4b34c805ab8adbae08dd03",
+    "data/raw/p5/A_finite_A2_v1/A07/boundary/grid.csv": "f34a5f417bcb41e4411869ac032db90cb96c3712ff74373e1b8ab14a301407bb",
+    "data/raw/p5/A_finite_A2_v1/A07/boundary/linear.csv": "843486e8bee0c5e26d85a79486dc5fef639dffe7d1d3b33485c47b28e1dace75",
+    "data/raw/p5/A_finite_A2_v1/A07/boundary/linear.csv.complete": "4c98dcfb6bd3f576e5ec0cb32c03f57ba0966c04caaff7aca9ddd4a598f7d00a",
+    "data/raw/p5/A_finite_A2_v1/A07/horizon_regulator/claim.json": "f325b80b6f9036d611be4992481bc48b9ba12ed87bf0ae6ba0493054f77f6184",
+    "data/raw/p5/A_finite_A2_v1/A07/horizon_regulator/grid.csv": "f34a5f417bcb41e4411869ac032db90cb96c3712ff74373e1b8ab14a301407bb",
+    "data/raw/p5/A_finite_A2_v1/A07/horizon_regulator/linear.csv": "2ee0fae8321dcd68c086083154de4276ad00e25e003e51485ec17ad363aa8bad",
+    "data/raw/p5/A_finite_A2_v1/A07/horizon_regulator/linear.csv.complete": "de539879d5f6629170c2039e082037459620df46d7e74b993d17377ce00d8740",
+    "data/raw/p5/A_finite_A2_v1/AH2/coarse/claim.json": "3470072dff18e9c7e3bbda29d24e1ad12d095139eb7264d5758f2012f2cfb7c5",
+    "data/raw/p5/A_finite_A2_v1/AH2/coarse/grid.csv": "bf727ee758cca2e2bbd303034e83c3009ba9335fab42efdeb85064ebc0ac564e",
+    "data/raw/p5/A_finite_A2_v1/AH2/coarse/linear.csv": "d1bac6be29e8616c66c5143934744afb9ba8da486b852d8d75e2b53095847882",
+    "data/raw/p5/A_finite_A2_v1/AH2/coarse/linear.csv.complete": "e455c51707d60520bef6ef893fd0c33e3d579f7cd562f07fe0a3d5398dd41672",
+    "data/raw/p5/A_finite_A2_v1/AH2/medium/claim.json": "92cd90a02121310da3b388d1dec3c3784f5adb18bbbe7c8d9015a2510c068f56",
+    "data/raw/p5/A_finite_A2_v1/AH2/medium/grid.csv": "a93d9d6f0e6862b699b9dba7911b6c9e0f80273ac0d6fb6d219967fcaa3ec213",
+    "data/raw/p5/A_finite_A2_v1/AH2/medium/linear.csv": "2ee9c07f0d674769f86012eb65887dd1b5e988ae164e7215ca1a18470f7b2e60",
+    "data/raw/p5/A_finite_A2_v1/AH2/medium/linear.csv.complete": "1c5fc37924624625f6c6ca6d816a1c3378cb508c2999214b4e66fd6ec5e317ef",
+    "data/raw/p5/A_finite_A2_v1/AH2/fine/claim.json": "755fea9285813b91fe64558fab799407cbd3d68d4d71bd4eab25e8c96a83cb8d",
+    "data/raw/p5/A_finite_A2_v1/AH2/fine/grid.csv": "03b7ff874cc29b98742dd2285fe46f7878f596a5005803ab7551d37818048acf",
+    "data/raw/p5/A_finite_A2_v1/AH2/fine/linear.csv": "51bcbee5c75852d3682e57681725a75931f52fae2c72e29a3419d5b3b791c277",
+    "data/raw/p5/A_finite_A2_v1/AH2/fine/linear.csv.complete": "936cae750674fd67873e39601ead5f3ffbcb6ea7e15825191c57ba4f4c3be630",
+    "data/raw/p5/A_finite_A2_v1/AH2/boundary/claim.json": "4c73299466349ed2067c922a4262d9db94ea7a829c4c38550bc903d0edfa36b0",
+    "data/raw/p5/A_finite_A2_v1/AH2/boundary/grid.csv": "03b7ff874cc29b98742dd2285fe46f7878f596a5005803ab7551d37818048acf",
+    "data/raw/p5/A_finite_A2_v1/AH2/boundary/linear.csv": "329ccf3d7b767d6bd3824afaf0677c0bd5da3eaedb1327c49b15e4003ddca081",
+    "data/raw/p5/A_finite_A2_v1/AH2/boundary/linear.csv.complete": "a817295388465c2c2551caa62b03dcd8e8f44db4babc92f8067f9a3098acb188",
+    "data/raw/p5/A_finite_A2_v1/AH2/horizon_regulator/claim.json": "627ad45de05700070c8e81b254f4bda0e7f0f447f9cab7b7fec25c1801ecc856",
+    "data/raw/p5/A_finite_A2_v1/AH2/horizon_regulator/grid.csv": "03b7ff874cc29b98742dd2285fe46f7878f596a5005803ab7551d37818048acf",
+    "data/raw/p5/A_finite_A2_v1/AH2/horizon_regulator/linear.csv": "09dbe58428218d9a71c7bf83a969b8cc88c7870a5ad0bec3accaf3e206743738",
+    "data/raw/p5/A_finite_A2_v1/AH2/horizon_regulator/linear.csv.complete": "dceae8bd0c9000d5ee220e9f566022c5001b516f22dc3b4f02c7142945d66fdb"
+  },
+  "implementation_sha256": "72e8d2a6ef7fb4b80f86b04fb769e9543fa8bbbeed3e290cc70bdca7d89bcc1f",
+  "P5_2_awarded": false,
+  "scientific_gate_awarded": false
+}

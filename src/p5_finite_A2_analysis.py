@@ -85,8 +85,10 @@ def analyze(directory, outpath):
         errors = {}
         for parity in ['E', 'B']:
             key = 'A2_core_'+parity
-            components = {label: abs(levels[label][key]-fine[key])
-                          for label in ['medium', 'boundary', 'horizon_regulator']}
+            components = dict(coarse_medium=abs(levels['coarse'][key]-levels['medium'][key]),
+                              medium_fine=abs(levels['medium'][key]-fine[key]))
+            components.update({label: abs(levels[label][key]-fine[key])
+                               for label in ['boundary', 'horizon_regulator']})
             components['rigorous_input_spectrum_complement'] = float(arb(fine['rigorous_omitted_spectrum_A2_upper']).upper())
             errors[parity] = dict(components=components, positive_empirical_sum=sum(components.values()))
         cases.append(dict(pair=pair, levels=levels, absolute_error_ledger=errors,

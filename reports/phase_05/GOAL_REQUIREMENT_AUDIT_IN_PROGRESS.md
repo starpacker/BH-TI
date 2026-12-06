@@ -15,14 +15,14 @@ The newly activated full goal remains ACTIVE; completion is unproven.
 | Task2 A / P5.1–3 | A_stationary_absolute_ledger_v1, two finite-packet hierarchies, primary independent PDE outputs | P5.1 now PASS after independent240-case/1200-hash audit; P5.2/.3 full-spectrum/error/control acceptance for both finite witnesses still pending |
 | Task3 B1–3 | Five independent full-cyclic versus direct-residue comparisons; all141 native B tasks terminal | Complete numerical-error/precision review and frozen-theorem gate audit |
 | Task3 B4 | All75 real stationary diagnostics retained, quantitative conditional error-transfer proof | Actual REGISTERED finite packets at s∈[.800,.818], widths64/96 and five a; full-band localization/time/DC/measurement error and continuation assessment. AH2 at s=.64 is outside this frozen sampling interval and cannot be substituted |
-| Task4 C / P5.5 | Six actual-reflection packets, all registered controls; C_absolute_ledger_v3 and continuum proof | Formal error/precision review. Label RESPONSE_LEVEL_NOT_GR remains binding |
+| Task4 C / P5.5 | Six actual-reflection packets, full signed/time contractions, all registered controls; exact independent v3 replay and source/error review | Original P5.5 PASS; retain RESPONSE_LEVEL_NOT_GR and empirical/conditional categories in final package |
 | Task5 D1 / P5.6 | Exact rotation proof, actual44 waveform data and reference all-cyclic aggregate | Fine/control/second-width waveform and full-spectrum aggregate error closure |
 | Task6 D2 / P5.7 | Certified all4 coefficient disks, exact regular curve and frozen input pair; native main projections+controls; strict other interactions/complement | Absolute core pairing error and nonzero physical second-order difference now certified; full waveform uncertainty transfer and independent A3 confirmation still pending |
 | Task7 / P5.8 | Raw successes and failures, rigorous/conditional/empirical scopes retained | All central three-level/precision/boundary/tail controls and independent whole-model review |
 | Task8 figures | Actual datasets exist for several panels | Four reproducible validated-data principal figures and machine-readable figure inputs |
 | Task9 package | Versioned raw/results/reports and code exist | All specifically named final reports, claim matrix, artifact inventory, exact reproduction commands |
-| Task10 integrity | All gates remain PENDING, no physics/threshold relaxation | Requirement-by-requirement final audit; required failure/PI decision if indispensable components remain unresolved |
-| Task11 checkpoint | research/phase-05 published through9fd669a | Final phase-05-review-v1 immutable tag, final SHA/ref verification and pinned principal links |
+| Task10 integrity | P5.1 and P5.5 PASS; other original gates pending, no physics/threshold relaxation | Requirement-by-requirement final audit; required failure/PI decision if indispensable components remain unresolved |
+| Task11 checkpoint | research/phase-05 published at intermediate checkpoints | Final phase-05-review-v1 immutable tag, final SHA/ref verification and pinned principal links |
 
 Current executable work: D2 core certification from immutable numerical
 snapshots,1681 positive-bound cells and355 selected actual complex integrals.

@@ -1,0 +1,36 @@
+{
+  "pair": "A07",
+  "width": 64,
+  "spec": {
+    "name": "medium",
+    "radius": 2000,
+    "tolerance": 1e-10,
+    "order": 8,
+    "horizon_exponent": 5,
+    "source_horizon_exponent": 3,
+    "c1m2": 0,
+    "quadrature_order": 32,
+    "sigma": 7,
+    "Fourier_order": 1024,
+    "parities": [
+      "even",
+      "odd"
+    ]
+  },
+  "grid_sha256": "6cb1f759964851d12dad3edecf15db85731db586e115ff4add227ea05b7910f3",
+  "spectral_complement": {
+    "A2_absolute_omitted_frequency_bound": "[1.052110606821473127474687160202693812176826031323351662325778792568270304009036890918138658782030229e-15 +/- 4.74e-115]",
+    "individual_complex_news_spectral_L2_bounds": [
+      "[9.191690542771141821717406690570642072587505736430632597930899652917132228414473889147579910347862879e-14 +/- 4.88e-114]",
+      "[5.757062820926615292065009110469744797881666505141530421448417602479296826109885001502996616168602619e-14 +/- 3.98e-114]",
+      "[3.331022794262108015360261057428762267938941405317109655227423194804544880629650275248772105132786151e-14 +/- 1.11e-114]"
+    ],
+    "unbounded_Fourier_tail_included": true,
+    "same_angular_Cauchy_factor_included": true,
+    "mathematical_scope": "Rigorous prescribed exact-input spectral component using physical 0<=T<=1. Numerical core integration/ODE errors are separate.",
+    "original_physical_spectrum_changed": false,
+    "positive_domain_rounding_charge": "carrier-core radius sigma-1e-10 in dimensionless Fourier coordinates",
+    "Fourier_envelope_sha256": "0cea43a80b7569c98cec5093253372ae38fbd73214e98efb919ef9a002af5043"
+  },
+  "physical_news_rule": "2/(32pi)*1/(2pi) integral_R T_l |J_lm,total_hat|\u00b2; parent total includes Ja+Jb before modulus square"
+}

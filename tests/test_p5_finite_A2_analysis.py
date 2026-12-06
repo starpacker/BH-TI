@@ -1,5 +1,6 @@
 import csv
 import unittest
+import tempfile
 from pathlib import Path
 import numpy as np
 
@@ -40,6 +41,23 @@ class FiniteA2AnalysisTests(unittest.TestCase):
         rows[0]['omega'] += .001
         with self.assertRaises(ValueError):
             reduce_rows(grid, rows)
+
+    def test_actual_error_budget_charges_both_registered_resolution_differences(self):
+        from p5_finite_A2_analysis import analyze
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            result = analyze(root/'data/raw/p5/A_finite_A2_v1', Path(directory)/'replay.json')
+        for case in result['cases']:
+            for parity in ['E', 'B']:
+                key = 'A2_core_'+parity
+                coarse_medium = abs(case['levels']['coarse'][key]-case['levels']['medium'][key])
+                medium_fine = abs(case['levels']['medium'][key]-case['levels']['fine'][key])
+                components = case['absolute_error_ledger'][parity]['components']
+                self.assertIn('coarse_medium', components)
+                self.assertEqual(components['coarse_medium'], coarse_medium)
+                self.assertEqual(components['medium_fine'], medium_fine)
+                self.assertGreaterEqual(case['absolute_error_ledger'][parity]['positive_empirical_sum'],
+                                        coarse_medium+medium_fine)
 
 
 if __name__ == '__main__':

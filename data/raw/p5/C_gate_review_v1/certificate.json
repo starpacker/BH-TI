@@ -1,0 +1,140 @@
+{
+  "status": "ORIGINAL_P5_5_INDEPENDENT_REVIEW_ACCEPTED_WITH_ESTIMATED_ERRORS",
+  "scope": "RESPONSE_LEVEL_NOT_GR",
+  "rows": [
+    {
+      "packet": "C1",
+      "role": "primary",
+      "checks": {
+        "nonzero_over_ten_estimated_errors": true,
+        "full_time_zero_consistent": true,
+        "full_frequency_zero_consistent": true,
+        "time_frequency_difference_within_estimated_error": true,
+        "full_time_below_frozen_threshold": true,
+        "full_frequency_below_frozen_threshold": true,
+        "selected_triad_cyclic_zero_consistent": true
+      },
+      "physical_mode_waveform_signal_over_estimated_u": 2740958.3656931957,
+      "full_delta_A3_time": 3.2354275324132453e-21,
+      "full_delta_A3_frequency": 7.469980024820126e-22,
+      "estimated_cubic_u": 1.839935536354722e-10,
+      "time_frequency_gap": 2.488429529931233e-21
+    },
+    {
+      "packet": "C2",
+      "role": "primary",
+      "checks": {
+        "nonzero_over_ten_estimated_errors": true,
+        "full_time_zero_consistent": true,
+        "full_frequency_zero_consistent": true,
+        "time_frequency_difference_within_estimated_error": true,
+        "full_time_below_frozen_threshold": true,
+        "full_frequency_below_frozen_threshold": true,
+        "selected_triad_cyclic_zero_consistent": true
+      },
+      "physical_mode_waveform_signal_over_estimated_u": 27194900.774708025,
+      "full_delta_A3_time": -1.6177137662066227e-21,
+      "full_delta_A3_frequency": -9.053407270786865e-22,
+      "estimated_cubic_u": 1.685956902678782e-11,
+      "time_frequency_gap": 7.123730391279361e-22
+    },
+    {
+      "packet": "C3",
+      "role": "primary",
+      "checks": {
+        "nonzero_over_ten_estimated_errors": true,
+        "full_time_zero_consistent": true,
+        "full_frequency_zero_consistent": true,
+        "time_frequency_difference_within_estimated_error": true,
+        "full_time_below_frozen_threshold": true,
+        "full_frequency_below_frozen_threshold": true,
+        "selected_triad_cyclic_zero_consistent": true
+      },
+      "physical_mode_waveform_signal_over_estimated_u": 5016148.981393521,
+      "full_delta_A3_time": 2.156951688275497e-21,
+      "full_delta_A3_frequency": -4.545850594004773e-22,
+      "estimated_cubic_u": 1.2871193343079247e-10,
+      "time_frequency_gap": 2.6115367476759744e-21
+    },
+    {
+      "packet": "C4",
+      "role": "primary",
+      "checks": {
+        "nonzero_over_ten_estimated_errors": true,
+        "full_time_zero_consistent": true,
+        "full_frequency_zero_consistent": true,
+        "time_frequency_difference_within_estimated_error": true,
+        "full_time_below_frozen_threshold": true,
+        "full_frequency_below_frozen_threshold": true,
+        "selected_triad_cyclic_zero_consistent": true
+      },
+      "physical_mode_waveform_signal_over_estimated_u": 3070482.9314765674,
+      "full_delta_A3_time": 2.6961896103443712e-22,
+      "full_delta_A3_frequency": 5.624455548099859e-21,
+      "estimated_cubic_u": 3.5439878834042136e-10,
+      "time_frequency_gap": 5.354836587065422e-21
+    },
+    {
+      "packet": "C5",
+      "role": "primary",
+      "checks": {
+        "nonzero_over_ten_estimated_errors": true,
+        "full_time_zero_consistent": true,
+        "full_frequency_zero_consistent": true,
+        "time_frequency_difference_within_estimated_error": true,
+        "full_time_below_frozen_threshold": true,
+        "full_frequency_below_frozen_threshold": true,
+        "selected_triad_cyclic_zero_consistent": true
+      },
+      "physical_mode_waveform_signal_over_estimated_u": 3769103.221406844,
+      "full_delta_A3_time": -3.100618051896027e-21,
+      "full_delta_A3_frequency": -1.9298311265781736e-21,
+      "estimated_cubic_u": 2.2304818740951441e-10,
+      "time_frequency_gap": 1.1707869253178532e-21
+    },
+    {
+      "packet": "C6",
+      "role": "held_out",
+      "checks": {
+        "nonzero_over_ten_estimated_errors": true,
+        "full_time_zero_consistent": true,
+        "full_frequency_zero_consistent": true,
+        "time_frequency_difference_within_estimated_error": true,
+        "full_time_below_frozen_threshold": true,
+        "full_frequency_below_frozen_threshold": true,
+        "selected_triad_cyclic_zero_consistent": true
+      },
+      "physical_mode_waveform_signal_over_estimated_u": 2176930.0747299017,
+      "full_delta_A3_time": -7.54933090896424e-21,
+      "full_delta_A3_frequency": -6.1154346608582785e-22,
+      "estimated_cubic_u": 4.665910350388995e-10,
+      "time_frequency_gap": 6.937787442878412e-21
+    }
+  ],
+  "raw_ledger_replay_exact": true,
+  "lineage_hashes_checked": 56,
+  "continuum_proofs": [
+    "theory/BLINDNESS.tex",
+    "theory/BLINDNESS_DOMAIN_V8.md",
+    "theory/phase5/C_COMPACT_CONTINUUM.md"
+  ],
+  "uncertainty_classification": {
+    "input_tail": "rigorous under physical real-axis passivity",
+    "in_band_and_time_sampling": "empirical numerical sensitivities, not uniform interval certificates",
+    "arithmetic": "conditional operation-count model, no global interval libm enclosure"
+  },
+  "rigorous_total_error_enclosure": false,
+  "selected_triad_diagnostic_scope": "Three saved cyclic_integrals describe one selected angular triad per packet. Full-packet signed convolution and full time contraction are separate.",
+  "independent_scientific_reviewer": "/root/p5_interval_kernel_review",
+  "P5_5_accepted": true,
+  "P5_8_accepted": false,
+  "whole_Phase5_completed": false,
+  "evidence_sha256": {
+    "results/phase05/C_absolute_ledger_v3.json": "32c0a5f26233b3225caca2c10d7afe9d2130045b7d3936afd11cc15bde32f207",
+    "results/phase05/C/fine/attempt1/evaluated.json": "1158022880330d2a69f9ca6b8067f85392c70323fd9f8193f343ecc30afed642",
+    "src/p5_response_error_ledger.py": "f32587215e4bc00abd7956db9aa836a12da847d23dc70c4b3f852a963d76e52e",
+    "src/p5_response_packet.py": "65ccc69f9c367e443032e011fde5ab2c8cac02b4afe5ec1c0172c6532e134237"
+  },
+  "actual_audit_source_sha256": "a97cd9a0a164890815242827c3b8dac6d415561cf8cb051d502ae39989660b81",
+  "wall_seconds": 24.891612011939287
+}
