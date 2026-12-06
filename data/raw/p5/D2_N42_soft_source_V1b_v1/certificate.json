@@ -1,0 +1,108 @@
+{
+  "status": "RIGOROUS_COMPLETE_SOURCE_SOFT_WAVEFORM_NORM_UPPER_BOUND",
+  "parent_carriers": [
+    "7/20",
+    "-1/2"
+  ],
+  "width": 96,
+  "ells": [
+    2,
+    4,
+    4
+  ],
+  "magnetic": [
+    2,
+    -4,
+    2
+  ],
+  "soft_radius": "1/64",
+  "K0": "[1313.631293455668395041781643269252443753750724625078665159248100372117881368418340443175531601577273 +/- 3.21e-97]",
+  "K1": "[209.3626575079263107916684241198574941511989289158996395171651869377612626682287138079138633125932510 +/- 3.48e-100]",
+  "single_B_physical_real_pair_soft_L2_upper": "[143.0602971435664743216932385674176050781519699007583001611037270293954095496156058007735881788576488 +/- 4.37e-98]",
+  "finite_parent_source_sums": {
+    "0": "[0.004297930189319468099245847898200957308412215999453696842140745423554196389202488321957537811193723134 +/- 1.36e-103]",
+    "1": "[0.0006849913599822714849623095200643483500310012948270453654711079974415628392220693471700147155235405535 +/- 8.42e-105]"
+  },
+  "far_parent_source_sums": {
+    "0": "[2.778062744535965197940245886550321411990483470820784870897053213596439544754491866667154387373420689e-21 +/- 2.41e-121]",
+    "1": "[2.076603199922507308921037546403412315741476300317212167639905109780233320050988675691027490434013854e-20 +/- 1.78e-120]"
+  },
+  "nearest_shift": 37,
+  "neighbor_band": 6,
+  "finite_parent_cells": 1303,
+  "far_start": 255,
+  "far_choices": [
+    {
+      "degree": 0,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 1,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 2,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 3,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 4,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 5,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 6,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 7,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 8,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 9,
+      "p": 12,
+      "q": 10
+    },
+    {
+      "degree": 10,
+      "p": 12,
+      "q": 10
+    }
+  ],
+  "source_lineage": {
+    "complete_source_rows": 115,
+    "source_csv_sha256": "cab99fc9729e051af92b4b90ca6da9ae1ced72bc1b2509366bf0aa667ca5f03b",
+    "source_certificate_sha256": "aa4c1bb074c4a3115d7b67df524ab8e411eea2cab2cb01ceaca42c94916deed6",
+    "source_sha256": "f3e87b816478b8a540a6caf3668fb827cd205917623ff62be4f462c409045327",
+    "angular_modulus_upper": "[0.1061803092398215442489469601766720614502164626161110949295377613026214560139013894308000555026446979 +/- 2.19e-101]"
+  },
+  "dependency_sha256": {
+    "data/raw/p4/input_fourier_envelope/fourier_attempt2/fourier.json": "0cea43a80b7569c98cec5093253372ae38fbd73214e98efb919ef9a002af5043",
+    "data/raw/p4/input_fourier_envelope/attempt3/derivatives.json": "07dda1784b7b42cd7bf44e4076ee7966f540530f4966d0aebd9b7ec7eeeb8433",
+    "src/p5_soft_output_bound.py": "96640732e198bf79c64e5178d9750f238c749e222b5fdc1e8bd5921f14d8ba6d",
+    "theory/phase5/SOFT_OUTPUT_TRANSFER_BOUND.md": "1286023667dc57b6389d9ed8bc19a2f95186713b03987ee87f096830c44e4f78"
+  },
+  "implementation_sha256": "8bef06c428cc831efc468c64b088b7984151dc844eb20c41bf9d72683898062b",
+  "elapsed_seconds": 0.8668972533196211,
+  "physical_scope": "Entire parent-frequency line including both parent soft axes and infinity. Full115-row published source and physical retarded output; the physical soft region is bounded, never discarded. Single B, real signed pair; mixed and phase factors not yet applied.",
+  "scientific_gate_awarded": false
+}

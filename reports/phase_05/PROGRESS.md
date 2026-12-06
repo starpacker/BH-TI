@@ -194,3 +194,13 @@ full-source parent-convolution constants K0/K1 are the next calculation;
 no quantitative soft-tail or full-waveform gate is awarded yet.
 Fresh suite:267tests+12subtests passed816.78s, followed by16targeted
 post-collection tests passed4.47s. All3265protected baseline files unchanged.
+
+Soft-output source constants now actually evaluated for all3variable42
+interactions. The complete115-row source,1303positiveparentcells and
+unboundedfarintegrals give finite realpairsoftL2 bounds26.6962,143.061,
+2549.37, far too broad for P5.7. Independent3case replay/normalization
+review found no error. Finite positive source sums dominate (mainfar~1e-20
+versusfinite~1e-4/1e-5); nextrefinement must improve finite source/field
+bounds, not merely infinity moments. All3new regression tests passed.
+The negative precision outcome is preserved; no physical constraint or
+threshold changed. See SOFT_WAVEFORM_BOUND_PROGRESS.md.
