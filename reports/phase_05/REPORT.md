@@ -24,6 +24,12 @@ five profiles and16phases. Independent exact replay and1200raw-hash
 checks support P5.1, with analytic A2 matching and numerical agreement at
 the original P4.2 tolerances. This is not two accepted finite-packet witnesses.
 
+For the frozen held-out AH2,width96 phase0, the cubic component is now
+rigorously resolved with full-continuum defect>=2.5955986e-4 and complete
+scalar error<=9.041956e-6 relative to the actual native fine estimate.
+The ratio>=28.7061 exceeds10. Numerical finite A2/control closure and the
+other registered A07,width64 witness remain required; P5.2 stays pending.
+
 All four D2 full-continuum coefficient disks and the regular equal-cubic
 curve are certified. Two exact, non-symmetry-related histories were frozen
 before independent output confirmation. Their second-order physical outgoing
@@ -67,6 +73,7 @@ negative controls, old T1 unresolved evidence and historical tags are retained.
 See ERROR_BUDGET.md, CLAIM_EVIDENCE_MATRIX.md,
 GOAL_REQUIREMENT_AUDIT_IN_PROGRESS.md, P5_1_STATIONARY_REVIEW.md,
 D2_PHYSICAL_PROJECTED_DIFFERENCE.md, FROZEN_PREDICTION_VALIDATION.md,
+AH2_FINITE_CUBIC_CERTIFICATE.md, SOFT_WAVEFORM_BOUND_PROGRESS.md,
 and gates.json. Figure3 interim exports bind all5actual comparison inputs
 and explicitly distinguish complex access from practical physical inversion.
 

@@ -48,3 +48,31 @@ D2_N42_soft_source_V1b_v1, D2_N42_soft_source_V2_v1;
 src/p5_soft_source_convolution.py; SOFT_OUTPUT_TRANSFER_BOUND.md.
 The exact producer, baseline input hashes and post-run ancestor-verified
 dependency archives are retained. All earlier successes and failures remain.
+
+## Stronger physical estimate, without a logarithm
+
+The potential-weighted modulus identity now proves directly
+`integral_2^infinity |u|dr/r²<=32|omega|` for both approved even
+potentials at0<|omega|<=1/64. This is a fixed physical forward bound,
+using the original scattering/current conditions. It introduces no
+inverse-response prior, memory restriction or spectral cutoff.
+
+The middle region V>=2omega² is charged directly by the modulus integral;
+the complete inner and outer regions retain the original uniform field
+envelope. Applying this proof to exactly the same complete parent/source
+constants replaces576 by32 and removes the logarithmic factor from the
+soft norm. Independent proof review and exact certificate replay find no
+Critical/Important flaw.
+
+| Interaction | Improved single-B real-pair soft L2 upper |
+|---|---:|
+| V1a |0.237698|
+| V1b |1.273780|
+| V2 |22.699005|
+
+These are about112times smaller than the earlier bounds atdelta1/64,
+but remain insufficient for the original full-waveform precision gate.
+They are conservative upper bounds, not actual amplitudes or evidence of
+physical information loss. All previous failed precision bounds remain.
+Proof: `theory/phase5/SOFT_WEIGHTED_RADIAL_BOUND.md`. Data and producer:
+`data/raw/p5/D2_N42_soft_weighted_v1`, `src/p5_soft_weighted_bound.py`.

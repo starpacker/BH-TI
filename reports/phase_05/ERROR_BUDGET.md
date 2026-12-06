@@ -24,7 +24,7 @@ small final sums cannot stand in for the errors of their large constituents.
 | Experiment | Enclosed or executed components | Remaining uncertainty |
 |---|---|---|
 | A stationary | All240 registered cases;3cyclic terms each;16phase points; linear E/B flux maps; positive three-level/boundary/regulator ledger | Source/precision model and final independent uncertainty review |
-| A finite packets | Two true compact inputs, full XYZ/XXZ/YYZ parent data, extra charts, primary independent PDE hierarchy | Full acceptable tail/control/absolute-error closure for both registered witnesses |
+| A finite packets | Two true compact inputs, full XYZ/XXZ/YYZ parent data, extra charts, primary independent PDE hierarchy; AH2 full-continuum cubic scalar error<=9.041956e-6 at actual fine estimate, ratio>=28.7061 | Finite numerical A2/control closure and distinct A07 full error certification |
 | B complex/direct | All5frozen parameters; independent residues; cyclic contour contributions; direct source/tail/horizon/regulator/normalization controls | Full error-model review; empirical estimates are not rigorous total disks |
 | B real/finite | All75 stationary continuation diagnostics; actual continuation gains and prior remainder;170 exact compact input overlaps | Full nonlinear finite-packet errors, transverse localization, time/phase-polarization measurement and continuation transfer; actual coarse source batch running |
 | C response-level | All6packets and registered numerical controls; continuum compact-spectrum tail transfer | Formal arithmetic/precision and error-model acceptance; RESPONSE_LEVEL_NOT_GR only |
@@ -58,6 +58,14 @@ flags false. The independent core replay and projection certificate have now bee
 Bessel can transfer a projected signal LOWER bound to the full news norm;
 it cannot transfer projected error into full unprojected waveform error.
 P5.7 remains pending the declared full-waveform uncertainty comparison.
+
+All three complete-source soft-output constants have now been evaluated.
+The stronger potential-weighted modulus proof removes the logarithmic
+loss and improves these norm bounds about112fold atdelta1/64. Its actual
+single-B real-pair upper bounds0.237698,1.273780,22.699005 remain too broad
+to close the full waveform budget. These are forward upper bounds, not
+measured amplitudes, numerical error bars or non-identifiability evidence.
+No soft region or source row is dropped to force the gate.
 
 ## B4 finite-band measurement and normalization
 
